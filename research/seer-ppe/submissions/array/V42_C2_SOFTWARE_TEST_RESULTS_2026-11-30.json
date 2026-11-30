@@ -1,0 +1,210 @@
+{
+  "tests": [
+    {
+      "name": "uneven-grid area conservation",
+      "pass": true
+    },
+    {
+      "name": "registered weighted aggregation constant",
+      "pass": true
+    },
+    {
+      "name": "IoU identical and disjoint",
+      "pass": true
+    },
+    {
+      "name": "matched score",
+      "pass": true
+    },
+    {
+      "name": "wrong category lost",
+      "pass": true
+    },
+    {
+      "name": "below floor lost",
+      "pass": true
+    },
+    {
+      "name": "ambiguous not zero",
+      "pass": true
+    },
+    {
+      "name": "invalid confidence rejected",
+      "pass": true
+    },
+    {
+      "name": "mask count and deterministic replay",
+      "pass": true
+    },
+    {
+      "name": "random mask weighted arithmetic",
+      "pass": true
+    },
+    {
+      "name": "undefined mask score retained",
+      "pass": true
+    },
+    {
+      "name": "stable tie breaking",
+      "pass": true
+    },
+    {
+      "name": "box overlap prioritization",
+      "pass": true
+    },
+    {
+      "name": "seeded random permutation",
+      "pass": true
+    },
+    {
+      "name": "curve plan 9 interiors and area endpoints",
+      "pass": true
+    },
+    {
+      "name": "invalid ranking rejected",
+      "pass": true
+    },
+    {
+      "name": "linear AUC actual area",
+      "pass": true
+    },
+    {
+      "name": "ambiguous curve undefined",
+      "pass": true
+    },
+    {
+      "name": "zero amplitude not perfect reliability",
+      "pass": true
+    },
+    {
+      "name": "nonzero additive response",
+      "pass": true
+    },
+    {
+      "name": "opposite response maximal normalized residual",
+      "pass": true
+    },
+    {
+      "name": "abstention excludes unavailable",
+      "pass": true
+    },
+    {
+      "name": "budget reserves before call and counts failure",
+      "pass": true
+    },
+    {
+      "name": "budget duplicate finish rejected",
+      "pass": true
+    },
+    {
+      "name": "synthetic deletion/insertion endpoints and shared area",
+      "pass": true
+    },
+    {
+      "name": "archive 960 regions and 60 estimable maps",
+      "pass": true
+    },
+    {
+      "name": "archive MAE reproduces stored targets",
+      "pass": true
+    },
+    {
+      "name": "normalized residual bounded",
+      "pass": true
+    },
+    {
+      "name": "archive paired 14 across eight images",
+      "pass": true
+    }
+  ],
+  "passed": 29,
+  "total": 29,
+  "normalized": {
+    "paired_gray_mean": 0.1567156575414061,
+    "paired_blur_mean": 0.22415708248672864,
+    "pairs": 14,
+    "all_gray_mean": 0.17503627780127715,
+    "all_blur_mean": 0.24713025537065753
+  },
+  "retention": [
+    {
+      "k": 7,
+      "conditional_total": 14,
+      "all_operator_targets": 16,
+      "confidence": {
+        "mean_blur_rho": 0.5176470588235295,
+        "mean_blur_normalized_residual": 0.2931223835422866
+      },
+      "rank": {
+        "mean_blur_rho": 0.5747899159663865,
+        "mean_blur_normalized_residual": 0.17157805213529195
+      },
+      "raw_residual": {
+        "mean_blur_rho": 0.588655462184874,
+        "mean_blur_normalized_residual": 0.18710301238043422
+      },
+      "normalized_residual": {
+        "mean_blur_rho": 0.5886554621848739,
+        "mean_blur_normalized_residual": 0.18710301238043422
+      },
+      "equal_weight_candidate": {
+        "mean_blur_rho": 0.5857142857142857,
+        "mean_blur_normalized_residual": 0.18970517068550774
+      }
+    },
+    {
+      "k": 10,
+      "conditional_total": 14,
+      "all_operator_targets": 16,
+      "confidence": {
+        "mean_blur_rho": 0.48647058823529415,
+        "mean_blur_normalized_residual": 0.24841312983263264
+      },
+      "rank": {
+        "mean_blur_rho": 0.581764705882353,
+        "mean_blur_normalized_residual": 0.2500315948490536
+      },
+      "raw_residual": {
+        "mean_blur_rho": 0.5164705882352942,
+        "mean_blur_normalized_residual": 0.1715747087058856
+      },
+      "normalized_residual": {
+        "mean_blur_rho": 0.5164705882352941,
+        "mean_blur_normalized_residual": 0.1715747087058856
+      },
+      "equal_weight_candidate": {
+        "mean_blur_rho": 0.5164705882352942,
+        "mean_blur_normalized_residual": 0.1715747087058856
+      }
+    },
+    {
+      "k": 14,
+      "conditional_total": 14,
+      "all_operator_targets": 16,
+      "confidence": {
+        "mean_blur_rho": 0.4810924369747899,
+        "mean_blur_normalized_residual": 0.22415708248672864
+      },
+      "rank": {
+        "mean_blur_rho": 0.48109243697479,
+        "mean_blur_normalized_residual": 0.22415708248672864
+      },
+      "raw_residual": {
+        "mean_blur_rho": 0.48109243697479,
+        "mean_blur_normalized_residual": 0.22415708248672864
+      },
+      "normalized_residual": {
+        "mean_blur_rho": 0.4810924369747899,
+        "mean_blur_normalized_residual": 0.22415708248672864
+      },
+      "equal_weight_candidate": {
+        "mean_blur_rho": 0.48109243697479,
+        "mean_blur_normalized_residual": 0.22415708248672864
+      }
+    }
+  ],
+  "model_calls": 0,
+  "archive_blob": "c3190fa6d4f729115fc043b108e6ada8e22a16b8",
+  "execution": "JS functions runtime; exact function bodies preserved in committed CommonJS wrapper; wrapper CLI not independently executed",
+  "code_commit": "bffd017d808c4738f019c746da6854cbca0c829f"
+}
