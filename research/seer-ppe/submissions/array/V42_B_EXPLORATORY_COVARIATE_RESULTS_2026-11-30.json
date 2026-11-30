@@ -1,0 +1,230 @@
+{
+  "status": "EXPLORATORY_ARCHIVED_ANALYSIS",
+  "n": 48,
+  "valid": 45,
+  "images": 24,
+  "mean_rho": 0.6489788814589972,
+  "mean_abs_density_difference": 0.3803944093651114,
+  "associations": [
+    {
+      "variable": "confidence",
+      "rho": 0.3557239382798519,
+      "leave_one_image_out": [
+        0.3155986915743258,
+        0.41958993309091985
+      ],
+      "bootstrap_descriptive_95": [
+        0.0782083546151442,
+        0.5985437953413306
+      ],
+      "bootstrap_valid": 2000,
+      "predictor_range": [
+        0.5958752036094666,
+        0.9277873635292053
+      ]
+    },
+    {
+      "variable": "iou",
+      "rho": 0.2140668782128614,
+      "leave_one_image_out": [
+        0.14522524142077733,
+        0.28554167332915187
+      ],
+      "bootstrap_descriptive_95": [
+        -0.09641841441842525,
+        0.4758795919294543
+      ],
+      "bootstrap_valid": 2000,
+      "predictor_range": [
+        0.5267235188998202,
+        0.9464412864211136
+      ]
+    },
+    {
+      "variable": "area",
+      "rho": 0.20958656189446356,
+      "leave_one_image_out": [
+        0.16782379115175985,
+        0.2613752264988613
+      ],
+      "bootstrap_descriptive_95": [
+        -0.049204148644328725,
+        0.4241264581374196
+      ],
+      "bootstrap_valid": 2000,
+      "predictor_range": [
+        0.0004561042524005487,
+        0.09102083333333333
+      ]
+    },
+    {
+      "variable": "annotations",
+      "rho": -0.2360953015996842,
+      "leave_one_image_out": [
+        -0.32833575871875426,
+        -0.19223705353040274
+      ],
+      "bootstrap_descriptive_95": [
+        -0.4768751121359428,
+        0.058841553502374126
+      ],
+      "bootstrap_valid": 2000,
+      "predictor_range": [
+        5,
+        132
+      ]
+    },
+    {
+      "variable": "predictions",
+      "rho": -0.1916544242878703,
+      "leave_one_image_out": [
+        -0.2771792936218386,
+        -0.14415380240676562
+      ],
+      "bootstrap_descriptive_95": [
+        -0.4364004518563944,
+        0.08798114445243116
+      ],
+      "bootstrap_valid": 2000,
+      "predictor_range": [
+        5,
+        164
+      ]
+    }
+  ],
+  "category_summary": [
+    {
+      "category": "Face Masks",
+      "n": 4,
+      "valid": 4,
+      "mean_rho": 0.6080882352941177
+    },
+    {
+      "category": "Gloves",
+      "n": 4,
+      "valid": 4,
+      "mean_rho": 0.6441176470588235
+    },
+    {
+      "category": "Goggles",
+      "n": 5,
+      "valid": 5,
+      "mean_rho": 0.7311764705882353
+    },
+    {
+      "category": "Hard Hat",
+      "n": 5,
+      "valid": 4,
+      "mean_rho": 0.5845588235294118
+    },
+    {
+      "category": "No Face Mask",
+      "n": 5,
+      "valid": 5,
+      "mean_rho": 0.6761040507780345
+    },
+    {
+      "category": "No Gloves",
+      "n": 5,
+      "valid": 5,
+      "mean_rho": 0.7835294117647059
+    },
+    {
+      "category": "No Hard Hat",
+      "n": 4,
+      "valid": 4,
+      "mean_rho": 0.7544117647058823
+    },
+    {
+      "category": "No Safety Boots",
+      "n": 4,
+      "valid": 4,
+      "mean_rho": 0.5764705882352941
+    },
+    {
+      "category": "No Safety Vest",
+      "n": 4,
+      "valid": 3,
+      "mean_rho": 0.37254901960784315
+    },
+    {
+      "category": "Safety Boots",
+      "n": 4,
+      "valid": 4,
+      "mean_rho": 0.5963235294117647
+    },
+    {
+      "category": "Safety Vests",
+      "n": 4,
+      "valid": 3,
+      "mean_rho": 0.6921568627450979
+    }
+  ],
+  "paired_operator": {
+    "n": 14,
+    "gray": 0.6942587984819545,
+    "blur": 0.48109243697479,
+    "mean_delta": -0.21316636150716445
+  },
+  "model_calls": 0,
+  "bootstrap_seed": 421130,
+  "bootstrap_draws": 2000,
+  "source_blobs": [
+    {
+      "path": "V38_B_FROZEN_CANDIDATE_SAMPLE_2026-11-23.json",
+      "sha": "2445e0a02ce69b3eb44b07763c0ea51d096fae4a"
+    },
+    {
+      "path": "outputs/v38b_authorized_2026-11-23/V38_B_FINAL_NUMERICAL_RESULTS_SUMMARY_2026-11-23.json",
+      "sha": "f65cd9c0d91159fb47c1e73701ab7c97e8ecf006"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_00_OF_12.json",
+      "sha": "f85e0e84bbd758276453f3d0a0680190417fd3ef"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_01_OF_12.json",
+      "sha": "0c5c56b52716be2289d4d0ccb9a889cb48c8e91b"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_02_OF_12.json",
+      "sha": "807b8bacb4269f39307d9492dc53da915c6853ba"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_03_OF_12.json",
+      "sha": "7b25001c5de58a3dd2a6460b6a89b3f83819ff70"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_04_OF_12.json",
+      "sha": "0ee6a0969dba105428f1d882da314e7791a60b3d"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_05_OF_12.json",
+      "sha": "434afbdf255f56104cef6b98133723234f7b1e81"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_06_OF_12.json",
+      "sha": "1512f90643aa0d8d52632e5e271f6ae2be48a141"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_07_OF_12.json",
+      "sha": "526a7aab7a47ed3762d5169cce78ada44cdb6317"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_08_OF_12.json",
+      "sha": "0c0b8a695aaae52de57aa03a32801bd4d49540e0"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_09_OF_12.json",
+      "sha": "63062fe3269c3509979d97585af4cc536cd5f0cb"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_10_OF_12.json",
+      "sha": "9ff59515e0ef0a96accb89388cb418d7b49b915c"
+    },
+    {
+      "path": "V26_ORIGINAL_VALID_GEOMETRY_SHARD_11_OF_12.json",
+      "sha": "b7bed3e94b778b522b41939c6af4ee22a0a36fe1"
+    }
+  ]
+}
