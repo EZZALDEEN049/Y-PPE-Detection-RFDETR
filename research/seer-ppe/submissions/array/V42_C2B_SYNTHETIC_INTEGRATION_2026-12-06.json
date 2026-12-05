@@ -1,0 +1,481 @@
+{
+  "status": "SYNTHETIC_ONLY",
+  "tests": [
+    {
+      "name": "eight synthetic detector-image runs complete",
+      "pass": true
+    },
+    {
+      "name": "306 calls each, total 2448",
+      "pass": true
+    },
+    {
+      "name": "160 generation calls per detector-image",
+      "pass": true
+    },
+    {
+      "name": "144 evaluation calls per detector-image",
+      "pass": true
+    },
+    {
+      "name": "no unfinished reservations",
+      "pass": true
+    },
+    {
+      "name": "all four rankings permutations",
+      "pass": true
+    },
+    {
+      "name": "64 method-target results and 128 curves",
+      "pass": true
+    },
+    {
+      "name": "all curves valid actual area and finite AUC",
+      "pass": true
+    },
+    {
+      "name": "shared endpoints agree for all methods",
+      "pass": true
+    },
+    {
+      "name": "repeat deterministic",
+      "pass": true
+    },
+    {
+      "name": "cap stops before excess",
+      "pass": true
+    },
+    {
+      "name": "adapter failure consumes reservation and stops",
+      "pass": true
+    },
+    {
+      "name": "invalid score is a failed request",
+      "pass": true
+    },
+    {
+      "name": "duplicate identity cannot be reused",
+      "pass": true
+    },
+    {
+      "name": "baseline absent remains excluded",
+      "pass": true
+    },
+    {
+      "name": "baseline ambiguous remains excluded",
+      "pass": true
+    },
+    {
+      "name": "constant blur remains constant",
+      "pass": true
+    },
+    {
+      "name": "paint does not mutate source",
+      "pass": true
+    },
+    {
+      "name": "candidate scores bounded or undefined",
+      "pass": true
+    }
+  ],
+  "passed": 19,
+  "total": 19,
+  "synthetic_runs": 8,
+  "synthetic_calls": 2448,
+  "real_model_calls": 0,
+  "curves": 128,
+  "phases": {
+    "baseline": 8,
+    "endpoint": 8,
+    "generation": 1280,
+    "evaluation": 1152
+  },
+  "run_summaries": [
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            },
+            "grid": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            },
+            "adapted": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "box": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "grid": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "adapted": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "box": {
+              "deletion": 0.8884765625000001,
+              "insertion": 0.8884765625000001
+            },
+            "grid": {
+              "deletion": 0.8884765625000001,
+              "insertion": 0.8884765625000001
+            },
+            "adapted": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "box": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "grid": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "adapted": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "box": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "grid": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "adapted": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.9094531249999999,
+              "insertion": 0.9094531249999999
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.9094531249999999,
+              "insertion": 0.9094531249999999
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "box": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "grid": {
+              "deletion": 0.8884765625,
+              "insertion": 0.8884765625
+            },
+            "adapted": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "box": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "grid": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "adapted": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            },
+            "grid": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            },
+            "adapted": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "box": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "grid": {
+              "deletion": 0.909453125,
+              "insertion": 0.909453125
+            },
+            "adapted": {
+              "deletion": 0.9094531250000001,
+              "insertion": 0.9094531250000001
+            }
+          }
+        }
+      ]
+    },
+    {
+      "status": "COMPLETED",
+      "calls": 306,
+      "targets": [
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "box": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "grid": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "adapted": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            }
+          }
+        },
+        {
+          "status": "ELIGIBLE",
+          "methods": {
+            "random": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "box": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "grid": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            },
+            "adapted": {
+              "deletion": 0.8884765624999998,
+              "insertion": 0.8884765624999998
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "code_commit": "77f89696ad94fb809f1d4fc8af672e006664002a",
+  "execution": "Executed function bodies in JS runtime; CommonJS CLI wrapper not independently executed; synthetic detector only"
+}
