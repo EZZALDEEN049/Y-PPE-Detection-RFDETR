@@ -1,0 +1,74 @@
+{
+  "audit_date": "2026-12-07",
+  "scope": "Current RF-DETR project Test source records, not authenticated historical version 2 export",
+  "project_id": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "methods": {
+    "query": "project:altayyar-0oflt-lafos-qqauz split:test",
+    "page_size": 250,
+    "annotation_batch_size": 25,
+    "matching": "image_id; compare native annotation dimensions and box class-count multiset with current workspace-search summary",
+    "geometry": "native center x,y,width,height converted to numbers; finite positive sizes; extent excess = max(0,w/2-x,h/2-y,x+w/2-image_width,y+h/2-image_height); flag >1e-6 pixels, separately >1 pixel; no clipping or edits",
+    "class_validation": "label belongs to returned project classes"
+  },
+  "results": {
+    "sourceCount": 234,
+    "uniqueIds": 234,
+    "returned": 234,
+    "uniqueReturned": 234,
+    "missing": 0,
+    "valid": 234,
+    "nullLabel": 0,
+    "invalid": 0,
+    "dimensionMismatch": 0,
+    "invalidGeometry": 0,
+    "outsideAny": 18,
+    "outsideOver1px": 0,
+    "unknownClass": 0,
+    "boxes": 1131,
+    "nonBox": 0,
+    "empty": 0,
+    "classCounts": {
+      "Hard Hat": 115,
+      "Safety Vests": 85,
+      "Goggles": 90,
+      "Persons": 147,
+      "No Face Mask": 101,
+      "No Safety Vest": 58,
+      "No Safety Attire": 33,
+      "No Gloves": 121,
+      "No Safety Boots": 57,
+      "Animal": 32,
+      "Soft Hat": 13,
+      "Pants": 46,
+      "Safety Boots": 87,
+      "No Hard Hat": 22,
+      "Gloves": 90,
+      "Face Masks": 15,
+      "Child": 19
+    },
+    "summaryMismatch": 0,
+    "imagesWithUserMetadata": 0,
+    "imagesWithTags": 0,
+    "failures": [],
+    "missing_ppe_boxes": 392
+  },
+  "limitations": [
+    "No actual image bytes or historical COCO archives downloaded; DNS lookup failed for app, source and universe Roboflow domains in local analysis container.",
+    "Current annotations are not version-specific; historical membership, transformed geometry, file identity, annotation completeness, semantic correctness, and scene/site independence remain unverified.",
+    "No source metadata or tags returned for these 234 current Test records. This does not establish absence of documentary provenance elsewhere.",
+    "Only aggregate audit saved; no raw files, credentials, signed URLs, or individual source identifiers committed."
+  ],
+  "review": {
+    "critical": [
+      "Historical archive identity and independence unresolved"
+    ],
+    "major": [
+      "No authenticated source groups for Test in returned metadata",
+      "No Safety Attire semantics unresolved"
+    ],
+    "minor": [
+      "18 box boundary excess flags at most one pixel; retain original geometry, examine export convention"
+    ]
+  },
+  "gate": "E1 NOT PASSED; E2/E3 HOLD; no training, inference or model comparison performed."
+}
