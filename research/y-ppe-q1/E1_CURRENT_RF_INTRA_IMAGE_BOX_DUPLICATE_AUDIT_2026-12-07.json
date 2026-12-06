@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-07",
+  "scope": "Current RF-DETR native annotation geometry; not historical generated archives",
+  "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "method": {
+    "pageSize": 250,
+    "batchSize": 25,
+    "pagination": "Consecutive workspace-search cursor pages, per split. Per-page response IDs matched; Train page boundaries matched earlier roster audit. No atomic per-ID manifest retained.",
+    "exactKey": "Same image, same class label, identical numeric center-x, center-y, width and height. Count groups of multiplicity >1 and excess rows n-1. Ignore annotation IDs and auxiliary metadata for geometric comparison.",
+    "nearRule": "After collapsing exact geometry groups computationally, enumerate unordered pairs with same class within an image and flag IoU >= 0.995 using un-clipped axis-aligned rectangle intersection/union. Threshold from Y-PPE_v1_near_box_adjudication_2026-09-19.md. Near-pair counts are not deletion counts.",
+    "algorithm": "Group by JSON.stringify([label,Number(x),Number(y),Number(width),Number(height)]); for unique boxes a,b, iw=max(0,min(ax+aw/2,bx+bw/2)-max(ax-aw/2,bx-bw/2)); ih similarly; i=iw*ih; IoU=i/(aw*ah+bw*bh-i).",
+    "corrections": "None applied. Exact geometry collapse performed for analysis only."
+  },
+  "pages": [
+    {
+      "split": "train",
+      "page": 1,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1725,
+      "exactGroups": 3,
+      "exactExtraRows": 3,
+      "exactImages": 2,
+      "nearPairs": 1,
+      "nearImages": 1,
+      "sameClassPairsAfterDedup": 1817,
+      "exactByClass": {
+        "Hard Hat": 2,
+        "Safety Vests": 1
+      },
+      "near": [
+        {
+          "label": "Safety Vests",
+          "iou": 0.996216739693381
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 2,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1937,
+      "exactGroups": 2,
+      "exactExtraRows": 2,
+      "exactImages": 2,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 2863,
+      "exactByClass": {
+        "Hard Hat": 1,
+        "Safety Boots": 1
+      },
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 3,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1644,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 1,
+      "nearImages": 1,
+      "sameClassPairsAfterDedup": 2560,
+      "exactByClass": {},
+      "near": [
+        {
+          "label": "Safety Vests",
+          "iou": 0.9984866237063067
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 4,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 2050,
+      "exactGroups": 36,
+      "exactExtraRows": 36,
+      "exactImages": 4,
+      "nearPairs": 1,
+      "nearImages": 1,
+      "sameClassPairsAfterDedup": 3448,
+      "exactByClass": {
+        "No Safety Vest": 1,
+        "Child": 2,
+        "Persons": 7,
+        "Safety Vests": 5,
+        "Hard Hat": 8,
+        "Pants": 4,
+        "Safety Boots": 6,
+        "Face Masks": 2,
+        "Gloves": 1
+      },
+      "near": [
+        {
+          "label": "Face Masks",
+          "iou": 0.9982476635514022
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 5,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1662,
+      "exactGroups": 1,
+      "exactExtraRows": 1,
+      "exactImages": 1,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 2201,
+      "exactByClass": {
+        "No Gloves": 1
+      },
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 6,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1896,
+      "exactGroups": 20,
+      "exactExtraRows": 20,
+      "exactImages": 1,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 2571,
+      "exactByClass": {
+        "Pants": 4,
+        "Hard Hat": 4,
+        "Safety Boots": 6,
+        "Gloves": 6
+      },
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "page": 7,
+      "requested": 125,
+      "returned": 125,
+      "uniqueReturned": 125,
+      "validImages": 125,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 983,
+      "exactGroups": 3,
+      "exactExtraRows": 3,
+      "exactImages": 3,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 1706,
+      "exactByClass": {
+        "No Safety Attire": 2,
+        "Pants": 1
+      },
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "valid",
+      "page": 1,
+      "requested": 250,
+      "returned": 250,
+      "uniqueReturned": 250,
+      "validImages": 250,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1666,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 2584,
+      "exactByClass": {},
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "valid",
+      "page": 2,
+      "requested": 218,
+      "returned": 218,
+      "uniqueReturned": 218,
+      "validImages": 218,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1826,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 3208,
+      "exactByClass": {},
+      "near": [],
+      "errors": []
+    },
+    {
+      "split": "test",
+      "page": 1,
+      "requested": 234,
+      "returned": 234,
+      "uniqueReturned": 234,
+      "validImages": 234,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1131,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 596,
+      "exactByClass": {},
+      "near": [],
+      "errors": []
+    }
+  ],
+  "results": {
+    "train": {
+      "requested": 1625,
+      "returned": 1625,
+      "validImages": 1625,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 11897,
+      "exactGroups": 65,
+      "exactExtraRows": 65,
+      "exactImages": 13,
+      "nearPairs": 3,
+      "nearImages": 3,
+      "sameClassPairsAfterDedup": 17166,
+      "exactByClass": {
+        "Hard Hat": 15,
+        "Safety Vests": 6,
+        "Safety Boots": 13,
+        "No Safety Vest": 1,
+        "Child": 2,
+        "Persons": 7,
+        "Pants": 9,
+        "Face Masks": 2,
+        "Gloves": 7,
+        "No Gloves": 1,
+        "No Safety Attire": 2
+      },
+      "near": [
+        {
+          "label": "Safety Vests",
+          "iou": 0.996216739693381
+        },
+        {
+          "label": "Safety Vests",
+          "iou": 0.9984866237063067
+        },
+        {
+          "label": "Face Masks",
+          "iou": 0.9982476635514022
+        }
+      ]
+    },
+    "valid": {
+      "requested": 468,
+      "returned": 468,
+      "validImages": 468,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 3492,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 5792,
+      "exactByClass": {},
+      "near": []
+    },
+    "test": {
+      "requested": 234,
+      "returned": 234,
+      "validImages": 234,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 1131,
+      "exactGroups": 0,
+      "exactExtraRows": 0,
+      "exactImages": 0,
+      "nearPairs": 0,
+      "nearImages": 0,
+      "sameClassPairsAfterDedup": 596,
+      "exactByClass": {},
+      "near": []
+    },
+    "total": {
+      "requested": 2327,
+      "returned": 2327,
+      "validImages": 2327,
+      "missing": 0,
+      "unexpected": 0,
+      "invalid": 0,
+      "boxes": 16520,
+      "exactGroups": 65,
+      "exactExtraRows": 65,
+      "exactImages": 13,
+      "nearPairs": 3,
+      "nearImages": 3,
+      "sameClassPairsAfterDedup": 23554,
+      "exactByClass": {
+        "Hard Hat": 15,
+        "Safety Vests": 6,
+        "Safety Boots": 13,
+        "No Safety Vest": 1,
+        "Child": 2,
+        "Persons": 7,
+        "Pants": 9,
+        "Face Masks": 2,
+        "Gloves": 7,
+        "No Gloves": 1,
+        "No Safety Attire": 2
+      },
+      "near": [
+        {
+          "label": "Safety Vests",
+          "iou": 0.996216739693381
+        },
+        {
+          "label": "Safety Vests",
+          "iou": 0.9984866237063067
+        },
+        {
+          "label": "Face Masks",
+          "iou": 0.9982476635514022
+        }
+      ]
+    }
+  },
+  "checks": {
+    "splitCountsReconcile": true,
+    "classExtrasSum": 65,
+    "nearCount": 3
+  },
+  "limitations": [
+    "No image pixels inspected for this audit; near pairs are geometric candidates only. Identical geometry does not authenticate historical exports or semantic correctness.",
+    "65 native exact geometric excess rows are not the 68 prior exported exact annotation-row removals; export quantization and scope can differ; row-level reconciliation not performed.",
+    "No candidate image IDs or row-level correction manifest retained in this pass; regenerate deterministically for a derivative correction and review."
+  ],
+  "gate": "E1 NOT PASSED; E2/E3 HOLD"
+}
