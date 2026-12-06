@@ -1,0 +1,42 @@
+name: Stage 12B Y-PPE filtering composition diagnostics
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12b-y-filtering.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/y_filtering_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Reconstruct and compare prefilter and frozen derivatives
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          test -n "${ROBOFLOW_API_KEY}"
+          if ! python cross_domain_reliability/stage12_peer_review_revision/y_filtering_audit.py --work "${RUNNER_TEMP}/stage12b_y" --out "${RUNNER_TEMP}/stage12b_evidence" > "${RUNNER_TEMP}/stage12b_private.log" 2>&1; then
+            echo "Filtering composition audit blocked; private log withheld."
+            exit 1
+          fi
+          cat "${RUNNER_TEMP}/stage12b_evidence/y_filtering_summary.json"
+          cat "${RUNNER_TEMP}/stage12b_evidence/y_filtering_by_split_class.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12b-y-filtering-composition
+          path: |
+            ${{ runner.temp }}/stage12b_evidence/*.json
+            ${{ runner.temp }}/stage12b_evidence/*.csv
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "${RUNNER_TEMP}/stage12b_y" "${RUNNER_TEMP}/stage12b_private.log"

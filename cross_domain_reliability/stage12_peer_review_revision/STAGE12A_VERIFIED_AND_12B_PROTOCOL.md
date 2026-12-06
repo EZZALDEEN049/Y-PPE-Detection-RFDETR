@@ -1,0 +1,7 @@
+# Stage 12A verified evidence and Stage 12B diagnostic protocol
+
+Stage 12A source run: https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/47718426431 (success), artifact 16016750394. Y-PPE-h9-v2 exact manifest verified, 1,778 images and 9,471 objects; zero exact duplicate normalized label rows, zero cross-split exact image-hash groups, and zero opposite-state box pairs with IoU >= 0.50. Co-occurrence image counts across splits: helmet/no_helmet 43, gloves/no_gloves 63, boots/no_boots 20. These are structural tests, not semantic adjudication. Visual review is not complete.
+
+Stage 12B reconstructs the Stage 4 keep-all derivative using the unchanged builder and cleaned native source, then verifies every retained image/label hash against the frozen derivative. Exclusion counts are analyzed by split, class, image support, and normalized object area. This is a composition diagnostic only, not a filtering-performance sensitivity experiment. An independent deterministic sample of up to 30 images per split (including class-negative images) is planned for visual completeness review; no visual judgments are generated. Stage 12A class-positive sample and Stage 12B image-wide sample must be kept separate. Neither sample is used for model selection. No raw images/labels published.
+
+Construction-PPE historical archive remains unavailable; no substitute adopted. Weight verification and GPU experiments remain gated.
