@@ -50,7 +50,43 @@ jobs:
       - name: Rebuild frozen derivatives privately in ephemeral runner storage
         run: |
           if ! python cross_domain_reliability/stage5_in_domain_baselines/prepare_stage5_frozen_datasets.py --out-root "${RUNNER_TEMP}/stage12_frozen" > "${RUNNER_TEMP}/stage12_materialization_private.log" 2>&1; then
-            echo "BLOCKED: reconstruction failed. Raw log not published to public repository." >&2
+            # Only emit fixed, allowlisted diagnostic categories; never print raw log lines.
+            python - "${RUNNER_TEMP}/stage12_materialization_private.log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          commands = [line for line in log.splitlines() if line.startswith("+ ")]
+          last = commands[-1] if commands else ""
+          scripts = ("download_roboflow_dataset.py", "apply_y_ppe_stage2_corrections.py",
+                     "download_ultralytics_construction_ppe.py", "apply_construction_ppe_stage2_corrections.py",
+                     "stage4_5_label_completeness_audit.py", "apply_stage4_5_conservative_filter.py",
+                     "build_harmonized_detection_dataset.py", "make_rfdetr_yolo_view.py")
+          stage = next((x for x in scripts if x in last), "before_first_command_or_parent")
+          domain = "Y-PPE" if ("Y-PPE" in last or "y_ppe" in last or "roboflow_dataset" in last) else "Construction-PPE" if ("Construction-PPE" in last or "construction_ppe" in last) else "unknown"
+          patterns = (
+              ("FINGERPRINT_MISMATCH", r"fingerprint reproduction failed|fingerprint mismatch"),
+              ("COUNT_DRIFT", r"count drift|exclusion-count drift|unexpected .*split counts|expected.*observed|observed.*expected"),
+              ("HTTP_401", r"HTTP Error 401|401 Client Error|status.code.{0,8}401|Unauthorized"),
+              ("HTTP_403", r"HTTP Error 403|403 Client Error|status.code.{0,8}403|Forbidden"),
+              ("HTTP_404", r"HTTP Error 404|404 Client Error|status.code.{0,8}404|Not Found"),
+              ("HTTP_429", r"HTTP Error 429|429 Client Error|Too Many Requests"),
+              ("HTTP_5XX", r"HTTP Error 5\d\d|5\d\d Server Error"),
+              ("NETWORK_TIMEOUT", r"TimeoutError|ReadTimeout|ConnectTimeout|timed out"),
+              ("NETWORK_CONNECTION", r"ConnectionError|URLError|SSLError"),
+              ("ARCHIVE_INVALID", r"BadZipFile|not a zip file"),
+              ("MISSING_DEPENDENCY", r"ModuleNotFoundError|ImportError"),
+              ("MISSING_FILE", r"FileNotFoundError|Missing (?:source |label|image)|Could not locate"),
+              ("PERMISSION_ERROR", r"PermissionError"),
+              ("INVALID_LABEL_OR_GEOMETRY", r"Invalid normalized|BBox outside|class id out of range|unsupported YOLO row"),
+              ("JSON_PARSE_ERROR", r"JSONDecodeError"),
+              ("VALUE_ERROR", r"ValueError"),
+              ("API_RUNTIME_ERROR", r"RoboflowError|RuntimeError"),
+              ("SUBPROCESS_FAILURE", r"CalledProcessError")
+          )
+          codes = [code for code, pattern in patterns if re.search(pattern, log, re.I)]
+          print("STAGE12_DIAGNOSTIC: step=" + stage + "; domain=" + domain + "; categories=" + (",".join(codes) or "UNCLASSIFIED"))
+          print("Raw reconstruction log is withheld; original dataset fingerprints remain mandatory.")
+          PY
             exit 1
           fi
       - name: Verify all file hashes, labels and recorded class counts
