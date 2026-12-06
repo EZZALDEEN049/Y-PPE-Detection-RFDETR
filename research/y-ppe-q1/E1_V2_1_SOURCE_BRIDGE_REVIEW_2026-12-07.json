@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-07",
+  "run_id": 47712713544,
+  "job_id": 146281876540,
+  "artifact_id": 16014385562,
+  "artifact_sha256": "063ab8d8ade702c24144f7b7313066819e761cdec711d7d069059e77c8560d72",
+  "report_sha256": "6b8c9729a3f62646de770824c55c73fe1e8b7109b126d715d34f26148fef1e9c",
+  "report_git_blob_sha": "5ab123e715e5a431d67af40ff861af855de3944b",
+  "scope": "Compact review of downloaded actual report, not exact copy",
+  "reference_archives": {
+    "yolo_ref_v2": {
+      "sha256": "da96b70a95f527d3e3168d31358f093a74a5d5df5de72b9e3e8e494890c26543",
+      "bytes": 128040491
+    },
+    "rf_ref_v3": {
+      "sha256": "c8dd93d4c4271c2ae85502036a874ad593d580fddf0433c60e1869239324fb6d",
+      "bytes": 128041004
+    }
+  },
+  "reference_parity": {
+    "train": {
+      "images": 1625,
+      "annotations": 11897
+    },
+    "valid": {
+      "images": 468,
+      "annotations": 3492
+    },
+    "test": {
+      "images": 234,
+      "annotations": 1131
+    },
+    "signature_multisets_equal_all_splits": [
+      "image_bytes",
+      "decoded_rgb",
+      "rgb_plus_annotations"
+    ]
+  },
+  "historical_bridge_each": {
+    "train": {
+      "historical": 4875,
+      "reference": 1625,
+      "matched_byte_and_rgb_multiplicity": 1625,
+      "distinct_matched_hashes": 1623,
+      "unique_reference_candidates": 1621,
+      "multiple_reference_candidates": 4,
+      "unmatched": 3250,
+      "filename_matched": 4875,
+      "filename_ambiguous": 465
+    },
+    "valid": {
+      "matched_byte_and_rgb_multiplicity": 468,
+      "unique_reference_candidates": 468
+    },
+    "test": {
+      "matched_byte_and_rgb_multiplicity": 234,
+      "unique_reference_candidates": 234
+    }
+  },
+  "metadata": {
+    "all_four_archives": "extra.name only in scanned extra dictionary; no lineage-like schema paths; one distinct nonempty date_captured value in each split",
+    "authenticated_mosaic_parents": 0
+  },
+  "limitations": [
+    "Reference content parity does not prove source-ID identity or historical augmentation parentage.",
+    "No evidence of scene/site independence.",
+    "The raw V2.1 report was downloaded and ZIP CRC verified; raw images not committed."
+  ],
+  "gate": "E1 NOT PASSED; E2/E3 HOLD"
+}
