@@ -1,0 +1,63 @@
+{
+  "page": 3,
+  "scope": "current native Train, zero-based row index, proposed derivative only",
+  "images": 250,
+  "boxes": 1644,
+  "exactExtra": 0,
+  "exact": [],
+  "near": [
+    {
+      "image_id": "PLYIGEjJv3eeXi8XDjf2",
+      "filename": "IMG-20250416-WA0078.jpg",
+      "revision": 0,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "iou": 0.9984866237063067,
+      "a": {
+        "t": [
+          "Safety Vests",
+          775,
+          501.88,
+          204.53,
+          278.59
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "id": "2",
+            "raw": [
+              "775.00",
+              "501.88",
+              "204.53",
+              "278.59"
+            ]
+          }
+        ]
+      },
+      "b": {
+        "t": [
+          "Safety Vests",
+          775,
+          501.88,
+          204.84,
+          278.59
+        ],
+        "rows": [
+          {
+            "index": 12,
+            "id": "H",
+            "raw": [
+              "775.00",
+              "501.88",
+              "204.84",
+              "278.59"
+            ]
+          }
+        ]
+      },
+      "decision": "VISUAL_REVIEW_REQUIRED"
+    }
+  ]
+}
