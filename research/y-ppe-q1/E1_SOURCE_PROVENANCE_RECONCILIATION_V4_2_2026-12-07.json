@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-07",
+  "status": "E1_NOT_PASSED_KNOWN_SOURCE_RISK_REMAINS",
+  "scope": "Read-only reconciliation of archived original-source evidence with current RF source roster and verified V4.2 export membership. No new image inspection or model outcomes.",
+  "evidence": {
+    "membership_artifact": 16015476235,
+    "artifact_sha256": "6b07c4f656ac6025a7109e3620b3f22e9382ac0ad912cb13eaa3b5376389b694",
+    "membership_sha256": "102bc21e32ea4464d4bf6bbe1e52548ab683bd266a925cfab71cc2588a1d9d77",
+    "artifact_crc_pass": true,
+    "source_records": [
+      "research/seer-ppe/SOURCE_FAMILY_EXPANSION_2026-11-18_V03.json",
+      "research/seer-ppe/ORIGINAL_99_VALID_SOURCE_FAMILY_PAIRS_2026-11-21_V14.json",
+      "research/seer-ppe/VALIDATION_TECHNICAL_QUARANTINE_V14.json",
+      "research/seer-ppe/SOURCE_FAMILY_EVIDENCE_PRIORITY_11_2026-11-21_V15.json",
+      "research/seer-ppe/SOURCE_FAMILY_SIGNED_ATTESTATIONS_V15.json",
+      "research/seer-ppe/VALIDATION_459_SIGNED_SOURCE_COHORT_READINESS_V15.json",
+      "research/seer-ppe/SOURCE_LINEAGE_EVIDENCE_HANDOFF_2026-11-21_V13.json",
+      "research/y-ppe-q1/DECISION_REGISTER_Q1_Q15.md",
+      "research/y-ppe-q1/source_documents/MASTER_PROPOSAL_v3.5.0.md"
+    ]
+  },
+  "live": {
+    "rf_source_counts": {
+      "train": 1625,
+      "valid": 468,
+      "test": 234,
+      "total": 2327
+    },
+    "unique_ids": 2327,
+    "user_metadata_nonempty": 0,
+    "tags_nonempty": 0,
+    "created_present": 2327,
+    "video_records_returned": 0,
+    "prior_50_id_filename_split_matches": 50,
+    "v14_pairs_both_id_filename_split_match": 280,
+    "v14_high_pairs_both_id_filename_split_match": 12,
+    "v14_distinct_original_source_ids": 304,
+    "project_version_counts_rf": [
+      2327,
+      5577,
+      5577
+    ],
+    "project_version_counts_yolo": [
+      2327,
+      5577
+    ],
+    "limits": "Created is a platform field, not authenticated acquisition time; no returned videos/metadata is not proof source videos or documentary evidence never existed."
+  },
+  "crosswalk_method": "Compare split and lowercase alphanumeric original full filename (including extension) with export stem before .rf.<suffix>. For V15 priority Valid rows use exact full clean17 export filename and split. Native source/export byte identity is not inferred. Prior V3 quarantine ledger checked for missing high-pair endpoints; multiple native names can collide, notably image_153.",
+  "sites": [
+    {
+      "site": "site_school_22may_aseefrah",
+      "prior_train": 5,
+      "prior_valid": 2,
+      "retained_train": [
+        41,
+        975,
+        1010,
+        1068,
+        1304
+      ],
+      "retained_valid": [
+        103,
+        211
+      ],
+      "evidence": "Prior visual reading of named site; current native ID/name/split all matched; V4.2 export-name bridge only; known documented site risk persists"
+    },
+    {
+      "site": "site_school_shahid_alalafi",
+      "prior_train": 1,
+      "prior_valid": 1,
+      "retained_train": [],
+      "retained_valid": [
+        46
+      ],
+      "quarantined_train": [
+        494
+      ],
+      "evidence": "Prior named-site pair contained by recorded exclusion; not global site clearance"
+    }
+  ],
+  "v14": {
+    "prior_pairs": 280,
+    "high_pairs": 12,
+    "high_distinct_valid_sources": 9,
+    "high_pair_name_matches_both_retained": 5,
+    "high_pair_unambiguous_name_matches_both_retained": 4,
+    "high_pair_ambiguous_name_matches_both_retained": 1,
+    "other_high_pairs_at_least_one_endpoint_absent": 7,
+    "rows": [
+      [
+        "image_719.jpg",
+        "Safety-Glasses-Toolbox-Talk.jpg",
+        0.99757,
+        [],
+        [
+          271
+        ]
+      ],
+      [
+        "10-kv165-kavsun-brown-original-imagafu3jwrkxact2.jpeg",
+        "images13.jpg",
+        0.94934,
+        [],
+        []
+      ],
+      [
+        "v140.jpg",
+        "v150.jpg",
+        0.92534,
+        [
+          1318
+        ],
+        [
+          53
+        ]
+      ],
+      [
+        "v149.jpg",
+        "v150.jpg",
+        0.92751,
+        [
+          577
+        ],
+        [
+          53
+        ]
+      ],
+      [
+        "image_153.jpg",
+        "image_153-1-.jpg",
+        0.98378,
+        [
+          803
+        ],
+        [
+          17
+        ]
+      ],
+      [
+        "v147.jpg",
+        "v141.jpg",
+        0.91955,
+        [],
+        [
+          31
+        ]
+      ],
+      [
+        "v140.jpg",
+        "v141.jpg",
+        0.93482,
+        [
+          1318
+        ],
+        [
+          31
+        ]
+      ],
+      [
+        "v139.jpg",
+        "v141.jpg",
+        0.93731,
+        [
+          417
+        ],
+        [
+          31
+        ]
+      ],
+      [
+        "v31.jpg",
+        "v9.jpg",
+        0.90881,
+        [],
+        [
+          317
+        ]
+      ],
+      [
+        "d3febe75f2cb4cb5875ff430dcdb2b95.jpg",
+        "d3febe75f2cb4cb5875ff430dcdb2b95.jpg",
+        0.90125,
+        [],
+        [
+          58
+        ]
+      ],
+      [
+        "h2.jpg",
+        "h20.jpg",
+        0.95548,
+        [],
+        [
+          399
+        ]
+      ],
+      [
+        "IMG-20250416-WA0079.jpg",
+        "IMG-20250416-WA0026.jpg",
+        0.9324,
+        [],
+        [
+          46
+        ]
+      ]
+    ],
+    "row_fields": [
+      "original_train_filename",
+      "original_valid_filename",
+      "prior_gray_ssim",
+      "retained_train_name_candidate_ids",
+      "retained_valid_name_candidate_ids"
+    ],
+    "image153_caveat": "V3 quarantined Train 1027 export ec39e768df491b942ebabd9374682dab; retained Train 803 has same original token but different suffix. Cannot transfer V14 source-ID high-pair verdict to 803. Proposed precaution only.",
+    "scope": "High-pair source evidence originally from original native photos, not new V4.2 SSIM measurements; high alignment is technical risk, not signed source relationship. Other 268 pairs were verified against current native roster, not all crosswalked to V4.2 membership in this round."
+  },
+  "v15": {
+    "prior_clean17_valid": 459,
+    "prior_holds": 5,
+    "technical_quarantine_unsigned": 6,
+    "other_flagged": 81,
+    "unflagged_but_unsigned": 367,
+    "signed_source_family_decisions": 0,
+    "priority_11_exact_export_names_retained_in_v42": 11,
+    "priority_valid_ids": [
+      46,
+      58,
+      48,
+      103,
+      211,
+      271,
+      17,
+      399,
+      31,
+      53,
+      317
+    ],
+    "limit": "Prior SEER-PPE independent-source scoring holds remain binding in that track. Exact retained export filenames do not authorize transfer of its evaluation or prove source independence in Y-PPE."
+  },
+  "proposed_v43": {
+    "not_materialized": true,
+    "additional_train_quarantine": [
+      {
+        "id": 41,
+        "annotations": 11
+      },
+      {
+        "id": 975,
+        "annotations": 4
+      },
+      {
+        "id": 1010,
+        "annotations": 5
+      },
+      {
+        "id": 1068,
+        "annotations": 10
+      },
+      {
+        "id": 1304,
+        "annotations": 11
+      },
+      {
+        "id": 1318,
+        "annotations": 1
+      },
+      {
+        "id": 577,
+        "annotations": 1
+      },
+      {
+        "id": 803,
+        "annotations": 5,
+        "reason": "ambiguous name token, precaution"
+      },
+      {
+        "id": 417,
+        "annotations": 1
+      }
+    ],
+    "additional_images": 9,
+    "additional_annotations": 49,
+    "projected_counts": {
+      "train": {
+        "images": 1546,
+        "annotations": 11527
+      },
+      "valid": {
+        "images": 455,
+        "annotations": 3458
+      },
+      "test": {
+        "images": 234,
+        "annotations": 1131
+      },
+      "total": {
+        "images": 2235,
+        "annotations": 16116
+      }
+    },
+    "manifest_only_subset_simulation_sha256": "10b40ed9b231603dcd00c875882c20a0bd7567156de774be1471c6a2d554e7e1",
+    "test_manifest_rows_unchanged": true,
+    "limit": "Subset computed from actual membership metadata only. No ZIP construction, new annotation audit, source independence claim or final cohort freeze."
+  },
+  "highest_supported": "Q6 L1 exact-image nonidentity under audited byte/RGB signatures and bounded perceptual screen only; not statistical independence. L2/L3 not established, L4 unavailable. Known site and remaining high-risk crosswalks prevent immediate release even under conservative L1 proposal.",
+  "gate": "E1 NOT PASSED; E2/E3 HOLD",
+  "limitations": [
+    "No complete source/site/session manifest or signed independence register found in inspected evidence; cannot assert none exists elsewhere.",
+    "Targeted repo searches and source records only; not exhaustive inspection of every repository file or other account.",
+    "Q6 protocol file referenced in proposal returned 404 at attempted path; use directly read canonical proposal and decision register; retrieve exact protocol location before final ratification.",
+    "No original or V4.2 data changed; no training/inference or outcome access."
+  ]
+}
