@@ -1,0 +1,45 @@
+name: Y-PPE E1 historical COCO audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e1-historical-coco-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: y-ppe-e1-historical-coco-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out audit code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audit dependencies
+        run: python -m pip install 'Pillow==12.3.0' 'requests==2.32.5'
+      - name: Run synthetic archive self-test
+        run: python research/y-ppe-q1/tools/audit_historical_coco.py --self-test
+      - name: Retrieve and audit exact historical versions
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: python research/y-ppe-q1/tools/audit_historical_coco.py --out "${RUNNER_TEMP}/e1-historical/report.json"
+      - name: Preserve aggregate evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e1-historical-coco-report
+          path: ${{ runner.temp }}/e1-historical/report.json
+          if-no-files-found: warn
+          retention-days: 30
