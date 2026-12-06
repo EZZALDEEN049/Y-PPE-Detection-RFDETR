@@ -1,0 +1,1577 @@
+{
+  "date": "2026-12-07",
+  "run_id": 47713653048,
+  "artifact_id": 16014242291,
+  "artifact_sha256": "045f5d2547ad4f449805f4fb0d3df652146e0a9aa55b0c4f88160742d17f960b",
+  "source_files_sha256": {
+    "annotation_correction_ledger.json": "6b74598423735587caa08970e22354448c86fa067d4373e61803e029bc6bbc86",
+    "candidate_ledger.json": "0787c4e0c410d877c4618b3a317d3ab92b9e6a22e8258602e902ba94d7d429e0",
+    "quarantine_ledger.json": "50c5b4347d4e7f749a55936a9cddcbd69a15df3495f42725b0b80d8fe84c9e93",
+    "report.json": "51612f66dab42a4a55a3685340e0a1c5fd0f0a152dcbe69521e2e2c350ec3fb5"
+  },
+  "reference_sha256": "da96b70a95f527d3e3168d31358f093a74a5d5df5de72b9e3e8e494890c26543",
+  "scope": "Compact ID-level transcription plus new assistant visual judgments after actual inspection of 13 encrypted contact sheets. Not a raw copy of original JSON files. All IDs are scoped to canonical MASTER v2 COCO split; null = no exact RGB bridge. No personal identity inference, new labels, or source-family authentication. H/U/D are visual judgments, not human review or provenance proof.",
+  "visual_summary": {
+    "high": 29,
+    "uncertain": 21,
+    "different": 27,
+    "priority_22": {
+      "high": 17,
+      "uncertain": 4,
+      "different": 1
+    },
+    "mapped_both": 75,
+    "mapped_one": 2,
+    "prior_component_pairs": 28
+  },
+  "visual": [
+    {
+      "pair_id": "VP001",
+      "split_pair": "train_test",
+      "distance": 0,
+      "reference_left": 927,
+      "reference_right": 98,
+      "prior_component": 18,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same portrait composition and background"
+    },
+    {
+      "pair_id": "VP002",
+      "split_pair": "train_test",
+      "distance": 0,
+      "reference_left": 783,
+      "reference_right": 229,
+      "prior_component": 14,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same garment, feet and outdoor background"
+    },
+    {
+      "pair_id": "VP003",
+      "split_pair": "train_test",
+      "distance": 0,
+      "reference_left": 1118,
+      "reference_right": 101,
+      "prior_component": 15,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same portrait pose and background"
+    },
+    {
+      "pair_id": "VP004",
+      "split_pair": "train_test",
+      "distance": 0,
+      "reference_left": 1148,
+      "reference_right": 75,
+      "prior_component": 19,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same glove pose/template, changed color"
+    },
+    {
+      "pair_id": "VP005",
+      "split_pair": "train_test",
+      "distance": 0,
+      "reference_left": 935,
+      "reference_right": 134,
+      "prior_component": 1,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same sandals, legs and ground"
+    },
+    {
+      "pair_id": "VP006",
+      "split_pair": "train_valid",
+      "distance": 0,
+      "reference_left": 1020,
+      "reference_right": 271,
+      "prior_component": 11,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same portrait composition"
+    },
+    {
+      "pair_id": "VP007",
+      "split_pair": "train_valid",
+      "distance": 0,
+      "reference_left": 935,
+      "reference_right": 341,
+      "prior_component": 1,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same sandal image composition"
+    },
+    {
+      "pair_id": "VP008",
+      "split_pair": "train_valid",
+      "distance": 0,
+      "reference_left": 1591,
+      "reference_right": 327,
+      "prior_component": 3,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same cattle and landscape composition"
+    },
+    {
+      "pair_id": "VP009",
+      "split_pair": "valid_test",
+      "distance": 0,
+      "reference_left": 341,
+      "reference_right": 134,
+      "prior_component": 1,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same sandal image composition"
+    },
+    {
+      "pair_id": "VP010",
+      "split_pair": "train_test",
+      "distance": 1,
+      "reference_left": 508,
+      "reference_right": 182,
+      "prior_component": 16,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "helmet color variant"
+    },
+    {
+      "pair_id": "VP011",
+      "split_pair": "train_valid",
+      "distance": 1,
+      "reference_left": 1027,
+      "reference_right": 17,
+      "prior_component": 10,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same worker pose and gate background"
+    },
+    {
+      "pair_id": "VP012",
+      "split_pair": "train_valid",
+      "distance": 1,
+      "reference_left": 130,
+      "reference_right": 99,
+      "prior_component": 5,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same cattle and shelter"
+    },
+    {
+      "pair_id": "VP013",
+      "split_pair": "train_valid",
+      "distance": 1,
+      "reference_left": 494,
+      "reference_right": 46,
+      "prior_component": 2,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same wall, landscape and worker; one marked image"
+    },
+    {
+      "pair_id": "VP014",
+      "split_pair": "train_valid",
+      "distance": 1,
+      "reference_left": 64,
+      "reference_right": 399,
+      "prior_component": 7,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same helmet image geometry and text"
+    },
+    {
+      "pair_id": "VP015",
+      "split_pair": "valid_test",
+      "distance": 1,
+      "reference_left": 3,
+      "reference_right": 55,
+      "prior_component": 21,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same boot and support table"
+    },
+    {
+      "pair_id": "VP016",
+      "split_pair": "train_test",
+      "distance": 2,
+      "reference_left": 591,
+      "reference_right": 186,
+      "prior_component": 16,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "helmet color variant"
+    },
+    {
+      "pair_id": "VP017",
+      "split_pair": "train_test",
+      "distance": 2,
+      "reference_left": 20,
+      "reference_right": 0,
+      "prior_component": 3,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same cattle scene"
+    },
+    {
+      "pair_id": "VP018",
+      "split_pair": "train_test",
+      "distance": 2,
+      "reference_left": 159,
+      "reference_right": 199,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers and presentation"
+    },
+    {
+      "pair_id": "VP019",
+      "split_pair": "train_test",
+      "distance": 2,
+      "reference_left": 1570,
+      "reference_right": 212,
+      "prior_component": 17,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same sandal pose and backdrop"
+    },
+    {
+      "pair_id": "VP020",
+      "split_pair": "train_valid",
+      "distance": 2,
+      "reference_left": 811,
+      "reference_right": 69,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "helmet color variant"
+    },
+    {
+      "pair_id": "VP021",
+      "split_pair": "train_valid",
+      "distance": 2,
+      "reference_left": 814,
+      "reference_right": 35,
+      "prior_component": 4,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same work scene with changed pose"
+    },
+    {
+      "pair_id": "VP022",
+      "split_pair": "train_valid",
+      "distance": 2,
+      "reference_left": 1284,
+      "reference_right": 402,
+      "prior_component": 6,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same stock portrait, different watermark"
+    },
+    {
+      "pair_id": "VP023",
+      "split_pair": "train_valid",
+      "distance": 3,
+      "reference_left": 29,
+      "reference_right": 355,
+      "prior_component": 13,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "highly similar goggle geometry and logo"
+    },
+    {
+      "pair_id": "VP024",
+      "split_pair": "valid_test",
+      "distance": 3,
+      "reference_left": 75,
+      "reference_right": 231,
+      "prior_component": 9,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "helmet color variant"
+    },
+    {
+      "pair_id": "VP025",
+      "split_pair": "train_valid",
+      "distance": 4,
+      "reference_left": 1142,
+      "reference_right": 99,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same cattle and shelter scene"
+    },
+    {
+      "pair_id": "VP026",
+      "split_pair": "train_valid",
+      "distance": 4,
+      "reference_left": 1433,
+      "reference_right": 270,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different glove design and color"
+    },
+    {
+      "pair_id": "VP027",
+      "split_pair": "train_test",
+      "distance": 5,
+      "reference_left": 853,
+      "reference_right": 37,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same garment pose and bag, crop differs"
+    },
+    {
+      "pair_id": "VP028",
+      "split_pair": "train_test",
+      "distance": 5,
+      "reference_left": 294,
+      "reference_right": 199,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers and pose"
+    },
+    {
+      "pair_id": "VP029",
+      "split_pair": "train_test",
+      "distance": 5,
+      "reference_left": 669,
+      "reference_right": 7,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different object classes"
+    },
+    {
+      "pair_id": "VP030",
+      "split_pair": "train_test",
+      "distance": 5,
+      "reference_left": 893,
+      "reference_right": 86,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same construction wall and scene"
+    },
+    {
+      "pair_id": "VP031",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 574,
+      "reference_right": 387,
+      "prior_component": 8,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same catalogue template, helmet color variant"
+    },
+    {
+      "pair_id": "VP032",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 1263,
+      "reference_right": 60,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same shoe pose/template, color differs"
+    },
+    {
+      "pair_id": "VP033",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 473,
+      "reference_right": 387,
+      "prior_component": 8,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same helmet catalogue template, color variant"
+    },
+    {
+      "pair_id": "VP034",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 890,
+      "reference_right": 17,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same gate and worker scene, gesture differs"
+    },
+    {
+      "pair_id": "VP035",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 1324,
+      "reference_right": 249,
+      "prior_component": 12,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same stock photograph with different watermark"
+    },
+    {
+      "pair_id": "VP036",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 429,
+      "reference_right": 84,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same garment catalogue template, color differs"
+    },
+    {
+      "pair_id": "VP037",
+      "split_pair": "train_valid",
+      "distance": 5,
+      "reference_left": 1364,
+      "reference_right": 167,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different helmet details and view"
+    },
+    {
+      "pair_id": "VP038",
+      "split_pair": "train_test",
+      "distance": 6,
+      "reference_left": 473,
+      "reference_right": 149,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same helmet catalogue template, color variant"
+    },
+    {
+      "pair_id": "VP039",
+      "split_pair": "train_test",
+      "distance": 6,
+      "reference_left": 98,
+      "reference_right": 175,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar rear helmet product, different color"
+    },
+    {
+      "pair_id": "VP040",
+      "split_pair": "train_valid",
+      "distance": 6,
+      "reference_left": 159,
+      "reference_right": 447,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers/presentation"
+    },
+    {
+      "pair_id": "VP041",
+      "split_pair": "train_valid",
+      "distance": 6,
+      "reference_left": 1357,
+      "reference_right": 167,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different helmet details and view"
+    },
+    {
+      "pair_id": "VP042",
+      "split_pair": "train_valid",
+      "distance": 6,
+      "reference_left": 307,
+      "reference_right": 114,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different boot design"
+    },
+    {
+      "pair_id": "VP043",
+      "split_pair": "valid_test",
+      "distance": 6,
+      "reference_left": 447,
+      "reference_right": 199,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers/presentation"
+    },
+    {
+      "pair_id": "VP044",
+      "split_pair": "train_test",
+      "distance": 7,
+      "reference_left": 1389,
+      "reference_right": 199,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers/presentation"
+    },
+    {
+      "pair_id": "VP045",
+      "split_pair": "train_test",
+      "distance": 7,
+      "reference_left": 434,
+      "reference_right": 30,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same rocky construction scene, changed pose"
+    },
+    {
+      "pair_id": "VP046",
+      "split_pair": "train_test",
+      "distance": 7,
+      "reference_left": 587,
+      "reference_right": 186,
+      "prior_component": 16,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "helmet color variant"
+    },
+    {
+      "pair_id": "VP047",
+      "split_pair": "train_valid",
+      "distance": 7,
+      "reference_left": 1151,
+      "reference_right": 167,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different helmet details and view"
+    },
+    {
+      "pair_id": "VP048",
+      "split_pair": "train_valid",
+      "distance": 7,
+      "reference_left": 359,
+      "reference_right": 364,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different goggle model/details"
+    },
+    {
+      "pair_id": "VP049",
+      "split_pair": "train_valid",
+      "distance": 7,
+      "reference_left": 429,
+      "reference_right": 210,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same garment catalogue template, color differs"
+    },
+    {
+      "pair_id": "VP050",
+      "split_pair": "valid_test",
+      "distance": 7,
+      "reference_left": 228,
+      "reference_right": 29,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar helmet rear views, geometry differs"
+    },
+    {
+      "pair_id": "VP051",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": 574,
+      "reference_right": 149,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "same helmet catalogue template, color variant"
+    },
+    {
+      "pair_id": "VP052",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": null,
+      "reference_right": 183,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "Mosaic vs glove photo; visible content differs; parents unverified"
+    },
+    {
+      "pair_id": "VP053",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": 841,
+      "reference_right": 183,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different glove type and presentation"
+    },
+    {
+      "pair_id": "VP054",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": 637,
+      "reference_right": 91,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar garment catalogue setting, garment differs"
+    },
+    {
+      "pair_id": "VP055",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": 159,
+      "reference_right": 37,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different garment and presentation"
+    },
+    {
+      "pair_id": "VP056",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": 1542,
+      "reference_right": 199,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers and presentation"
+    },
+    {
+      "pair_id": "VP057",
+      "split_pair": "train_test",
+      "distance": 8,
+      "reference_left": null,
+      "reference_right": 165,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "Mosaic vs worker photo; visible content differs; parents unverified"
+    },
+    {
+      "pair_id": "VP058",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 46,
+      "reference_right": 342,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different goggle design"
+    },
+    {
+      "pair_id": "VP059",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1350,
+      "reference_right": 447,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers/presentation"
+    },
+    {
+      "pair_id": "VP060",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 509,
+      "reference_right": 231,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different helmet geometry and details"
+    },
+    {
+      "pair_id": "VP061",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 191,
+      "reference_right": 422,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different hand gesture; no same-frame evidence"
+    },
+    {
+      "pair_id": "VP062",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1542,
+      "reference_right": 455,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different garments"
+    },
+    {
+      "pair_id": "VP063",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1542,
+      "reference_right": 447,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different trousers/presentation"
+    },
+    {
+      "pair_id": "VP064",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1151,
+      "reference_right": 166,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar orange helmet, different view/details"
+    },
+    {
+      "pair_id": "VP065",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 645,
+      "reference_right": 58,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same shoe, floor and doorway; local image edit"
+    },
+    {
+      "pair_id": "VP066",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1385,
+      "reference_right": 317,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different goggle design"
+    },
+    {
+      "pair_id": "VP067",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 477,
+      "reference_right": 84,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different visible objects"
+    },
+    {
+      "pair_id": "VP068",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 474,
+      "reference_right": 17,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same worker scene, changed pose"
+    },
+    {
+      "pair_id": "VP069",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1491,
+      "reference_right": 281,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar clear goggles from different views; source unresolved"
+    },
+    {
+      "pair_id": "VP070",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 831,
+      "reference_right": 75,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different helmet details"
+    },
+    {
+      "pair_id": "VP071",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 860,
+      "reference_right": 84,
+      "prior_component": null,
+      "verdict": "VISUALLY_DIFFERENT",
+      "visual_observation": "different garment/footwear presentation"
+    },
+    {
+      "pair_id": "VP072",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 899,
+      "reference_right": 75,
+      "prior_component": 9,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar helmet model, color differs"
+    },
+    {
+      "pair_id": "VP073",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 141,
+      "reference_right": 48,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same boot and indoor scene; local edit"
+    },
+    {
+      "pair_id": "VP074",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1102,
+      "reference_right": 372,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same construction scene, changed position"
+    },
+    {
+      "pair_id": "VP075",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 695,
+      "reference_right": 17,
+      "prior_component": null,
+      "verdict": "HIGH_VISUAL_RELATION",
+      "visual_observation": "same gate/worker scene, changed pose"
+    },
+    {
+      "pair_id": "VP076",
+      "split_pair": "train_valid",
+      "distance": 8,
+      "reference_left": 1364,
+      "reference_right": 166,
+      "prior_component": null,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar orange helmet, different view/details"
+    },
+    {
+      "pair_id": "VP077",
+      "split_pair": "valid_test",
+      "distance": 8,
+      "reference_left": 275,
+      "reference_right": 175,
+      "prior_component": 22,
+      "verdict": "UNCERTAIN_SOURCE_FAMILY",
+      "visual_observation": "similar helmet rear template, color differs"
+    }
+  ],
+  "quarantine_columns": [
+    "split",
+    "coco_image_id",
+    "prior_exclusion"
+  ],
+  "quarantine_rows": [
+    [
+      "train",
+      20,
+      true
+    ],
+    [
+      "train",
+      29,
+      true
+    ],
+    [
+      "train",
+      46,
+      false
+    ],
+    [
+      "train",
+      64,
+      true
+    ],
+    [
+      "train",
+      79,
+      true
+    ],
+    [
+      "train",
+      98,
+      false
+    ],
+    [
+      "train",
+      130,
+      true
+    ],
+    [
+      "train",
+      141,
+      false
+    ],
+    [
+      "train",
+      159,
+      false
+    ],
+    [
+      "train",
+      191,
+      false
+    ],
+    [
+      "train",
+      294,
+      false
+    ],
+    [
+      "train",
+      307,
+      false
+    ],
+    [
+      "train",
+      359,
+      false
+    ],
+    [
+      "train",
+      429,
+      false
+    ],
+    [
+      "train",
+      434,
+      false
+    ],
+    [
+      "train",
+      473,
+      true
+    ],
+    [
+      "train",
+      474,
+      false
+    ],
+    [
+      "train",
+      477,
+      false
+    ],
+    [
+      "train",
+      494,
+      true
+    ],
+    [
+      "train",
+      508,
+      true
+    ],
+    [
+      "train",
+      509,
+      false
+    ],
+    [
+      "train",
+      515,
+      true
+    ],
+    [
+      "train",
+      574,
+      true
+    ],
+    [
+      "train",
+      587,
+      true
+    ],
+    [
+      "train",
+      591,
+      true
+    ],
+    [
+      "train",
+      637,
+      false
+    ],
+    [
+      "train",
+      645,
+      false
+    ],
+    [
+      "train",
+      669,
+      false
+    ],
+    [
+      "train",
+      695,
+      false
+    ],
+    [
+      "train",
+      783,
+      true
+    ],
+    [
+      "train",
+      811,
+      false
+    ],
+    [
+      "train",
+      814,
+      true
+    ],
+    [
+      "train",
+      831,
+      false
+    ],
+    [
+      "train",
+      841,
+      false
+    ],
+    [
+      "train",
+      853,
+      false
+    ],
+    [
+      "train",
+      860,
+      false
+    ],
+    [
+      "train",
+      890,
+      false
+    ],
+    [
+      "train",
+      893,
+      false
+    ],
+    [
+      "train",
+      899,
+      true
+    ],
+    [
+      "train",
+      927,
+      true
+    ],
+    [
+      "train",
+      935,
+      true
+    ],
+    [
+      "train",
+      1020,
+      true
+    ],
+    [
+      "train",
+      1027,
+      true
+    ],
+    [
+      "train",
+      1102,
+      false
+    ],
+    [
+      "train",
+      1118,
+      true
+    ],
+    [
+      "train",
+      1142,
+      false
+    ],
+    [
+      "train",
+      1148,
+      true
+    ],
+    [
+      "train",
+      1151,
+      false
+    ],
+    [
+      "train",
+      1190,
+      true
+    ],
+    [
+      "train",
+      1263,
+      false
+    ],
+    [
+      "train",
+      1284,
+      true
+    ],
+    [
+      "train",
+      1295,
+      true
+    ],
+    [
+      "train",
+      1324,
+      true
+    ],
+    [
+      "train",
+      1350,
+      false
+    ],
+    [
+      "train",
+      1357,
+      false
+    ],
+    [
+      "train",
+      1364,
+      false
+    ],
+    [
+      "train",
+      1384,
+      true
+    ],
+    [
+      "train",
+      1385,
+      false
+    ],
+    [
+      "train",
+      1389,
+      false
+    ],
+    [
+      "train",
+      1405,
+      true
+    ],
+    [
+      "train",
+      1433,
+      false
+    ],
+    [
+      "train",
+      1491,
+      false
+    ],
+    [
+      "train",
+      1542,
+      false
+    ],
+    [
+      "train",
+      1560,
+      true
+    ],
+    [
+      "train",
+      1570,
+      true
+    ],
+    [
+      "train",
+      1591,
+      true
+    ],
+    [
+      "valid",
+      3,
+      true
+    ],
+    [
+      "valid",
+      4,
+      true
+    ],
+    [
+      "valid",
+      18,
+      true
+    ],
+    [
+      "valid",
+      75,
+      true
+    ],
+    [
+      "valid",
+      228,
+      false
+    ],
+    [
+      "valid",
+      274,
+      true
+    ],
+    [
+      "valid",
+      275,
+      true
+    ],
+    [
+      "valid",
+      327,
+      true
+    ],
+    [
+      "valid",
+      341,
+      true
+    ],
+    [
+      "valid",
+      387,
+      false
+    ],
+    [
+      "valid",
+      390,
+      true
+    ],
+    [
+      "valid",
+      447,
+      false
+    ],
+    [
+      "valid",
+      455,
+      false
+    ]
+  ],
+  "annotation_columns": [
+    "train_coco_image_id",
+    "excluded_annotation_id",
+    "retained_annotation_id"
+  ],
+  "annotation_rows": [
+    [
+      12,
+      158,
+      154
+    ],
+    [
+      115,
+      856,
+      855
+    ],
+    [
+      239,
+      2051,
+      2046
+    ],
+    [
+      258,
+      2233,
+      2222
+    ],
+    [
+      381,
+      3140,
+      3134
+    ],
+    [
+      381,
+      3142,
+      3135
+    ],
+    [
+      546,
+      4215,
+      4195
+    ],
+    [
+      707,
+      5419,
+      5407
+    ],
+    [
+      707,
+      5420,
+      5395
+    ],
+    [
+      707,
+      5421,
+      5396
+    ],
+    [
+      707,
+      5422,
+      5397
+    ],
+    [
+      707,
+      5423,
+      5398
+    ],
+    [
+      707,
+      5424,
+      5399
+    ],
+    [
+      707,
+      5425,
+      5400
+    ],
+    [
+      707,
+      5428,
+      5402
+    ],
+    [
+      707,
+      5429,
+      5403
+    ],
+    [
+      707,
+      5430,
+      5404
+    ],
+    [
+      707,
+      5431,
+      5405
+    ],
+    [
+      707,
+      5432,
+      5406
+    ],
+    [
+      707,
+      5433,
+      5408
+    ],
+    [
+      707,
+      5434,
+      5409
+    ],
+    [
+      707,
+      5435,
+      5411
+    ],
+    [
+      707,
+      5436,
+      5412
+    ],
+    [
+      707,
+      5437,
+      5413
+    ],
+    [
+      707,
+      5438,
+      5414
+    ],
+    [
+      707,
+      5439,
+      5415
+    ],
+    [
+      707,
+      5440,
+      5416
+    ],
+    [
+      913,
+      7002,
+      6999
+    ],
+    [
+      1138,
+      8517,
+      8513
+    ],
+    [
+      1144,
+      8623,
+      8581
+    ],
+    [
+      1144,
+      8624,
+      8580
+    ],
+    [
+      1144,
+      8625,
+      8579
+    ],
+    [
+      1144,
+      8626,
+      8582
+    ],
+    [
+      1144,
+      8627,
+      8583
+    ],
+    [
+      1144,
+      8628,
+      8584
+    ],
+    [
+      1144,
+      8629,
+      8585
+    ],
+    [
+      1144,
+      8631,
+      8587
+    ],
+    [
+      1144,
+      8632,
+      8588
+    ],
+    [
+      1144,
+      8633,
+      8589
+    ],
+    [
+      1144,
+      8634,
+      8590
+    ],
+    [
+      1144,
+      8636,
+      8591
+    ],
+    [
+      1144,
+      8637,
+      8594
+    ],
+    [
+      1144,
+      8639,
+      8596
+    ],
+    [
+      1144,
+      8640,
+      8597
+    ],
+    [
+      1144,
+      8643,
+      8599
+    ],
+    [
+      1144,
+      8647,
+      8600
+    ],
+    [
+      1144,
+      8648,
+      8601
+    ],
+    [
+      1144,
+      8649,
+      8602
+    ],
+    [
+      1144,
+      8650,
+      8603
+    ],
+    [
+      1144,
+      8655,
+      8604
+    ],
+    [
+      1144,
+      8656,
+      8605
+    ],
+    [
+      1144,
+      8659,
+      8606
+    ],
+    [
+      1144,
+      8660,
+      8607
+    ],
+    [
+      1144,
+      8661,
+      8608
+    ],
+    [
+      1144,
+      8662,
+      8609
+    ],
+    [
+      1144,
+      8665,
+      8610
+    ],
+    [
+      1144,
+      8666,
+      8611
+    ],
+    [
+      1144,
+      8669,
+      8612
+    ],
+    [
+      1144,
+      8670,
+      8613
+    ],
+    [
+      1144,
+      8671,
+      8614
+    ],
+    [
+      1144,
+      8672,
+      8616
+    ],
+    [
+      1144,
+      8673,
+      8618
+    ],
+    [
+      1223,
+      9155,
+      9152
+    ],
+    [
+      1358,
+      10013,
+      10012
+    ],
+    [
+      1504,
+      10954,
+      10944
+    ],
+    [
+      1525,
+      11133,
+      11125
+    ],
+    [
+      1574,
+      11606,
+      11589
+    ]
+  ],
+  "pilot": {
+    "counts": {
+      "train": {
+        "images": 1559,
+        "annotations": 11585
+      },
+      "valid": {
+        "images": 455,
+        "annotations": 3458
+      },
+      "test": {
+        "images": 234,
+        "annotations": 1131
+      }
+    },
+    "total_images": 2248,
+    "total_annotations": 16174,
+    "quarantined": 79,
+    "prior": 39,
+    "additional": 40,
+    "exact_train_annotation_rows_removed": 67,
+    "test_unchanged": true,
+    "post_screen_exact_cross_split": 0,
+    "post_screen_dhash_candidates": 0,
+    "within_train_duplicate_excess": 2,
+    "derivative_ephemeral": true,
+    "gate": "E1 NOT PASSED; E2/E3 HOLD"
+  },
+  "limitations": [
+    "Pilot quarantined all screened edges before visual adjudication, including visually distinct pairs. Do not treat all exclusions as confirmed leakage.",
+    "VP052 and VP057 Mosaic parent IDs unresolved.",
+    "No visual adjudication of the three native near-box pairs; no near-box deletion.",
+    "No full independent source-family or site review; no final cohort freeze."
+  ]
+}
