@@ -1,0 +1,69 @@
+name: Stage 12 CPU evidence and dataset preflight
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12-cpu-preflight.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/cpu_preflight.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded-aggregates:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recompute recorded Stage 11 results
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/cpu_preflight.py aggregates --out "${RUNNER_TEMP}/stage12_aggregates"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12-recorded-aggregates
+          path: ${{ runner.temp }}/stage12_aggregates/*.csv
+          if-no-files-found: error
+          retention-days: 30
+  dataset-integrity:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Confirm existing credential
+        run: |
+          if [ -z "${ROBOFLOW_API_KEY}" ]; then
+            echo "BLOCKED: existing Roboflow credential unavailable." >&2
+            exit 1
+          fi
+      - name: Install original materialization dependencies
+        run: |
+          pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Rebuild frozen derivatives privately in ephemeral runner storage
+        run: |
+          if ! python cross_domain_reliability/stage5_in_domain_baselines/prepare_stage5_frozen_datasets.py --out-root "${RUNNER_TEMP}/stage12_frozen" > "${RUNNER_TEMP}/stage12_materialization_private.log" 2>&1; then
+            echo "BLOCKED: reconstruction failed. Raw log not published to public repository." >&2
+            exit 1
+          fi
+      - name: Verify all file hashes, labels and recorded class counts
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/cpu_preflight.py datasets --data-root "${RUNNER_TEMP}/stage12_frozen/h9_v2" --out "${RUNNER_TEMP}/stage12_data_evidence"
+      - name: Upload aggregate evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12-dataset-integrity-only
+          path: ${{ runner.temp }}/stage12_data_evidence/dataset_preflight.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove transient research data and raw logs
+        if: always()
+        run: |
+          rm -rf "${RUNNER_TEMP}/stage12_frozen" "${RUNNER_TEMP}/stage12_materialization_private.log"
