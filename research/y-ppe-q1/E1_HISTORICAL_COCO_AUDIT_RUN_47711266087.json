@@ -1,0 +1,446 @@
+{
+  "targets": {
+    "yolo_v1": "master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh/1",
+    "rf_v2": "softyyemen/altayyar-0oflt-lafos-qqauz/2"
+  },
+  "expected_counts": {
+    "train": 4875,
+    "valid": 468,
+    "test": 234
+  },
+  "archives": {
+    "yolo_v1": {
+      "archive_sha256": "f07e4ac3651a96ab54eabe968bcc397157a6e3c86bd7d0e1f7fe8ecb03e22eb0",
+      "archive_bytes": 329326929,
+      "splits": {
+        "train": {
+          "images": 4875,
+          "annotations": 62586,
+          "coco_sha256": "14bf3dccfa852fc003d61befe1626c121f9103101e2e4f7d6f6fb06cb60cb014",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "Persons": 11031,
+            "Goggles": 3415,
+            "Hard Hat": 6932,
+            "No Face Mask": 4499,
+            "No Gloves": 4540,
+            "Face Masks": 1143,
+            "No Safety Vest": 3174,
+            "Safety Vests": 5463,
+            "No Safety Attire": 1828,
+            "Animal": 1814,
+            "Gloves": 5107,
+            "Safety Boots": 5296,
+            "Pants": 3914,
+            "Child": 1280,
+            "No Safety Boots": 1752,
+            "No Hard Hat": 680,
+            "Soft Hat": 718
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 107,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 2,
+          "duplicate_pixel_excess": 2
+        },
+        "valid": {
+          "images": 468,
+          "annotations": 3492,
+          "coco_sha256": "0f2b917d627905fedbc2d8e5f6ffdaaf6bc0db0c2be2862071cd1a640c1418e9",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "No Safety Boots": 95,
+            "Goggles": 189,
+            "Hard Hat": 390,
+            "Persons": 488,
+            "No Face Mask": 280,
+            "No Safety Vest": 160,
+            "Safety Vests": 315,
+            "No Gloves": 328,
+            "Face Masks": 80,
+            "Pants": 207,
+            "Safety Boots": 368,
+            "Gloves": 278,
+            "Animal": 80,
+            "No Safety Attire": 87,
+            "Soft Hat": 60,
+            "No Hard Hat": 56,
+            "Child": 31
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 0,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 0,
+          "duplicate_pixel_excess": 0
+        },
+        "test": {
+          "images": 234,
+          "annotations": 1131,
+          "coco_sha256": "94920ff1e0055ae5f9c07026835f3c04e2c15d4c31e7feb00bff025dfc7ee1e1",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "Goggles": 90,
+            "No Safety Attire": 33,
+            "Persons": 147,
+            "No Safety Vest": 58,
+            "No Gloves": 121,
+            "No Safety Boots": 57,
+            "Animal": 32,
+            "No Face Mask": 101,
+            "No Hard Hat": 22,
+            "Safety Vests": 85,
+            "Safety Boots": 87,
+            "Pants": 46,
+            "Hard Hat": 115,
+            "Gloves": 90,
+            "Face Masks": 15,
+            "Child": 19,
+            "Soft Hat": 13
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 0,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 0,
+          "duplicate_pixel_excess": 0
+        }
+      },
+      "zip_members": 5584,
+      "crc_ok": true,
+      "cross_split": {
+        "train_valid": {
+          "byte_hash_overlap": 0,
+          "rgb_hash_overlap": 0
+        },
+        "train_test": {
+          "byte_hash_overlap": 1,
+          "rgb_hash_overlap": 1
+        },
+        "valid_test": {
+          "byte_hash_overlap": 0,
+          "rgb_hash_overlap": 0
+        }
+      },
+      "identity": {
+        "requested_version": "master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh/1",
+        "returned_version": "master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh/1",
+        "format": "coco"
+      }
+    },
+    "rf_v2": {
+      "archive_sha256": "d0cce7cc974314b40f444734e4d4ce911950d2f416a64e869fec335f83cccc91",
+      "archive_bytes": 329523979,
+      "splits": {
+        "train": {
+          "images": 4875,
+          "annotations": 62353,
+          "coco_sha256": "7e407eda2f466c0b25e13ab2b006d66bf770d92ec541ba8a69c27715e3c9d66a",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "Soft Hat": 729,
+            "No Face Mask": 4528,
+            "Persons": 11018,
+            "Pants": 3807,
+            "Animal": 1899,
+            "No Safety Vest": 3214,
+            "No Safety Attire": 1857,
+            "No Gloves": 4625,
+            "Safety Vests": 5463,
+            "Hard Hat": 6775,
+            "Gloves": 5090,
+            "Safety Boots": 5142,
+            "Face Masks": 1085,
+            "Child": 1225,
+            "No Hard Hat": 698,
+            "Goggles": 3443,
+            "No Safety Boots": 1755
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 110,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 2,
+          "duplicate_pixel_excess": 2
+        },
+        "valid": {
+          "images": 468,
+          "annotations": 3492,
+          "coco_sha256": "1335bc82b586f2826b6e1a0b71ba6ded27ad2b65bc26a7afa97c2334fceda9d2",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "Gloves": 278,
+            "Safety Vests": 315,
+            "No Safety Vest": 160,
+            "Hard Hat": 390,
+            "No Hard Hat": 56,
+            "No Face Mask": 280,
+            "No Gloves": 328,
+            "Safety Boots": 368,
+            "Soft Hat": 60,
+            "Pants": 207,
+            "Persons": 488,
+            "Animal": 80,
+            "Goggles": 189,
+            "No Safety Attire": 87,
+            "No Safety Boots": 95,
+            "Face Masks": 80,
+            "Child": 31
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 0,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 0,
+          "duplicate_pixel_excess": 0
+        },
+        "test": {
+          "images": 234,
+          "annotations": 1131,
+          "coco_sha256": "9c063d958c05f63b97e49a1978d9461b04e2da1c169dfdda975519c8f0b95b6e",
+          "declared_category_names": [
+            "Animal",
+            "Child",
+            "Face Masks",
+            "Gloves",
+            "Goggles",
+            "Hard Hat",
+            "No Face Mask",
+            "No Gloves",
+            "No Hard Hat",
+            "No Safety Attire",
+            "No Safety Boots",
+            "No Safety Vest",
+            "Pants",
+            "Persons",
+            "Safety Boots",
+            "Safety Vests",
+            "Soft Hat",
+            "objects"
+          ],
+          "class_counts": {
+            "Face Masks": 15,
+            "No Hard Hat": 22,
+            "No Safety Vest": 58,
+            "Persons": 147,
+            "Animal": 32,
+            "No Gloves": 121,
+            "Safety Vests": 85,
+            "Safety Boots": 87,
+            "Hard Hat": 115,
+            "Gloves": 90,
+            "Goggles": 90,
+            "No Face Mask": 101,
+            "Child": 19,
+            "Pants": 46,
+            "No Safety Attire": 33,
+            "Soft Hat": 13,
+            "No Safety Boots": 57
+          },
+          "unknown_used_classes": [],
+          "dimension_mismatch": 0,
+          "invalid_boxes": 0,
+          "outside_boxes": 0,
+          "unreferenced_images": 0,
+          "expected_count_match": true,
+          "duplicate_byte_excess": 0,
+          "duplicate_pixel_excess": 0
+        }
+      },
+      "zip_members": 5584,
+      "crc_ok": true,
+      "cross_split": {
+        "train_valid": {
+          "byte_hash_overlap": 0,
+          "rgb_hash_overlap": 0
+        },
+        "train_test": {
+          "byte_hash_overlap": 1,
+          "rgb_hash_overlap": 1
+        },
+        "valid_test": {
+          "byte_hash_overlap": 0,
+          "rgb_hash_overlap": 0
+        }
+      },
+      "identity": {
+        "requested_version": "softyyemen/altayyar-0oflt-lafos-qqauz/2",
+        "returned_version": "softyyemen/altayyar-0oflt-lafos-qqauz/2",
+        "format": "coco"
+      }
+    }
+  },
+  "status": "AUDIT_EXECUTED_NOT_E1_PASS",
+  "limitations": [
+    "Fresh historical-version exports, not proof of exact training-time ZIP bytes.",
+    "No near-duplicate or acquisition-family adjudication; E1 cannot pass from this report alone."
+  ],
+  "comparison": {
+    "train": {
+      "image_bytes": {
+        "equal_multiset": false,
+        "matched_multiplicity": 1625,
+        "left_only": 3250,
+        "right_only": 3250
+      },
+      "decoded_rgb": {
+        "equal_multiset": false,
+        "matched_multiplicity": 1625,
+        "left_only": 3250,
+        "right_only": 3250
+      },
+      "rgb_plus_annotations": {
+        "equal_multiset": false,
+        "matched_multiplicity": 1625,
+        "left_only": 3250,
+        "right_only": 3250
+      }
+    },
+    "valid": {
+      "image_bytes": {
+        "equal_multiset": true,
+        "matched_multiplicity": 468,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "decoded_rgb": {
+        "equal_multiset": true,
+        "matched_multiplicity": 468,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "rgb_plus_annotations": {
+        "equal_multiset": true,
+        "matched_multiplicity": 468,
+        "left_only": 0,
+        "right_only": 0
+      }
+    },
+    "test": {
+      "image_bytes": {
+        "equal_multiset": true,
+        "matched_multiplicity": 234,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "decoded_rgb": {
+        "equal_multiset": true,
+        "matched_multiplicity": 234,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "rgb_plus_annotations": {
+        "equal_multiset": true,
+        "matched_multiplicity": 234,
+        "left_only": 0,
+        "right_only": 0
+      }
+    }
+  }
+}
