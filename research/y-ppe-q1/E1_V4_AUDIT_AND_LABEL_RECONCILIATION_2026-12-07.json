@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-07",
+  "status": "V4_DETERMINISTIC_CANDIDATE_NOT_E1_PASS",
+  "reference_sha256": "da96b70a95f527d3e3168d31358f093a74a5d5df5de72b9e3e8e494890c26543",
+  "v4_run": 47714956832,
+  "v4_artifact": 16013769693,
+  "v4_artifact_sha256": "a44938be52a05f8408da2a961a932a37ccb435560b23b01130669dd2d66c193b",
+  "v4_report_sha256": "99c50a479699732a826593937d0984de0263595f9d1f45a9c7ced016c6862930",
+  "v4_zip_sha256": "3356330fa238e0489fd311b9dc7a8bedb3513d041dd5949e895c69c070bc8a5f",
+  "v4_manifest_sha256": "251d0f94a2a83581379951d66bca2a7cd929fdd89bdbae7b77fb11d7f29ed93c",
+  "v3_register_sha256": "4fe0af9db75f51d06546d239bbf017ee70b6a7277083c06a99d8c05c255ac283",
+  "counts": {
+    "train": {
+      "images": 1555,
+      "annotations": 11577
+    },
+    "valid": {
+      "images": 455,
+      "annotations": 3458
+    },
+    "test": {
+      "images": 234,
+      "annotations": 1131
+    },
+    "total": {
+      "images": 2244,
+      "annotations": 16166
+    }
+  },
+  "quarantine": {
+    "train": 70,
+    "valid": 13,
+    "test": 0,
+    "total": 83,
+    "additional_train_ids": [
+      308,
+      556,
+      1314,
+      1457
+    ],
+    "annotation_rows_removed_as_part_of_v3": 67
+  },
+  "audit": {
+    "two_rebuilds_same_zip_sha": true,
+    "original_v3_coco_sha_reproduced": true,
+    "manifest_rows": 2244,
+    "unique_scoped_ids": 2244,
+    "unique_bytes": 2244,
+    "unique_rgb": 2244,
+    "cross_split_comparisons": 1177865,
+    "exact_cross_split_groups": 0,
+    "near_cross_split_pairs_dhash_le8": 0,
+    "duplicate_excess_within_splits": 0,
+    "invalid_boxes": 0,
+    "outside_boxes": 0,
+    "dimension_mismatches": 0,
+    "used_classes_each_split": 17,
+    "test_images_and_coco_json_byte_unchanged": true
+  },
+  "source_family": {
+    "uncertain_pair_count": 21,
+    "prior_component_pairs": 9,
+    "new_pairs": 12,
+    "all_pairs_contained_by_quarantine": true,
+    "reference_endpoint_count": 33,
+    "normalized_filename_unique": 32,
+    "normalized_filename_ambiguous": 1,
+    "metadata_or_tags_returned_for_candidates": 0,
+    "scope": "Current source roster search; normalized filename matching is not authenticated source identity. No new signed source-family decisions."
+  },
+  "targeted_run": 47715343239,
+  "targeted_artifact": 16014603814,
+  "targeted_artifact_sha256": "44bb8c11b25e1f358a2355ff59c06d4be9d63d0f986212e03a9a769ea1875714",
+  "targeted_report_sha256": "b712ddfa4d55f5c58999502bd9f466900b0fa153449795f513c27c78162dda73",
+  "duplicate_groups": [
+    {
+      "ids": [
+        308,
+        1314
+      ],
+      "class": "Safety Boots",
+      "same_bytes": true,
+      "same_class_counts": true,
+      "differing_fields": [
+        "area",
+        "bbox"
+      ],
+      "left_annotation_ids": [
+        2505,
+        2506
+      ],
+      "right_annotation_ids": [
+        9730,
+        9731
+      ],
+      "best_same_class_iou": [
+        0.8565424610997946,
+        0.7107810509099899
+      ],
+      "disposition": "QUARANTINE_ALL_LABEL_CONFLICT"
+    },
+    {
+      "ids": [
+        556,
+        1457
+      ],
+      "class": "Animal",
+      "same_bytes": true,
+      "same_class_counts": true,
+      "differing_fields": [
+        "area",
+        "bbox"
+      ],
+      "left_annotation_ids": [
+        4306,
+        4307
+      ],
+      "right_annotation_ids": [
+        10590,
+        10591
+      ],
+      "best_same_class_iou": [
+        0.9817447327180916,
+        0.9809323603857989
+      ],
+      "disposition": "QUARANTINE_ALL_LABEL_CONFLICT"
+    }
+  ],
+  "native_visual": {
+    "run": 47714956832,
+    "artifact": 16014458929,
+    "artifact_sha256": "c26e1fdc8db8caf8b40142d12e75a6af554fc74bdbeabc06895fe29438673724",
+    "report_sha256": "01fee1e81c639b763e38acdda35ba4d0c0ce6f9cd231b6f067432e8aac066ef5",
+    "method": "Re-read native geometry/revision via connector, read original image on runner, decrypt authenticated overlays locally, inspect context and crop. Internal assistant visual review only, no human external signoff.",
+    "cases": [
+      {
+        "image_id": "7RDKxp46ntUeFg1ANU09",
+        "filename": "pos_653.jpg",
+        "class": "Safety Vests",
+        "native_ids": [
+          "1",
+          "2"
+        ],
+        "iou": 0.996216739693381,
+        "verdict": "same visible vest",
+        "reference_coco_id": 1601,
+        "coco_annotation_ids": [
+          11739,
+          11740
+        ],
+        "resize_mae": 2.0458414713541666,
+        "disposition": "Both retained in V4; direct exported-image adjudication requested"
+      },
+      {
+        "image_id": "PLYIGEjJv3eeXi8XDjf2",
+        "filename": "IMG-20250416-WA0078.jpg",
+        "class": "Safety Vests",
+        "native_ids": [
+          "2",
+          "H"
+        ],
+        "iou": 0.9984866237063067,
+        "verdict": "same visible vest on worker at right",
+        "reference_coco_id": 258,
+        "coco_annotation_ids": [
+          2222,
+          2233
+        ],
+        "resize_mae": 2.22073974609375,
+        "disposition": "COCO rows 2222/2233 identical after resize quantization; 2233 already excluded in V3; retain 2222; no new deletion"
+      },
+      {
+        "image_id": "ZihgdSDzUxIyCGxW1y2d",
+        "filename": "image_166.jpg",
+        "class": "Face Masks",
+        "native_ids": [
+          "1",
+          "2"
+        ],
+        "iou": 0.9982476635514022,
+        "verdict": "same visible face mask",
+        "reference_candidates": [
+          474,
+          695
+        ],
+        "resize_mae": [
+          2.1072208658854166,
+          2.1483553059895835
+        ],
+        "disposition": "Both possible reference images already quarantined; no new deletion"
+      }
+    ],
+    "limitation": "No exact source-to-export byte or RGB identity because reference is resized/re-encoded; diagnostic correspondence, not a certified native ID crosswalk."
+  },
+  "gate": "E1 NOT PASSED; E2/E3 HOLD",
+  "limitations": [
+    "All 21 candidate edges contained; unknown site/session/source independence remains.",
+    "Conservative pilot excludes visually distinct candidates too; not proof of 83 leakage images.",
+    "Determinism shown for two builds in same job, not independent runtime environments.",
+    "No original data or test modified; no training/inference or new labels."
+  ]
+}
