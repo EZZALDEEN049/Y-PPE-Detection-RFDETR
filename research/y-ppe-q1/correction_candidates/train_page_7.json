@@ -1,0 +1,124 @@
+{
+  "page": 7,
+  "scope": "current native Train, zero-based row index, proposed derivative only",
+  "images": 125,
+  "boxes": 983,
+  "exactExtra": 3,
+  "exact": [
+    {
+      "image_id": "ydFR0iLaJTRCbV95eoF8",
+      "filename": "Img_16022022_092440.jpg",
+      "revision": 0,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "tuple": [
+        "No Safety Attire",
+        1756.88,
+        2090.63,
+        299.3,
+        133.71
+      ],
+      "keep": {
+        "index": 0,
+        "id": "1",
+        "raw": [
+          "1756.88",
+          "2090.63",
+          "299.30",
+          "133.71"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 1,
+          "id": "2",
+          "raw": [
+            "1756.88",
+            "2090.63",
+            "299.30",
+            "133.71"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "wINVLfRxk5ZP8I2WsiHQ",
+      "filename": "57485054_853271458351142_9178752416185581568_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        1080,
+        715
+      ],
+      "tuple": [
+        "No Safety Attire",
+        533.14,
+        358.95,
+        1064.71,
+        712.1
+      ],
+      "keep": {
+        "index": 2,
+        "id": "3",
+        "raw": [
+          "533.14",
+          "358.95",
+          "1064.71",
+          "712.10"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 6,
+          "id": "7",
+          "raw": [
+            "533.14",
+            "358.95",
+            "1064.71",
+            "712.10"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "x1sT5Ng4hlvXozGV6CGU",
+      "filename": "IMG-20250101-WA0004.jpg",
+      "revision": 0,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "tuple": [
+        "Pants",
+        938.75,
+        620.63,
+        91.48,
+        162.34
+      ],
+      "keep": {
+        "index": 25,
+        "id": "T",
+        "raw": [
+          "938.75",
+          "620.63",
+          "91.48",
+          "162.34"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 45,
+          "id": "q",
+          "raw": [
+            "938.75",
+            "620.63",
+            "91.48",
+            "162.34"
+          ]
+        }
+      ]
+    }
+  ],
+  "near": []
+}
