@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-07",
+  "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "scope": "Current RF-DETR project source roster, not historical generated v2 COCO archives or YOLO project.",
+  "reference_documents": [
+    "SESSION_HANDOFF_2026-11-22_v0.5.md",
+    "RESEARCH_RESULTS_INVENTORY_2026-11-22.md",
+    "E1_CURRENT_RF_TEST_ANNOTATION_AUDIT_2026-12-07.json"
+  ],
+  "method": {
+    "tool": "Roboflow images_workspace_search",
+    "query_pattern": "project:altayyar-0oflt-lafos-qqauz split:{train|valid|test}",
+    "page_size": 250,
+    "pagination": "continue until reported total or token unavailable",
+    "fields": [
+      "id",
+      "filename",
+      "width",
+      "height",
+      "user_metadata",
+      "tags",
+      "annotations",
+      "split"
+    ],
+    "annotation_counts": "sum current projectData.annotations.classCounts; not a geometry audit",
+    "overlap": "exact set intersection of image IDs and filenames separately"
+  },
+  "results": {
+    "train": {
+      "reported_total": 1625,
+      "returned": 1625,
+      "unique_ids": 1625,
+      "summary_missing": 0,
+      "split_mismatch": 0,
+      "not_in_dataset": 0,
+      "class_counts": {
+        "Hard Hat": 1491,
+        "Safety Vests": 1010,
+        "Goggles": 555,
+        "Persons": 1739,
+        "No Face Mask": 846,
+        "No Safety Attire": 329,
+        "Gloves": 957,
+        "No Safety Boots": 400,
+        "Pants": 741,
+        "Safety Boots": 1178,
+        "No Safety Vest": 631,
+        "Animal": 283,
+        "No Gloves": 932,
+        "Face Masks": 208,
+        "No Hard Hat": 181,
+        "Soft Hat": 154,
+        "Child": 262
+      },
+      "annotation_summary_total": 11897,
+      "images_with_user_metadata": 0,
+      "images_with_tags": 0
+    },
+    "valid": {
+      "reported_total": 468,
+      "returned": 468,
+      "unique_ids": 468,
+      "summary_missing": 0,
+      "split_mismatch": 0,
+      "not_in_dataset": 0,
+      "class_counts": {
+        "Goggles": 189,
+        "Hard Hat": 390,
+        "Safety Vests": 315,
+        "Persons": 488,
+        "Pants": 207,
+        "No Face Mask": 280,
+        "No Gloves": 328,
+        "Child": 31,
+        "Safety Boots": 368,
+        "No Safety Attire": 87,
+        "No Hard Hat": 56,
+        "No Safety Vest": 160,
+        "Animal": 80,
+        "Gloves": 278,
+        "Face Masks": 80,
+        "No Safety Boots": 95,
+        "Soft Hat": 60
+      },
+      "annotation_summary_total": 3492,
+      "images_with_user_metadata": 0,
+      "images_with_tags": 0
+    },
+    "test": {
+      "reported_total": 234,
+      "returned": 234,
+      "unique_ids": 234,
+      "summary_missing": 0,
+      "split_mismatch": 0,
+      "not_in_dataset": 0,
+      "class_counts": {
+        "Hard Hat": 115,
+        "Safety Vests": 85,
+        "Goggles": 90,
+        "Persons": 147,
+        "No Face Mask": 101,
+        "No Safety Vest": 58,
+        "No Safety Attire": 33,
+        "No Gloves": 121,
+        "No Safety Boots": 57,
+        "Animal": 32,
+        "Soft Hat": 13,
+        "Pants": 46,
+        "Safety Boots": 87,
+        "No Hard Hat": 22,
+        "Gloves": 90,
+        "Face Masks": 15,
+        "Child": 19
+      },
+      "annotation_summary_total": 1131,
+      "images_with_user_metadata": 0,
+      "images_with_tags": 0
+    }
+  },
+  "global_unique_ids": 2327,
+  "total_annotation_summaries": 16520,
+  "intersections": {
+    "train_valid": {
+      "id_intersection": 0,
+      "unique_exact_filename_intersection": 23
+    },
+    "train_test": {
+      "id_intersection": 0,
+      "unique_exact_filename_intersection": 7
+    },
+    "valid_test": {
+      "id_intersection": 0,
+      "unique_exact_filename_intersection": 5
+    }
+  },
+  "limitations": [
+    "Filename overlaps are candidate relationships only; counts are pairwise unique filename strings, not counts of confirmed duplicates or distinct affected images.",
+    "No returned user metadata or tags; does not rule out provenance information elsewhere.",
+    "Validation geometry audit attempt exceeded tool-call limit and produced no complete results; no new full geometry claims for Train/Validation.",
+    "Historical generated archive bytes, historical split membership and acquisition-group independence remain unverified.",
+    "No source identifiers, raw images, credentials, or signed links stored."
+  ],
+  "review": {
+    "critical": "Historical provenance and split independence unresolved.",
+    "major": "Cross-split exact filename intersections require adjudication; documentary acquisition groups not authenticated.",
+    "minor": "Previous current Test geometry audit is separate and remains unchanged."
+  },
+  "status": "E1 NOT PASSED; E2/E3 HOLD; no training, inference, or model performance comparison."
+}
