@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-07",
+  "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "scope": "Current RF-DETR Validation source annotations only, not historical generated v2 export.",
+  "method": {
+    "query": "project:altayyar-0oflt-lafos-qqauz split:valid",
+    "page_size": 250,
+    "annotation_batch_size": 25,
+    "partition": "sort complete current roster by id using localeCompare; two separate tool executions take zero-based half-open ranges [0,234), [234,468)",
+    "roster_check": "FNV-1a 32-bit fingerprint on newline-joined sorted IDs; same 2911674012 in both executions; noncryptographic snapshot consistency check only",
+    "geometry": "native center x,y,width,height converted to numbers; finite and positive width/height; extent excess=max(0,w/2-x,h/2-y,x+w/2-image_width,y+h/2-image_height); flags >1e-6 and >1 px; no edits",
+    "summary_check": "compare per-image class-count multiset and dimensions to workspace search"
+  },
+  "chunks": [
+    {
+      "range": [
+        0,
+        234
+      ],
+      "requested": 234,
+      "returned": 234,
+      "unique": 234,
+      "boxes": 1756,
+      "outside": 24,
+      "classes": {
+        "Goggles": 101,
+        "Hard Hat": 185,
+        "Safety Vests": 146,
+        "Persons": 241,
+        "Pants": 103,
+        "No Face Mask": 141,
+        "No Gloves": 182,
+        "Child": 13,
+        "Safety Boots": 185,
+        "No Safety Boots": 62,
+        "Face Masks": 31,
+        "Gloves": 122,
+        "No Safety Attire": 56,
+        "No Hard Hat": 26,
+        "No Safety Vest": 84,
+        "Animal": 53,
+        "Soft Hat": 25
+      }
+    },
+    {
+      "range": [
+        234,
+        468
+      ],
+      "requested": 234,
+      "returned": 234,
+      "unique": 234,
+      "boxes": 1736,
+      "outside": 21,
+      "classes": {
+        "Pants": 104,
+        "Safety Boots": 183,
+        "Persons": 247,
+        "Safety Vests": 169,
+        "Gloves": 156,
+        "Hard Hat": 205,
+        "No Face Mask": 139,
+        "Child": 18,
+        "No Safety Vest": 76,
+        "Soft Hat": 35,
+        "No Gloves": 146,
+        "Goggles": 88,
+        "No Safety Attire": 31,
+        "No Safety Boots": 33,
+        "Animal": 27,
+        "No Hard Hat": 30,
+        "Face Masks": 49
+      }
+    }
+  ],
+  "results": {
+    "images": 468,
+    "returned": 468,
+    "missing": 0,
+    "unexpected": 0,
+    "valid": 468,
+    "nullLabel": 0,
+    "invalid": 0,
+    "dimensionMismatch": 0,
+    "invalidGeometry": 0,
+    "outsideAny": 45,
+    "outsideOver1px": 0,
+    "maxExcess": 0.005000000000109139,
+    "unknownClass": 0,
+    "boxes": 3492,
+    "nonBox": 0,
+    "empty": 0,
+    "classCounts": {
+      "Goggles": 189,
+      "Hard Hat": 390,
+      "Safety Vests": 315,
+      "Persons": 488,
+      "Pants": 207,
+      "No Face Mask": 280,
+      "No Gloves": 328,
+      "Child": 31,
+      "Safety Boots": 368,
+      "No Safety Boots": 95,
+      "Face Masks": 80,
+      "Gloves": 278,
+      "No Safety Attire": 87,
+      "No Hard Hat": 56,
+      "No Safety Vest": 160,
+      "Animal": 80,
+      "Soft Hat": 60
+    },
+    "summaryMismatch": 0,
+    "failures": 0
+  },
+  "limitations": [
+    "Current project annotations only; not immutable historical version membership or transformed COCO geometry.",
+    "No image bytes, content identity, semantic correctness, label completeness or site/scene independence established.",
+    "Fingerprint is noncryptographic and does not prove byte identity."
+  ],
+  "review": {
+    "critical": "Historical archive identity and split independence remain unresolved.",
+    "minor": "45 boundary excesses at most 0.005000000000109139 pixels; consistent with rounding, retain original geometry."
+  },
+  "status": "E1 NOT PASSED; E2/E3 HOLD; no training or inference."
+}
