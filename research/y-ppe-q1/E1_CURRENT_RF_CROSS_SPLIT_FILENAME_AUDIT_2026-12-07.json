@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "scope": "Current RF-DETR source records only",
+  "method": "Full exact filename cross-split Cartesian pair enumeration; compare dimensions and current class-count multisets; for pairs agreeing on both, compare sorted multiset of native numeric [class, center-x, center-y, width, height] box tuples exactly; box IDs ignored; not a pixel identity test.",
+  "rosterSizes": {
+    "train": 1625,
+    "valid": 468,
+    "test": 234
+  },
+  "results": {
+    "train_valid": {
+      "names": 23,
+      "pairs": 38,
+      "affectedA": 35,
+      "affectedB": 25,
+      "sameDimensions": 7,
+      "sameClassCounts": 6,
+      "sameBoth": 6,
+      "geometryCompared": 6,
+      "geometryIdentical": 0,
+      "geometryDifferent": 6,
+      "geometryUnavailable": 0
+    },
+    "train_test": {
+      "names": 7,
+      "pairs": 11,
+      "affectedA": 10,
+      "affectedB": 8,
+      "sameDimensions": 5,
+      "sameClassCounts": 4,
+      "sameBoth": 4,
+      "geometryCompared": 4,
+      "geometryIdentical": 0,
+      "geometryDifferent": 4,
+      "geometryUnavailable": 0
+    },
+    "valid_test": {
+      "names": 5,
+      "pairs": 5,
+      "affectedA": 5,
+      "affectedB": 5,
+      "sameDimensions": 1,
+      "sameClassCounts": 2,
+      "sameBoth": 1,
+      "geometryCompared": 1,
+      "geometryIdentical": 0,
+      "geometryDifferent": 1,
+      "geometryUnavailable": 0
+    }
+  },
+  "geometryRequestedUniqueIds": 17,
+  "geometryReturnedUniqueIds": 17,
+  "limitations": [
+    "Exact name matching misses renamed related images. A geometry match is not proof of identical image pixels or common provenance. Differences do not prove independence.",
+    "Only aggregate counts saved; no source identifiers or images.",
+    "Historical archive and scene/site independence remain unverified."
+  ],
+  "status": "E1 NOT PASSED; E2/E3 HOLD"
+}
