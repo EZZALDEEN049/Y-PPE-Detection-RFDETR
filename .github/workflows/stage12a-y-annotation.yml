@@ -1,0 +1,39 @@
+name: Stage 12A Y-PPE structural annotation audit
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12a-y-annotation.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/y_annotation_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Rebuild and audit verified Y-PPE
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          test -n "${ROBOFLOW_API_KEY}"
+          if ! python cross_domain_reliability/stage12_peer_review_revision/y_annotation_audit.py --work "${RUNNER_TEMP}/stage12a_y" --out "${RUNNER_TEMP}/stage12a_evidence" > "${RUNNER_TEMP}/stage12a_private.log" 2>&1; then
+            echo "Structural audit blocked; private log withheld."
+            exit 1
+          fi
+          cat "${RUNNER_TEMP}/stage12a_evidence/y_annotation_structural_audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12a-y-structural-evidence
+          path: ${{ runner.temp }}/stage12a_evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "${RUNNER_TEMP}/stage12a_y" "${RUNNER_TEMP}/stage12a_private.log"
