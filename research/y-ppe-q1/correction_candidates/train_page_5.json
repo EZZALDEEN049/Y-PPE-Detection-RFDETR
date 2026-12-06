@@ -1,0 +1,48 @@
+{
+  "page": 5,
+  "scope": "current native Train, zero-based row index, proposed derivative only",
+  "images": 250,
+  "boxes": 1662,
+  "exactExtra": 1,
+  "exact": [
+    {
+      "image_id": "fX3PFd5UIT5sBGtImK2M",
+      "filename": "stock-photo-handsome-man-with-beard-wearing-safety-helmet-and-reflective-jacket-smiling-and-looking-at-the-1932537386.jpg",
+      "revision": 0,
+      "dimensions": [
+        1500,
+        1101
+      ],
+      "tuple": [
+        "No Gloves",
+        845.21,
+        579.71,
+        185.03,
+        158.11
+      ],
+      "keep": {
+        "index": 3,
+        "id": "4",
+        "raw": [
+          "845.21",
+          "579.71",
+          "185.03",
+          "158.11"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 6,
+          "id": "7",
+          "raw": [
+            "845.21",
+            "579.71",
+            "185.03",
+            "158.11"
+          ]
+        }
+      ]
+    }
+  ],
+  "near": []
+}
