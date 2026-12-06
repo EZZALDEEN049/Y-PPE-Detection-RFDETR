@@ -1,0 +1,59 @@
+name: Stage 12 independent dataset recovery diagnostics
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12-recovery-diagnostics.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/recovery_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  y-frozen-recovery:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Independently reproduce Y-PPE-h9-v2
+        run: |
+          test -n "${ROBOFLOW_API_KEY}"
+          if ! python cross_domain_reliability/stage12_peer_review_revision/recovery_probe.py y --work "${RUNNER_TEMP}/stage12_y" --evidence "${RUNNER_TEMP}/stage12_y_evidence" > "${RUNNER_TEMP}/stage12_y_private.log" 2>&1; then
+            echo "Y recovery blocked; no raw logs exposed."
+            exit 1
+          fi
+          cat "${RUNNER_TEMP}/stage12_y_evidence/dataset_preflight.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12-y-integrity-only
+          path: ${{ runner.temp }}/stage12_y_evidence/dataset_preflight.json
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "${RUNNER_TEMP}/stage12_y" "${RUNNER_TEMP}/stage12_y_private.log"
+  c-upstream-inspection:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inspect current archive structure and historical manifest coverage
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/recovery_probe.py c --work "${RUNNER_TEMP}/stage12_c" --evidence "${RUNNER_TEMP}/stage12_c_evidence"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12-c-upstream-diagnostic-only
+          path: ${{ runner.temp }}/stage12_c_evidence/construction_archive_probe.json
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "${RUNNER_TEMP}/stage12_c"
