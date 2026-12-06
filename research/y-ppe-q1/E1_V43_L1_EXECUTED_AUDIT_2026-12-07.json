@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-07",
+  "status": "TECHNICAL_V43_PASS_SCIENTIFIC_E1_L1_HOLD",
+  "ratification_commit": "f2e98d84269654d9726c7c2361d744fd1a3cf265",
+  "builder_commit": "e95d00c454e86267e518e762e3b33877d662b3ba",
+  "workflow_commit": "dfb9029ea3fc39a033fcd20fc86d955f896d4ef2",
+  "run_id": 47718754124,
+  "jobs": [
+    146301155216,
+    146301155364
+  ],
+  "artifacts": [
+    {
+      "id": 16016611027,
+      "sha256": "143a4064f7bc9ee2a3286106cd4f76d2d6dcfae8ec7a51a3e0bb39b57b2fdc8b"
+    },
+    {
+      "id": 16016513039,
+      "sha256": "8fbd87662d594d7f41211a376eb95f996f5064c7689ff743198ec87ea2d67598"
+    }
+  ],
+  "member_sha256": {
+    "membership_manifest.json": "10b40ed9b231603dcd00c875882c20a0bd7567156de774be1471c6a2d554e7e1",
+    "report.json": "85b0a085467b7b0cb7be89dd1fc444afc5160c6edd0bc44d54520a9eace8f035",
+    "source_reconciliation.json": "c0e62637fcd9ec364924eb583c63860ac9112910e45f069884d531ff64b8e8e4"
+  },
+  "artifact_crc_pass": true,
+  "all_three_member_bytes_equal_between_jobs": true,
+  "raw_zip_sha256": "fb922f03a2f9e3ffd3ba769bd2307fa880f4133fc5f7571cc62b979ead0269cd",
+  "parent_v42_sha256": "a55f19b0c573589bd5473160140dc171814e6cd654d245e2e74a459a002149b9",
+  "coco_sha256": {
+    "train": "f63b2fcfccb8d84114e7a8fc58daef33b87b46b2e1d4d45a62108eb221107495",
+    "valid": "287e5b1d82c45a573dade4e6cc7d54b546781e61320ec9032bb4a12e48073d16",
+    "test": "40c82d4dc0d61a8657251b0a20bbb9b2cae3214d530794eabe3b89117959b627"
+  },
+  "counts": {
+    "train": {
+      "images": 1546,
+      "annotations": 11527
+    },
+    "valid": {
+      "images": 455,
+      "annotations": 3458
+    },
+    "test": {
+      "images": 234,
+      "annotations": 1131
+    },
+    "total": {
+      "images": 2235,
+      "annotations": 16116
+    }
+  },
+  "removed_train_ids": [
+    41,
+    417,
+    577,
+    803,
+    975,
+    1010,
+    1068,
+    1304,
+    1318
+  ],
+  "removed_annotations": 49,
+  "total_quarantine": 92,
+  "total_annotation_reduction": 404,
+  "annotation_reduction_in_quarantined_images": 336,
+  "duplicate_annotation_row_exclusions": 68,
+  "independent_local_manifest_check": {
+    "all_remaining_rows_identical_to_v42": true,
+    "removed_rows_exactly_predeclared": true,
+    "all_validation_test_rows_unchanged": true,
+    "unique_scoped_ids": 2235,
+    "unique_byte_hashes": 2235,
+    "unique_rgb_hashes": 2235,
+    "class_counts_sum_reconciled": true
+  },
+  "integrity": {
+    "cross_comparisons": {
+      "train_valid": 703430,
+      "train_test": 361764,
+      "valid_test": 106470,
+      "total": 1171664
+    },
+    "exact_cross_split_byte_or_rgb_groups": 0,
+    "dhash64_hamming_le8_nonidentical_cross_pairs": 0,
+    "within_split_duplicate_excess": 0,
+    "near_same_class_box_pairs_iou_ge_0995": 0,
+    "invalid_boxes": 0,
+    "outside_boxes": 0,
+    "dimension_mismatch": 0,
+    "unreferenced_images": 0,
+    "unknown_used_classes": 0,
+    "used_classes_each_split": 17,
+    "validation_and_test_all_member_bytes_unchanged": true,
+    "three_named_video_prefix_groups_only_in_test": true
+  },
+  "class_support_columns": [
+    "class",
+    "train_boxes",
+    "train_positive_images",
+    "valid_boxes",
+    "valid_positive_images",
+    "test_boxes",
+    "test_positive_images"
+  ],
+  "class_support": [
+    [
+      "Animal",
+      262,
+      133,
+      66,
+      33,
+      32,
+      20
+    ],
+    [
+      "Child",
+      260,
+      83,
+      31,
+      22,
+      19,
+      9
+    ],
+    [
+      "Face Masks",
+      192,
+      135,
+      80,
+      32,
+      15,
+      14
+    ],
+    [
+      "Gloves",
+      926,
+      393,
+      278,
+      125,
+      90,
+      49
+    ],
+    [
+      "Goggles",
+      536,
+      442,
+      189,
+      146,
+      90,
+      80
+    ],
+    [
+      "Hard Hat",
+      1434,
+      694,
+      386,
+      205,
+      115,
+      91
+    ],
+    [
+      "No Face Mask",
+      838,
+      552,
+      280,
+      172,
+      101,
+      74
+    ],
+    [
+      "No Gloves",
+      917,
+      418,
+      324,
+      125,
+      121,
+      56
+    ],
+    [
+      "No Hard Hat",
+      178,
+      121,
+      55,
+      38,
+      22,
+      16
+    ],
+    [
+      "No Safety Attire",
+      321,
+      216,
+      86,
+      50,
+      33,
+      25
+    ],
+    [
+      "No Safety Boots",
+      384,
+      173,
+      93,
+      39,
+      57,
+      26
+    ],
+    [
+      "No Safety Vest",
+      625,
+      399,
+      159,
+      108,
+      58,
+      43
+    ],
+    [
+      "Pants",
+      706,
+      345,
+      206,
+      112,
+      46,
+      36
+    ],
+    [
+      "Persons",
+      1699,
+      806,
+      487,
+      239,
+      147,
+      104
+    ],
+    [
+      "Safety Boots",
+      1119,
+      389,
+      363,
+      116,
+      87,
+      42
+    ],
+    [
+      "Safety Vests",
+      976,
+      471,
+      315,
+      150,
+      85,
+      58
+    ],
+    [
+      "Soft Hat",
+      154,
+      119,
+      60,
+      40,
+      13,
+      12
+    ]
+  ],
+  "source_before": {
+    "total_pairs": 280,
+    "both_retained": 200,
+    "high_both_retained": 5,
+    "prior_hold_both_retained": 13,
+    "site_crossings": 1,
+    "priority_both_retained": 5,
+    "priority_valid_retained": 11
+  },
+  "source_after": {
+    "total_pairs": 280,
+    "both_retained": 187,
+    "high_both_retained": 0,
+    "prior_hold_both_retained": 5,
+    "site_crossings": 0,
+    "priority_both_retained": 0,
+    "priority_valid_retained": 11,
+    "distinct_native_valid_ids_with_retained_candidate_pair": 73,
+    "pair_rows_with_single_candidate_each_side": 136,
+    "pair_rows_with_multiple_candidate_either_side": 51,
+    "highest_residual_original_ssim": 0.89124
+  },
+  "residual_hold_pairs_columns": [
+    "train_coco_id",
+    "valid_coco_id",
+    "prior_ssim",
+    "prior_orb_inliers",
+    "prior_embedding_cosine"
+  ],
+  "residual_hold_pairs": [
+    [
+      1014,
+      211,
+      0.17465,
+      0,
+      0.831894
+    ],
+    [
+      270,
+      58,
+      0.44244,
+      0,
+      0.784117
+    ],
+    [
+      780,
+      48,
+      0.17888,
+      0,
+      0.741217
+    ],
+    [
+      1535,
+      48,
+      0.15661,
+      0,
+      0.76238
+    ],
+    [
+      430,
+      46,
+      0.15831,
+      0,
+      0.864294
+    ]
+  ],
+  "residual_hold_interpretation": "Each is V06_TOP_THREE_SIMILARITY_NEIGHBOR; hold flag is attached to native Validation source, not a confirmed relationship of this particular pair. No high alignment/ORB inliers. Neither evidence of definite overlap nor clearance of source-family risk.",
+  "additional_archived_risks": [
+    {
+      "evidence": "SOURCE_FAMILY_EXPANSION_2026-11-18_V03.json",
+      "train_id": 1458,
+      "valid_id": 319,
+      "train_name": "IMG-20250416-WA0048.jpg",
+      "valid_name": "IMG-20250416-WA0033.jpg",
+      "disposition": "Possible shared excavation scene; both retained by unique normalized names; credible unresolved risk; not confirmed same site or byte identity."
+    },
+    {
+      "evidence": "SOURCE_FAMILY_EXPANSION_2026-11-18_V03.json",
+      "train_ids": [
+        1062,
+        258
+      ],
+      "names": [
+        "IMG-20250416-WA0016.jpg",
+        "IMG-20250416-WA0078.jpg"
+      ],
+      "disposition": "Prior probable edited derivative within Train, not a cross-split leak; review training reweighting or quarantine."
+    },
+    {
+      "evidence": "V03 named-site report",
+      "train_id": 430,
+      "disposition": "WA0054 possible 22 May school membership without unique readable name; retained. Requires documentary or conservative treatment, not confirmed."
+    },
+    {
+      "evidence": "V14 and V13 TimePhoto candidate records",
+      "disposition": "Three retained TimePhoto-to-TimePhoto rows bridge 25 Train and 10 Valid candidates each due to Arabic numeral loss in export stems; no unique acquisition correspondence. Review explicit family or conservatively quarantine documented credible sources under versioned rule."
+    }
+  ],
+  "limits": [
+    "This compact transcription is not byte-identical to runner artifacts; full metadata downloadable via Actions artifact IDs and reproducible code.",
+    "No new visual inspection of residual source pairs in this round; dHash was recomputed on V4.3. Prior visual and SSIM evidence explicitly distinguished.",
+    "Name matching does not prove exact native/export correspondence. Zero high retained pairs and named-site crossings applies only to known mapped records.",
+    "L1 scope ratified; no external human signoff. Semantic uncertainty of the No Safety Attire class remains (literal label only, no compliance interpretation).",
+    "Raw ZIP ephemeral on both runners; no new Roboflow version or original changes; no training/inference."
+  ],
+  "gate": "E1-L1 HOLD pending residual credible source-risk dispositions and independent review required by ratified protocol; E2/E3 HOLD"
+}
