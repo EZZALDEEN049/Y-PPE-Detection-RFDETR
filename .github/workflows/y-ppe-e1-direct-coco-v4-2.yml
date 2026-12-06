@@ -1,0 +1,37 @@
+name: Y-PPE E1 direct COCO review v4.2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e1-direct-coco-v4-2.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install 'Pillow==12.3.0' 'requests==2.32.5' 'cryptography==46.0.3'
+      - name: Prepare conditional candidate and encrypted review
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: python research/y-ppe-q1/tools/e1_direct_coco_review_candidate_v4_2.py --out "${RUNNER_TEMP}/e1-v42"
+      - name: Upload metadata and encrypted review only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e1-direct-coco-v4-2
+          path: |
+            ${{ runner.temp }}/e1-v42/*.json
+            ${{ runner.temp }}/e1-v42/review.enc
+            ${{ runner.temp }}/e1-v42/review.key.enc
+          if-no-files-found: warn
+          retention-days: 3
