@@ -1,0 +1,914 @@
+{
+  "date": "2026-12-07",
+  "run_id": 47712237430,
+  "job_id": 146280371471,
+  "artifact_id": 16013902127,
+  "artifact_bytes": 38266,
+  "artifact_sha256": "2aafd46646114a235a373817486cf861b7069eaac49b6f776b12f476291467dc",
+  "member_sha256": {
+    "report.json": "8e91c86e9a942d172ef6649c847ce4aabf7b9de9fb49dc4949a85a7ba7008059",
+    "yolo_v1_candidates.json": "f502a83542c974f41c195c456a9b90901f7ffec64fa056e75c8fb676ac8915d9",
+    "rf_v2_candidates.json": "51f8f142914e1982e5be47b102211dfb77a5f4f4e286c18fbe32c88258cede8a"
+  },
+  "scope": "Compact index transcribed from actual downloaded V2 artifact, not a byte-identical copy of artifact. Full original metadata artifact in Actions and local downloadable ZIP; raw images not retained.",
+  "checks": [
+    "ZIP CRC passed",
+    "V1 historical archive hashes reproduced in V2",
+    "candidate counts and distance histograms equal report",
+    "per-split COCO ID pairs unique",
+    "distinct candidate IDs reconcile",
+    "no exact RGB pair included in near pairs",
+    "candidate hashes 64 hexadecimal digits",
+    "cross-version shared RGB-pair distances agree",
+    "train name-token histogram sums to 1513 tokens and 4875 rows",
+    "video counts reconcile",
+    "36 cross-split token groups exactly equal between archives"
+  ],
+  "exact_train_test": {
+    "name_token": "ppe_0466_jpg",
+    "byte_sha256": "bab1fde1054e15ac296f251d7eb9dd24b16279a551b39ecc791ad35dc067155e",
+    "rgb_sha256": "f0046488a1b4e66144eb6e46a0515c9b167390e157cedae917ef4d3bbc7e5193",
+    "yolo_v1": {
+      "train": {
+        "id": 2494,
+        "file": "ppe_0466_jpg.rf.759adaad99d922ac51377c1a7c042e90.jpg"
+      },
+      "test": {
+        "id": 218,
+        "file": "ppe_0466_jpg.rf.5016b8e78cb2d5133da2ad72ee996e09.jpg"
+      }
+    },
+    "rf_v2": {
+      "train": {
+        "id": 3479,
+        "file": "ppe_0466_jpg.rf.530e87f6ff11d576a3cd66dab261e2b2.jpg"
+      },
+      "test": {
+        "id": 194,
+        "file": "ppe_0466_jpg.rf.f452d2fed5f73ae4c24a4e92540e3157.jpg"
+      }
+    },
+    "token_counts_each": {
+      "train": 3,
+      "test": 1
+    },
+    "interpretation": "One exact image pair per archive, same content in both; token counts not verified augmentation parentage."
+  },
+  "near_rule": "dHash64 Hamming <=8, excludes exact RGB matches; each triple [left COCO ID, right COCO ID, distance] scoped to archive and split pair; candidates only",
+  "near": {
+    "yolo_v1": {
+      "train_test": [
+        [
+          398,
+          226,
+          8
+        ],
+        [
+          473,
+          1,
+          8
+        ],
+        [
+          473,
+          232,
+          2
+        ],
+        [
+          635,
+          56,
+          5
+        ],
+        [
+          636,
+          134,
+          0
+        ],
+        [
+          654,
+          231,
+          7
+        ],
+        [
+          658,
+          231,
+          2
+        ],
+        [
+          962,
+          119,
+          2
+        ],
+        [
+          1086,
+          232,
+          8
+        ],
+        [
+          1256,
+          15,
+          2
+        ],
+        [
+          1813,
+          188,
+          8
+        ],
+        [
+          2159,
+          193,
+          0
+        ],
+        [
+          2200,
+          95,
+          0
+        ],
+        [
+          2430,
+          221,
+          6
+        ],
+        [
+          2898,
+          232,
+          7
+        ],
+        [
+          3104,
+          232,
+          5
+        ],
+        [
+          3115,
+          180,
+          5
+        ],
+        [
+          3164,
+          154,
+          8
+        ],
+        [
+          3175,
+          154,
+          6
+        ],
+        [
+          3354,
+          216,
+          1
+        ],
+        [
+          3974,
+          1,
+          5
+        ],
+        [
+          4002,
+          147,
+          7
+        ],
+        [
+          4095,
+          35,
+          0
+        ],
+        [
+          4672,
+          93,
+          0
+        ],
+        [
+          4721,
+          164,
+          8
+        ],
+        [
+          4732,
+          226,
+          8
+        ]
+      ],
+      "train_valid": [
+        [
+          395,
+          209,
+          8
+        ],
+        [
+          432,
+          226,
+          1
+        ],
+        [
+          470,
+          297,
+          6
+        ],
+        [
+          473,
+          441,
+          6
+        ],
+        [
+          474,
+          441,
+          8
+        ],
+        [
+          513,
+          171,
+          3
+        ],
+        [
+          534,
+          205,
+          5
+        ],
+        [
+          597,
+          205,
+          8
+        ],
+        [
+          705,
+          79,
+          8
+        ],
+        [
+          959,
+          318,
+          8
+        ],
+        [
+          1007,
+          208,
+          2
+        ],
+        [
+          1054,
+          190,
+          8
+        ],
+        [
+          1086,
+          434,
+          8
+        ],
+        [
+          1086,
+          441,
+          8
+        ],
+        [
+          1222,
+          44,
+          8
+        ],
+        [
+          1244,
+          205,
+          1
+        ],
+        [
+          1491,
+          14,
+          7
+        ],
+        [
+          1491,
+          79,
+          5
+        ],
+        [
+          1506,
+          67,
+          8
+        ],
+        [
+          1692,
+          78,
+          2
+        ],
+        [
+          1704,
+          397,
+          8
+        ],
+        [
+          1797,
+          110,
+          0
+        ],
+        [
+          1798,
+          214,
+          0
+        ],
+        [
+          1824,
+          290,
+          8
+        ],
+        [
+          1824,
+          297,
+          5
+        ],
+        [
+          1899,
+          90,
+          8
+        ],
+        [
+          2054,
+          390,
+          5
+        ],
+        [
+          2200,
+          133,
+          0
+        ],
+        [
+          2491,
+          266,
+          6
+        ],
+        [
+          2863,
+          58,
+          5
+        ],
+        [
+          2915,
+          90,
+          8
+        ],
+        [
+          3147,
+          205,
+          8
+        ],
+        [
+          3164,
+          361,
+          5
+        ],
+        [
+          3172,
+          79,
+          8
+        ],
+        [
+          3175,
+          361,
+          5
+        ],
+        [
+          3512,
+          181,
+          8
+        ],
+        [
+          3684,
+          264,
+          4
+        ],
+        [
+          3736,
+          249,
+          1
+        ],
+        [
+          3864,
+          264,
+          1
+        ],
+        [
+          4079,
+          290,
+          8
+        ],
+        [
+          4079,
+          297,
+          7
+        ],
+        [
+          4541,
+          177,
+          7
+        ],
+        [
+          4553,
+          463,
+          4
+        ],
+        [
+          4740,
+          354,
+          2
+        ],
+        [
+          4817,
+          42,
+          8
+        ]
+      ],
+      "valid_test": [
+        [
+          37,
+          221,
+          8
+        ],
+        [
+          90,
+          177,
+          3
+        ],
+        [
+          133,
+          95,
+          0
+        ],
+        [
+          195,
+          16,
+          1
+        ],
+        [
+          331,
+          150,
+          7
+        ],
+        [
+          441,
+          232,
+          6
+        ]
+      ]
+    },
+    "rf_v2": {
+      "train_test": [
+        [
+          697,
+          216,
+          7
+        ],
+        [
+          1076,
+          31,
+          5
+        ],
+        [
+          1449,
+          28,
+          5
+        ],
+        [
+          1487,
+          4,
+          0
+        ],
+        [
+          1518,
+          207,
+          8
+        ],
+        [
+          1757,
+          62,
+          2
+        ],
+        [
+          1803,
+          44,
+          2
+        ],
+        [
+          2005,
+          184,
+          0
+        ],
+        [
+          2126,
+          159,
+          6
+        ],
+        [
+          2347,
+          202,
+          2
+        ],
+        [
+          2383,
+          202,
+          7
+        ],
+        [
+          2515,
+          203,
+          1
+        ],
+        [
+          3290,
+          216,
+          8
+        ],
+        [
+          3414,
+          176,
+          8
+        ],
+        [
+          3556,
+          86,
+          5
+        ],
+        [
+          3626,
+          155,
+          0
+        ],
+        [
+          3632,
+          216,
+          5
+        ],
+        [
+          3751,
+          169,
+          8
+        ],
+        [
+          3974,
+          16,
+          0
+        ],
+        [
+          4424,
+          154,
+          0
+        ],
+        [
+          4631,
+          28,
+          8
+        ],
+        [
+          4631,
+          216,
+          2
+        ],
+        [
+          4760,
+          113,
+          7
+        ],
+        [
+          4769,
+          169,
+          6
+        ]
+      ],
+      "train_valid": [
+        [
+          428,
+          258,
+          8
+        ],
+        [
+          456,
+          169,
+          8
+        ],
+        [
+          470,
+          19,
+          8
+        ],
+        [
+          651,
+          121,
+          5
+        ],
+        [
+          869,
+          120,
+          8
+        ],
+        [
+          869,
+          197,
+          5
+        ],
+        [
+          1096,
+          35,
+          8
+        ],
+        [
+          1156,
+          197,
+          6
+        ],
+        [
+          1398,
+          25,
+          2
+        ],
+        [
+          1492,
+          120,
+          8
+        ],
+        [
+          1492,
+          197,
+          7
+        ],
+        [
+          1558,
+          131,
+          1
+        ],
+        [
+          1591,
+          319,
+          8
+        ],
+        [
+          1611,
+          149,
+          1
+        ],
+        [
+          1623,
+          125,
+          8
+        ],
+        [
+          1664,
+          95,
+          8
+        ],
+        [
+          1683,
+          58,
+          7
+        ],
+        [
+          1683,
+          233,
+          5
+        ],
+        [
+          1793,
+          46,
+          5
+        ],
+        [
+          2044,
+          231,
+          7
+        ],
+        [
+          2110,
+          298,
+          6
+        ],
+        [
+          2542,
+          311,
+          1
+        ],
+        [
+          2964,
+          189,
+          1
+        ],
+        [
+          3000,
+          445,
+          2
+        ],
+        [
+          3002,
+          366,
+          8
+        ],
+        [
+          3279,
+          143,
+          2
+        ],
+        [
+          3290,
+          386,
+          8
+        ],
+        [
+          3290,
+          391,
+          8
+        ],
+        [
+          3415,
+          260,
+          0
+        ],
+        [
+          3564,
+          408,
+          4
+        ],
+        [
+          3586,
+          377,
+          0
+        ],
+        [
+          3620,
+          233,
+          8
+        ],
+        [
+          3628,
+          391,
+          8
+        ],
+        [
+          3687,
+          131,
+          8
+        ],
+        [
+          3707,
+          131,
+          8
+        ],
+        [
+          3715,
+          131,
+          5
+        ],
+        [
+          3740,
+          35,
+          8
+        ],
+        [
+          3751,
+          448,
+          5
+        ],
+        [
+          4424,
+          177,
+          0
+        ],
+        [
+          4470,
+          311,
+          4
+        ],
+        [
+          4596,
+          183,
+          3
+        ],
+        [
+          4610,
+          141,
+          8
+        ],
+        [
+          4631,
+          391,
+          6
+        ],
+        [
+          4769,
+          448,
+          5
+        ],
+        [
+          4797,
+          233,
+          8
+        ]
+      ],
+      "valid_test": [
+        [
+          10,
+          159,
+          8
+        ],
+        [
+          35,
+          51,
+          3
+        ],
+        [
+          129,
+          39,
+          1
+        ],
+        [
+          177,
+          154,
+          0
+        ],
+        [
+          264,
+          101,
+          7
+        ],
+        [
+          391,
+          216,
+          6
+        ]
+      ]
+    }
+  },
+  "rgb_edge_overlap": {
+    "train_valid": {
+      "yolo": 45,
+      "rf": 45,
+      "intersection": 45,
+      "union": 45
+    },
+    "train_test": {
+      "yolo": 26,
+      "rf": 24,
+      "intersection": 24,
+      "union": 26
+    },
+    "valid_test": {
+      "yolo": 6,
+      "rf": 6,
+      "intersection": 6,
+      "union": 6
+    }
+  },
+  "comparisons_per_archive": {
+    "train_valid": 2281500,
+    "train_test": 1140750,
+    "valid_test": 109512,
+    "total": 3531762
+  },
+  "lineage": {
+    "train_name_tokens_each": 1513,
+    "common_tokens": 1513,
+    "same_token_multiplicity": 1513,
+    "token_multiplicity_histogram": {
+      "3": 1470,
+      "6": 31,
+      "9": 5,
+      "12": 3,
+      "15": 1,
+      "27": 1,
+      "75": 1,
+      "81": 1
+    },
+    "common_rgb_multiplicity": 1625,
+    "common_rgb_and_name_token_multiplicity": 1625,
+    "unmatched_train_each": 3250,
+    "cross_split_token_groups_each": 36,
+    "authenticated_mosaic_parent_ids": 0,
+    "metadata_limit": "only top-level image key names screened; nested extra and date_captured values not inspected; do not infer absent parent metadata"
+  },
+  "video_prefix_counts_each": {
+    "Sapi-7_mp4": {
+      "train": 15,
+      "valid": 4,
+      "test": 2
+    },
+    "RPReplay_Final1667001201_MP4": {
+      "train": 9,
+      "valid": 0,
+      "test": 1
+    },
+    "43_MOV": {
+      "train": 0,
+      "valid": 1,
+      "test": 1
+    }
+  },
+  "boundary": {
+    "yolo_v1": {
+      "train": 107,
+      "max_px": 0.5,
+      "over_1px": 0
+    },
+    "rf_v2": {
+      "train": 110,
+      "max_px": 0.5,
+      "over_1px": 0
+    },
+    "valid_test_flags": 0
+  },
+  "gate": "E1 NOT PASSED; E2/E3 HOLD"
+}
