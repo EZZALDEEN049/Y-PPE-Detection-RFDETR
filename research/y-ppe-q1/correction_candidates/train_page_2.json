@@ -1,0 +1,86 @@
+{
+  "page": 2,
+  "scope": "current native Train, zero-based row index, proposed derivative only",
+  "images": 250,
+  "boxes": 1937,
+  "exactExtra": 2,
+  "exact": [
+    {
+      "image_id": "BTZICJozrFogXobrSSWH",
+      "filename": "000326.jpg",
+      "revision": 0,
+      "dimensions": [
+        429,
+        300
+      ],
+      "tuple": [
+        "Hard Hat",
+        289.49,
+        98.92,
+        97.56,
+        65.98
+      ],
+      "keep": {
+        "index": 0,
+        "id": "1",
+        "raw": [
+          "289.49",
+          "98.92",
+          "97.56",
+          "65.98"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 4,
+          "id": "C",
+          "raw": [
+            "289.49",
+            "98.92",
+            "97.56",
+            "65.98"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "DlMNrJPTyqaTtegFR4ZH",
+      "filename": "122.jpg",
+      "revision": 0,
+      "dimensions": [
+        2000,
+        1334
+      ],
+      "tuple": [
+        "Safety Boots",
+        1337.89,
+        917.48,
+        69.09,
+        65.92
+      ],
+      "keep": {
+        "index": 0,
+        "id": "1",
+        "raw": [
+          "1337.89",
+          "917.48",
+          "69.09",
+          "65.92"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 1,
+          "id": "3",
+          "raw": [
+            "1337.89",
+            "917.48",
+            "69.09",
+            "65.92"
+          ]
+        }
+      ]
+    }
+  ],
+  "near": []
+}
