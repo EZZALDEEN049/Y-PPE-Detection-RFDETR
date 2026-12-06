@@ -1,0 +1,1432 @@
+{
+  "page": 4,
+  "scope": "current native Train, zero-based row index, proposed derivative only",
+  "images": 250,
+  "boxes": 2050,
+  "exactExtra": 36,
+  "exact": [
+    {
+      "image_id": "TsmAtnJrkGlbpxq7fHP8",
+      "filename": "000010.jpg",
+      "revision": 0,
+      "dimensions": [
+        500,
+        345
+      ],
+      "tuple": [
+        "Safety Boots",
+        119.08,
+        290.04,
+        15.96,
+        12.93
+      ],
+      "keep": {
+        "index": 14,
+        "id": "F",
+        "raw": [
+          "119.08",
+          "290.04",
+          "15.96",
+          "12.93"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 24,
+          "id": "P",
+          "raw": [
+            "119.08",
+            "290.04",
+            "15.96",
+            "12.93"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "UFjGsNFM4cNqviKNaMT9",
+      "filename": "TimePhoto_٢٠٢٤١١٠٩_١٥٢٧١٣.jpg",
+      "revision": 0,
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "tuple": [
+        "Gloves",
+        849.38,
+        2017.5,
+        75.59,
+        148.59
+      ],
+      "keep": {
+        "index": 2,
+        "id": "3",
+        "raw": [
+          "849.38",
+          "2017.50",
+          "75.59",
+          "148.59"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 5,
+          "id": "6",
+          "raw": [
+            "849.38",
+            "2017.50",
+            "75.59",
+            "148.59"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Child",
+        38.7,
+        458.67,
+        76.29,
+        148.36
+      ],
+      "keep": {
+        "index": 0,
+        "id": "1",
+        "raw": [
+          "38.70",
+          "458.67",
+          "76.29",
+          "148.36"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 46,
+          "id": "n",
+          "raw": [
+            "38.70",
+            "458.67",
+            "76.29",
+            "148.36"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        796.41,
+        31.05,
+        23.04,
+        53.5
+      ],
+      "keep": {
+        "index": 1,
+        "id": "2",
+        "raw": [
+          "796.41",
+          "31.05",
+          "23.04",
+          "53.50"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 45,
+          "id": "m",
+          "raw": [
+            "796.41",
+            "31.05",
+            "23.04",
+            "53.50"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        761.72,
+        25.59,
+        19.94,
+        47.78
+      ],
+      "keep": {
+        "index": 2,
+        "id": "3",
+        "raw": [
+          "761.72",
+          "25.59",
+          "19.94",
+          "47.78"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 44,
+          "id": "l",
+          "raw": [
+            "761.72",
+            "25.59",
+            "19.94",
+            "47.78"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Child",
+        108.28,
+        494.06,
+        82.44,
+        87.6
+      ],
+      "keep": {
+        "index": 3,
+        "id": "4",
+        "raw": [
+          "108.28",
+          "494.06",
+          "82.44",
+          "87.60"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 47,
+          "id": "o",
+          "raw": [
+            "108.28",
+            "494.06",
+            "82.44",
+            "87.60"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Vests",
+        504.38,
+        268.36,
+        54.99,
+        78.52
+      ],
+      "keep": {
+        "index": 4,
+        "id": "5",
+        "raw": [
+          "504.38",
+          "268.36",
+          "54.99",
+          "78.52"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 48,
+          "id": "p",
+          "raw": [
+            "504.38",
+            "268.36",
+            "54.99",
+            "78.52"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        226.76,
+        200.98,
+        29.84,
+        19.22
+      ],
+      "keep": {
+        "index": 5,
+        "id": "6",
+        "raw": [
+          "226.76",
+          "200.98",
+          "29.84",
+          "19.22"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 49,
+          "id": "q",
+          "raw": [
+            "226.76",
+            "200.98",
+            "29.84",
+            "19.22"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Vests",
+        221.13,
+        269.77,
+        50.98,
+        89.77
+      ],
+      "keep": {
+        "index": 6,
+        "id": "7",
+        "raw": [
+          "221.13",
+          "269.77",
+          "50.98",
+          "89.77"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 50,
+          "id": "r",
+          "raw": [
+            "221.13",
+            "269.77",
+            "50.98",
+            "89.77"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        506.25,
+        205.9,
+        25.69,
+        17.67
+      ],
+      "keep": {
+        "index": 8,
+        "id": "9",
+        "raw": [
+          "506.25",
+          "205.90",
+          "25.69",
+          "17.67"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 52,
+          "id": "t",
+          "raw": [
+            "506.25",
+            "205.90",
+            "25.69",
+            "17.67"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Vests",
+        617.81,
+        208.95,
+        29.34,
+        51.27
+      ],
+      "keep": {
+        "index": 9,
+        "id": "A",
+        "raw": [
+          "617.81",
+          "208.95",
+          "29.34",
+          "51.27"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 53,
+          "id": "u",
+          "raw": [
+            "617.81",
+            "208.95",
+            "29.34",
+            "51.27"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Vests",
+        449.53,
+        263.91,
+        53.2,
+        76.29
+      ],
+      "keep": {
+        "index": 10,
+        "id": "B",
+        "raw": [
+          "449.53",
+          "263.91",
+          "53.20",
+          "76.29"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 54,
+          "id": "v",
+          "raw": [
+            "449.53",
+            "263.91",
+            "53.20",
+            "76.29"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        620.16,
+        229.57,
+        41.31,
+        133.36
+      ],
+      "keep": {
+        "index": 11,
+        "id": "C",
+        "raw": [
+          "620.16",
+          "229.57",
+          "41.31",
+          "133.36"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 55,
+          "id": "w",
+          "raw": [
+            "620.16",
+            "229.57",
+            "41.31",
+            "133.36"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        735,
+        18.22,
+        27.14,
+        36.45
+      ],
+      "keep": {
+        "index": 12,
+        "id": "D",
+        "raw": [
+          "735.00",
+          "18.22",
+          "27.14",
+          "36.45"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 57,
+          "id": "y",
+          "raw": [
+            "735.00",
+            "18.22",
+            "27.14",
+            "36.45"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Vests",
+        412.73,
+        234.26,
+        39.81,
+        66.39
+      ],
+      "keep": {
+        "index": 15,
+        "id": "G",
+        "raw": [
+          "412.73",
+          "234.26",
+          "39.81",
+          "66.39"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 58,
+          "id": "z",
+          "raw": [
+            "412.73",
+            "234.26",
+            "39.81",
+            "66.39"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        387.89,
+        256.41,
+        33.93,
+        144.26
+      ],
+      "keep": {
+        "index": 17,
+        "id": "I",
+        "raw": [
+          "387.89",
+          "256.41",
+          "33.93",
+          "144.26"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 60,
+          "id": "12",
+          "raw": [
+            "387.89",
+            "256.41",
+            "33.93",
+            "144.26"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Pants",
+        408.05,
+        296.48,
+        27.2,
+        67.62
+      ],
+      "keep": {
+        "index": 18,
+        "id": "J",
+        "raw": [
+          "408.05",
+          "296.48",
+          "27.20",
+          "67.62"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 61,
+          "id": "13",
+          "raw": [
+            "408.05",
+            "296.48",
+            "27.20",
+            "67.62"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        618.28,
+        166.88,
+        20.05,
+        12.55
+      ],
+      "keep": {
+        "index": 20,
+        "id": "L",
+        "raw": [
+          "618.28",
+          "166.88",
+          "20.05",
+          "12.55"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 64,
+          "id": "16",
+          "raw": [
+            "618.28",
+            "166.88",
+            "20.05",
+            "12.55"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Pants",
+        618.75,
+        260.39,
+        26.03,
+        61.41
+      ],
+      "keep": {
+        "index": 21,
+        "id": "M",
+        "raw": [
+          "618.75",
+          "260.39",
+          "26.03",
+          "61.41"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 68,
+          "id": "1A",
+          "raw": [
+            "618.75",
+            "260.39",
+            "26.03",
+            "61.41"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Pants",
+        508.13,
+        337.03,
+        42.33,
+        75.23
+      ],
+      "keep": {
+        "index": 22,
+        "id": "N",
+        "raw": [
+          "508.13",
+          "337.03",
+          "42.33",
+          "75.23"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 69,
+          "id": "1B",
+          "raw": [
+            "508.13",
+            "337.03",
+            "42.33",
+            "75.23"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        435.47,
+        193.48,
+        25.3,
+        42.89
+      ],
+      "keep": {
+        "index": 23,
+        "id": "O",
+        "raw": [
+          "435.47",
+          "193.48",
+          "25.30",
+          "42.89"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 70,
+          "id": "1C",
+          "raw": [
+            "435.47",
+            "193.48",
+            "25.30",
+            "42.89"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Pants",
+        223.36,
+        364.22,
+        42.89,
+        114.02
+      ],
+      "keep": {
+        "index": 24,
+        "id": "P",
+        "raw": [
+          "223.36",
+          "364.22",
+          "42.89",
+          "114.02"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 71,
+          "id": "1D",
+          "raw": [
+            "223.36",
+            "364.22",
+            "42.89",
+            "114.02"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        438.28,
+        178.48,
+        19.29,
+        12.8
+      ],
+      "keep": {
+        "index": 25,
+        "id": "Q",
+        "raw": [
+          "438.28",
+          "178.48",
+          "19.29",
+          "12.80"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 76,
+          "id": "1I",
+          "raw": [
+            "438.28",
+            "178.48",
+            "19.29",
+            "12.80"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Boots",
+        232.03,
+        418.59,
+        31.88,
+        11.53
+      ],
+      "keep": {
+        "index": 26,
+        "id": "R",
+        "raw": [
+          "232.03",
+          "418.59",
+          "31.88",
+          "11.53"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 77,
+          "id": "1J",
+          "raw": [
+            "232.03",
+            "418.59",
+            "31.88",
+            "11.53"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Boots",
+        473.67,
+        380.86,
+        21.77,
+        12.41
+      ],
+      "keep": {
+        "index": 27,
+        "id": "S",
+        "raw": [
+          "473.67",
+          "380.86",
+          "21.77",
+          "12.41"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 80,
+          "id": "1M",
+          "raw": [
+            "473.67",
+            "380.86",
+            "21.77",
+            "12.41"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Boots",
+        354.84,
+        347.34,
+        24.49,
+        14.41
+      ],
+      "keep": {
+        "index": 28,
+        "id": "T",
+        "raw": [
+          "354.84",
+          "347.34",
+          "24.49",
+          "14.41"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 81,
+          "id": "1N",
+          "raw": [
+            "354.84",
+            "347.34",
+            "24.49",
+            "14.41"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Boots",
+        439.22,
+        382.97,
+        12.26,
+        11.53
+      ],
+      "keep": {
+        "index": 29,
+        "id": "U",
+        "raw": [
+          "439.22",
+          "382.97",
+          "12.26",
+          "11.53"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 82,
+          "id": "1O",
+          "raw": [
+            "439.22",
+            "382.97",
+            "12.26",
+            "11.53"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Safety Boots",
+        410.39,
+        328.83,
+        13.5,
+        11.09
+      ],
+      "keep": {
+        "index": 30,
+        "id": "V",
+        "raw": [
+          "410.39",
+          "328.83",
+          "13.50",
+          "11.09"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 83,
+          "id": "1P",
+          "raw": [
+            "410.39",
+            "328.83",
+            "13.50",
+            "11.09"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Persons",
+        562.03,
+        56.54,
+        22.44,
+        47.61
+      ],
+      "keep": {
+        "index": 31,
+        "id": "W",
+        "raw": [
+          "562.03",
+          "56.54",
+          "22.44",
+          "47.61"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 86,
+          "id": "1S",
+          "raw": [
+            "562.03",
+            "56.54",
+            "22.44",
+            "47.61"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        418.59,
+        189.14,
+        16.93,
+        12.84
+      ],
+      "keep": {
+        "index": 32,
+        "id": "Z",
+        "raw": [
+          "418.59",
+          "189.14",
+          "16.93",
+          "12.84"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 87,
+          "id": "1V",
+          "raw": [
+            "418.59",
+            "189.14",
+            "16.93",
+            "12.84"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Face Masks",
+        461.95,
+        195.23,
+        8.72,
+        11.18
+      ],
+      "keep": {
+        "index": 33,
+        "id": "a",
+        "raw": [
+          "461.95",
+          "195.23",
+          "8.72",
+          "11.18"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 90,
+          "id": "1Y",
+          "raw": [
+            "461.95",
+            "195.23",
+            "8.72",
+            "11.18"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        596.72,
+        186.56,
+        14.52,
+        13.45
+      ],
+      "keep": {
+        "index": 34,
+        "id": "b",
+        "raw": [
+          "596.72",
+          "186.56",
+          "14.52",
+          "13.45"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 91,
+          "id": "1Z",
+          "raw": [
+            "596.72",
+            "186.56",
+            "14.52",
+            "13.45"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Face Masks",
+        365.63,
+        207.19,
+        12.6,
+        13.14
+      ],
+      "keep": {
+        "index": 35,
+        "id": "c",
+        "raw": [
+          "365.63",
+          "207.19",
+          "12.60",
+          "13.14"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 92,
+          "id": "1a",
+          "raw": [
+            "365.63",
+            "207.19",
+            "12.60",
+            "13.14"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        395.16,
+        194.3,
+        22.15,
+        18.3
+      ],
+      "keep": {
+        "index": 37,
+        "id": "e",
+        "raw": [
+          "395.16",
+          "194.30",
+          "22.15",
+          "18.30"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 93,
+          "id": "1b",
+          "raw": [
+            "395.16",
+            "194.30",
+            "22.15",
+            "18.30"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "XH1FwpbrpfMf0tbVDsmw",
+      "filename": "73415914_3711139335578902_819072734616092672_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        539
+      ],
+      "tuple": [
+        "Hard Hat",
+        796.41,
+        6.38,
+        10.55,
+        7.62
+      ],
+      "keep": {
+        "index": 39,
+        "id": "g",
+        "raw": [
+          "796.41",
+          "6.38",
+          "10.55",
+          "7.62"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 94,
+          "id": "1d",
+          "raw": [
+            "796.41",
+            "6.38",
+            "10.55",
+            "7.62"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "TZLOBIt1Sct89kvjWWLj",
+      "filename": "46856867_2843693328990178_3025666587286831104_n.jpg",
+      "revision": 0,
+      "dimensions": [
+        960,
+        616
+      ],
+      "tuple": [
+        "No Safety Vest",
+        40.66,
+        415.78,
+        81.32,
+        103.89
+      ],
+      "keep": {
+        "index": 66,
+        "id": "17",
+        "raw": [
+          "40.66",
+          "415.78",
+          "81.32",
+          "103.89"
+        ]
+      },
+      "candidate_exclusions": [
+        {
+          "index": 71,
+          "id": "1C",
+          "raw": [
+            "40.66",
+            "415.78",
+            "81.32",
+            "103.89"
+          ]
+        }
+      ]
+    }
+  ],
+  "near": [
+    {
+      "image_id": "ZihgdSDzUxIyCGxW1y2d",
+      "filename": "image_166.jpg",
+      "revision": 0,
+      "dimensions": [
+        640,
+        480
+      ],
+      "iou": 0.9982476635514022,
+      "a": {
+        "t": [
+          "Face Masks",
+          232.97,
+          126.88,
+          34.18,
+          28.75
+        ],
+        "rows": [
+          {
+            "index": 0,
+            "id": "1",
+            "raw": [
+              "232.97",
+              "126.88",
+              "34.18",
+              "28.75"
+            ]
+          }
+        ]
+      },
+      "b": {
+        "t": [
+          "Face Masks",
+          232.97,
+          126.88,
+          34.24,
+          28.75
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "id": "2",
+            "raw": [
+              "232.97",
+              "126.88",
+              "34.24",
+              "28.75"
+            ]
+          }
+        ]
+      },
+      "decision": "VISUAL_REVIEW_REQUIRED"
+    }
+  ]
+}
