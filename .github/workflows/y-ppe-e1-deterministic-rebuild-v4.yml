@@ -1,0 +1,66 @@
+name: Y-PPE E1 deterministic candidate rebuild v4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e1-deterministic-rebuild-v4.yml'
+permissions:
+  contents: read
+concurrency:
+  group: y-ppe-e1-v4
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audit dependencies
+        run: python -m pip install 'Pillow==12.3.0' 'requests==2.32.5' 'cryptography==46.0.3'
+      - name: Synthetic tests
+        run: python research/y-ppe-q1/tools/e1_deterministic_rebuild_v4.py --self-test
+      - name: Reconstruct and audit two deterministic copies
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: python research/y-ppe-q1/tools/e1_deterministic_rebuild_v4.py --out "${RUNNER_TEMP}/e1-v4"
+      - name: Preserve metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e1-deterministic-v4
+          path: ${{ runner.temp }}/e1-v4/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  native_review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install read-only native image dependencies
+        run: python -m pip install 'roboflow>=1.1,<2' 'Pillow>=10,<13' 'cryptography==46.0.3'
+      - name: Prepare encrypted visual audit only
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: python research/y-ppe-q1/tools/e1_native_near_box_review_v4.py --out "${RUNNER_TEMP}/e1-v4-native"
+      - name: Preserve encrypted review and metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e1-native-near-box-v4
+          path: |
+            ${{ runner.temp }}/e1-v4-native/*.json
+            ${{ runner.temp }}/e1-v4-native/review.enc
+            ${{ runner.temp }}/e1-v4-native/review.key.enc
+          if-no-files-found: warn
+          retention-days: 3
