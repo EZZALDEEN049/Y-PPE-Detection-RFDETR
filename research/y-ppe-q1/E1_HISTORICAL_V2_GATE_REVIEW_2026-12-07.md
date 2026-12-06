@@ -1,0 +1,23 @@
+# E1 historical V2 gate review — 2026-12-07
+
+## Execution and evidence
+V2 run 47712237430, job 146280371471: completed successfully. Artifact 16013902127 was downloaded and inspected locally; ZIP CRC passed. Historical archive SHA-256 values equal V1 in both cases. The compact evidence index E1_HISTORICAL_V2_EVIDENCE_INDEX_2026-12-07.json (commit 75ee931778ea8a5de8bb1bb3306df6aa7651657b) records artifact/member SHA-256, exact leakage identities, all 152 per-export candidate COCO ID triples and reconciliation checks. Full original metadata artifact is retained by Actions under its 30-day retention policy; compact index is not a byte-identical copy. No raw images or credentials committed.
+
+## Findings
+- Exact Train/Test duplicate in both archives: ppe_0466_jpg, byte SHA-256 bab1fde1054e15ac296f251d7eb9dd24b16279a551b39ecc791ad35dc067155e. RGB SHA-256 f0046488a1b4e66144eb6e46a0515c9b167390e157cedae917ef4d3bbc7e5193. YOLO Train 2494 / Test 218; RF Train 3479 / Test 194. Earlier correction manifest component 20 contains the exact YOLO filenames. Three Train files and one Test file have the token in each export; only the exact pair is confirmed. Preserve Test, investigate the two other Train files before derivative exclusion.
+- dHash64 Hamming <=8 after excluding equal RGB: 3,531,762 cross-split comparisons per export, 77 YOLO and 75 RF candidate pairs; 75 shared by pair RGB identities and 77 unique across both. Split unions 45 Train/Validation, 26 Train/Test, 6 Validation/Test. Distance <=2 prioritizes 22 pairs (10,10,2), including 9 distance-zero pairs (3,5,1). These are candidate pairs, not confirmed same-source events. No new visual/human source adjudication; previous adjudications only apply at their authenticated identity scope.
+- Both historical Train archives share all 1513 export-name tokens with equal multiplicities. 1470 tokens have 3 files, 43 have more. The 1625 matched RGB multiplicities also match name token; 3250 unmatched rows per model. Name collisions prevent original-ID inference. 36 cross-split token groups identical. Three prior video-name groups still span splits: Sapi-7_mp4 15/4/2, RPReplay_Final1667001201_MP4 9/0/1, 43_MOV 0/1/1. Counts are generated records, not independent source events.
+- Boundary maximum 0.5 px for Train in both archives, 107/110 flagged rows, none >1 px; no Validation/Test boundary flags. Retain originals.
+- V2 top-level metadata key scan did not authenticate Mosaic parent IDs. Nested extra and date_captured values were not inspected by V2; cannot infer that lineage metadata is absent. Supplemental source bridge V2.1 was launched, run 47712713544; synthetic tests succeeded, real archive comparison in progress at checkpoint. Its later reference versions are not training-time artifacts; await actual report before any claims.
+
+## Proposed unified clean dataset
+E1_COMMON_CLEAN_DATASET_PROTOCOL_v0.1.md (commit 80363164e1cb3837caa6029da87624a3d166f8e9) is a draft, not applied/frozen. Preserve original sources and historical Test. Authenticate an unaugmented reference, group source relationships before split freeze, exclude implicated non-test data under documented rules, adjudicate credible residual candidates, correct exact annotation duplicates only on a permitted derivative after snapshot verification and protocol amendment as needed. No near-box deletions without adjudication; no semantic relabeling under Q12 A. Common data/augmentation manifest, fixed seeds and parent records are required for future E2. Previous clean17 derivative is evidence, not an automatic substitute. Do not use previously exposed Test as fresh independent benchmark.
+
+## Review
+- Critical C1: historical export recovery and rehash complete; original training-time identity still not proven.
+- Critical C2: exact Train/Test contamination confirmed, other source-group candidates unresolved; independence fails for historical exports.
+- Critical C3: training content parity fails (1625/4875), attribution to architecture alone invalid.
+- Major: mosaic parent/source correspondence incomplete, three old correction-export identity mappings remain unresolved, no new adjudication of 77 candidate pairs, native 65 exact and 3 near box correction candidates not applied.
+- Minor: subpixel boundary flags documented; no edits.
+- Editorial: distinguish historical generated versions, later unaugmented reference, earlier clean derivative and proposed unified derivative.
+- E1 NOT PASSED; E2/E3 HOLD. No training/inference, no original modifications, no arbitrary progress update. Internal independent-style review, not external peer review.
