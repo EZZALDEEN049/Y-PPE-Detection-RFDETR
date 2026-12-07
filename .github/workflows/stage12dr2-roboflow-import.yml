@@ -1,0 +1,41 @@
+name: Stage 12D-R2 approved public train-validation import
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12dr2-roboflow-import.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/roboflow_frozen_import.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stage12dr2-public-import
+  cancel-in-progress: false
+jobs:
+  import-frozen-subset:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Rebuild verified source and import only approved train-validation subset
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/roboflow_frozen_import.py --work "$RUNNER_TEMP/stage12dr_import" --out "$RUNNER_TEMP/stage12dr_import_evidence" > "$RUNNER_TEMP/stage12dr_import_private.log" 2>&1 || { cat "$RUNNER_TEMP/stage12dr_import_evidence/upload_receipt.json"; exit 1; }
+          cat "$RUNNER_TEMP/stage12dr_import_evidence/upload_receipt.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12dr2-import-aggregate-evidence
+          path: ${{ runner.temp }}/stage12dr_import_evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12dr_import" "$RUNNER_TEMP/stage12dr_import_private.log"
