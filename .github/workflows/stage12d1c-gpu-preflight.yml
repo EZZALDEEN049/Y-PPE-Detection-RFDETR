@@ -1,0 +1,48 @@
+name: Stage 12D.1c self-hosted GPU resource and EMA smoke
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d1c-gpu-preflight.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/rfdetr_gpu_smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gpu-preflight:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: [self-hosted, linux, x64, gpu, stage5]
+    timeout-minutes: 40
+    env:
+      STAGE12_GPU_PYTHON: ${{ vars.STAGE12_GPU_PYTHON }}
+      WANDB_MODE: disabled
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Allocate isolated temporary working directory
+        run: |
+          d="$(mktemp -d "${RUNNER_TEMP}/stage12d1c.XXXXXXXX")"
+          echo "STAGE12_TMP=$d" >> "$GITHUB_ENV"
+          mkdir "$d/evidence"
+      - name: Hardware gate
+        run: |
+          py="${STAGE12_GPU_PYTHON:-python3}"
+          "$py" cross_domain_reliability/stage12_peer_review_revision/rfdetr_gpu_smoke.py --work "$STAGE12_TMP/work" --out "$STAGE12_TMP/evidence" --hardware-only
+      - name: Existing environment and synthetic one-epoch smoke test
+        run: |
+          py="${STAGE12_GPU_PYTHON:-python3}"
+          script="$GITHUB_WORKSPACE/cross_domain_reliability/stage12_peer_review_revision/rfdetr_gpu_smoke.py"
+          cd "$STAGE12_TMP"
+          "$py" "$script" --work "$STAGE12_TMP/work" --out "$STAGE12_TMP/evidence"
+      - if: always() && env.STAGE12_TMP != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12d1c-gpu-aggregate-evidence
+          path: ${{ env.STAGE12_TMP }}/evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always() && env.STAGE12_TMP != ''
+        run: |
+          case "$STAGE12_TMP" in "$RUNNER_TEMP"/stage12d1c.*) rm -rf -- "$STAGE12_TMP";; *) exit 1;; esac
