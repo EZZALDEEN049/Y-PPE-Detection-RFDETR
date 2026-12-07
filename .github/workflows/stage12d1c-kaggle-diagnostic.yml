@@ -1,0 +1,35 @@
+name: Stage 12D.1c Kaggle connection diagnostic
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d1c-kaggle-diagnostic.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/kaggle_connection_diagnostic.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only-diagnostic:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'kaggle==2.2.5'
+      - name: Verify token identity and previous private kernel status
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+        run: python cross_domain_reliability/stage12_peer_review_revision/kaggle_connection_diagnostic.py --out "${RUNNER_TEMP}/kaggle_diag"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12d1c-kaggle-connection-diagnostic
+          path: ${{ runner.temp }}/kaggle_diag/kaggle_connection_diagnostic.json
+          if-no-files-found: warn
+          retention-days: 30
