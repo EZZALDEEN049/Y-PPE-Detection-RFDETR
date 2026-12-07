@@ -1,0 +1,38 @@
+name: Stage 12D-R2 read-only import discrepancy diagnostic
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12dr2-import-diagnostic.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/roboflow_import_diagnostic.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare-source-and-import:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Compare verified source and remote image records without mutation
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/roboflow_import_diagnostic.py --work "$RUNNER_TEMP/stage12dr_diag" --out "$RUNNER_TEMP/stage12dr_diag_evidence" > "$RUNNER_TEMP/stage12dr_diag_private.log" 2>&1 || { cat "$RUNNER_TEMP/stage12dr_diag_evidence/roundtrip_diagnostic.json"; exit 1; }
+          cat "$RUNNER_TEMP/stage12dr_diag_evidence/roundtrip_diagnostic.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12dr2-import-diagnostic-evidence
+          path: ${{ runner.temp }}/stage12dr_diag_evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12dr_diag" "$RUNNER_TEMP/stage12dr_diag_private.log"
