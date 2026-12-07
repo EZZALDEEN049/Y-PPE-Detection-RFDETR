@@ -1,0 +1,44 @@
+name: Stage 12D RF-DETR CPU readiness
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d-rfdetr-readiness.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/rfdetr_cpu_readiness.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout-and-package:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reconstruction dependencies
+        run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Download exact RF-DETR wheel without installing model dependencies
+        run: |
+          mkdir "${RUNNER_TEMP}/stage12d_wheel"
+          pip download --no-deps --only-binary=:all: 'rfdetr==1.10.1' --dest "${RUNNER_TEMP}/stage12d_wheel"
+      - name: Verify byte-preserving layout and inspect pinned package
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          test -n "${ROBOFLOW_API_KEY}"
+          if ! python cross_domain_reliability/stage12_peer_review_revision/rfdetr_cpu_readiness.py --work "${RUNNER_TEMP}/stage12d_y" --out "${RUNNER_TEMP}/stage12d_evidence" --wheel "${RUNNER_TEMP}"/stage12d_wheel/*.whl > "${RUNNER_TEMP}/stage12d_private.log" 2>&1; then
+            echo "Readiness blocked; raw research log withheld."
+            exit 1
+          fi
+          cat "${RUNNER_TEMP}/stage12d_evidence/stage12d_preflight.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12d-rfdetr-cpu-readiness
+          path: ${{ runner.temp }}/stage12d_evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "${RUNNER_TEMP}/stage12d_y" "${RUNNER_TEMP}/stage12d_wheel" "${RUNNER_TEMP}/stage12d_private.log"
