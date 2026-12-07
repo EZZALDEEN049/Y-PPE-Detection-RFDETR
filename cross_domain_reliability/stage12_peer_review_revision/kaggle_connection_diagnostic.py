@@ -23,18 +23,32 @@ def classify(e):
     elif code==404:cat="KERNEL_NOT_FOUND"
     elif code==429:cat="QUOTA_OR_RATE_LIMIT"
     elif code==403 and cat is None:cat="ACCOUNT_PERMISSION_DENIED"
-    return dict(error_type=type(e).__name__,http_status=code,category=cat or "UNCLASSIFIED")
+    result=dict(error_type=type(e).__name__,http_status=code,category=cat or "UNCLASSIFIED")
+    if isinstance(e,ModuleNotFoundError):
+        name=getattr(e,"name",None)
+        if isinstance(name,str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,160}",name):
+            result["missing_module"]=name
+        result["category"]="MISSING_PYTHON_MODULE"
+    return result
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     report=dict(status="BLOCKED",phase="authentication",api_token_authenticated=False,username_matches=False,previous_submission_status="UNKNOWN",remote_job_submitted=False,training_started=False)
+    import importlib.metadata as md, importlib.util
+    report["installed_versions"]={}
+    for package in ("kaggle","kagglesdk","requests","protobuf","jupytext","python-dotenv","python-slugify"):
+        try:report["installed_versions"][package]=md.version(package)
+        except md.PackageNotFoundError:report["installed_versions"][package]="NOT_INSTALLED"
+    report["module_presence"]={name:importlib.util.find_spec(name) is not None for name in ("kaggle","kagglesdk","requests","dotenv","jupytext","slugify")}
     expected=os.environ.get("KAGGLE_USERNAME","").strip()
     try:
         if not re.fullmatch(r"[A-Za-z0-9_-]+",expected) or not os.environ.get("KAGGLE_API_TOKEN"):raise ValueError("missing required credentials")
         # Suppress raw SDK output; report only allowlisted diagnostic fields.
         with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+            report["phase"]="import_kaggle"
             from kaggle.api.kaggle_api_extended import KaggleApi
+            report["phase"]="authenticate_token"
             api=KaggleApi()
             api.authenticate()
             method=str(api.config_values.get(api.CONFIG_NAME_AUTH_METHOD,"")).lower()
