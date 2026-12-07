@@ -1,0 +1,37 @@
+name: Stage 12D.1c Kaggle GPU allocation diagnostic
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d1c-kaggle-allocation-diagnostic.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/kaggle_allocation_diagnostic.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only-allocation:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'kaggle==2.2.5' 'kagglesdk==0.1.39' 'six==1.17.0'
+          python -m pip check
+      - name: Inspect GPU quota category and saved kernel settings without submission
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+        run: python cross_domain_reliability/stage12_peer_review_revision/kaggle_allocation_diagnostic.py --out "${RUNNER_TEMP}/allocation_diag"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12d1c-allocation-diagnostic
+          path: ${{ runner.temp }}/allocation_diag/kaggle_gpu_allocation_diagnostic.json
+          if-no-files-found: warn
+          retention-days: 30
