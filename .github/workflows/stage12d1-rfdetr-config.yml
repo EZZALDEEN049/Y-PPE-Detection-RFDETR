@@ -1,0 +1,40 @@
+name: Stage 12D.1 RF-DETR runtime config validation
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d1-rfdetr-config.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/rfdetr_runtime_config.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  config-validation:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      HF_HUB_OFFLINE: '1'
+      WANDB_MODE: disabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download exact wheel and install CPU environment
+        run: |
+          mkdir "${RUNNER_TEMP}/rfdetr_wheel"
+          pip download --no-deps --only-binary=:all: 'rfdetr==1.10.1' --dest "${RUNNER_TEMP}/rfdetr_wheel"
+          echo "96fa7a8ecbcaeea5f5150ff0b503699d2d4d75a32a87eeabfc0ab90485076a52  $(find "${RUNNER_TEMP}/rfdetr_wheel" -name '*.whl' -print -quit)" | sha256sum -c -
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install "${RUNNER_TEMP}"/rfdetr_wheel/*.whl
+      - name: Execute configuration validators without model construction
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/rfdetr_runtime_config.py --out "${RUNNER_TEMP}/stage12d1_evidence" --wheel "${RUNNER_TEMP}"/rfdetr_wheel/*.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12d1-config-evidence
+          path: ${{ runner.temp }}/stage12d1_evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
