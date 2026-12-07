@@ -1,0 +1,56 @@
+name: Stage 12D.1c GitHub to Kaggle GPU bridge
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12d1c-kaggle-bridge.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_probe.py'
+      - 'cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_bridge.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stage12d1c-kaggle
+  cancel-in-progress: false
+jobs:
+  hardware-bridge:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify local bridge syntax
+        run: |
+          python3 -m py_compile cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_probe.py cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_bridge.py
+      - name: Credential gate (no credential values printed)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_USERNAME" ]; then
+            echo "BLOCKED_MISSING_KAGGLE_CONNECTION: configure secret KAGGLE_API_TOKEN and variable KAGGLE_USERNAME; no remote job submitted."
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install official pinned Kaggle CLI
+        run: pip install 'kaggle==2.2.5'
+      - name: Submit private hardware-only GPU probe and retrieve evidence
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+          KAGGLE_ACCELERATOR: ${{ vars.KAGGLE_ACCELERATOR }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_bridge.py --probe cross_domain_reliability/stage12_peer_review_revision/kaggle_gpu_probe.py --out "${RUNNER_TEMP}/stage12d1c_kaggle"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12d1c-kaggle-aggregate-evidence
+          path: |
+            ${{ runner.temp }}/stage12d1c_kaggle/submission_receipt.json
+            ${{ runner.temp }}/stage12d1c_kaggle/stage12d1c_kaggle_gpu_report.json
+          if-no-files-found: ignore
+          retention-days: 30
