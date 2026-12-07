@@ -1,0 +1,38 @@
+name: Stage 12D-R2 diagnostic version roundtrip verification
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12dr2-roundtrip.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/roboflow_roundtrip.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare-export:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Compare exported version 1 with verified source
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/roboflow_roundtrip.py --work "$RUNNER_TEMP/stage12dr_roundtrip" --out "$RUNNER_TEMP/stage12dr_roundtrip_evidence" > "$RUNNER_TEMP/stage12dr_roundtrip_private.log" 2>&1 || { cat "$RUNNER_TEMP/stage12dr_roundtrip_evidence/roundtrip_export_report.json"; exit 1; }
+          cat "$RUNNER_TEMP/stage12dr_roundtrip_evidence/roundtrip_export_report.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12dr2-roundtrip-evidence
+          path: ${{ runner.temp }}/stage12dr_roundtrip_evidence/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12dr_roundtrip" "$RUNNER_TEMP/stage12dr_roundtrip_private.log"
