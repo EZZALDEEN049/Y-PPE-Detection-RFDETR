@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-07",
+  "scope": "Compact transcription of verified runner artifacts; no claim of byte-identical copy",
+  "status": "V44_TECHNICAL_PASS_TARGETED_RISK_CONTAINED_INDEPENDENT_RELEASE_REVIEW_PENDING",
+  "policy_commit": "6ecf75ea2d291a59b5e5b7fe4846dedad68f16c7",
+  "builder_commit": "be2057bc9c73b7ed838fc4bb7925692fb791863f",
+  "workflow_commit": "bec7b09109bab694ac7a0ae858872396c12fefc0",
+  "run_id": 47729039417,
+  "jobs": [
+    146333884983,
+    146333885297
+  ],
+  "artifacts": [
+    {
+      "id": 16021026235,
+      "sha256": "f129683a52c802531a447f44e843c2fa50186999bc1a67ae04d47fdbbd58014a"
+    },
+    {
+      "id": 16020696915,
+      "sha256": "9546640a507f43d9bc2d57c2c458ba6ad7b9cf0c2955c83cbab7f68b1c7c86a3"
+    }
+  ],
+  "member_sha256": {
+    "membership_manifest.json": "593a3cb1c09b1593cd2eb9b83ee74bc82f7437004cb67523b7f391aa3a9f6012",
+    "exclusion_ledger.json": "a16c5868470f0fac8bfd953cb0cac310c15209bc85488c12bcad4fd806093cb9",
+    "report.json": "5f5cc74c40c060bc8c91dd886dea4e692394ad76f8a0d6971148674e76779435",
+    "source_reconciliation.json": "5a9285f10d748144d06e4174142b99f459e793b6df16b7f3f11f2418143dffe4"
+  },
+  "both_artifact_crc_pass": true,
+  "all_four_member_bytes_equal": true,
+  "zip_sha256": "626afb5754576a2f7f31e606fa25d05f7f0dc788dfa9b32288fa7b4cb6993272",
+  "parent_zip_sha256": "fb922f03a2f9e3ffd3ba769bd2307fa880f4133fc5f7571cc62b979ead0269cd",
+  "coco_sha256": {
+    "train": "8c3110837e011a1d33d21a009be43d8658ba385a55693fdf702e108eb36f7398",
+    "valid": "67bd9b828be739884618265ab2e278d8b1dbb5a56f5e070db1f2e34c0c11c55a",
+    "test": "40c82d4dc0d61a8657251b0a20bbb9b2cae3214d530794eabe3b89117959b627"
+  },
+  "counts": {
+    "train": {
+      "images": 1514,
+      "annotations": 10958
+    },
+    "valid": {
+      "images": 445,
+      "annotations": 3286
+    },
+    "test": {
+      "images": 234,
+      "annotations": 1131
+    },
+    "total": {
+      "images": 2193,
+      "annotations": 15375
+    }
+  },
+  "additional_quarantine": {
+    "train": 32,
+    "valid": 10,
+    "test": 0,
+    "annotations": 741
+  },
+  "cumulative_quarantine": {
+    "train": 111,
+    "valid": 23,
+    "test": 0,
+    "total": 134
+  },
+  "cumulative_annotation_reduction": 1145,
+  "staged_annotation_accounting": "68 duplicate/near-row exclusions were applied in earlier stages when affected images were retained; later quarantines removed another 1077 labels in total as counted at their respective stages. This is sequential accounting, not a claim all 68 corrected images remain in V4.4 (258 was later excluded).",
+  "local_manifest_checks": {
+    "all_retained_rows_identical_to_v43": true,
+    "actual_removed_scoped_ids_equal_exclusion_ledger": true,
+    "exactly_42_removed_rows_741_labels": true,
+    "test_rows_unchanged": true,
+    "unique_ids": 2193,
+    "unique_byte_hashes": 2193,
+    "unique_rgb_hashes": 2193,
+    "class_totals_reconcile_with_manifest_and_report": true
+  },
+  "integrity": {
+    "cross_comparisons": {
+      "train_valid": 673730,
+      "train_test": 354276,
+      "valid_test": 104130,
+      "total": 1132136
+    },
+    "exact_byte_rgb_cross_groups": 0,
+    "cross_dhash_le8_nonidentical_pairs": 0,
+    "within_split_exact_duplicates": 0,
+    "near_box_iou_ge_0995_same_class_pairs": 0,
+    "invalid_boxes": 0,
+    "outside_boxes": 0,
+    "dimension_mismatches": 0,
+    "unreferenced_images": 0,
+    "unknown_used_categories": 0,
+    "used_classes_per_split": 17,
+    "test_all_member_bytes_unchanged": true
+  },
+  "taxonomy": {
+    "0": "objects",
+    "1": "Animal",
+    "2": "Child",
+    "3": "Face Masks",
+    "4": "Gloves",
+    "5": "Goggles",
+    "6": "Hard Hat",
+    "7": "No Face Mask",
+    "8": "No Gloves",
+    "9": "No Hard Hat",
+    "10": "No Safety Attire",
+    "11": "No Safety Boots",
+    "12": "No Safety Vest",
+    "13": "Pants",
+    "14": "Persons",
+    "15": "Safety Boots",
+    "16": "Safety Vests",
+    "17": "Soft Hat"
+  },
+  "taxonomy_note": "Identical declared COCO IDs across splits, objects ID 0 unused, no Abaya class; COCO IDs not automatically detector-native indices.",
+  "class_support_columns": [
+    "class",
+    "train_boxes",
+    "train_positive_images",
+    "valid_boxes",
+    "valid_positive_images",
+    "test_boxes",
+    "test_positive_images"
+  ],
+  "class_support": [
+    [
+      "Animal",
+      262,
+      133,
+      66,
+      33,
+      32,
+      20
+    ],
+    [
+      "Child",
+      255,
+      80,
+      30,
+      21,
+      19,
+      9
+    ],
+    [
+      "Face Masks",
+      191,
+      134,
+      80,
+      32,
+      15,
+      14
+    ],
+    [
+      "Gloves",
+      870,
+      372,
+      264,
+      120,
+      90,
+      49
+    ],
+    [
+      "Goggles",
+      536,
+      442,
+      189,
+      146,
+      90,
+      80
+    ],
+    [
+      "Hard Hat",
+      1364,
+      666,
+      365,
+      195,
+      115,
+      91
+    ],
+    [
+      "No Face Mask",
+      813,
+      535,
+      271,
+      167,
+      101,
+      74
+    ],
+    [
+      "No Gloves",
+      886,
+      405,
+      302,
+      119,
+      121,
+      56
+    ],
+    [
+      "No Hard Hat",
+      159,
+      113,
+      53,
+      37,
+      22,
+      16
+    ],
+    [
+      "No Safety Attire",
+      312,
+      210,
+      85,
+      49,
+      33,
+      25
+    ],
+    [
+      "No Safety Boots",
+      366,
+      167,
+      90,
+      38,
+      57,
+      26
+    ],
+    [
+      "No Safety Vest",
+      610,
+      389,
+      153,
+      105,
+      58,
+      43
+    ],
+    [
+      "Pants",
+      638,
+      319,
+      186,
+      103,
+      46,
+      36
+    ],
+    [
+      "Persons",
+      1606,
+      777,
+      462,
+      229,
+      147,
+      104
+    ],
+    [
+      "Safety Boots",
+      1038,
+      360,
+      334,
+      106,
+      87,
+      42
+    ],
+    [
+      "Safety Vests",
+      901,
+      443,
+      296,
+      140,
+      85,
+      58
+    ],
+    [
+      "Soft Hat",
+      151,
+      116,
+      60,
+      40,
+      13,
+      12
+    ]
+  ],
+  "six_class_box_totals": {
+    "train": 3146,
+    "valid": 954,
+    "test": 392
+  },
+  "source_before": {
+    "total_pairs": 280,
+    "both_retained": 187,
+    "high_both_retained": 0,
+    "prior_hold_both_retained": 5,
+    "site_crossings": 0,
+    "priority_both_retained": 0,
+    "priority_valid_retained": 11
+  },
+  "source_after": {
+    "total_pairs": 280,
+    "both_retained": 173,
+    "high_both_retained": 0,
+    "prior_hold_both_retained": 0,
+    "site_crossings": 0,
+    "priority_both_retained": 0,
+    "priority_valid_retained": 11,
+    "distinct_native_valid_with_retained_candidate": 67,
+    "ambiguous_pair_rows": 42
+  },
+  "targeted_dispositions": {
+    "timephoto_train_valid_removed": 35,
+    "timephoto_test_retained": [
+      14,
+      30,
+      226
+    ],
+    "possible_excavation_train_removed": 1458,
+    "possible_site_train_removed": 430,
+    "edited_derivative_train_removed": 258,
+    "retained_train_original_candidate": 1062,
+    "other_prior_hold_train_removed": [
+      1014,
+      270,
+      780,
+      1535
+    ]
+  },
+  "gate": "Technical PASS; recommend E1-L1 limited descriptive conditional acceptance subject to independent review explicitly required by ratified protocol. No operational release, E2/E3 HOLD. No L2/L3/L4 prerequisite.",
+  "limits": [
+    "No new direct visual inspection in this round. Targeted dispositions conservative using archived evidence and actual membership checks; remaining source-family relations unknown.",
+    "No Safety Attire operational measurement defined but semantic validity remains unverified; no new labels.",
+    "Test historically exposed, not independent external test. No outcome-based selection, training or inference.",
+    "Raw dataset ZIP ephemeral on CI; full metadata artifacts retrievable using listed IDs; compact report not a raw artifact copy.",
+    "Independent human reviewer signoff not obtained; two independent runner jobs do not substitute for scientific review."
+  ]
+}
