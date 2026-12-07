@@ -1,0 +1,170 @@
+{
+  "scope": "RETROSPECTIVE_EXPLORATORY_RF_ONLY",
+  "n": 14,
+  "images": 8,
+  "coverage": {
+    "retained": 7,
+    "conditional": 14,
+    "all_operator_targets": 16
+  },
+  "all_mean": 0.48109243697479,
+  "retention": {
+    "confidence": {
+      "mean_blur_rho": 0.5176470588235295,
+      "image_balanced_blur_rho": 0.5202941176470588,
+      "mean_blur_D": 0.2931223835422866,
+      "images": 5,
+      "targets": [
+        "T06",
+        "T07",
+        "T03",
+        "T09",
+        "T10",
+        "T13",
+        "T14"
+      ],
+      "random_subset_fraction_at_least_as_high": 0.317016317016317
+    },
+    "rank": {
+      "mean_blur_rho": 0.5747899159663865,
+      "image_balanced_blur_rho": 0.5428921568627452,
+      "mean_blur_D": 0.17157805213529195,
+      "images": 6,
+      "targets": [
+        "T06",
+        "T07",
+        "T08",
+        "T16",
+        "T02",
+        "T09",
+        "T13"
+      ],
+      "random_subset_fraction_at_least_as_high": 0.10693473193473194
+    },
+    "low_residual": {
+      "mean_blur_rho": 0.5886554621848739,
+      "image_balanced_blur_rho": 0.5879901960784314,
+      "mean_blur_D": 0.18710301238043422,
+      "images": 6,
+      "targets": [
+        "T13",
+        "T07",
+        "T03",
+        "T02",
+        "T14",
+        "T10",
+        "T16"
+      ],
+      "random_subset_fraction_at_least_as_high": 0.07022144522144522
+    },
+    "combined": {
+      "mean_blur_rho": 0.5857142857142857,
+      "image_balanced_blur_rho": 0.611764705882353,
+      "mean_blur_D": 0.18970517068550774,
+      "images": 6,
+      "targets": [
+        "T07",
+        "T02",
+        "T16",
+        "T13",
+        "T03",
+        "T09",
+        "T10"
+      ],
+      "random_subset_fraction_at_least_as_high": 0.07721445221445221
+    }
+  },
+  "random": {
+    "subsets": 3432,
+    "mean": 0.4810924369747892,
+    "q025": 0.342436974789916,
+    "q975": 0.6197478991596638
+  },
+  "loo": [
+    {
+      "omitted_image": "I01",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.5269607843137255,
+      "rank": 0.5642156862745099,
+      "low_residual": 0.580392156862745,
+      "combined": 0.5769607843137254
+    },
+    {
+      "omitted_image": "I02",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.48725490196078436,
+      "rank": 0.5499999999999999,
+      "low_residual": 0.5700980392156862,
+      "combined": 0.5666666666666667
+    },
+    {
+      "omitted_image": "I03",
+      "n": 13,
+      "k": 7,
+      "confidence": 0.47941176470588237,
+      "rank": 0.6470588235294118,
+      "low_residual": 0.5886554621848739,
+      "combined": 0.5857142857142857
+    },
+    {
+      "omitted_image": "I04",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.4897058823529412,
+      "rank": 0.5318627450980392,
+      "low_residual": 0.5725490196078431,
+      "combined": 0.5691176470588235
+    },
+    {
+      "omitted_image": "I05",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.44852941176470584,
+      "rank": 0.5970588235294118,
+      "low_residual": 0.617156862745098,
+      "combined": 0.6171568627450981
+    },
+    {
+      "omitted_image": "I06",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.5269607843137255,
+      "rank": 0.5499999999999999,
+      "low_residual": 0.6044117647058823,
+      "combined": 0.6137254901960785
+    },
+    {
+      "omitted_image": "I07",
+      "n": 12,
+      "k": 6,
+      "confidence": 0.39411764705882346,
+      "rank": 0.5499999999999999,
+      "low_residual": 0.5627450980392156,
+      "combined": 0.5627450980392157
+    },
+    {
+      "omitted_image": "I08",
+      "n": 13,
+      "k": 7,
+      "confidence": 0.5176470588235295,
+      "rank": 0.6042016806722689,
+      "low_residual": 0.5810924369747898,
+      "combined": 0.5810924369747898
+    }
+  ],
+  "combined_minus_low_residual_loo": [
+    -0.0034313725490195957,
+    -0.0034313725490195957,
+    -0.002941176470588114,
+    -0.0034313725490195957,
+    1.1102230246251565e-16,
+    0.009313725490196156,
+    1.1102230246251565e-16,
+    0
+  ],
+  "model_calls": 0,
+  "source_blob": "c3190fa6d4f729115fc043b108e6ada8e22a16b8",
+  "code_commit": "4725440c6b13106a8721071885b9128ccc5e1d3b"
+}
