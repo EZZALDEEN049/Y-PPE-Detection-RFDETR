@@ -1,0 +1,132 @@
+{
+  "status": "CAPABILITY_CONFIRMED_TRAINING_BLOCKED",
+  "source": {
+    "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+    "version": 3,
+    "images": 2327,
+    "splits": {
+      "valid": 468,
+      "test": 234,
+      "train": 1625
+    },
+    "preprocessing": {
+      "auto-orient": true,
+      "resize": {
+        "format": "Stretch to",
+        "width": "640",
+        "height": "640"
+      }
+    },
+    "trainings": []
+  },
+  "availability": {
+    "entitled": true,
+    "runtimeEnabled": true
+  },
+  "model_type": "rfdetr-small",
+  "exposed_hyperparameters": [
+    "epochs",
+    "lr",
+    "lr_encoder",
+    "early_stopping",
+    "early_stopping_patience",
+    "early_stopping_min_delta",
+    "cls_loss_coef",
+    "bbox_loss_coef",
+    "giou_loss_coef",
+    "set_cost_class",
+    "set_cost_bbox",
+    "set_cost_giou",
+    "num_queries"
+  ],
+  "input_rules": {
+    "onlineResizeAllowed": true,
+    "resizeFormats": [
+      "Stretch to",
+      "Fill (with center crop) in",
+      "Fit within",
+      "Fit (reflect edges) in",
+      "Fit (black edges) in",
+      "Fit (white edges) in"
+    ],
+    "resolutionRounding": "Width, height, and resolution are rounded down to a multiple of 32, with a minimum of 32."
+  },
+  "default_template_input": {
+    "width": 640,
+    "height": 640,
+    "resize": {
+      "enabled": false,
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+    },
+    "resolution": 640,
+    "splits": [
+      "train",
+      "valid",
+      "test"
+    ]
+  },
+  "default_online_augmentation": {
+    "splits": [
+      "train"
+    ],
+    "probability": 1,
+    "steps": [
+      {
+        "name": "flip",
+        "params": {
+          "horizontal": true,
+          "vertical": false,
+          "probability": 0.5
+        }
+      }
+    ]
+  },
+  "proposed_settings_not_submitted": {
+    "epochs": 100,
+    "early_stopping": false,
+    "input_resolution": 640,
+    "online_augmentation_steps": [],
+    "online_augmentation_probability": 0
+  },
+  "not_exposed_or_unverified": [
+    "seed",
+    "batch_size",
+    "grad_accum_steps",
+    "amp_dtype",
+    "multi_scale",
+    "scale_jitter",
+    "expanded_scales",
+    "library_version",
+    "pretrained_weights_hash",
+    "last_ema.pth",
+    "test_evaluation_policy"
+  ],
+  "expected_frozen": {
+    "dataset": "Y-PPE-h9-v2",
+    "manifest_sha256": "82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8",
+    "splits": {
+      "train": 1236,
+      "val": 356,
+      "test": 186
+    },
+    "instances": 9471,
+    "classes": [
+      "person",
+      "helmet",
+      "gloves",
+      "vest",
+      "boots",
+      "goggles",
+      "no_helmet",
+      "no_gloves",
+      "no_boots"
+    ]
+  },
+  "source_matches_frozen": false,
+  "account_credit_balance_verified": false,
+  "project_privacy_verified_for_new_upload": false,
+  "training_started": false,
+  "upload_started": false
+}
