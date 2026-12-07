@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Submit one private hardware-only Kaggle job and retrieve one validated JSON report."""
-import argparse,json,os,re,subprocess,time
+import argparse,contextlib,io,json,os,re,subprocess,time
+from kaggle_connection_diagnostic import classify
 from pathlib import Path
 
 def require(ok,msg):
@@ -32,8 +33,34 @@ def main():
     receipt=dict(status="PREPARED",kernel=kernel,accelerator=accel,github_run_id=run,github_run_attempt=attempt,github_commit=commit)
     receipt_path=a.out/"submission_receipt.json"
     receipt_path.write_text(json.dumps(receipt,indent=2))
-    # No automatic retries of a submission that could already have reached Kaggle.
-    cli("kernels","push","-p",str(stage),"--accelerator",accel,"--timeout","600")
+    # Use the pinned official API to check actual server acceptance, not only CLI exit code.
+    # No automatic retries after a potentially accepted submission.
+    try:
+        with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+            from kaggle.api.kaggle_api_extended import KaggleApi
+            api=KaggleApi()
+            api.authenticate()
+            method=str(api.config_values.get(api.CONFIG_NAME_AUTH_METHOD,"")).lower()
+            require("access_token" in method or "access token" in method,"access-token authentication not confirmed")
+            require(str(api.config_values.get(api.CONFIG_NAME_USER,"")).lower()==username.lower(),"authenticated username mismatch")
+            receipt["status"]="AUTHENTICATED";receipt_path.write_text(json.dumps(receipt,indent=2))
+            receipt["status"]="SUBMISSION_REQUESTED";receipt_path.write_text(json.dumps(receipt,indent=2))
+            result=api.kernels_push(str(stage),timeout="600",acc=accel)
+            if getattr(result,"error",None):
+                receipt["status"]="SERVER_REJECTED"
+                receipt["diagnostic"]=classify(RuntimeError(str(result.error)))
+                receipt_path.write_text(json.dumps(receipt,indent=2))
+                raise RuntimeError("Kaggle server rejected submission")
+            version=getattr(result,"versionNumber",None)
+            require(isinstance(version,int) and version>0,"server version number not confirmed")
+            receipt["version_number"]=version
+    except (Exception,SystemExit) as exc:
+        if receipt["status"]!="SERVER_REJECTED":
+            receipt["diagnostic"]=classify(exc)
+            receipt["status"]="SUBMISSION_NOT_CONFIRMED" if receipt["status"]=="SUBMISSION_REQUESTED" else "AUTHENTICATION_NOT_CONFIRMED"
+        receipt_path.write_text(json.dumps(receipt,indent=2))
+        print(json.dumps(receipt,indent=2),flush=True)
+        raise SystemExit(1)
     receipt["status"]="SUBMITTED";receipt_path.write_text(json.dumps(receipt,indent=2))
     print("Kaggle private hardware probe submitted",flush=True)
     deadline=time.monotonic()+900
