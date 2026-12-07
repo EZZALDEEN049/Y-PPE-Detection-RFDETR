@@ -1,0 +1,44 @@
+name: Stage 12D-R2c duplicate annotation and small box audit
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12dr2c-outlier-audit.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/roboflow_outlier_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quantitative-audit:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3' 'numpy==2.2.6' 'scipy==1.15.3' 'scikit-image==0.25.2'
+      - name: Read-only source and diagnostic export comparison
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/roboflow_outlier_audit.py --work "$RUNNER_TEMP/stage12dr2c" --out "$RUNNER_TEMP/stage12dr2c_evidence" > "$RUNNER_TEMP/stage12dr2c_private.log" 2>&1 || { cat "$RUNNER_TEMP/stage12dr2c_evidence/transformation_audit.json"; exit 1; }
+          cat "$RUNNER_TEMP/stage12dr2c_evidence/transformation_audit.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12dr2c-transformation-audit-evidence
+          path: |
+            ${{ runner.temp }}/stage12dr2c_evidence/*.json
+            ${{ runner.temp }}/stage12dr2c_evidence/*.csv
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12dr2c" "$RUNNER_TEMP/stage12dr2c_private.log"
