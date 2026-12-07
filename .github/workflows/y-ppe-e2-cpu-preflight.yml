@@ -1,0 +1,56 @@
+name: Y-PPE E2 CPU contract and public weight fingerprint preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e2-cpu-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.11'
+      - name: CPU contract tests
+        run: |
+          mkdir -p "${RUNNER_TEMP}/e2"
+          python research/y-ppe-q1/tools/e2_contract_preflight.py > "${RUNNER_TEMP}/e2/contracts.json"
+      - name: Public initialization fingerprints only
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,platform,shutil,subprocess,tempfile
+          from pathlib import Path
+          specs=[("YOLO11m","https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt",None),
+                 ("RF-DETR Small","https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth","fb37061c1af7bace359c91b723a8d5c1")]
+          result=[]
+          with tempfile.TemporaryDirectory() as t:
+              for i,(name,url,expected_md5) in enumerate(specs):
+                  f=Path(t)/str(i)
+                  r=subprocess.run(["curl","--fail","--location","--silent","--show-error","--proto","=https","--max-time","180","--max-filesize","500000000","--output",str(f),url],capture_output=True)
+                  row=dict(model=name,source=url,download_exit=r.returncode,status="FAILED")
+                  if r.returncode==0 and f.is_file():
+                      sha,md5=hashlib.sha256(),hashlib.md5()
+                      with f.open("rb") as a:
+                          for b in iter(lambda:a.read(1048576),b""):sha.update(b);md5.update(b)
+                      row.update(bytes=f.stat().st_size,sha256=sha.hexdigest(),md5=md5.hexdigest(),publisher_md5=expected_md5,md5_match=md5.hexdigest()==expected_md5 if expected_md5 else None)
+                      row["status"]="HASHED_NOT_LOADED" if f.stat().st_size>1000000 and (expected_md5 is None or row["md5_match"]) else "INTEGRITY_HOLD"
+                  result.append(row)
+          gpu=shutil.which("nvidia-smi")
+          report=dict(weights=result,environment=dict(python=platform.python_version(),platform=platform.platform(),cpu_count=os.cpu_count(),nvidia_smi_present=bool(gpu),runner_image=os.environ.get("ImageOS"),runner_version=os.environ.get("ImageVersion")),scope="CPU runner only; no model load, no GPU reservation, no training or inference; no dataset read.")
+          Path(os.environ["RUNNER_TEMP"],"e2","weights_and_runtime.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+      - name: Preserve metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e2-cpu-preflight
+          path: ${{ runner.temp }}/e2/*.json
+          if-no-files-found: error
+          retention-days: 30
