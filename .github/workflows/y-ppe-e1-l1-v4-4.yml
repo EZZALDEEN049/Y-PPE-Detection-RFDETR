@@ -1,0 +1,40 @@
+name: Y-PPE E1 L1 V4.4 independent rebuild audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e1-l1-v4-4.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audit dependencies
+        run: python -m pip install 'Pillow==12.3.0' 'requests==2.32.5' 'cryptography==46.0.3'
+      - name: Reconstruct and audit L1 candidate
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python -m py_compile research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py
+          python research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py --out "${RUNNER_TEMP}/e1-v44"
+      - name: Upload audit metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e1-l1-v44-${{ matrix.replica }}
+          path: ${{ runner.temp }}/e1-v44/*.json
+          if-no-files-found: warn
+          retention-days: 30
