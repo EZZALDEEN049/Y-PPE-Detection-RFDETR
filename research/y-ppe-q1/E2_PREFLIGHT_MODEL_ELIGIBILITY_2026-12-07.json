@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-07",
+  "status": "PREPARATORY_ONLY_E1_RELEASE_NOT_FOUND_E2_HOLD",
+  "gate_source": "E1_COMMON_CLEAN_DATASET_PROTOCOL_v1.2_L1.md",
+  "dataset": {
+    "sha256": "626afb5754576a2f7f31e606fa25d05f7f0dc788dfa9b32288fa7b4cb6993272",
+    "counts": {
+      "train": {
+        "images": 1514,
+        "annotations": 10958
+      },
+      "valid": {
+        "images": 445,
+        "annotations": 3286
+      },
+      "test": {
+        "images": 234,
+        "annotations": 1131
+      },
+      "total": {
+        "images": 2193,
+        "annotations": 15375
+      }
+    }
+  },
+  "models": [
+    {
+      "architecture": "YOLOv11m",
+      "project": "master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh",
+      "version": 1,
+      "model_id": "altayyar-0oflt-lafos-qqauz-ty5nh/1",
+      "training_id": "nKL5CfN5VpO91BXCrmq3/1/training/0",
+      "version_status": "finished",
+      "detail_access": "DENIED_CROSS_WORKSPACE",
+      "weights_url_request": "DENIED_CROSS_WORKSPACE",
+      "weights_binary_hash": null
+    },
+    {
+      "architecture": "RF-DETR Small",
+      "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+      "version": 2,
+      "model_id": "altayyar-0oflt-lafos-qqauz/2",
+      "training_id": "CznUs9fXTpbyRFbcRZDR/2/training/0",
+      "version_status": "finished",
+      "training_detail_status": "finished",
+      "training_job_type": "fine-tune",
+      "weights_url_request": "URL_RETURNED_NOT_DOWNLOADED",
+      "weights_binary_hash": null
+    }
+  ],
+  "historical": {
+    "train_generated_each": 4875,
+    "matched_multiplicity": 1625,
+    "unmatched_each": 3250,
+    "exact_train_test_hash_groups_each": 1,
+    "disposition": "Historical evidence only; no use as initialization or checkpoints in prospective controlled primary comparison. Training-time archive bytes unproven."
+  },
+  "taxonomy": {
+    "checks": {
+      "unique_coco": true,
+      "contiguous_zero_based": true,
+      "unique_names": true,
+      "live_project_label_name_sets_equal": true,
+      "historical_declared_name_sets_equal": true,
+      "six_target_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "rows": [
+      {
+        "coco_id": 1,
+        "name": "Animal",
+        "proposed_common_index": 0
+      },
+      {
+        "coco_id": 2,
+        "name": "Child",
+        "proposed_common_index": 1
+      },
+      {
+        "coco_id": 3,
+        "name": "Face Masks",
+        "proposed_common_index": 2
+      },
+      {
+        "coco_id": 4,
+        "name": "Gloves",
+        "proposed_common_index": 3
+      },
+      {
+        "coco_id": 5,
+        "name": "Goggles",
+        "proposed_common_index": 4
+      },
+      {
+        "coco_id": 6,
+        "name": "Hard Hat",
+        "proposed_common_index": 5
+      },
+      {
+        "coco_id": 7,
+        "name": "No Face Mask",
+        "proposed_common_index": 6
+      },
+      {
+        "coco_id": 8,
+        "name": "No Gloves",
+        "proposed_common_index": 7
+      },
+      {
+        "coco_id": 9,
+        "name": "No Hard Hat",
+        "proposed_common_index": 8
+      },
+      {
+        "coco_id": 10,
+        "name": "No Safety Attire",
+        "proposed_common_index": 9
+      },
+      {
+        "coco_id": 11,
+        "name": "No Safety Boots",
+        "proposed_common_index": 10
+      },
+      {
+        "coco_id": 12,
+        "name": "No Safety Vest",
+        "proposed_common_index": 11
+      },
+      {
+        "coco_id": 13,
+        "name": "Pants",
+        "proposed_common_index": 12
+      },
+      {
+        "coco_id": 14,
+        "name": "Persons",
+        "proposed_common_index": 13
+      },
+      {
+        "coco_id": 15,
+        "name": "Safety Boots",
+        "proposed_common_index": 14
+      },
+      {
+        "coco_id": 16,
+        "name": "Safety Vests",
+        "proposed_common_index": 15
+      },
+      {
+        "coco_id": 17,
+        "name": "Soft Hat",
+        "proposed_common_index": 16
+      }
+    ],
+    "unused_coco_id": 0,
+    "unused_name": "objects",
+    "native_checkpoint_index_map_verified": false,
+    "adapter_runtime_tested": false
+  },
+  "prior_code_review": {
+    "paths": [
+      "cross_domain_reliability/stage5_in_domain_baselines/train_yolo11m_baseline.py",
+      "cross_domain_reliability/stage5_in_domain_baselines/train_rfdetr_small_baseline.py",
+      "cross_domain_reliability/stage5_in_domain_baselines/make_rfdetr_yolo_view.py"
+    ],
+    "conclusion": "Existing scripts are locked to another 9-class dataset, seeds 17/42/2026, 100 epochs and final-epoch policies; not authorized for V4.4. Reuse infrastructure only after separate 17-class adapters and tests."
+  },
+  "blockers": [
+    "No documented independent E1 release found in targeted repository searches.",
+    "Neither historical binary nor its full resolved trainer configuration inspected; no actual native output index mapping.",
+    "New initialization source provenance, hashes, software versions, runtime and GPU budget not established.",
+    "No new model inference or training. No new dataset version. No signed reviewer record manufactured."
+  ]
+}
