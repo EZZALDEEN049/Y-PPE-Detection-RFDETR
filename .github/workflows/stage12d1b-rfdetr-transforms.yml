@@ -28,7 +28,11 @@ jobs:
           pip download --no-deps --only-binary=:all: 'rfdetr==1.10.1' --dest "${RUNNER_TEMP}/rfdetr_wheel"
           echo "96fa7a8ecbcaeea5f5150ff0b503699d2d4d75a32a87eeabfc0ab90485076a52  $(find "${RUNNER_TEMP}/rfdetr_wheel" -name '*.whl' -print -quit)" | sha256sum -c -
           pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0+cpu' 'torchvision==0.29.2+cpu'
-          pip install 'pydantic==2.14.4' "${RUNNER_TEMP}"/rfdetr_wheel/*.whl
+          wheel="$(find "${RUNNER_TEMP}/rfdetr_wheel" -name '*.whl' -print -quit)"
+          printf '%s\n' 'torch==2.15.0+cpu' 'torchvision==0.29.2+cpu' 'pydantic==2.14.4' > "${RUNNER_TEMP}/stage12d1b_constraints.txt"
+          pip install --constraint "${RUNNER_TEMP}/stage12d1b_constraints.txt" 'pydantic==2.14.4' "rfdetr[train] @ file://${wheel}"
+          pip check
+          python -c 'import pytorch_lightning; from rfdetr.training.module_data import RFDETRDataModule; print("Training dependency import: PASS")'
       - name: Run actual data module with synthetic training and validation fixtures
         run: python cross_domain_reliability/stage12_peer_review_revision/rfdetr_transform_probe.py --out "${RUNNER_TEMP}/stage12d1b_evidence" --wheel "${RUNNER_TEMP}"/rfdetr_wheel/*.whl
       - uses: actions/upload-artifact@v4
