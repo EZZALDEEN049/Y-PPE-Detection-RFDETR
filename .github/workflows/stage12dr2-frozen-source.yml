@@ -1,0 +1,41 @@
+name: Stage 12D-R2 frozen source and license preflight
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12dr2-frozen-source.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/roboflow_source_preflight.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-source:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Rebuild exact Y-PPE and inspect source license notices
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          test -n "$ROBOFLOW_API_KEY"
+          if ! python cross_domain_reliability/stage12_peer_review_revision/roboflow_source_preflight.py --work "$RUNNER_TEMP/stage12dr2_y" --out "$RUNNER_TEMP/stage12dr2_evidence" > "$RUNNER_TEMP/stage12dr2_private.log" 2>&1; then
+            echo "Source preflight blocked; private logs withheld."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/stage12dr2_evidence/dataset_preflight.json" "$RUNNER_TEMP/stage12dr2_evidence/source_license_evidence.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12dr2-frozen-source-evidence
+          path: ${{ runner.temp }}/stage12dr2_evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12dr2_y" "$RUNNER_TEMP/stage12dr2_private.log"
