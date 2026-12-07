@@ -24,13 +24,16 @@ def main():
     require(run.isdigit() and attempt.isdigit() and bool(re.fullmatch(r"[0-9a-f]{40}",commit)),"GitHub provenance invalid")
     accel=os.environ.get("KAGGLE_ACCELERATOR","").strip() or "NvidiaTeslaT4"
     require(accel in ("NvidiaTeslaT4","NvidiaL4"),"unsupported accelerator selection")
-    title=f"stage12d1c-gpu-{run}-{attempt}"
+    require(accel=="NvidiaTeslaT4","controlled notebook retry must use the previous T4 request")
+    title=f"stage12d1c-nb-{run}-{attempt}"
     kernel=username+"/"+title
     stage=a.out/"submission";stage.mkdir()
     code=a.probe.read_text().replace("__GITHUB_RUN_ID__",run).replace("__GITHUB_RUN_ATTEMPT__",attempt).replace("__GITHUB_COMMIT__",commit)
-    (stage/"probe.py").write_text(code)
-    (stage/"kernel-metadata.json").write_text(json.dumps(dict(id=kernel,title=title,code_file="probe.py",language="python",kernel_type="script",is_private=True,enable_gpu=True,enable_internet=False,dataset_sources=[],competition_sources=[],kernel_sources=[],model_sources=[]),indent=2))
-    receipt=dict(status="PREPARED",kernel=kernel,accelerator=accel,github_run_id=run,github_run_attempt=attempt,github_commit=commit)
+    # Controlled diagnostic: same hardware probe and T4 request, notebook rather than script.
+    notebook=dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(display_name="Python 3",language="python",name="python3"),language_info=dict(name="python")),cells=[dict(id="gpu-probe",cell_type="code",metadata={},execution_count=None,outputs=[],source=code.splitlines(keepends=True))])
+    (stage/"probe.ipynb").write_text(json.dumps(notebook,indent=2))
+    (stage/"kernel-metadata.json").write_text(json.dumps(dict(id=kernel,title=title,code_file="probe.ipynb",language="python",kernel_type="notebook",is_private=True,enable_gpu=True,machine_shape=accel,enable_internet=False,dataset_sources=[],competition_sources=[],kernel_sources=[],model_sources=[]),indent=2))
+    receipt=dict(status="PREPARED",kernel=kernel,accelerator=accel,kernel_type="notebook",github_run_id=run,github_run_attempt=attempt,github_commit=commit)
     receipt_path=a.out/"submission_receipt.json"
     receipt_path.write_text(json.dumps(receipt,indent=2))
     # Use the pinned official API to check actual server acceptance, not only CLI exit code.
@@ -44,6 +47,9 @@ def main():
             require("access_token" in method or "access token" in method,"access-token authentication not confirmed")
             require(str(api.config_values.get(api.CONFIG_NAME_USER,"")).lower()==username.lower(),"authenticated username mismatch")
             receipt["status"]="AUTHENTICATED";receipt_path.write_text(json.dumps(receipt,indent=2))
+            quota=api.quota_view().gpu_quota
+            require(quota is not None and (quota.total_time_allowed-quota.time_used).total_seconds()>=600,"GPU quota below diagnostic gate")
+            receipt["quota_at_least_10_minutes"]=True
             receipt["status"]="SUBMISSION_REQUESTED";receipt_path.write_text(json.dumps(receipt,indent=2))
             result=api.kernels_push(str(stage),timeout="600",acc=accel)
             if getattr(result,"error",None):
@@ -63,10 +69,11 @@ def main():
         raise SystemExit(1)
     receipt["status"]="SUBMITTED";receipt_path.write_text(json.dumps(receipt,indent=2))
     print("Kaggle private hardware probe submitted",flush=True)
+    kernel=kernel+"/"+str(receipt["version_number"])
     deadline=time.monotonic()+900
     while time.monotonic()<deadline:
         status=cli("kernels","status",kernel).strip()
-        match=re.search(r"\b(COMPLETE|COMPLETED|ERROR|FAILED|CANCELLED|CANCELED|RUNNING|QUEUED|PENDING)\b",status,re.I)
+        match=re.search(r'has status "(?:[A-Za-z_]+\.)?(COMPLETE|COMPLETED|ERROR|FAILED|CANCELLED|CANCELED|RUNNING|QUEUED|PENDING)"',status,re.I)
         if match:
             state=match.group(1).upper()
             print("Kaggle status:",state,flush=True)
