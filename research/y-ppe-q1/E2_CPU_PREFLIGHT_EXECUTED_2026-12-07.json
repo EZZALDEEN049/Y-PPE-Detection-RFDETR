@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-07",
+  "status": "SYNTHETIC_PREFLIGHT_PASS_E1_RELEASE_AND_E2_HOLD",
+  "e1_internal_recheck": {
+    "archives": [
+      16021026235,
+      16020696915,
+      16016611027
+    ],
+    "all_crc_pass": true,
+    "v44_members_identical": true,
+    "manifest_sha256": "593a3cb1c09b1593cd2eb9b83ee74bc82f7437004cb67523b7f391aa3a9f6012",
+    "rows": 2193,
+    "unique_scoped_ids": 2193,
+    "unique_byte_hashes": 2193,
+    "unique_rgb_hashes": 2193,
+    "removed_scoped_ids_equal_ledger": true,
+    "removed_images": 42,
+    "removed_annotations": 741,
+    "retained_rows_unchanged": true,
+    "test_membership_unchanged": true,
+    "support_sums_equal_manifest": true,
+    "source_summary": {
+      "total_pairs": 280,
+      "both_retained": 173,
+      "high_both_retained": 0,
+      "prior_hold_both_retained": 0,
+      "priority_both_retained": 0,
+      "priority_valid_retained": 11,
+      "site_crossings": 0
+    },
+    "recommendation": "Accept technical V4.4 for bounded L1 descriptive scope subject to actual independent scientific review. No independent signoff or release fabricated."
+  },
+  "code_commit": "422e6b351f4e35759cfb89585e67f13e1de3aea5",
+  "workflow_commit": "5d18226fa83504a0c75988ee6bfe9b251ea86cec",
+  "run_id": 47731998220,
+  "job_id": 146343281044,
+  "conclusion": "success",
+  "artifact_id": 16022381229,
+  "artifact_sha256": "75cd51c12b45d15fb60b6a50141f2a9ff765c9dcbd2d9e6692d09e537e87de62",
+  "artifact_crc_pass": true,
+  "member_sha256": {
+    "contracts.json": "72ef6cd186f4c4cc178439ab46b578e78f5f0e66bdb85d65fe3777f801c54c5f",
+    "weights_and_runtime.json": "7e87a23c78bb61f066e69c5ae2b57969d41e9488b872b050a94cc21b555f4c05"
+  },
+  "tests": {
+    "passed": 25,
+    "scope": "Synthetic in-memory format and fixed-point matcher contract",
+    "names": [
+      "17 bijective categories",
+      "empty image retained",
+      "17 bbox round trips",
+      "RF xywh unchanged",
+      "unused class",
+      "unknown class",
+      "negative width",
+      "outside",
+      "nan",
+      "crowd",
+      "polygon",
+      "orphan",
+      "duplicate annotation",
+      "class name drift",
+      "one-to-one",
+      "wrong class FN",
+      "wrong class FP",
+      "negative image denominator",
+      "undefined FNR",
+      "empty image counts",
+      "IoU exact boundary",
+      "threshold tie rule",
+      "test selection rejected",
+      "unknown prediction class",
+      "unknown prediction image"
+    ],
+    "limits": [
+      "RF representation is a proposed common zero-based index, not verified native RF head mapping.",
+      "No real V4.4 conversion, native detector loader/augmentation tests or COCO AP evaluator.",
+      "Crowd/segmentation are rejected pending explicit policy; actual applicability not checked.",
+      "No performance, training or inference."
+    ]
+  },
+  "weights": [
+    {
+      "model": "YOLO11m",
+      "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt",
+      "bytes": 40684120,
+      "sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+      "md5": "2c2bcbb54c3829b20d31a32524ee0f03",
+      "publisher_digest_verified": false,
+      "license": "AGPL-3.0 or Enterprise, per official YOLO11 documentation",
+      "docs": "https://docs.ultralytics.com/models/yolo11/"
+    },
+    {
+      "model": "RF-DETR Small",
+      "source": "https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth",
+      "bytes": 386045550,
+      "sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
+      "md5": "fb37061c1af7bace359c91b723a8d5c1",
+      "publisher_md5_match": true,
+      "publisher_source": "https://github.com/roboflow/rf-detr/blob/develop/src/rfdetr/assets/model_weights.py",
+      "publisher_source_blob": "7dcf9022580d0ddad983fdfe3217803797afe7c6",
+      "license": "Apache-2.0 per official pretrained model documentation",
+      "docs": "https://rfdetr.roboflow.com/latest/learn/pretrained/"
+    }
+  ],
+  "weights_scope": "Downloaded and hashed on runner, never deserialized, ephemeral files removed; verify exact hashes on later retrieval. Generic COCO-pretrained candidates, not proven identical pretraining exposure or architecture/head runtime compatibility.",
+  "runner": {
+    "python": "3.11.11",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "nvidia_smi_present": false,
+    "runner_image": "ubuntu24",
+    "runner_version": "20261129.29.1"
+  },
+  "local": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "cuda_build": null,
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "nvidia_smi_present": false
+  },
+  "blockers": [
+    "Independent human scientific E1 review/release required by ratified v1.2 still absent.",
+    "Generic initialization architecture and native head mapping need pinned-runtime verification.",
+    "Real V4.4 Train/Valid adapter and round-trip label checks pending E1 release; no Test access for tuning.",
+    "COCO AP scorer, resolved trainer and augmentation configs, software lock and GPU allocation/budget not verified.",
+    "No operational E2 authorization or training."
+  ]
+}
