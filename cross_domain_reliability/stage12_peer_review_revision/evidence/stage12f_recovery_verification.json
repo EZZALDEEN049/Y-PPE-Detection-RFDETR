@@ -1,0 +1,146 @@
+{
+  "status": "PASS_BOTH_HISTORICAL_DATASETS_AND_YOLO_FILE_INTEGRITY_ONLY",
+  "archive": {
+    "bytes": 262777058,
+    "sha256": "dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9",
+    "zip_crc_pass": true
+  },
+  "datasets": {
+    "Y-PPE-h9-v2": {
+      "manifest_sha256": "82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8",
+      "splits": {
+        "train": 1236,
+        "val": 356,
+        "test": 186
+      },
+      "instances": 9471,
+      "verified_files": 3556
+    },
+    "Construction-PPE-h9-v2": {
+      "manifest_sha256": "59469299ba67355dbcb0e725851f73d244a7ad6e93522d44601be3c8323d3c14",
+      "splits": {
+        "train": 1046,
+        "val": 132,
+        "test": 138
+      },
+      "instances": 9514,
+      "verified_files": 2632
+    }
+  },
+  "weights": [
+    {
+      "run": "Y_YOLO_s17",
+      "checkpoint": "last.pt",
+      "bytes": 40534380,
+      "sha256": "b5c54704553a6bbc900b8ac37735ee1040025a3c685dcd3717c4490d107bbee5",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "Y_YOLO_s17",
+      "checkpoint": "best.pt",
+      "bytes": 40534380,
+      "sha256": "ba9ce25e398cc901cef1d999cc3d2805097f3f40240038da7daf79a313254c8a",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "Y_YOLO_s42",
+      "checkpoint": "last.pt",
+      "bytes": 40534380,
+      "sha256": "3ec0b396ae344361a9e000683891aa88dd92ef9a6edff07829243f95bf6eaf64",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "Y_YOLO_s42",
+      "checkpoint": "best.pt",
+      "bytes": 40534380,
+      "sha256": "6b77e3ccb474e0886a8e53ff6c05e7375749c522f78cbaea2ab355a82f4de3d1",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "Y_YOLO_s2026",
+      "checkpoint": "last.pt",
+      "bytes": 40534572,
+      "sha256": "c1ab6209e26aa461ef2833889c85d8edb8ffac6de70348117b0923b80939c23e",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "Y_YOLO_s2026",
+      "checkpoint": "best.pt",
+      "bytes": 40534444,
+      "sha256": "9ed35e976b6e5d0179f13d78b69de0bff0318978f977970abead7cf4d0605e98",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s17",
+      "checkpoint": "last.pt",
+      "bytes": 40515820,
+      "sha256": "daef1d3841af76e0d3c801f8fd7a41d4713e465617b09b2e18d5fe67e5eb46c4",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s17",
+      "checkpoint": "best.pt",
+      "bytes": 40515820,
+      "sha256": "b2ee85bc5fe0c512a9cdebbfed2b2b316e612bcb8e07a58872b6bde036ddd0b7",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s42",
+      "checkpoint": "last.pt",
+      "bytes": 40515820,
+      "sha256": "868b533722848a6885909391daabf52d7bd189cca4fc1e8d82fbe0f4c03869a1",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s42",
+      "checkpoint": "best.pt",
+      "bytes": 40515820,
+      "sha256": "3a48e71fe175961f881bbfc94202c94343d17fd6c5054e2fd2110f81f8fc0bb2",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s2026",
+      "checkpoint": "last.pt",
+      "bytes": 40515884,
+      "sha256": "f1f160d2f1e84b8641872adb01d10b6c9d3b736a53b7ec5775333eef30f88bb1",
+      "zip_crc_pass": true
+    },
+    {
+      "run": "C_YOLO_s2026",
+      "checkpoint": "best.pt",
+      "bytes": 40515884,
+      "sha256": "c3dd35b7c1cfef528c023952fc00786270067f175d8bfebbbe84d75e0cd1a264",
+      "zip_crc_pass": true
+    }
+  ],
+  "historical_weight_sha_comparison": false,
+  "model_inference_verified": false,
+  "rfdetr": {
+    "status": "INCOMPLETE_TRAINING",
+    "run": "Y_RFDETR_s17",
+    "version": "1.10.1",
+    "validated_epochs": 49,
+    "last_epoch_zero_based": 48,
+    "last_validation_map50": 0.8463923931121826,
+    "last_validation_map50_95": 0.4648516774177551,
+    "best_ema_epoch_zero_based": 13,
+    "best_validation_map50_95": 0.485299289226532,
+    "best_ema_checkpoint_sha256": "398b8444a71391990ca54922d8a112b2f27dfcea226e1e7e4a6575d2ee10235d",
+    "best_ema_bytes": 128458623,
+    "best_ema_safe_load": true,
+    "seed": 17,
+    "resolution": 640,
+    "batch_size": 1,
+    "grad_accum_steps": 16,
+    "multi_scale": true,
+    "expanded_scales": true,
+    "scale_jitter": false,
+    "aug_config": {},
+    "run_test": false,
+    "last_ckpt_downloaded": false,
+    "last_ckpt_bytes": 513487121,
+    "last_ckpt_blocker": "268435456-byte connector limit"
+  },
+  "new_training_started": false,
+  "raw_assets_published": false
+}
