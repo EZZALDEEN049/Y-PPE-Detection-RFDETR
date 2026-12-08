@@ -59,3 +59,6 @@ Differences are defined as 960 minus 640.
 ## Provenance
 
 Transcribed from the author-provided Colab screenshots showing the JSON report fields `unique_images=15`, `fixed_seeds=[17,42,2026]`, `bootstrap_replicates=10000`, `resampling_unit="image cluster"`, `paired_comparison=true`, the metric values above, and `PAIRED_IMAGE_BOOTSTRAP: PASS`. Raw per-image records and the executed source cell remain to be checked before claiming full reproducibility.
+
+## Superseding verification update
+The original image-level CSV (90 rows) and reported JSON were recovered. The independent count-level audit reproduced all point estimates and closely reproduced the nominal intervals with 100,000 paired resamples. All 15 leave-one-image-out point differences remained negative for each metric. See [independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md). Original notebook source and inference matching remain unaudited. Historical limitations above describe the earlier checkpoint.
