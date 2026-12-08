@@ -1,0 +1,92 @@
+name: V42 private four-source recovery
+on:
+  push:
+    branches:
+      - research/v30-progressive-xai-2026-11-22
+    paths:
+      - .github/workflows/v42-private-four-source-recovery.yml
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install image verification dependency
+        run: python -m pip install Pillow==12.0.0
+      - name: Verify four original images and encrypt for private recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/private-four.zip" "$RUNNER_TEMP/recovery-public.pem"' EXIT
+          cat > "$RUNNER_TEMP/recovery-public.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEHzCCAoegAwIBAgIUWWDhxNQfKbqABscrBe2MFkFqmREwDQYJKoZIhvcNAQEL
+          BQAwHzEdMBsGA1UEAwwUUFBFLVByaXZhdGUtUmVjb3ZlcnkwHhcNMjYxMjA4MjMx
+          ODE5WhcNMjYxMjE1MjMxODE5WjAfMR0wGwYDVQQDDBRQUEUtUHJpdmF0ZS1SZWNv
+          dmVyeTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKfy8Cd+g81KoM6V
+          x5Ceh6BswCGDbXxOWsWlw5mnYE68HMmv//uUoUFte4zD+6gy4yA6XadqO2qgtYMn
+          HSSXB9saKO3XFRr4r1vlEN1uj59eFrqYESG0dfbr6k3ZlPRRZKDlWjCVyMJGoELE
+          vFAY6KYekrKub2pSQ2FqQ9jVUEp69FMBxESvm8u0wg0GDgqSM+gx1vQRpuKNvjyj
+          aYwxg2iUpCEJPjCfbMoTz0onWYGYGOXgIb6tlc7z6XQ07r8f7qgVCqsGRMwDQ/qX
+          Y66wYz8K+MVkvb4Zu+ymAj5ViFgGQvZx8AJlBzyFc4Q+sG8Ri1Pkk1CXaaHksvJY
+          HHK2Bv/2FtsjE2bB5DNi9UmEMjQn8aK9MG2Z5ZrTNTbpmeg5SSA1oz55C5ql5D+h
+          6lxmiaPI/AVE/2R9QnDj3z4wIGBwogv0X7TubkX2wYXICSRzOPcvJb71mQioxuVu
+          EniKb08Y46DT6fYxBcKDlJBz8g67siqL09YsoynvLOmMc6mIgQIDAQABo1MwUTAd
+          BgNVHQ4EFgQUYRYdwLOjKwaYdwDapbPbMZDdT3MwHwYDVR0jBBgwFoAUYRYdwLOj
+          KwaYdwDapbPbMZDdT3MwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC
+          AYEAaoxl31C6uFCbcPYey6Yct+HLut+obblko9fEV7i9s280J7J4Kmz9hxzmc/SI
+          r5AbNtvqNeMV4OhRA7qJeRLrvEfC4CHdailiWbMT1JscKOG6P3iVkTeJkqmZbY80
+          bdCVDFS9rpg+5cyihL+GA826W+p9yrOqSgmPMVbC/ymmIsSPyXySbHr/B7MLlnqT
+          akM64myZY7nnVhgRgoJIsK4qpDgEBseCCl/lK4HC/pE/9gazfdVH6ybgKSKYrYQ9
+          EICDSGTq5GgEylX2fFAL3gX8bBK045qGs+lRWrWTf+az9KUM1z6/dGcKZI5Nx4c4
+          vSsBvyQINaqEU2Xb2S9SmUzPoGKEnEpFdW1ZoiFL4X8TmEEdxGRqG36Gy/jcJX8l
+          td70N/61Wo9J6r1i7gs4QTwQCITwacCvxDqNHvPdqcvGQHxCRM3Qh2qo5dAG9gi3
+          xFbz71B1A8gTSLJdgwbYqTl2djZKRW6VDlo2JASasir6oaj/mKCilBS7MJIBUTEX
+          /7Gh
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import importlib.util, json, os, pathlib, zipfile, sys
+          root=pathlib.Path("research/seer-ppe")
+          spec=importlib.util.spec_from_file_location("source_fetch",root/"tools/fetch_v38b_originals_cloud.py")
+          m=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          plan=m.get_json(root/"V38_B_FROZEN_CANDIDATE_SAMPLE_2026-11-23.json")
+          qa=m.get_json(root/"V38_B_CURRENT_SOURCE_EXIF_AWARE_SHA256_PREFLIGHT_2026-11-23.json")
+          records={r["source_id"]:r for r in qa["current_source_image_sha256"]}
+          rows=plan["images"][:4]
+          assert len(rows)==4 and [r["image_plan_rank"] for r in rows]==[1,2,3,4]
+          assert all(r["source_id"] in records for r in rows)
+          prefix=m.namespace()
+          dest=pathlib.Path(os.environ["RUNNER_TEMP"])/"private-four.zip"
+          try:
+              with zipfile.ZipFile(dest,"x",compression=zipfile.ZIP_STORED) as z:
+                  for i,r in enumerate(rows,1):
+                      sid=r["source_id"]
+                      data=m.fetch_raw(prefix,sid)
+                      proof=m.inspect_original(data,records[sid])
+                      assert (proof["width"],proof["height"])==(r["width"],r["height"])
+                      assert proof["byte_size"]==records[sid]["download_size_bytes"]
+                      z.writestr(f"I{i:02d}.jpg",data)
+                      print(f"I{i:02d}: raw and RGB verified")
+          except Exception as e:
+              dest.unlink(missing_ok=True)
+              sys.exit("Source retrieval failed: "+type(e).__name__)
+          print("Four verified originals; zero model calls")
+          PY
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/private-four.zip" -outform DER -out "$RUNNER_TEMP/private-four.cms" "$RUNNER_TEMP/recovery-public.pem"
+      - name: Transfer encrypted ciphertext only (no plaintext)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v42-private-four-encrypted
+          path: ${{ runner.temp }}/private-four.cms
+          if-no-files-found: error
+          retention-days: 1
