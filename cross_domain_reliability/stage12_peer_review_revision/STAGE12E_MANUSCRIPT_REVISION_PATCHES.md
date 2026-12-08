@@ -115,3 +115,17 @@ Before final submission: verify all availability statements and access to deposi
 
 ## G. Conclusion (original lines 503–517)
 Keep quantitative original results. Replace general architecture/deployment implications with: "For YOLO11m under the evaluated controlled protocol, substantial cross-domain degradation persisted across three training realizations and the reported checkpoint and split-dependence sensitivity analyses. Negative-state detection was particularly weak and exhibited both in-domain limitations and additional transfer deficits. These results motivate external-domain, class-specific validation for PPE monitoring, but do not establish performance on unseen sites, other architectures, standard training recipes or operational safety outcomes."
+
+## H. Exploratory inference-resolution sensitivity (R1.4, R2.5, R2.6)
+Methods insertion (§2.9 or supplemental methods): “The six original final-epoch checkpoints were evaluated at inference input sizes 640 and 960 on the no_boots-positive subsets (Y: 15 images, 30 annotations; C: 5 images, 15 annotations), using confidence 0.25, NMS IoU 0.70 and class-matching IoU 0.50. For Y→Y, we independently recomputed paired percentile intervals using 100,000 draws of 15 image clusters with replacement, pooling counts across the three fixed checkpoints and using identical sampled clusters for both resolutions. Differences are defined as 960 minus 640. Leave-one-image-out sensitivity recomputed pooled differences after each individual image omission. The intervals are nominal metric-wise and assume independent image clusters; no training-seed population or site-level uncertainty is estimated.”
+
+Results insertion (§3.5, supplemental table):
+| Metric | 640 | 960 | Difference | Independent nominal 95% CI |
+|---|---:|---:|---:|---|
+| Precision | .9167 | .7059 | −.2108 | [−.3744, −.0447] |
+| Recall | .3667 | .2667 | −.1000 | [−.2949, .0889] |
+| F1 | .5238 | .3871 | −.1367 | [−.3338, .0822] |
+
+“Higher inference resolution did not improve the observed no_boots metrics in this subset. Only the precision interval excluded zero, and all 15 leave-one-image-out point differences remained negative for each metric. All other source/target combinations retained zero true positives at both resolutions. These results are conditional on class-positive images and the existing checkpoints; they do not isolate training-resolution, class imbalance, visibility or annotation effects. The contrast is exploratory unless prespecification can be demonstrated. No operating resolution was selected on the test results.”
+
+Evidence: STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md. Use corrected Y→C 640 counts 0/1/45. This is a proposed insertion, not an edit of the submitted-baseline DOCX.
