@@ -28,3 +28,6 @@ This is a workflow rule for subsequent interactive turns, not an autonomous back
 
 ## Priority batch — verified backup and new resume point
 Stage12E_PRIVATE_semantic_priority_evidence_2026-12-09.zip saved privately; 1983490 bytes, SHA-256 354923ba6c285af44138b50c3a27e826b557f0d1f9258c3f36b7feee33e7b3f2. Metadata size/hash/parent and shared=false verified. Aggregate and report committed; 149/486 distinct IDs, 118 target ratings and 36 unconditioned observations, eight separate re-reviews retained uncertain. Prior 134-image resume point superseded. See STAGE12E_AI_ASSISTED_SEMANTIC_PRIORITY_REVIEW.md.
+
+## Batch 4 — verified backup and superseding resume point
+Stage12E_PRIVATE_semantic_batch4_evidence_2026-12-09.zip saved privately (2490731 bytes; SHA-256 c67ec296f0d3ccc50d17f8ef3888c1d8442b3be70a017f1bfc3df6d9eb72d1a9). Remote size/hash/parent/shared=false verified. Aggregate and report committed. 181/486 distinct IDs, 150 target judgments and 36 unconditioned records; previous separate eight re-reviews not recounted. 305 unused IDs remain. Full human protocol remains incomplete. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH4.md.
