@@ -62,3 +62,6 @@ AI_ASSISTED_SEMANTIC_SCREEN_EXTENSION: COMPLETED (33 new targets + 12 new uncond
 
 ## Verified preservation gate — 9 December 2026
 See [evidence preservation and resume rules](STAGE12E_EVIDENCE_PRESERVATION_AND_RESUME.md). Nine new private Drive objects saved in Stage12_Annotation_Audit, all size/SHA-256 verified, including the complete review packet as four ordered parts, private keys and both screening evidence bundles. Aggregate evidence and reviewer draft history preserved. Author requested save/readback after each subsequent execution. No new visual ratings in this preservation operation.
+
+## Superseding checkpoint — priority semantic review saved and verified
+149/486 distinct image IDs inspected; 118 target observations (76 compatible, 20 uncertain, 22 suspected localization), 36 unconditioned image observations (6 omission candidates), eight separate re-reviews retained uncertain. 337 remaining IDs. New private archive saved in Stage12_Annotation_Audit, SHA-256 354923ba6c285af44138b50c3a27e826b557f0d1f9258c3f36b7feee33e7b3f2. Next select remaining distinct records, apply preservation gate. Human validation pending; no new training, no revised DOCX edit. Original deadline 20 December 2026.
