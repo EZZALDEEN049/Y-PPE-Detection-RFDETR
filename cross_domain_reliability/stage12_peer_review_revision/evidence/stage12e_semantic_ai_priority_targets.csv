@@ -1,0 +1,7 @@
+dataset,category,new_n,new_compatible,new_uncertain,new_suspected_localization,combined_n,combined_compatible,combined_uncertain,combined_suspected_localization
+Construction-PPE-h9-v2,no_helmet,0,0,0,0,18,13,3,2
+Construction-PPE-h9-v2,no_gloves,9,4,1,4,27,12,5,10
+Construction-PPE-h9-v2,no_boots,6,0,1,5,19,4,5,10
+Y-PPE-h9-v2,no_helmet,0,0,0,0,18,15,3,0
+Y-PPE-h9-v2,no_gloves,0,0,0,0,18,15,3,0
+Y-PPE-h9-v2,no_boots,0,0,0,0,18,17,1,0
