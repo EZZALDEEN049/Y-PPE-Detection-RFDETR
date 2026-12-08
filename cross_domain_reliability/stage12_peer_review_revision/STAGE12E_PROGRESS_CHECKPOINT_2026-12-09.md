@@ -65,3 +65,6 @@ See [evidence preservation and resume rules](STAGE12E_EVIDENCE_PRESERVATION_AND_
 
 ## Superseding checkpoint — priority semantic review saved and verified
 149/486 distinct image IDs inspected; 118 target observations (76 compatible, 20 uncertain, 22 suspected localization), 36 unconditioned image observations (6 omission candidates), eight separate re-reviews retained uncertain. 337 remaining IDs. New private archive saved in Stage12_Annotation_Audit, SHA-256 354923ba6c285af44138b50c3a27e826b557f0d1f9258c3f36b7feee33e7b3f2. Next select remaining distinct records, apply preservation gate. Human validation pending; no new training, no revised DOCX edit. Original deadline 20 December 2026.
+
+## Superseding checkpoint — semantic batch 4 saved and verified
+181/486 distinct image IDs inspected; 150 target records (99 compatible, 26 uncertain, 25 suspected localization), 36 unconditioned records unchanged (six possible omissions). 305 remaining IDs. Private ZIP Stage12E_PRIVATE_semantic_batch4_evidence_2026-12-09.zip, SHA-256 c67ec296f0d3ccc50d17f8ef3888c1d8442b3be70a017f1bfc3df6d9eb72d1a9, verified on Drive. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH4.md. Continue unused images and maintain separate re-review records; no human validation, no GPU training. Deadline remains 20 December 2026.
