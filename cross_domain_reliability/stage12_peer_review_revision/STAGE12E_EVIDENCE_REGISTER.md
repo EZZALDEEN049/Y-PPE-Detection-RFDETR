@@ -11,4 +11,7 @@ Roboflow training route closed at Stage12D-R2. No new training performed. This b
 | Additional safety metrics | evidence/stage12e_safety_class_metrics.csv and evidence/stage12e_safety_direction_metrics.csv, calculated from archived Stage11E full-precision estimates with integer and denominator checks |
 | Manual review | deterministic sampling and empty private forms; actual human review pending |
 
-All new numeric evidence is diagnostic/descriptive, not a new detector trial. R2.2, R2.8 standard training, R2.5 intervention, R1.2/R2.3 cross-domain semantic validation and R2.7 operational false-alarm analysis remain incomplete. 
+All new numeric evidence is diagnostic/descriptive, not a new detector trial. R2.2, R2.8 standard training, R2.5 intervention, R1.2/R2.3 cross-domain semantic validation and R2.7 operational false-alarm analysis remain incomplete.
+
+## 8 December 2026 — recovered evidence update
+See [verified update](STAGE12E_RECOVERED_EVIDENCE_UPDATE.md) and [reconciled safety metrics](evidence/stage12e_safety_metrics_reconciled.csv). This update supersedes earlier unavailability statements: both frozen datasets and six YOLO checkpoints are available; Stage 11E2 AP bootstrap completed, cross-domain structural audit completed, archived confidence diagnostics and focused CPU no_boots geometry diagnostics completed. R2.7 object-level FPPI and recall/precision/F1 evidence is available; operational alert rates remain unmeasured. No human visual review or inter-rater agreement was performed. No new training. R2.2, R2.5 causal interventions and R2.8 standard training remain open. The working patches and response are not the final manuscript or submitted letter.
