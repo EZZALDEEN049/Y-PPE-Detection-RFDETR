@@ -25,3 +25,6 @@ Reassemble parts 00,01,02,03 by binary concatenation; expected total 153965484 b
 This is a workflow rule for subsequent interactive turns, not an autonomous background service.
 ## Resume point
 134/486 unique images explored; 103 target ratings (72 compatible, 18 uncertain, 13 suspected localization), 36 unconditioned images (6 candidate-omission flags, all Construction-PPE). AI-assisted descriptive screening, not validated human judgments. Next: distinct remaining Construction-PPE no_boots/no_gloves positive images, separate re-review of ambiguous cases, no changes to frozen labels or model/test choices. Human validation pending. No new training or submission. See extension report and prior checkpoint.
+
+## Priority batch — verified backup and new resume point
+Stage12E_PRIVATE_semantic_priority_evidence_2026-12-09.zip saved privately; 1983490 bytes, SHA-256 354923ba6c285af44138b50c3a27e826b557f0d1f9258c3f36b7feee33e7b3f2. Metadata size/hash/parent and shared=false verified. Aggregate and report committed; 149/486 distinct IDs, 118 target ratings and 36 unconditioned observations, eight separate re-reviews retained uncertain. Prior 134-image resume point superseded. See STAGE12E_AI_ASSISTED_SEMANTIC_PRIORITY_REVIEW.md.
