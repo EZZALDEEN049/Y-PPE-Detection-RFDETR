@@ -1,6 +1,6 @@
 # RINENG-D-26-23702 — Evidence-grounded manuscript revision patches
 
-**Working draft, 8 December 2026.** Source: submitted 27-page editorial PDF, manuscript numbered lines cited below. This file is a set of proposed replacements/insertions, not an edited submitted PDF or complete revised manuscript. Original tables and model outputs are retained unless explicitly supplemented. The tracked DOCX/LaTeX source is needed for final integration and line renumbering. No claims of newly trained models, human-reviewed annotations, or recovered missing predictions.
+**Working draft, 8 December 2026.** Source: submitted 27-page editorial PDF, manuscript numbered lines cited below. This file is a set of proposed replacements/insertions, not an edited submitted PDF or complete revised manuscript. Original tables and model outputs are retained unless explicitly supplemented. The tracked DOCX/LaTeX source is needed for final integration and line renumbering. No claims of newly trained models or human-reviewed annotations. Recovered data and checkpoint evidence supports the additional diagnostics documented in the companion update.
 
 ## A. Introduction and related work (original lines 28–43, 44–85; R1.1, R1.3, R2.1)
 Replace the contribution framing (lines 28–43 and 76–85), avoiding repetition:
@@ -15,7 +15,7 @@ References to add (metadata checked against publisher results; 2025a available a
 Do not assert either paper lacked external evaluation; the first full text was not accessible. Retain original cross-site and domain-adaptation references; no exhaustive novelty assertion.
 
 ## B. Dataset harmonization / results (original lines 133–159, 221–232, 362–374; R1.2, R2.3, R2.4)
-Add in Methods: "A post-review structural audit reconstructed the historical Y-PPE derivative and verified the full manifest and individual image/label SHA-256 digests. We examined within-image exact duplicate annotation rows, opposite-state overlap candidates (IoU >= 0.50), repeated image hashes and split-wise class support. These checks identify structural anomalies but cannot establish semantic correctness or absence of missing annotations. The historical Construction-PPE derivative was not recoverable during this revision; its reported support and filtering summaries are taken from the archived original experiment. No replacement corpus was used."
+Add in Methods: "A post-review structural audit reconstructed the historical Y-PPE derivative and verified the full manifest and individual image/label SHA-256 digests. We examined within-image exact duplicate annotation rows, opposite-state overlap candidates (IoU >= 0.50), repeated image hashes and split-wise class support. These checks identify structural anomalies but cannot establish semantic correctness or absence of missing annotations. Both frozen historical derivatives were subsequently recovered from the verified bundle; the structural audit was extended to Construction-PPE. No replacement corpus was used."
 
 Add in Results: "Stage 4.5 filtering excluded 510/2,288 (22.3%) Y-PPE images and 36/1,352 (2.7%) Construction-PPE images. Shared-class instance counts changed from 11,618 to 9,471 and from 9,904 to 9,514, respectively. The negative-state class distributions changed unevenly (Table Sx). In Y-PPE, no_boots instances decreased from 544 to 310; the descriptive size-stratum counts changed from 235/160/149 to 92/69/149 for small/medium/large objects. In the verified Y-PPE derivative, the structural audit found no exact duplicate normalized annotation rows within an image or exact cross-split image hashes. No opposite-state box pairs satisfied the predefined overlap criterion. However, one pair of byte-identical training images contained conflicting bounding-box geometry: both had two boots annotations, with pairwise IoUs of 0.857 and 0.711. This within-training inconsistency preceded the post-review transfer attempt. We retained the original data and did not adjudicate or replace either annotation. Structural consistency therefore does not establish semantic equivalence. The asymmetric filtering changes the evaluated populations, and its effect on model performance has not been isolated."
 
@@ -29,7 +29,7 @@ Table Sx. Archived Stage 4 to frozen Stage 4.5 negative-state object support (al
 | Construction-PPE | no_gloves | 556 | 505 | 9.17 |
 | Construction-PPE | no_boots | 115 | 93 | 19.13 |
 
-Use original split-wise counts plus class-positive image support below. Do not imply C-PPE structural or human audit was newly completed.
+The additional structural audit covered 1,778 Y-PPE images (9,471 objects) and 1,316 Construction-PPE images (9,514 objects). Neither dataset had exact duplicate annotation rows, opposite-state overlaps meeting IoU ≥ 0.50, or exact within-dataset cross-split image hash groups. These checks do not establish scene independence, semantic equivalence or annotation completeness. Use original split-wise counts plus verified class-positive image support below.
 | Test domain | Class | GT objects | Positive images |
 |---|---|---:|---:|
 | Y-PPE | no_helmet | 14 | 12 |
@@ -39,7 +39,7 @@ Use original split-wise counts plus class-positive image support below. Do not i
 | Construction-PPE | no_gloves | 51 | 22 |
 | Construction-PPE | no_boots | 15 | 5 |
 
-Pending: incorporate actual independent human review findings only after review; no placeholder results, no claim of inter-rater agreement. Sampling protocol is STAGE12E_MANUAL_REVIEW_PROTOCOL.md. Do not equate aggregate Y-PPE audit with cross-domain semantic validation.
+Independent human visual review was not completed and inter-rater agreement was not measured; two reviewers were unavailable. Do not equate structural audit with cross-domain semantic validation.
 
 ## C. Statistical methods and Table 6 (original lines 241–252, 345–355, 478–483; R1.5/R2.4)
 Insert in Methods:
@@ -61,34 +61,55 @@ Intervals/envelopes rounded here; exact values retained in Stage12C output. q is
 
 Add Results: "The observed complete-image consensus failure for no_boots was 5/5 and 15/15 in the two directions, with exact image-level 95% intervals of 0.478–1.000 and 0.782–1.000. Thus an observed all-missed sample does not imply certainty for future images. The other classes retain partial-identification bounds wherever per-image object allocation is unavailable."
 
+Additional AP uncertainty (Stage 11E2): "The six fixed checkpoints were reevaluated under the AP protocol, and per-image matched statistics reproduced the validator AP exactly in all 12 cells. We drew 2,000 image-level bootstrap replicates (seed 20261009), retaining draws containing all nine classes and pairing the image samples across fixed models within each test domain, independently between domains. The mean in-domain minus cross-domain mAP50:95 gaps were 0.169971 (95% percentile interval 0.135033–0.212810) for Y-PPE training and 0.169680 (0.136881–0.205328) for Construction-PPE training. The intervals are conditional on the fixed models and class-presence-conditioned image draws, not site-level or seed-population inference. The maximum absolute validator AP difference from the historical Stage 6 estimates was 0.000002146; original point estimates are retained."
+
 ## D. Safety-oriented outcomes (original lines 199–213, after Table 5; R2.7)
-Methods: "For the three PPE-negative-state classes, we additionally calculate object-support-weighted recall over the three fixed models, its complement (micro FNR), equal-class-weighted recall and its complement (macro FNR), the lowest class-mean recall, and the pooled fraction of ground-truth objects missed by all three models. If N_c is class-specific target support and T_c is the total matched TP count across three seeds, micro recall is sum(T_c)/(3 sum(N_c)); macro recall is the mean of T_c/(3N_c) across classes. For consensus missed count K_c the pooled consensus fraction is sum(K_c)/sum(N_c). These are descriptive fixed-operating-point summaries, not independent-sample estimates. Detectability by any of the three models is a persistence diagnostic, not the performance of a deployed ensemble."
+Methods: "For the three PPE-negative-state classes, we pool TP, FP and FN across the three fixed seeds at confidence 0.25, matching IoU 0.50 and NMS IoU 0.70, using the original Stage 6 class-matched operating-point evaluation. Micro recall is TP/(TP+FN), FNR is FN/(TP+FN), precision is TP/(TP+FP), F1 is 2TP/(2TP+FP+FN), and FPPI is FP/(3N_test), where N_test includes all test images. Macro recall and FNR are equally weighted class means. Worst-class recall is the minimum class recall. Precision is undefined when there are no predictions. Separately, pooled consensus missed fractions are the number of annotated objects missed by all three models divided by their ground-truth support. Repeated seed evaluations are not independent object or worker samples."
 
-Table Sz. Negative-state reliability across fixed checkpoints (conf=0.25, matching IoU=0.50).
-| Metric | Y→C | C→Y |
-|---|---:|---:|
-| GT objects across three classes | 103 | 132 |
-| Seed–object evaluation opportunities | 309 | 396 |
-| Matched TP across seeds | 19 | 5 |
-| FN across seeds | 290 | 391 |
-| Micro recall | 0.06149 | 0.01263 |
-| Micro FNR | 0.93851 | 0.98737 |
-| Macro recall | 0.05211 | 0.01299 |
-| Worst-class mean recall | 0 | 0 |
-| Pooled three-seed consensus missed fraction | 93/103 (0.90291) | 128/132 (0.96970) |
+Table Sz. Negative-state reliability at the original fixed operating point.
+| Metric | Y→Y | C→C | Y→C | C→Y |
+|---|---:|---:|---:|---:|
+| Seed–object opportunities | 396 | 309 | 309 | 396 |
+| Seed–image opportunities | 558 | 414 | 414 | 558 |
+| TP | 126 | 6 | 19 | 5 |
+| FP | 41 | 15 | 156 | 0 |
+| FN | 270 | 303 | 290 | 391 |
+| Micro recall | .31818 | .01942 | .06149 | .01263 |
+| Micro FNR | .68182 | .98058 | .93851 | .98737 |
+| Macro recall | .32641 | .01554 | .05211 | .01299 |
+| Macro FNR | .67359 | .98446 | .94789 | .98701 |
+| Micro precision | .75449 | .28571 | .10857 | 1.00000 |
+| Micro F1 | .44760 | .03636 | .07851 | .02494 |
+| FPPI | .07348 | .03623 | .37681 | .00000 |
 
-Add Results: "Negative-state recall remained low under both support-weighted and equal-class aggregation. The pooled three-seed consensus fraction further indicates persistent misses across the evaluated training realizations. These summaries concern dataset-defined objects and the tested operating point, not safety-rule compliance decisions or independent workers, sites or alert episodes. Class-specific false-positive burden, threshold curves and latency cannot be estimated from the archived aggregates available for this revision."
+Supplementary class-specific FPPI and recall (original Stage 6).
+| Direction | Class | Recall | FNR | FPPI |
+|---|---|---:|---:|---:|
+| Y→C | no_helmet | .11712 | .88288 | .09420 |
+| Y→C | no_gloves | .03922 | .96078 | .23913 |
+| Y→C | no_boots | .00000 | 1.00000 | .04348 |
+| C→Y | no_helmet | .02381 | .97619 | .00000 |
+| C→Y | no_gloves | .01515 | .98485 | .00000 |
+| C→Y | no_boots | .00000 | 1.00000 | .00000 |
+
+Results: "Both cross-domain directions had zero worst-class recall. The pooled consensus missed fractions remained 93/103 (0.90291) and 128/132 (0.96970) for Y→C and C→Y, respectively. The observed precision of 1.0 for C→Y is based on five true positive predictions and 391 missed object–model opportunities; it does not establish reliability. The FPPI measures unmatched object predictions relative to the annotated reference, not field alarm events."
+
+Separate supplementary diagnostic (archived Stage 11E2 AP matches): "We examined seven confidence cutoffs (0.001, 0.01, 0.05, 0.10, 0.25, 0.50, 0.75) by filtering saved post-NMS AP matching flags at IoU 0.50, without rematching at each cutoff. In Y→C, the change from 0.25 to 0.001 increased micro recall from 0.06796 to 0.11974 and FPPI from 0.36473 to 1.27536. In C→Y, recall increased from 0.01515 to 0.03788 and FPPI from 0 to 0.08602. These results are not replacements for Stage 6: at 0.25, 11/36 seed–class recall comparisons differed between the protocols. No operating threshold was selected using the test data. Neither worker-level compliance, operational false alarms nor alert latency was measured."
+
+Full four-direction class and threshold aggregates: evidence/stage12e_safety_metrics_reconciled.csv. Assign table numbers on manuscript integration.
 
 ## E. Failure interpretation (original lines 302–314, 340–344, 367–374, 426–447; R1.4, R2.5, R2.6)
 Replace mechanistic language about a learned or unlearned class:
 "Near-zero recall at the selected operating point does not distinguish lack of feature learning from insufficient confidence, confusion, localization error or annotation ambiguity. The no_boots training support was 226 in Y-PPE and 74 in Construction-PPE; the latter training set had no large no_boots objects under the study-specific size bins. Nevertheless, the cross-domain Construction-PPE-trained models missed all 30 no_boots objects in Y-PPE, including 6 small, 10 medium and 14 large objects. Y-PPE-trained models also missed all 15 Construction-PPE no_boots objects (11 small, 4 medium). Thus restricting the explanation to small objects is inconsistent with the observed failure support. The no_boots recall remained zero in both in-domain and cross-domain evaluation for Construction-PPE-trained models under last.pt and best.pt, whereas other negative-state classes improved in-domain under validation-selected checkpoints. This supports an operating-point-specific, checkpoint-persistent detection failure, not proof of absent learned representation. Annotation differences, class exposure, appearance and training policy are plausible contributors; none has been isolated experimentally."
+
+Additional focused diagnostic: "Across all 20 test images containing no_boots (45 annotated objects), we used the six original models on CPU with 640 px inputs, NMS IoU 0.70 and post-NMS confidence cutoffs 0.001 and 0.25. At 0.001, no same-class predicted box overlapped a no_boots annotation at IoU ≥ 0.50 in either cross-domain direction. No non-person prediction overlapped at IoU ≥ 0.10 in 27/45 Y→C and 72/90 C→Y object–model opportunities. Boots predictions overlapped at IoU ≥ 0.50 in 0/45 and 6/90 opportunities, respectively. These nonexclusive overlap indicators are not a one-to-one error taxonomy; the CPU predict protocol is distinct from archived AP matching. They do not establish causal effects of class imbalance, visibility or annotation policy."
 
 Optional additional supplement: "A platform-transfer audit identified small annotation-coordinate differences in a managed derivative; 45 of 8774 matched boxes had IoU below 0.90 despite corner displacement no greater than 0.5 pixels, and all 45 had source areas below 256 pixels² at 640×640. This demonstrates geometric sensitivity of small annotations, not the mechanism of missed detections in the original experiment. The managed derivative was not used for training or evaluation." Keep this diagnostic separate from historical failure evidence; not required in main text.
 
 ## F. Training protocol and limitations (original lines 173–186, 405–413, 462–492; R2.2, R2.8)
 Add last.pt rationale (author must confirm it accurately reflects the original design decision): "The common final-epoch checkpoint defines an identical nominal training endpoint for each run without source-validation checkpoint selection. It is not assumed to be optimal. The existing best.pt sensitivity analysis addresses checkpoint selection separately from the augmentation/training recipe, and shows that aggregate cross-domain losses persist under both checkpoint policies."
 
-Add limitations: "No additional architecture or standard-augmentation training control was completed during this revision. An attempted managed-platform transfer of the Y-PPE training/validation subset failed prespecified data-integrity criteria, and the historical Construction-PPE dataset and original trained weights were not recovered for new experiments. The original recorded results are retained; the additional analyses use archived metrics and verified Y-PPE dataset reconstruction only. Consequently, neither architecture-independent transfer nor robustness to standard training augmentation is demonstrated. A causal attribution of the degradation to class imbalance, annotation semantics, object scale, or model characteristics is not warranted. Site-level uncertainty and AP resampling remain unresolved. The new image-level exact interval is a different estimand and does not solve the original object-level boundary inference problem."
+Add limitations: "No additional architecture or standard-augmentation training control was completed during this revision. An attempted managed-platform transfer of the Y-PPE training/validation subset failed prespecified data-integrity criteria, but both exact frozen datasets and original YOLO checkpoints were subsequently recovered. Current Colab GPU allocation is unavailable. The original recorded results are retained; additional analyses use verified frozen data, archived matches and focused CPU inference. Consequently, neither architecture-independent transfer nor robustness to standard training augmentation is demonstrated. A causal attribution of the degradation to class imbalance, annotation semantics, object scale, or model characteristics is not warranted. Site-level uncertainty remains unresolved; the new AP resampling is conditional on the fixed models and observed image samples. The new image-level exact interval is a different estimand and does not solve the original object-level boundary inference problem."
 
 Before final submission: verify all availability statements and access to deposited files; DOI links 10.5281/zenodo.23550612 and 10.5281/zenodo.23550770 could not be opened in the current web check (not evidence that the DOIs are invalid). No unsupported assurances of reproducibility. Request extension if needed for materially unfulfilled experimental comments, particularly R2.2 and R2.8.
 
