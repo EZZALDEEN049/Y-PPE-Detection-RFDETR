@@ -139,3 +139,6 @@ Author-review gate: the AI-assisted visual screening in STAGE12E_AI_ASSISTED_SEM
 
 ### Update to optional patch J — cumulative extension
 If the author validates the exploratory observations and approves disclosure, use the cumulative counts from STAGE12E_AI_ASSISTED_SEMANTIC_SCREENING_EXTENSION.md rather than earlier screening counts: 103 existing targets (54 Y-PPE, 49 Construction-PPE), 36 unconditioned images (18 per domain), 134 unique images overall. Suspected localization flags 0/54 versus 13/49; uncertain 7/54 versus 11/49. Candidate omission images 0/18 versus 6/18. Report as descriptive AI-assisted visual flags, not validated annotation errors or rates generalizable to the datasets. The prior 486-image human protocol remains incomplete. No labels or model settings changed, no causal attribution, and no actual DOCX edit.
+
+### Optional patch J — updated priority screening
+If author validates and approves use, replace earlier counts with 118 target records, 36 unconditioned image records, 149 distinct images; 76 compatible, 20 uncertain, 22 possible spatial mismatches. The 15-target Construction-PPE extension is deliberately focused on no_gloves/no_boots, so describe sample-specific counts, not prevalence. Eight re-reviews retained uncertain, not counted as new. Human validation pending; no actual DOCX edited.
