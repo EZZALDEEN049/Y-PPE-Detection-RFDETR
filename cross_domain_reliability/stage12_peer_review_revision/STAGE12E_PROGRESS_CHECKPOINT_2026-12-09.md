@@ -29,14 +29,21 @@ For Y-trained models evaluated on Y-PPE, mean recall across seeds was 0.36667 at
 | R2.8 | Open — controlled standard-training recipe not completed |
 | R2.7 | Object-detection metrics addressed in the manuscript evidence register; operational alarm-rate evidence remains outside the measured scope |
 
-## Next planned analysis — not yet executed
+## Completed analysis — paired image-cluster bootstrap
 
-A paired image-cluster bootstrap was proposed for the Y-trained / Y-PPE comparison at 640 versus 960. It is **pending**, not a completed result. It requires the original per-image predictions or a verified evaluator workflow that produces paired per-image TP/FP/FN for both resolutions. The Colab screenshots currently available show aggregate results only. Do not report bootstrap confidence intervals until the analysis is actually run and its input/output artifacts are inspected.
+The author-provided Colab output now reports `PAIRED_IMAGE_BOOTSTRAP: PASS` for the Y-trained/Y-PPE comparison, with 15 image clusters, fixed seeds 17/42/2026, and 10,000 paired image-cluster bootstrap replicates. Full screenshot-transcribed results and limitations are recorded in [STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md).
 
-The previously proposed Colab cell has not been run or validated against the live notebook namespace; its references to runtime variables and evaluator functions must be checked before execution. Do not treat the draft cell as a reproducible committed analysis script.
+For 960 minus 640, the reported differences were:
+- Precision: -0.2108; 95% interval [-0.3756, -0.0455] (interval excludes zero).
+- Recall: -0.1000; 95% interval [-0.2963, 0.0889] (interval includes zero).
+- F1: -0.1367; 95% interval [-0.3351, 0.0839] (interval includes zero).
+
+These estimates are conditional on 15 positive-image clusters and the three fixed checkpoints. They do not quantify retraining/seed variability or whole-test-set operational false alarms. The 10,000 replicates do not compensate for the small number of independent images.
 
 ## Evidence limitations
 
 The Colab screenshots were inspected, but the run's CSV/JSON outputs were not independently downloaded and re-read when this checkpoint was written. The checkpoint therefore records screenshot-supported results and explicitly preserves that verification limitation.
+
+The Colab screenshots confirm the JSON summary and PASS status. The executed source cell, per-image input table, and saved CSV/JSON artifacts have not yet been independently retrieved and audited. This checkpoint therefore records screenshot-supported results, not a full reproducibility audit.
 
 No manuscript source file was edited by this checkpoint. The revised manuscript and point-by-point response still require final page/line anchors and final integration after remaining empirical decisions are resolved.
