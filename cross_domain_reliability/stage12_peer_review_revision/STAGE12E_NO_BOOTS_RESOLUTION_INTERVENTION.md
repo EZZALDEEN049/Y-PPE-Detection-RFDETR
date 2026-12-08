@@ -41,7 +41,7 @@ For Y-trained models evaluated on Y-PPE, pooled precision is 33/(33+3) = 0.9167 
 1. Increasing inference input size from 640 to 960 did not improve `no_boots` detection in this experiment. Within Y-PPE, pooled TP decreased from 33 to 24, FP increased from 3 to 10, FN increased from 57 to 66, and mean seed recall decreased from 0.3667 to 0.2667.
 2. All six cross-domain/domain-C cells had zero TP at both input sizes. This is evidence of persistent `no_boots` failure in the evaluated positive-image subsets, not evidence about all nine classes.
 3. The evaluation was restricted to images containing at least one ground-truth `no_boots` object. Therefore FP counts and precision are conditional on this positive-image subset. They are **not** whole-test-set false-positive rates, FPPI, or operational alarm rates.
-4. The available output is aggregate by model/domain/size, not per-image. It does not provide paired image-cluster confidence intervals. The small positive support (15 Y-PPE images and 5 Construction-PPE images) limits precision and generalization.
+4. A subsequent paired image-cluster bootstrap was completed for the Y-trained/Y-PPE comparison using 15 image clusters; see [the paired bootstrap report](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md). It does not add paired uncertainty estimates to the other domain/training cells. The small positive support (15 Y-PPE images and 5 Construction-PPE images) limits precision and generalization.
 5. This is a fixed-checkpoint inference-resolution intervention, not a training-resolution, object-scale, data-augmentation, or class-imbalance intervention. It cannot establish the causal contribution of annotation quality or training imbalance.
 6. Do not select a new operating resolution based on these held-out test results. Treat this as a prespecified sensitivity analysis if the resolution contrast was fixed before inspection; otherwise label it exploratory and disclose the test-set reuse.
 
@@ -60,3 +60,10 @@ For Y-trained models evaluated on Y-PPE, pooled precision is 33/(33+3) = 0.9167 
 - `Stage12_Failure_Diagnostics/no_boots_resolution_status.json`
 
 The screenshots supplied by the author show the run completed with 24 rows and `NO_BOOTS_RESOLUTION_INTERVENTION: PASS`. The CSV/JSON artifacts themselves were not independently downloaded or re-read during this register update.
+
+
+## Subsequent paired image-cluster bootstrap
+
+The subsequent Y-trained/Y-PPE paired comparison is documented in [STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md). The Colab screenshot reports 15 image clusters, three fixed seeds (17, 42, 2026), and 10,000 bootstrap replicates. For 960 minus 640, the reported differences were -0.2108 in precision (95% interval [-0.3756, -0.0455]), -0.1000 in recall ([-0.2963, 0.0889]), and -0.1367 in F1 ([-0.3351, 0.0839]). The precision interval excludes zero; the recall and F1 intervals include zero.
+
+These intervals are conditional on the three fixed checkpoints and the 15 positive Y-PPE image clusters. The raw per-image table and executed source cell have not yet been independently retrieved and audited; do not describe this as a completed independent reproducibility audit.
