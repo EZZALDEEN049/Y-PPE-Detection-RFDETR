@@ -1,0 +1,48 @@
+name: Stage 12E manuscript revision evidence and manual audit preparation
+on:
+  push:
+    branches: ['revision/stage12']
+    paths:
+      - '.github/workflows/stage12e-manuscript-evidence.yml'
+      - 'cross_domain_reliability/stage12_peer_review_revision/prepare_manual_review.py'
+      - 'cross_domain_reliability/stage12_peer_review_revision/safety_metrics_from_archives.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/revision/stage12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'roboflow==1.5.0' 'Pillow==12.3.0' 'PyYAML==6.0.3'
+      - name: Derive safety summaries from archived metrics and verify committed CSV counts
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/safety_metrics_from_archives.py --out "$RUNNER_TEMP/stage12e_safety"
+          cat "$RUNNER_TEMP/stage12e_safety/"*.csv
+          python cross_domain_reliability/stage12_peer_review_revision/boundary_uncertainty.py --out "$RUNNER_TEMP/stage12e_uncertainty"
+      - name: Verify frozen sample selection (no images or labels exported)
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python cross_domain_reliability/stage12_peer_review_revision/prepare_manual_review.py --work "$RUNNER_TEMP/stage12e_source" --out "$RUNNER_TEMP/stage12e_manual" > "$RUNNER_TEMP/stage12e_private.log" 2>&1 || { echo "Manual-review preparation failed; raw logs withheld"; exit 1; }
+          cat "$RUNNER_TEMP/stage12e_manual/manual_review_plan.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12e-manuscript-aggregate-evidence
+          path: |
+            ${{ runner.temp }}/stage12e_safety/*.csv
+            ${{ runner.temp }}/stage12e_uncertainty/*.csv
+            ${{ runner.temp }}/stage12e_uncertainty/*.json
+            ${{ runner.temp }}/stage12e_manual/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/stage12e_source" "$RUNNER_TEMP/stage12e_private.log"
