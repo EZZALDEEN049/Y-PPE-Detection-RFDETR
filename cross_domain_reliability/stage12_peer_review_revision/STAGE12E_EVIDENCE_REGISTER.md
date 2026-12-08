@@ -77,3 +77,6 @@ See [extension report](STAGE12E_AI_ASSISTED_SEMANTIC_SCREENING_EXTENSION.md). Ac
 
 ## Verified preservation gate — 9 December 2026
 See [evidence preservation and resume rules](STAGE12E_EVIDENCE_PRESERVATION_AND_RESUME.md). Nine new private Drive objects saved in Stage12_Annotation_Audit, all size/SHA-256 verified, including the complete review packet as four ordered parts, private keys and both screening evidence bundles. Aggregate evidence and reviewer draft history preserved. Author requested save/readback after each subsequent execution. No new visual ratings in this preservation operation.
+
+## 9 December 2026 — priority semantic screen and re-review
+See [priority report](STAGE12E_AI_ASSISTED_SEMANTIC_PRIORITY_REVIEW.md). 15 new distinct Construction-PPE images, 4 compatible, 2 uncertain, 9 suspected localization. Cumulative 118 target records (76/20/22), 149 distinct image IDs, 36 unconditioned image records unchanged. Eight old uncertain no_boots/no_gloves records re-reviewed, all remain uncertain and not recounted. Private archive uploaded and SHA-256 verified. R1.2/R2.3 partial; AI-assisted only; no causal proof or new human validation.
