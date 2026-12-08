@@ -80,3 +80,6 @@ See [evidence preservation and resume rules](STAGE12E_EVIDENCE_PRESERVATION_AND_
 
 ## 9 December 2026 — priority semantic screen and re-review
 See [priority report](STAGE12E_AI_ASSISTED_SEMANTIC_PRIORITY_REVIEW.md). 15 new distinct Construction-PPE images, 4 compatible, 2 uncertain, 9 suspected localization. Cumulative 118 target records (76/20/22), 149 distinct image IDs, 36 unconditioned image records unchanged. Eight old uncertain no_boots/no_gloves records re-reviewed, all remain uncertain and not recounted. Private archive uploaded and SHA-256 verified. R1.2/R2.3 partial; AI-assisted only; no causal proof or new human validation.
+
+## 9 December 2026 — fourth semantic screening batch
+See [batch 4 report](STAGE12E_AI_ASSISTED_SEMANTIC_BATCH4.md). 32 new targets in 32 previously uninspected images: 23 compatible, 6 uncertain, 3 suspected localization (all three Construction-PPE). Combined 150 targets: 99 compatible, 26 uncertain, 25 suspected localization; Y-PPE 72 (60/12/0), Construction-PPE 78 (39/14/25). 181 distinct image IDs; 36 unconditioned image records and six omission candidates unchanged. Private archive saved and verified in university Drive. AI-assisted descriptive judgments only; human validation pending, R1.2/R2.3 partial, R1.4/R2.6 not causally resolved. No changes to original labels, training, or DOCX.
