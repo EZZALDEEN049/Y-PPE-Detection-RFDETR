@@ -52,3 +52,8 @@ The intervention did not improve no_boots recall at 960. For Y-trained models on
 This adds a limited inference-resolution sensitivity result for R1.4/R2.5/R2.6; it does not resolve causal training/imbalance effects, semantic label consistency, R2.2 architecture comparison, or R2.8 standard-training control. R2.5 remains partial/open; R1.4 and R2.6 remain partial. R1.2/R2.3 remain partial. R2.2 and R2.8 remain experimentally unfulfilled. No new training was performed. The author-supplied screenshots were checked; the referenced CSV/JSON files in Drive were not independently downloaded during this update.
 
 **Current unresolved empirical priorities:** (1) R2.2 additional architecture; (2) R2.8 standard-training control; (3) a prespecified controlled training/data intervention for R2.5 and the remaining causal aspects of R1.4/R2.6; (4) semantic annotation-consistency review for R1.2/R2.3.
+
+
+## 9 December 2026 — progress checkpoint
+
+See [Stage 12E progress checkpoint](STAGE12E_PROGRESS_CHECKPOINT_2026-12-09.md). This checkpoint preserves the latest `no_boots` inference-resolution result, its reviewer-item mapping, the outstanding evidence limitations, and the next planned paired image-cluster bootstrap. The bootstrap is explicitly marked **not yet executed**; the proposed Colab cell is not treated as a validated or reproducible script. No manuscript source was edited in this checkpoint.
