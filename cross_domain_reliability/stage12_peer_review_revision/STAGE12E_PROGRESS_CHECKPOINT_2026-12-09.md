@@ -47,3 +47,6 @@ The Colab screenshots were inspected, but the run's CSV/JSON outputs were not in
 The Colab screenshots confirm the JSON summary and PASS status. The executed source cell, per-image input table, and saved CSV/JSON artifacts have not yet been independently retrieved and audited. This checkpoint therefore records screenshot-supported results, not a full reproducibility audit.
 
 No manuscript source file was edited by this checkpoint. The revised manuscript and point-by-point response still require final page/line anchors and final integration after remaining empirical decisions are resolved.
+
+## Superseding checkpoint — independent count-level verification
+The original Drive CSV/JSON artifacts were recovered; independent paired bootstrap and leave-one-image-out analyses completed. See [audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md). The Y→C 640 FP transcription was corrected. Response and manuscript patch H updated, not the actual DOCX. Author screenshots show CPU-only Colab and both exact frozen manifest hashes. Visual review packet execution and human ratings remain unverified. Next: private semantic review, GPU-dependent architecture/standard-training/targeted intervention, final manuscript and response anchors. No new training.
