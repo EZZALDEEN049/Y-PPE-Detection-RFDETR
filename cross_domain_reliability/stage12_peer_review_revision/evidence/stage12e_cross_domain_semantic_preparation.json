@@ -1,0 +1,43 @@
+{
+  "status": "PASS_REVIEW_PACKET_PREPARATION_ONLY",
+  "archive_sha256": "dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9",
+  "archive_crc_pass": true,
+  "datasets": {
+    "Y-PPE-h9-v2": {
+      "manifest_sha256": "82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8",
+      "images": 1778,
+      "objects": 9471,
+      "verified_files": 3556,
+      "positive_memberships": 231,
+      "positive_unique_images": 208,
+      "unconditioned_memberships": 90,
+      "overlap_positive_unconditioned": 15,
+      "unique_review_images": 283,
+      "positive_sample_sha256": "617a315b92b681a3243b1940d9d9d7a7498e706a18d677c84125ae510080f3ef",
+      "unconditioned_sample_sha256": "fc421131b30af446d1149c5b6389a080bc194607374301312abe4ff9ebb7c75a"
+    },
+    "Construction-PPE-h9-v2": {
+      "manifest_sha256": "59469299ba67355dbcb0e725851f73d244a7ad6e93522d44601be3c8323d3c14",
+      "images": 1316,
+      "objects": 9514,
+      "verified_files": 2632,
+      "positive_memberships": 185,
+      "positive_unique_images": 125,
+      "unconditioned_memberships": 90,
+      "overlap_positive_unconditioned": 12,
+      "unique_review_images": 203,
+      "positive_sample_sha256": "13fb4024e57efef81543cbe477f080e36dc9b99a5e405868b57fa7cb46a09a6d",
+      "unconditioned_sample_sha256": "9e88c52a5807f98f4d4d23336168a39a493becfa226a0d5e741210e56f1ef35d"
+    }
+  },
+  "total_verified_files": 6188,
+  "unique_review_images": 486,
+  "ordinary_form_rows_per_reviewer": 1458,
+  "duplicate_case_records": 2,
+  "review_packet_crc_pass": true,
+  "admin_archive_crc_pass": true,
+  "human_review_completed": false,
+  "inter_rater_agreement_estimated": false,
+  "training_started": false,
+  "raw_data_published": false
+}
