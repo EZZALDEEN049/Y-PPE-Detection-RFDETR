@@ -56,3 +56,6 @@ Historical Stage 3 qualitative evidence recovered. Frozen archive and all 6,188 
 
 ## Superseding checkpoint — AI-assisted semantic screening
 AI_ASSISTED_EXPLORATORY_SCREEN_COMPLETED; HUMAN_VALIDATION_PENDING. 70 existing targets plus 24 unconditioned images (89 distinct total) visually screened; 18 non-compatible/uncertain target records and five candidate-omission images flagged for priority human verification. See STAGE12E_AI_ASSISTED_SEMANTIC_SCREENING.md. No human agreement or completeness claims. Next: author/qualified reviewer validation of flagged cases, with independent review of compatible cases for broader claims; GPU-dependent R2.2/R2.8 and controlled intervention remain open. No change to original data or submission deadline.
+
+## Superseding checkpoint — extended semantic screening
+AI_ASSISTED_SEMANTIC_SCREEN_EXTENSION: COMPLETED (33 new targets + 12 new unconditioned images; 134 distinct images cumulative). HUMAN_VALIDATION: PENDING. See STAGE12E_AI_ASSISTED_SEMANTIC_SCREENING_EXTENSION.md. Priority verification: 31 flagged target records (18 uncertain, 13 suspected localization) and six candidate omission images; review compatible cases for broader claims. Full 486-image protocol remains incomplete. No new training or modified labels. Original submission deadline remains 20 December 2026.
