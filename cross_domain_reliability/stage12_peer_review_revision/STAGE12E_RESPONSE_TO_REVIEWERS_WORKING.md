@@ -71,3 +71,6 @@ Draft, pending author verification and appropriate disclosure: “The explorator
 
 ## Priority screening update — optional evidence, pending author verification
 Supersedes previous cumulative exploratory counts: 118 negative-state target observations (54 Y-PPE, 64 Construction-PPE); 22 possible localization flags, all in Construction-PPE, 20 uncertain, 76 compatible. Additional 15 targets deliberately prioritize Construction-PPE no_boots/no_gloves, so pooled rates are not comparable population rates. Eight previously uncertain targets re-reviewed and remained uncertain. Unconditioned 36-image screen unchanged. Use as disclosed exploratory AI-assisted evidence only after author verification. No independent human or causal validation claimed.
+
+## Batch 4 update — optional evidence pending author validation
+Supersedes previous exploratory counts: 150 negative-state target observations (72 Y-PPE, 78 Construction-PPE); 99 compatible, 26 uncertain, 25 possible localization mismatches (all Construction-PPE). 36 unconditioned image observations unchanged, six candidate omissions in Construction-PPE. Selection remains sequential and partly targeted; counts are not population error rates, causal evidence, or independent human ratings. Use only after author verification with accurate AI-method disclosure. No final anchors or DOCX integration yet.
