@@ -142,3 +142,6 @@ If the author validates the exploratory observations and approves disclosure, us
 
 ### Optional patch J — updated priority screening
 If author validates and approves use, replace earlier counts with 118 target records, 36 unconditioned image records, 149 distinct images; 76 compatible, 20 uncertain, 22 possible spatial mismatches. The 15-target Construction-PPE extension is deliberately focused on no_gloves/no_boots, so describe sample-specific counts, not prevalence. Eight re-reviews retained uncertain, not counted as new. Human validation pending; no actual DOCX edited.
+
+### Optional patch J — batch 4 cumulative update
+Subject to author verification and disclosure, supersede older counts with 150 target records and 36 unconditioned image records across 181 distinct images; 99 compatible, 26 uncertain, 25 possible spatial mismatches. The Construction-PPE flags include 12 no_gloves and 11 no_boots targets. Descriptive AI-assisted screen of sequentially selected examples, not a validated comparative annotation-error rate. Full human review pending. No DOCX edit.
