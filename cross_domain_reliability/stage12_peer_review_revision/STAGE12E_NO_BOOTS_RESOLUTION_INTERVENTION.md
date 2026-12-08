@@ -29,7 +29,7 @@ The script verified the two frozen manifest fingerprints and the exact positive-
 | C | C | 960 | 3 | 0 | 1 | 45 | 0.00000 | 0.00000 |
 | C | Y | 640 | 3 | 0 | 0 | 90 | 0.00000 | 0.00000 |
 | C | Y | 960 | 3 | 0 | 0 | 90 | 0.00000 | 0.00000 |
-| Y | C | 640 | 3 | 0 | 0 | 45 | 0.00000 | 0.00000 |
+| Y | C | 640 | 3 | 0 | 1 | 45 | 0.00000 | 0.00000 |
 | Y | C | 960 | 3 | 0 | 1 | 45 | 0.00000 | 0.00000 |
 | Y | Y | 640 | 3 | 33 | 3 | 57 | 0.36667 | 0.03333 |
 | Y | Y | 960 | 3 | 24 | 10 | 66 | 0.26667 | 0.05774 |
@@ -67,3 +67,6 @@ The screenshots supplied by the author show the run completed with 24 rows and `
 The subsequent Y-trained/Y-PPE paired comparison is documented in [STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md). The Colab screenshot reports 15 image clusters, three fixed seeds (17, 42, 2026), and 10,000 bootstrap replicates. For 960 minus 640, the reported differences were -0.2108 in precision (95% interval [-0.3756, -0.0455]), -0.1000 in recall ([-0.2963, 0.0889]), and -0.1367 in F1 ([-0.3351, 0.0839]). The precision interval excludes zero; the recall and F1 intervals include zero.
 
 These intervals are conditional on the three fixed checkpoints and the 15 positive Y-PPE image clusters. The raw per-image table and executed source cell have not yet been independently retrieved and audited; do not describe this as a completed independent reproducibility audit.
+
+## Independent count-level audit (9 December 2026)
+The original per-seed and summary CSVs were recovered. The Y→C 640 FP count was corrected from 0 to 1; all other aggregate cells agree. The 90-row Y→Y image table independently reproduced the paired bootstrap conclusions. See [independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md). The executed Colab source and detector matching were not independently replayed.
