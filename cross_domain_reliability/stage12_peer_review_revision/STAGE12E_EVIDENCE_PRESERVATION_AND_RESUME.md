@@ -1,0 +1,27 @@
+# Stage 12E — evidence preservation and continuation rules
+Date: 2026-12-09. Author requested persistent preservation of each completed stage before continuing. Deadline unchanged: 2026-12-20.
+## Durable locations
+This branch/directory is the canonical aggregate research record. Keep stage-specific reports, code without private identifiers, aggregate CSV/JSON, evidence register, response draft, manuscript patches, and dated checkpoint here. Keep private source images, sample keys, individual observations, sensitive manuscript/reviewer materials and model weights in the appropriate restricted university Drive folder, never in public GitHub. The semantic audit location is Stage12_Annotation_Audit. No sharing change was made.
+## Verified preservation through extension
+The restricted folder now contains the original structural audit plus nine new objects. Each new object's remote size and SHA-256 matched local bytes; remote metadata reports shared=false and the intended parent. Review packet upload as one object failed; it was preserved losslessly in four ordered parts instead.
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| Stage12E_PRIVATE_semantic_screening_evidence_2026-12-09.zip | 6916003 | 315c3588d11e303b39f82d3136c05d9c4039932501933fcd89b8ea94df0b9cd5 |
+| Stage12E_PRIVATE_semantic_extension_evidence_2026-12-09.zip | 4024297 | 71fbf78ade73e3633e130e32fb4621084d7c1963c528982edbcd4253fab80bdd |
+| Stage12E_PRIVATE_admin_2026-12-09.zip | 13894 | b7329132982622458b07bd37e16fe08cfcc287d3316497a251dcdece4d4831cc |
+| Stage12E_semantic_audit_preparation_2026-12-09.json | 1845 | 5ecb85978876535432e6b24b2383de01361ace3bb5969c24fee53f9da0b902d5 |
+| Stage12E_prepare_cross_domain_semantic_review.py | 9936 | 1343ffabc7b7c976a627b8249bb235b2f2ec3af455d6b26bc691d5aca7b77d05 |
+| Stage12E_PRIVATE_review_packet.zip.part_00 | 50000000 | c8c02425a949c58d4b854a99ed4491c59ef0578aec13b3dd5edc6dbce6137552 |
+| Stage12E_PRIVATE_review_packet.zip.part_01 | 50000000 | a7dc5459ab2dcb8510b6ac7054a69ada77d792fafb4011b74ad085e293d97a0d |
+| Stage12E_PRIVATE_review_packet.zip.part_02 | 50000000 | 40f7ed4a0753d3e238c724a178ba0f0c710c5406199ac5bf6bb720fef73356cf |
+| Stage12E_PRIVATE_review_packet.zip.part_03 | 3965484 | 0d26239412957430f22f0b4ae1ae96d2eb7194d09f842419336aeb96a0ef872b |
+Reassemble parts 00,01,02,03 by binary concatenation; expected total 153965484 bytes and SHA-256 3895e3f4edc99876e6687a14aef3d1154f8797dbbbc1765800942bd367fd5cd0; verify before extraction. Preserve admin ZIP separately.
+## Required save gate for each future interactive execution
+1. Reopen latest checkpoint and verify inputs and frozen hashes; exclude already inspected IDs unless explicit re-review.
+2. Preserve exact selection, code, actual observations, outputs, status (including failure or incomplete work), denominators, conditions and limitations. Keep previous versions.
+3. Save private artifacts to restricted Drive and verify parent, size, hash, sharing metadata; store aggregates and reproducible non-sensitive documentation in the appropriate GitHub stage. Record actual commit/readback.
+4. Update evidence register, dated checkpoint, reviewer mapping and proposed manuscript text when warranted. Never claim manuscript integration until the actual manuscript is edited.
+5. Do not label an artifact saved until confirmed. If write fails, retain local copy and explicitly report the failed destination.
+This is a workflow rule for subsequent interactive turns, not an autonomous background service.
+## Resume point
+134/486 unique images explored; 103 target ratings (72 compatible, 18 uncertain, 13 suspected localization), 36 unconditioned images (6 candidate-omission flags, all Construction-PPE). AI-assisted descriptive screening, not validated human judgments. Next: distinct remaining Construction-PPE no_boots/no_gloves positive images, separate re-review of ambiguous cases, no changes to frozen labels or model/test choices. Human validation pending. No new training or submission. See extension report and prior checkpoint.
