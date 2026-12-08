@@ -1,0 +1,3 @@
+dataset,new_images,new_candidate_images,new_no_clear_candidate,combined_images,combined_candidate_images,combined_no_clear_candidate,combined_no_helmet_candidates,combined_no_gloves_candidates,combined_no_boots_candidates
+Construction-PPE-h9-v2,6,1,5,18,6,12,0,5,2
+Y-PPE-h9-v2,6,0,6,18,0,18,0,0,0
