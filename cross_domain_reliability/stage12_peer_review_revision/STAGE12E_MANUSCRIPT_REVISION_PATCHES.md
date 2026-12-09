@@ -145,3 +145,6 @@ If author validates and approves use, replace earlier counts with 118 target rec
 
 ### Optional patch J — batch 4 cumulative update
 Subject to author verification and disclosure, supersede older counts with 150 target records and 36 unconditioned image records across 181 distinct images; 99 compatible, 26 uncertain, 25 possible spatial mismatches. The Construction-PPE flags include 12 no_gloves and 11 no_boots targets. Descriptive AI-assisted screen of sequentially selected examples, not a validated comparative annotation-error rate. Full human review pending. No DOCX edit.
+
+### Optional patch J — batch 5 cumulative update
+If author verifies observations and approves disclosure, use updated completeness counts: 48 unconditioned records (24 per domain), candidate omission images 0 in Y-PPE and 11 in Construction-PPE (2 head, 9 hand, 2 footwear, overlapping categories). 150 existing-box ratings unchanged; 193 distinct images. Descriptive AI-assisted flags, not verified missing-label rates or operational safety violations. No causal inference or actual DOCX edit.
