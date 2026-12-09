@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Build Array V43 review-only package from pinned sources. No inference or submission."""
+import re, json, shutil, subprocess, sys, hashlib, zipfile
+from pathlib import Path
+import fitz, pypandoc
+from docx import Document
+from docx.shared import Inches, Pt
+from docx.enum.section import WD_ORIENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+
+root=Path(__file__).resolve().parents[1]
+a=root/"submissions/array"
+r=root/"submissions/results-in-engineering"
+out=Path(sys.argv[1]).resolve(); out.mkdir(parents=True,exist_ok=False)
+pkg=out/"package";pkg.mkdir()
+art=pkg/"Figures";art.mkdir()
+pdfs=pkg/"PDF_Proofs";pdfs.mkdir()
+internal=pkg/"Internal_Review";internal.mkdir()
+raster=out/"raster";raster.mkdir()
+def gitblob(p):
+    b=p.read_bytes()
+    return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(p,s):p.write_text(s,encoding="utf-8")
+pins={
+"Manuscript":(a/"ARRAY_MANUSCRIPT_V43_02_WORKING_2026-12-10.md","93eb1e7e2114ff855bf2770775facf09c56209ad",False,6,4),
+"Supplement_S1":(a/"ARRAY_SUPPLEMENT_V43_02_S1_WORKING_2026-12-10.md","8a3392cc201b89f79e7928f30fc4c1e17ef11a58",True,2,10),
+"Supplement_S2":(a/"ARRAY_SUPPLEMENT_V43_02_S2_WORKING_2026-12-10.md","367c91d98af324a184730a94258f83f0d29be2cb",True,7,0),
+"Cover_Letter":(a/"ARRAY_COVER_LETTER_V43_02_WORKING_2026-12-10.md","bc2c4ebc20b24a4fc881d3ba509b5b3315a95eb8",False,0,0),
+"Highlights":(a/"ARRAY_HIGHLIGHTS_V43_02_WORKING_2026-12-10.md","df04c800613253706e95ab3f82404a6019620921",False,0,0),
+"Title_Page":(r/"RINENG_TITLE_PAGE_V40_WORKING_UNSIGNED_2026-11-24.md","a0ae77294eddbc673d648772ac7bf8c3ce271f1d",False,0,0)}
+for k,(p,h,*_) in pins.items():assert gitblob(p)==h,(k,gitblob(p),h)
+figpins={
+"Figure_1":"29c7f05588d62d52818ec304974aef5d1827451f","Figure_2":"f166243eb82d22037d6390b2ff77575d503491b7","Figure_3":"a1202e86745d6df89bac0c66330baafc180f2667","Figure_4":"37d1d8dfff737256fd1b511de264b2e3218d8820",
+"Figure_S1":"a5a7bc0cc30d7b1f8113f507d8e0ad688470d740","Figure_S2":"c9ee8826f1d1b1470122ae15623c184838d37b12","Figure_S3":"b6f0250f226fd8703053437a3884c5036bcb9bde","Figure_S4":"cd73dddac5dd5c0330baa9cc8ab76c9e84480590","Figure_S5":"49391c3f5e5762a5437a2d92ce0af2178f2ffdc7","Figure_S6":"e2448a47a4825d953c5eb7dab61edae702612d35","Figure_S7":"901f128a8a58cb61cee52c386378f5dc3fce7749","Figure_S8":"849a94460724e823c2eb73c2a9c897ca45109762","Figure_S9":"3d54e848dde8e84b6950740c0dbb4fe59dd2bbd0","Figure_S10":"f20954f0e1afec0648f9ca7578e1992c2ab3c7e7"}
+for n,h in figpins.items():
+    p=r/"artwork-publication/r5"/(n+".pdf")
+    assert gitblob(p)==h,n
+    with fitz.open(p) as d:
+        assert len(d)==1 and not d[0].get_images(full=True),n
+        d[0].get_pixmap(dpi=350,alpha=False).save(raster/(n+".png"))
+    shutil.copyfile(p,art/p.name)
+    assert sha(p)==sha(art/p.name)
+original={k:v[0].read_text(encoding="utf8") for k,v in pins.items()}
+texts=original.copy()
+markers=[]
+def remove_markers(s):
+    pattern=r"\s*(?:\*\*)?\[(?:RELEASE GATE|FINAL CHECK REQUIRED|FINAL AUTHOR PROOF):[^\]]*\](?:\*\*)?"
+    def f(m):
+        markers.append(m[0].strip());return ""
+    return re.sub(pattern,f,s)
+m=remove_markers(texts["Manuscript"])
+m=re.sub(r"^\*V43-02 Array working source[^\n]*\*\n","",m,flags=re.M)
+# Remove only the operational instruction; keep the declared support.
+m=m.replace(" and must also be entered in the publisher's declaration-of-interests workflow as applicable","")
+texts["Manuscript"]=m
+texts["Title_Page"]=re.sub(r"<!--[\s\S]*?-->","",texts["Title_Page"]).replace(", P.O. Box 6803","")
+cover=texts["Cover_Letter"]
+cover,sep,tail=cover.partition("\n---\n")
+assert sep
+markers.append(tail.strip())
+texts["Cover_Letter"]=cover.replace("# Cover letter — V43 Array working draft (NOT FOR SUBMISSION YET)","# Cover letter — Array").replace("Dear Editor-in-Chief,","Dear Handling Editor,")
+s1=texts["Supplement_S1"]
+for ln in s1.splitlines():
+    if ln.startswith("**Status:**"):
+        markers.append(ln);s1=s1.replace(ln+"\n","")
+texts["Supplement_S1"]=s1
+# Preserve all scientific tables and equations and bibliography byte-for-byte.
+rows=lambda x:[l for l in x.splitlines() if l.startswith("|")]
+eq=lambda x:re.findall(r"^\$\$\n[\s\S]*?\n\$\$$",x,re.M)
+for k in ("Manuscript","Supplement_S1","Supplement_S2"):assert rows(texts[k])==rows(original[k])
+assert eq(m)==eq(original["Manuscript"]) and len(eq(m))==7
+assert m.split("## References\n")[1]==original["Manuscript"].split("## References\n")[1]
+assert len(m.split("## References\n")[1].strip().split("\n\n"))==20
+assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
+assert "this manuscript has not been submitted to another journal" not in m
+hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
+assert len(hi)==5 and max(map(len,hi))<=85
+# Reuse declarations verbatim from current manuscript. Not a publisher-generated or signed form.
+decl=m.split("## Declarations and availability\n")[1].split("## Supplementary material")[0]
+ai=m.split("## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process\n")[1].split("## References")[0]
+texts["Declarations"]="# Author declarations — review copy\n\n"+decl+"\n## Generative AI disclosure\n\n"+ai
+texts["Competing_Interests"]="# Declaration of competing interests — review copy\n\n"+next(l for l in decl.splitlines() if l.startswith("**Declaration of competing interests:**"))+"\n\n"+next(l for l in decl.splitlines() if l.startswith("**Funding:**"))+"\n\nNot a signed or publisher-generated declaration. Complete the applicable submission form after author review.\n"
+ref=root/"exports/RINENG_V38C_Manuscript_v0.3_2026-11-23.docx"
+stats={}
+for name,md in texts.items():
+    landscape,nt,ni=pins[name][2:] if name in pins else (False,0,0)
+    text,count=re.subn(r"!\[([^\]]*)\]\(\.\./results-in-engineering/artwork-publication/r5/(Figure_(?:[1-4]|S(?:10|[1-9])))\.pdf\)",lambda x:f"![{x[1]}]({raster}/{x[2]}.png)",md)
+    assert count==ni,(name,count)
+    path=pkg/(name+".docx")
+    pypandoc.convert_text(text,"docx",format="markdown+tex_math_dollars",outputfile=str(path),extra_args=["--standalone","--reference-doc="+str(ref)])
+    d=Document(path)
+    d.core_properties.title=name+" — V43-05A review candidate"
+    d.core_properties.author="Ezzaldeen Al-Tayar"
+    for sec in d.sections:
+        sec.orientation=WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
+        sec.page_width=Inches(11.69 if landscape else 8.27);sec.page_height=Inches(8.27 if landscape else 11.69)
+        sec.left_margin=sec.right_margin=Inches(.7 if landscape else .85)
+        sec.top_margin=sec.bottom_margin=Inches(.75)
+        hp=sec.header.paragraphs[0];hp.text="Array | V43-05A | AUTHOR REVIEW — NOT FOR SUBMISSION"
+        for run in hp.runs:run.font.size=Pt(9)
+        # Clear inherited footer text, then existing QA helper inserts page number.
+        sec.footer.paragraphs[0].clear()
+    for t in d.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for run in p.runs:run.font.size=Pt(9)
+    assert len(d.tables)==nt and len(d.inline_shapes)==ni,(name,len(d.tables),len(d.inline_shapes))
+    d.save(path)
+    subprocess.run([sys.executable,str(root/"tools/v40_word_export_qa.py"),str(path)]+(["--main"] if name=="Manuscript" else []),check=True)
+    stats[name]={"tables":nt,"embedded_figures":ni}
+subprocess.run(["libreoffice","-env:UserInstallation=file:///tmp/v43_array_review_lo","--headless","--convert-to","pdf","--outdir",str(pdfs),*[str(p) for p in pkg.glob("*.docx")]],check=True)
+assert len(list(pdfs.glob("*.pdf")))==len(texts)
+for p in pdfs.glob("*.pdf"):
+    with fitz.open(p) as doc:
+        t="\n".join(pg.get_text() for pg in doc)
+        assert len(doc)>0 and len(t)>80,p.name
+        if p.stem=="Manuscript":
+            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644"):assert token in t,token
+            assert r"\frac" not in t
+        o=0
+        for pg in doc:
+            pix=pg.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False)
+            assert pix.width>100 and pix.height>100
+            for b in pg.get_text("dict")["blocks"]:
+                for l in b.get("lines",[]):
+                    for sp in l["spans"]:
+                        if sp["text"].strip() and not (fitz.Rect(sp["bbox"]) in pg.rect+(-2,-2,2,2)):o+=1
+        stats[p.stem].update(pages=len(doc),out_of_page_text_spans=o)
+write(internal/"READ_FIRST.md", """# V43-05A — Array author-review package
+Not approved for submission. Uses the frozen V43-02 scientific text, the two supplements, title metadata, and byte-identical R5 vector artwork. Word embeds raster previews of original PDFs; separate originals are supplied. Author–year references retained pending authoritative Array-specific requirements. No new model calls, retraining, raw photos, or Zenodo action.
+Editorial bracket markers and internal cover-letter note were relocated to this review checklist. The manuscript retains substantive limitations and factual disclosures. Provisional P.O. Box omitted rather than guessed. The separate declarations are unsigned working copies, not publisher-generated forms.
+Open: applicable rights and ethics evidence (L1 narrative stays closed), exact transferred files and Array guide/portal, final author proof including AI-assisted work and conceptual Figure 4, final page-by-page visual inspection, then Zenodo verification last, followed by GO/NO-GO. Do not upload this package or internal files as final submission. 
+## Relocated internal markers
+"""+ "\n\n".join(markers)+"\n")
+report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"references_unchanged":True,"references":20,"display_equations":7,"highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
+write(internal/"QA_REPORT.json",json.dumps(report,indent=2)+"\n")
+write(pkg/"SHA256SUMS.txt","".join(f"{sha(p)}  {p.relative_to(pkg).as_posix()}\n" for p in sorted(pkg.rglob("*")) if p.is_file()))
+z=out/"ARRAY_V43_05A_AUTHOR_REVIEW.zip"
+with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as zz:
+    for p in sorted(pkg.rglob("*")):
+        if p.is_file():zz.write(p,p.relative_to(pkg))
+with zipfile.ZipFile(z) as zz:assert zz.testzip() is None;count=len(zz.namelist())
+write(out/"V43_05A_BUILD_RESULT.json",json.dumps({**report,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)},indent=2)+"\n")
+print("V43_05A_BUILD",json.dumps({"documents":stats,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)}))
