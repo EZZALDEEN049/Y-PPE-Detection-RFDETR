@@ -133,4 +133,4 @@ Downloaded and checksum-verified the private h9_v2 similarity archive (2,893,802
 - Exact ND-to-current SD/CD crosswalk remains incomplete: Y-PPE historical ND-to-filename mapping is absent; Construction excluded filenames are not in current h9_v2 manifests under the same names.
 - The Stage 2 dHash screen is not equivalent to Stage12E pHash/ORB/SSIM; Stage 2 did not compare across datasets. AI-assisted triage is provisional, not independent human adjudication.
 
-Detailed counts, crosswalk and limits are recorded in `STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md`. The restricted Drive working record was updated and read-back is pending. No labels, split membership, models, weights, predictions or manuscript were changed. No retraining is authorized by these screening candidates alone.
+Detailed counts, crosswalk and limits are recorded in `STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md`. The restricted Drive working record was updated and verified by read-back. No labels, split membership, models, weights, predictions or manuscript were changed. No retraining is authorized by these screening candidates alone.
