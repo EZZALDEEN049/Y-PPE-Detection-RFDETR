@@ -121,3 +121,16 @@ These values are log-derived. No original binary artifact contents were restored
 
 
 The historical Y-PPE v1 and Construction-PPE numeric class-ID orders were cross-checked against the contemporaneous Y-PPE audit report and the pinned upstream Construction-PPE YAML. See the Stage 2 run-log recovery note. This does not waive the requirement to verify the final clean Y-PPE export's actual `data.yaml` before training.
+
+
+## Additional checkpoint — Stage12E archive inspected; manifests reconciled (9 December 2026)
+Downloaded and checksum-verified the private h9_v2 similarity archive (2,893,802 bytes; SHA-256 `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`). Inspected all five contact sheets and the CSV/JSON component, hash and similarity records.
+
+- Strict membership: 27 SD components/83 records and 9 CD components/32 records. Four records overlap SD/CD membership (image676, image681, image690, val image705); unique strict-set image count = 111.
+- Test-risk extensions overlap existing components and are not additive.
+- Y-PPE correction manifest: 39 unique exclusions (30 train/9 val), 26 retain references, zero duplicate exclusion keys.
+- Construction correction manifest: 64 unique exclusions (55 train/9 val), zero test exclusions, zero duplicate exclusion keys; 74 ND IDs represented, with ND015 and ND030 false positives omitted from exclusions.
+- Exact ND-to-current SD/CD crosswalk remains incomplete: Y-PPE historical ND-to-filename mapping is absent; Construction excluded filenames are not in current h9_v2 manifests under the same names.
+- The Stage 2 dHash screen is not equivalent to Stage12E pHash/ORB/SSIM; Stage 2 did not compare across datasets. AI-assisted triage is provisional, not independent human adjudication.
+
+Detailed counts, crosswalk and limits are recorded in `STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md`. The restricted Drive working record was updated and read-back is pending. No labels, split membership, models, weights, predictions or manuscript were changed. No retraining is authorized by these screening candidates alone.
