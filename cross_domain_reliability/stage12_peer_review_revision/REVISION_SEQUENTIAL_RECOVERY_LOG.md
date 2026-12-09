@@ -78,3 +78,36 @@ Do not repeat six original YOLO11m runs, 12 evaluations, best/last sensitivity, 
 
 ### Intake gate
 Historical commit ancestry, 13/13 dispositions and version identity record reconciled. Recovery 003 documentation verification complete within that scope; actual revised Word and final point-by-point response remain unverified. No new empirical results or manuscript edits in this intake. No change to R2.7 closure checklist (5/7). Continue Recovery 004; final sequential master plan after intake reconciliation. Do not publish confidential reviewer text or unpublished manuscript.
+
+
+## Recovery 004 — paired image-cluster bootstrap for inference-resolution sensitivity
+
+Recovered 2026-12-10; historical experiment and subsequent independent count-level audit dated 2026-12-09. This intake verifies existing reports and draft text, not a fresh inference run or re-execution of bootstrap. All four artifacts named in the supplied conversation were read, plus the superseding independent audit and both working draft integration files.
+
+| Artifact | Verified blob SHA |
+|---|---|
+| [Original paired bootstrap report](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md) | 4b6486e2d447e4524b1bed632992e33e2d10592f |
+| [Resolution intervention](STAGE12E_NO_BOOTS_RESOLUTION_INTERVENTION.md) | 3af1c06380dd8ea51eec4a962dfac6b94f9d9ea3 |
+| [Independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md) | 3fe0871d8144ba7bbaf441311111c3230092d669 |
+| [Historical progress checkpoint](STAGE12E_PROGRESS_CHECKPOINT_2026-12-09.md) | 89dadeb40e227de84bd58b908bc27086f0355a91 |
+| [Evidence register before this intake](STAGE12E_EVIDENCE_REGISTER.md) | 9aa7ebf737b004e34fdd478ca89ce1a8155154f6 |
+| [Working response](STAGE12E_RESPONSE_TO_REVIEWERS_WORKING.md) | 1ed866f4651f1893cc31e19ac161c4db32e16fdf |
+| [Manuscript patches](STAGE12E_MANUSCRIPT_REVISION_PATCHES.md) | 07443ac2fd2298bc310bd45637d6fcaada89ad3d |
+
+### Verified historical and superseding results
+The original screenshot-supported report (10,000 paired replicates) was superseded in verification status by an independent count-level audit of the recovered 90-row image-by-seed-by-resolution CSV and four additional CSV/JSON artifacts. Design: 15 class-positive Y-PPE images, 30 distinct annotated no_boots objects, three fixed Y-trained YOLO11m checkpoints (seeds 17,42,2026), 640 versus 960 inference input, confidence .25, NMS IoU .70, matching IoU .50. Aggregate counts 33/3/57 versus 24/10/66 (TP/FP/FN). Repeated evaluations yield 90 object-model opportunities, not 90 independent objects. The report documents complete Cartesian keys and invariant GT, nonnegative integer counts and TP+FN=GT. Independent paired resampling of 15 image clusters with replacement, retaining all fixed-seed counts and sharing indices across resolutions, used 100,000 draws, documented LCG seed 20261209 and linear-interpolated percentiles.
+
+| Metric | 640 | 960 | Delta 960-640 | Original nominal 95% interval | Independent nominal 95% interval |
+|---|---:|---:|---:|---|---|
+| Precision | .9166666667 | .7058823529 | -.2107843137 | [-.3756024753,-.0454505860] | [-.3743589744,-.0447154472] |
+| Recall | .3666666667 | .2666666667 | -.1000000000 | [-.2962962963,.0888888889] | [-.2948717949,.0888888889] |
+| F1 | .5238095238 | .3870967742 | -.1367127496 | [-.3351118769,.0838575394] | [-.3337586374,.0821971838] |
+
+All 15 leave-one-image-out point contrasts remain negative: precision range [-.2714285714,-.1400000000], recall [-.1666666667,-.0357142857], F1 [-.2163865546,-.0676196959]. Only precision interval excludes zero; no multiplicity adjustment. Corrected transcription: Y-trained/C-tested at 640 has TP/FP/FN 0/1/45, not 0/0/45; 960 also 0/1/45. No impact on Y/Y paired results. All C-trained and cross-domain cells had zero TP at both resolutions.
+
+### Scientific scope and closure status
+Historical count-level independent reproduction PASS, not exact original notebook replay. Current intake read and reconciled reports; it did not retrieve the private raw files or rerun the resampling. Original executed cell, prediction-to-GT matching and acquisition-cluster independence remain unaudited. The intervals are conditional on 15 positive-image clusters and fixed models, assuming exchangeable independent images, not site-level or seed-population inference. Precision and FP are conditional on positive-image subsets, not whole-test FPPI, operational alerts, or worker outcomes. Treat the contrast as exploratory unless prespecification is documented; no test-informed resolution selection. Higher inference resolution did not improve observed no_boots metrics, but the results do not establish the causal mechanisms of failure or equivalence of resolutions.
+
+R1.4, R2.5 and R2.6 gain targeted inference-time sensitivity and uncertainty evidence; all remain partial for causal training/data/annotation/visibility mechanisms. R2.7 object-level safety analysis remains addressed as recorded separately in Recovery 001; this subset experiment does not supply operational alarm evidence. No further training authorized; no need to rerun this count-level analysis absent a specific defect. Working response supplemental paragraph and manuscript patch H were read and contain the independent estimates and limitations; actual DOCX insertion and final page/line anchors remain unverified. No changes to experimental files, manuscript or response in this intake.
+
+Intake gate: 4/4 originally named files recovered, superseding audit and two draft files reconciled. Recovery 004 complete for record recovery; not 100% scientific closure of the three reviewer requests. Keep independent audit distinct from Stage 11E2 aggregate mAP bootstrap and R2.7 full-test evaluation. Next intake Recovery 005.
