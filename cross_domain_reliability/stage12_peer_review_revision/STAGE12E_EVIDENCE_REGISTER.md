@@ -135,3 +135,6 @@ The available GitHub connector does not expose a workflow-dispatch write action.
 Fetched the full retained job logs for Y-PPE Run #3 (job 105827745243), Y-PPE Run #4 (job 105831670460), and Construction-PPE original (job 105972754557). Recovered the complete printed split/class instance summaries and near-duplicate summary counts. The detailed transcription, per-split counts, source-group names, artifact metadata, and limitations are recorded in [STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md](STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md).
 
 Important distinction: these are values transcribed from logs, not recovered artifact contents. Original contact sheets, image manifests, issues JSON, pair-level CSVs, and ZIP bytes remain unavailable pending manual workflow dispatch on the verified exact-SHA branches. Y-PPE v1 counts must not be conflated with the Y-PPE v2 source-level or clean-derivative counts.
+
+
+The Stage 2 run-log recovery note was further cross-checked against the contemporaneous Y-PPE v1 audit report and the pinned official Construction-PPE YAML. Both historical numeric class-ID orders are now preserved in the recovery note; the final clean Y-PPE export still requires its own `data.yaml` verification before any new training.
