@@ -208,3 +208,8 @@ See [sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified com
 ## 10 December 2026 — consolidated master revision control
 
 The current administrative authority is [REVISION_MASTER_STATUS_2026-12-10.md](REVISION_MASTER_STATUS_2026-12-10.md), verified commit `2175cd75e77505915ed17145be530a8e49d9bf0d`. It consolidates 22 recorded work packages, all 13 reviewer dispositions and ten sequential gates; supersedes stale next-step instructions without overwriting historical evidence. Active next gate G02: recover authoritative editable manuscript and final response. G03: remaining semantic/source verification, followed by integration, rebuttal, document QA and submission. No new training; unresolved experimental requests remain disclosed, not fulfilled. No final manuscript or submission certification in this audit.
+
+
+## 10 December 2026 — official submission PDF recovered (G02 partial)
+
+See [master status G02 update](REVISION_MASTER_STATUS_2026-12-10.md), commit `9ea72d8a4fd77c6571b4c81fec8c419995f77a63`. Author-supplied 27-page PDF read directly, SHA-256 e565e8edeb2b2686d3b82e0571c9b26a3ae7e8913ee71067c606be74b91044c6. Original manuscript pages 7–26, 7 tables, 6 figures, 29 references. No embedded Word attachment. Original baseline is not the later revised DOCX; actual revised Word and final response remain open. Preserve private source; no manuscript edits or new training. Original line anchors mapped in master.
