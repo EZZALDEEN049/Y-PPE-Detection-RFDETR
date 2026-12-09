@@ -2,12 +2,13 @@
 **Checkpoint:** 2026-12-09. **Overall gate: OPEN.** No new inference or image transmission was performed.
 
 ## Completed in this pass
-### L1 — Institutional ethics request preparation
-- Reviewed the actual V40 unsigned manuscript, V40-R4 author response closure and V40 ethics/declarations route.
-- Prepared a current English and Arabic institutional determination request addressed generically to the competent Taiz University authority; the actual committee name and contact are intentionally not guessed.
-- The request accurately records the prior facts: routine-work field photography before the study; agreement to photography at capture; no separate research-specific informed consent; organization permission as author-attested; third-party licence checking as author-attested; no guardian permissions where applicable; 31 annotations labelled Child across 22 images (not unique verified children); no prior institutional ethics application; no assumption of exemption/waiver; remote Roboflow processing and retention questions; no raw photographs planned for public release.
-- The draft asks for a prospective written institutional determination of the retrospective work and proposed further processing. It does not request or imply backdated approval.
-- Not sent. No institution has issued a determination.
+### L1 — Prior-study ethics approach adopted; manuscript disclosure closed
+- At the author's explicit direction, adopted the ethics and image-governance approach already used for the Y-PPE source study and in the prior manuscript. The manuscript-level ethics-disclosure task is now **CLOSED**; a new institutional request is not a mandatory step under this project decision.
+- Inspected the source thesis, Section 3.10, and the prior manuscript `Manuscript_FINAL.docx` (Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring). Both describe secondary use of images captured during routine field monitoring, collection in the researcher's professional safety role, removal of geographic/personal metadata, and a non-punitive safety-management purpose. The prior manuscript explicitly notes that no formal ethics approval identifier is available in the source materials.
+- Adopted the author's V40-R4 clarifications: agreement to photography at capture; no separate research-specific informed consent; author-reported organizational permission for research use; and no guardian permissions where applicable. These remain author attestations, not independently inspected written records.
+- Retained the fact that 31 annotations labelled Child occur across 22 images; this does not establish 31 distinct children or verified ages. The prior thesis describes wide-angle/distant/partly obscured imagery as reducing identifiability, but this is not proof that every image is anonymous.
+- The manuscript must not claim formal institutional approval, waiver, or exemption because no identifier/document is available in the inspected prior materials. The prepared Arabic/English request drafts remain archival only and are **not to be sent** under the current author decision unless the journal or institution explicitly requires a determination.
+- Public figures and shared outputs remain limited to non-identifying, rights-cleared derived material; no raw photographs or potentially identifying images of workers/minors are to be released without separate clearance.
 
 ### L2 — Rights evidence
 - Adopted the author's affirmative answer that third-party research-use licences were previously checked; no repeated questionnaire.
@@ -27,8 +28,8 @@
 | Native connector previous two-call smoke | COMPLETE; no rerun |
 | Offline native connector adapter | COMPLETE within fixture/mock scope |
 | Offline preflight/selection tests | COMPLETE |
-| Institutional request drafted | COMPLETE, NOT SENT |
-| Institutional ethics determination | OPEN |
+| Prior-study ethics disclosure | CLOSED at manuscript level by author decision |
+| Formal institutional approval/waiver | NOT CLAIMED; no identifier/document available |
 | Source-specific documentary rights audit | OPEN |
 | Remote processing/retention terms review | OPEN |
 | Native connector-to-runner host bridge | OPEN |
@@ -36,12 +37,12 @@
 | V42-C3 expanded pilot | NOT STARTED |
 
 ## Required actions in order
-1. Author verifies and submits the institutional request through Taiz University's actual authorized channel; retain the institution's response privately and reproduce its wording precisely.
-2. Review source-specific rights records and remote-processing scope; exclude or restrict uncleared sources rather than assuming a general licence.
+1. Use the adopted manuscript ethics disclosure without claiming an approval number, waiver, or exemption. Reopen institutional routing only if the current journal instructions or an authorized institutional requirement explicitly demands a formal determination.
+2. Review source-specific rights records and remote-processing scope; exclude or restrict uncleared sources rather than assuming a general licence. Keep potentially identifying worker/minor imagery out of public figures and releases.
 3. Verify Roboflow's applicable data-processing, retention, deletion and access terms with the account owner.
 4. Supply a secure host-side bridge; complete a zero-inference dry run with the frozen manifest and historical fixtures. Do not repeat V42-C2-F model calls.
 5. Separately approve exact root `c232c3d2280bc99b2a207227f17ba5299bb7ec2209aac5959acf2cb8624c3174` and cap `2498` before any new model call. Proposed aggregate budget 2500 includes 2 prior planned smoke slots only if expressly included; the earlier smoke was completed and is not repeated. No authorization is inferred.
-6. Only after the preceding gates close, run the prospective/development-exposed feasibility pilot; do not claim independent validation or superiority.
+6. Only after the remaining rights, remote-processing and technical gates close, run the prospective/development-exposed feasibility pilot; do not claim independent validation or superiority.
 
 ## Public repository boundary
 This branch is a working research repository, not a clean public release. Keep photographs, permission documents, personal data and credentials out of it. The request drafts contain no identifiable source material and are not evidence of approval.
