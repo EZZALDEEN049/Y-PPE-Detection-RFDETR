@@ -134,3 +134,11 @@ Downloaded and checksum-verified the private h9_v2 similarity archive (2,893,802
 - The Stage 2 dHash screen is not equivalent to Stage12E pHash/ORB/SSIM; Stage 2 did not compare across datasets. AI-assisted triage is provisional, not independent human adjudication.
 
 Detailed counts, crosswalk and limits are recorded in `STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md`. The restricted Drive working record was updated and verified by read-back. No labels, split membership, models, weights, predictions or manuscript were changed. No retraining is authorized by these screening candidates alone.
+
+
+## Additional checkpoint — source crosswalk and test exposure (9 December 2026)
+V06/V13 original-source evidence was reconciled with Stage 5 h9_v2 using saved annotation geometry. Ten Source IDs map to exact frozen exports (maximum normalized deviation ≤0.00040), resolving SD-24, SD-25, and members of CD-01/CD-09. The image_153 basename collision was resolved: current Stage 5 Train image_153 maps to Source ID TtoQ, not V13's high-pair source zDk; the zDk source is not found by exact 9-class geometry in the Stage 5 Y-PPE labels. TimePhoto Valid maps to KyVA; Train 6Vo remains unmapped.
+
+The Stage12E archive has six contact sheets and 107 test-relevant pairs involving 54 unique test images (37 Construction, 17 Y-PPE). The test pixels were used for source-integrity screening and visual triage only; no model outputs or performance metrics were used. Test is not untouched/blind. CD-02 rooftop and CD-03 fence remain critical Train↔Test scene candidates. A byte/pixel-identical Y-PPE Train image pair has conflicting boot-box extents; four cross-domain pHash-zero pairs also show label-scope differences.
+
+September Stage 2 clean and Stage 3 semantic closures remain PASS for their original derivatives only. Current Stage12E source/scene independence is not established. Protocol disclosure amendment is required now. No splits, labels, models or weights changed; no retraining now. Retraining is conditional on independent confirmation of train/test source-group overlap or approved label correction. Detailed reports: `STAGE2_V06_V13_TO_STAGE12E_EXACT_SOURCE_CROSSWALK_2026-12-09.md` and `STAGE12E_SOURCE_SCENE_REVIEW_AND_RETRAINING_DECISION_2026-12-09.md`.
