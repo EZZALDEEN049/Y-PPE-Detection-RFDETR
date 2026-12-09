@@ -129,3 +129,9 @@ To preserve the original code revisions, three temporary refs were created and f
 - `recovery/stage2-construction-original-20260919` -> `77d688b7d5d7408859c1bc118e569cc2b733773b`
 
 The available GitHub connector does not expose a workflow-dispatch write action. Therefore the three new runs are **not yet started**; a user must open the corresponding Actions workflow pages, choose the exact-SHA temporary branch, and click **Run workflow**. Original inputs and direct workflow links are recorded in [Stage 2 rerun dispatch guide](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md). Branch creation changed refs only; no source code, data, labels, splits, weights, or predictions were changed. Any new archives must be labelled reproduced artifacts and checksum-verified. Do not delete the temporary branches until the three new archives are preserved and verified.
+
+
+### Supplement — structured Stage 2 metrics recovered from historical job logs (9 December 2026)
+Fetched the full retained job logs for Y-PPE Run #3 (job 105827745243), Y-PPE Run #4 (job 105831670460), and Construction-PPE original (job 105972754557). Recovered the complete printed split/class instance summaries and near-duplicate summary counts. The detailed transcription, per-split counts, source-group names, artifact metadata, and limitations are recorded in [STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md](STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md).
+
+Important distinction: these are values transcribed from logs, not recovered artifact contents. Original contact sheets, image manifests, issues JSON, pair-level CSVs, and ZIP bytes remain unavailable pending manual workflow dispatch on the verified exact-SHA branches. Y-PPE v1 counts must not be conflated with the Y-PPE v2 source-level or clean-derivative counts.
