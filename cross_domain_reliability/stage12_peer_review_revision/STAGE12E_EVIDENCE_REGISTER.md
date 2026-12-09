@@ -193,3 +193,8 @@ See [R2.7 verification and closure gate](STAGE12E_R2_7_SAFETY_METRICS_VERIFICATI
 ## 10 December 2026 — sequential conversation recovery index
 
 See [sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `3b2f3582af9d22f1fe8a182a2ad6d1e19b162fc8`. Recovery 001 (R2.7 calculations) and 002 (historical working-record integration) reconciled against existing branch history. Five named artifacts verified at historical and current refs; do not regress later manuscript integration or diagnostic evidence to an earlier snapshot. Actual final DOCX and response readback remain pending. No training or main-branch changes authorized. Next recovery ID: 003.
+
+
+## 10 December 2026 — Recovery 003: historical manuscript integration reconciled
+
+[Sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `5155376c88f37c0f613ba87b8372aa86a5c9be63`. Historical anchor f749d4db confirms 6 addressed, 6 partial, 1 not experimentally fulfilled among 13 reviewer items. Recorded reconstructed manuscript identity preserved; actual DOCX not recovered by current searches, so final document readback and anchors remain pending. Do not treat historical addressed status as final closure or journal acceptance. No further training authorized; preserve unresolved experimental requests with truthful scope-limited rebuttals. Next intake: Recovery 004. No new experiments or manuscript edits.
