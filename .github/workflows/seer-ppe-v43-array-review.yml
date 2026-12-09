@@ -1,0 +1,45 @@
+name: V43-05A Array author-review package (offline; no submission)
+on:
+  push:
+    branches: [research/v30-progressive-xai-2026-11-22]
+    paths: [.github/workflows/seer-ppe-v43-array-review.yml, research/seer-ppe/tools/build_v43_array_author_review.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seer-ppe-v43-array-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Document build dependencies
+        run: |
+          pip install pypandoc_binary python-docx pymupdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation >/dev/null
+      - name: Build pinned review documents and automated checks
+        run: python research/seer-ppe/tools/build_v43_array_author_review.py "$RUNNER_TEMP/v43_array"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARRAY_V43_05A_AUTHOR_REVIEW
+          path: |
+            ${{ runner.temp }}/v43_array/ARRAY_V43_05A_AUTHOR_REVIEW.zip
+            ${{ runner.temp }}/v43_array/V43_05A_BUILD_RESULT.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve generated review candidate and evidence
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/v43_array/ARRAY_V43_05A_AUTHOR_REVIEW.zip" research/seer-ppe/exports/
+          cp "$RUNNER_TEMP/v43_array/V43_05A_BUILD_RESULT.json" research/seer-ppe/submissions/array/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/seer-ppe/exports/ARRAY_V43_05A_AUTHOR_REVIEW.zip research/seer-ppe/submissions/array/V43_05A_BUILD_RESULT.json
+          git commit -m "V43-05A: archive automated Array author-review candidate (not submission-approved)"
+          git push origin "HEAD:$GITHUB_REF_NAME"
