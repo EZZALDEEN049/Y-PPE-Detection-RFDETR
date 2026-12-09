@@ -46,3 +46,7 @@
 
 ## Public repository boundary
 This branch is a working research repository, not a clean public release. Keep photographs, permission documents, personal data and credentials out of it. The request drafts contain no identifiable source material and are not evidence of approval.
+
+
+## V42-C2-M follow-up capability correction — 2026-12-09
+A later inspection of the available orchestration tools confirmed that the native Roboflow `models_infer` action is callable from the host orchestration layer. This does not expose it as a Python callable inside the local runner and does not provide durable SQLite/StageStore handoff. The earlier broad wording that the host lacked connector access is narrowed accordingly. No inference action was invoked. The exact private 28,461-byte connector package remains unavailable; C2-M fixture bridge and V42-C3 remain blocked. See [V42-C2-M execution-boundary correction](V42_C2M_HOST_BRIDGE_EXECUTION_BOUNDARY_2026-12-09.md).
