@@ -74,3 +74,6 @@ Supersedes previous cumulative exploratory counts: 118 negative-state target obs
 
 ## Batch 4 update — optional evidence pending author validation
 Supersedes previous exploratory counts: 150 negative-state target observations (72 Y-PPE, 78 Construction-PPE); 99 compatible, 26 uncertain, 25 possible localization mismatches (all Construction-PPE). 36 unconditioned image observations unchanged, six candidate omissions in Construction-PPE. Selection remains sequential and partly targeted; counts are not population error rates, causal evidence, or independent human ratings. Use only after author verification with accurate AI-method disclosure. No final anchors or DOCX integration yet.
+
+## Batch 5 update — optional completeness evidence pending author validation
+Supersedes earlier unconditioned counts: 48 images, 24 per dataset. Possible negative-state omission flags in 11 Construction-PPE images and none of the 24 Y-PPE images; classes overlap. Existing-box target counts unchanged (150, with 99 compatible, 26 uncertain, 25 suspected localization). 193 distinct images overall. This is an AI-assisted, sequentially selected exploratory screening; no population error rate, causal conclusion or claim of independent human evaluation. Author verification and disclosure required before use; no final anchors or DOCX integration.
