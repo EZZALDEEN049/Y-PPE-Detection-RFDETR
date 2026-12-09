@@ -74,7 +74,7 @@ Read the restricted Drive triage document `STAGE12E_STAGE2_COMPONENT_TRIAGE_PRIV
 Additional checks:
 - Listed all 20 direct items in `Stage12_Annotation_Audit`; no original ND bundle appears by filename.
 - Searched the university Drive account for `ND`, `ND bundle`, `ND001`, `ND003`, `ND034`, `Stage2`, `Stage 2 contact sheets`, `near duplicate`, and `Y-PPE v2 visual adjudication`. Search results returned the triage and manuscript/report documents, not the missing ND pair-level archive.
-- Checked GitHub Actions artifacts for historical Stage 2 run `35470939201`; the artifact-list response was empty.
+- Checked GitHub Actions artifacts for historical Y-PPE Stage 2 run `35470939201` and Construction-PPE Stage 2 run `35473715789`; both artifact-list responses were empty. The Stage 4.5 run `35536050231` also returned no artifacts.
 - Checked the historical Stage 4.5 run `35536050231`; the artifact-list response was empty.
 - The public GitHub repository contains Stage 2 scripts, reports, correction manifests and summary decisions, but not the historical pair-level image contact sheets/ND crosswalk bundle.
 
