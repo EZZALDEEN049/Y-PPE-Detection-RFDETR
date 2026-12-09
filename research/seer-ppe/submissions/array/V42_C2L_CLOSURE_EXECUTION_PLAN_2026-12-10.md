@@ -18,7 +18,7 @@ Close the remaining V42-C2-L gates using evidence, without reopening completed w
 
 ## Separate Stage12E annotation/split-audit workstream
 
-The screenshot received on 2026-12-10 reports:
+The Stage12E V02 ZIP was subsequently located in the connected university Drive and directly verified on 2026-12-10: 2,893,802 bytes, 21 members, ZIP CRC passed, and SHA-256 exactly `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`. It contains the SD/CD contact sheets, membership files, relation records and aggregate audit evidence described below. It does not contain the original Stage 2 ND pair-level review bundles/contact sheets.
 - `Stage12E_PRIVATE_full_dataset_split_similarity_2026-12-09_v02.zip`
 - 2,893,802 bytes; 21 members
 - SHA-256 `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`
