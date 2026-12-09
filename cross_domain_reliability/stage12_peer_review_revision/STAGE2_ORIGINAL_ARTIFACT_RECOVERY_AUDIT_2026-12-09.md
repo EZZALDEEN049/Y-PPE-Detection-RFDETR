@@ -125,3 +125,14 @@ The original workflow YAMLs were fetched directly from each original commit. Bot
 No code, data, labels, split membership, model weights, or predictions were changed. The temporary branches are refs only. The new dispatches have **not** yet been started. A user action in the GitHub Actions UI is required to select each branch and click **Run workflow**. Exact workflow links, branch names, and original input values are recorded in [Stage 2 rerun dispatch guide](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md).
 
 The reproduced archives, if dispatched, must be identified as new reproduced artifacts, not as recovery of the original September ZIP bytes. After completion, verify head SHA, artifact contents, size, and SHA-256 before preserving them. Keep the temporary branches until all three artifacts are verified.
+
+
+## 9. Additional structured metrics recovered from original job logs
+After the initial provenance recovery, the complete retained job logs were fetched for all three jobs. They preserve the run-level summaries and near-duplicate summary JSON printed to the console. These metrics have been transcribed, with explicit provenance and limits, into [Stage 2 run-log data recovery](STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md).
+
+Key recovered values:
+- Y-PPE Run #3 and #4: 5,577 Version-1 images (4,875 train / 468 valid / 234 test), 67,209 instances, 364 core issues, 2 critical flags, 38 dHash candidates, 10 contact-sheet pages, 316 raw exact duplicate-row groups, and 8 near-identical box issues.
+- Y-PPE Run #4 additionally detected three filename-derived cross-split video groups (`43_MOV`, `RPReplay_Final1667001201_MP4`, `Sapi-7_mp4`), with source-group exit code 2.
+- Construction-PPE: 1,416 images (1,132 train / 143 val / 141 test), 11,521 instances, 87 core issues, 10 critical flags, 76 dHash candidates, 19 contact-sheet pages, one raw exact duplicate-row group, zero near-identical box issues, and zero explicit filename-derived video groups. The official source ZIP observed by the workflow had SHA-256 `bef8dcb599aa4e9d9f5e602cb6fa7143d3c84d7f6a0ff40463d7f2a4c2632ccc` and size 178,415,813 bytes.
+
+These are console-log recoveries only. The original ZIPs, image manifests, issue JSON, pair-level CSVs, and Contact Sheets remain unavailable. The new note must not be cited as proof that those binary files have been restored.
