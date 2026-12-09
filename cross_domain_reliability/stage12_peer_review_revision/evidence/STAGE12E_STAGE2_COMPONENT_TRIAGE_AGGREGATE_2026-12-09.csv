@@ -1,0 +1,37 @@
+component_id,dataset_or_scope,images,train,val,test,triage_decision,priority,scope,legacy_contact_sheet_label,construction_train,construction_val,construction_test,y_train,y_val,y_test
+SD-01,Construction-PPE-h9-v2,9,5,1,3,"Strong same-subject/rooftop-scene sequence across train, validation and test",High,within_domain,,,,,,
+SD-02,Construction-PPE-h9-v2,7,4,2,1,Strong same-subject/rooftop-scene sequence across all three splits,High,within_domain,,,,,,
+SD-03,Construction-PPE-h9-v2,5,2,1,2,Strong same-subject/rooftop-scene sequence across all three splits,High,within_domain,,,,,,
+SD-04,Construction-PPE-h9-v2,5,3,2,0,Strong same-subject/rooftop-scene sequence across train and validation,High,within_domain,,,,,,
+SD-05,Construction-PPE-h9-v2,5,4,0,1,Likely repeated worker/source scene in stairwell,High,within_domain,,,,,,
+SD-06,Construction-PPE-h9-v2,4,3,1,0,"Same gate/fence setting; subject identity mixed or uncertain",Medium,within_domain,,,,,,
+SD-07,Construction-PPE-h9-v2,3,2,0,1,Strong same-subject/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-08,Construction-PPE-h9-v2,3,2,0,1,Strong same-subject/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-09,Construction-PPE-h9-v2,3,2,0,1,Strong same-subject/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-10,Construction-PPE-h9-v2,3,1,1,1,Strong same-subject/rooftop-scene sequence across all three splits,High,within_domain,,,,,,
+SD-11,Construction-PPE-h9-v2,3,2,0,1,Strong same-subject/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-12,Y-PPE-h9-v2,3,2,0,1,Strong same-worker rubble-site sequence across train/test,High,within_domain,,,,,,
+SD-13,Construction-PPE-h9-v2,2,1,0,1,Likely same worker/site across train and test,High,within_domain,,,,,,
+SD-14,Construction-PPE-h9-v2,2,1,1,0,Likely same worker/site across train and validation,High,within_domain,,,,,,
+SD-15,Construction-PPE-h9-v2,2,1,0,1,Strong same-worker/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-16,Construction-PPE-h9-v2,2,1,0,1,Strong same-worker/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-17,Construction-PPE-h9-v2,2,1,0,1,Strong same-worker/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-18,Construction-PPE-h9-v2,2,1,0,1,Possible same indoor corridor/source scene; identity uncertain,Medium,within_domain,,,,,,
+SD-19,Construction-PPE-h9-v2,2,1,0,1,Possible same two-worker/site sequence across train/test,Medium,within_domain,,,,,,
+SD-20,Construction-PPE-h9-v2,2,1,1,0,Strong same-worker/doorway-rooftop scene across train/validation,High,within_domain,,,,,,
+SD-21,Construction-PPE-h9-v2,2,1,0,1,Strong same-worker/rooftop-scene sequence across train/test,High,within_domain,,,,,,
+SD-22,Construction-PPE-h9-v2,2,0,1,1,"Same fence/site scene across validation/test; subject identity uncertain",High,within_domain,,,,,,
+SD-23,Y-PPE-h9-v2,2,1,0,1,Possible same retaining-wall/site scene across train/test,Medium,within_domain,,,,,,
+SD-24,Y-PPE-h9-v2,2,1,1,0,Strong same-worker outdoor-site pair across train/validation,High,within_domain,,,,,,
+SD-25,Y-PPE-h9-v2,2,1,1,0,Likely same boots product photograph across train/validation,High,within_domain,,,,,,
+SD-26,Y-PPE-h9-v2,2,1,1,0,Likely visual false positive: distinct safety-eyewear product designs,Low,within_domain,,,,,,
+SD-27,Y-PPE-h9-v2,2,0,1,1,Likely visual false positive: distinct safety-eyewear product designs,Low,within_domain,,,,,,
+CD-01,cross_domain,11,,,,Same worker/site sequence appears in both datasets; train/train only,High,cross_domain,CD-01,7,0,0,4,0,0
+CD-02,cross_domain,5,,,,Strong cross-domain rooftop source/scene candidate; extended to seven Construction test frames,Critical,cross_domain,CD-02,4,0,0,1,0,0
+CD-03,cross_domain,4,,,,Strong cross-domain fence/site candidate; extended to Construction test image708,Critical,cross_domain,CD-03,2,1,0,1,0,0
+CD-04,cross_domain,2,,,,Near-identical cross-domain stock-style portrait,High,cross_domain,CD-04,1,0,0,1,0,0
+CD-05,cross_domain,2,,,,Same worker-group/conversation scene across Construction train and Y-PPE validation,High,cross_domain,CD-07,1,0,0,0,1,0
+CD-06,cross_domain,2,,,,Same worker/fence-site scene across both training splits,High,cross_domain,CD-09,1,0,0,1,0,0
+CD-07,cross_domain,2,,,,Near-identical cross-domain worker/equipment action photograph,High,cross_domain,CD-05,1,0,0,0,1,0
+CD-08,cross_domain,2,,,,Near-identical cross-domain group-of-workers photograph,High,cross_domain,CD-06,1,0,0,1,0,0
+CD-09,cross_domain,2,,,,Same fence/site scene across both validation splits,Medium,cross_domain,CD-08,0,1,0,0,1,0
