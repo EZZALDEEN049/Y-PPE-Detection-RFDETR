@@ -1,0 +1,137 @@
+{
+  "status": "REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL",
+  "source_commit": "987671712243afb3a02c177b17085da0806f2f76",
+  "source_blobs": {
+    "Manuscript": "93eb1e7e2114ff855bf2770775facf09c56209ad",
+    "Supplement_S1": "8a3392cc201b89f79e7928f30fc4c1e17ef11a58",
+    "Supplement_S2": "367c91d98af324a184730a94258f83f0d29be2cb",
+    "Cover_Letter": "bc2c4ebc20b24a4fc881d3ba509b5b3315a95eb8",
+    "Highlights": "df04c800613253706e95ab3f82404a6019620921",
+    "Title_Page": "a0ae77294eddbc673d648772ac7bf8c3ce271f1d"
+  },
+  "figures": {
+    "Figure_1": {
+      "git_blob": "29c7f05588d62d52818ec304974aef5d1827451f",
+      "sha256": "978144921374c0e30905ad32c46eb31a4bee4aad206a671b73eaf5dd0d18f6a5"
+    },
+    "Figure_2": {
+      "git_blob": "f166243eb82d22037d6390b2ff77575d503491b7",
+      "sha256": "8e665e5c5c8b4041c72c3ede73fb2f9b74f20eb363944523573daa3243db6117"
+    },
+    "Figure_3": {
+      "git_blob": "a1202e86745d6df89bac0c66330baafc180f2667",
+      "sha256": "e485c3b497f88daa76e87e2cf7ca34f0b548e84668f77d492580aaefbf0f1624"
+    },
+    "Figure_4": {
+      "git_blob": "37d1d8dfff737256fd1b511de264b2e3218d8820",
+      "sha256": "5377f8e86956d38478af36110921b8a51b238f50f8c830580ed99fc208140eae"
+    },
+    "Figure_S1": {
+      "git_blob": "a5a7bc0cc30d7b1f8113f507d8e0ad688470d740",
+      "sha256": "a99b27ca0dcf85566a5234ebf1a895d89e0b0a552dba72fb9a6960481645af55"
+    },
+    "Figure_S2": {
+      "git_blob": "c9ee8826f1d1b1470122ae15623c184838d37b12",
+      "sha256": "61249a72a2a36525d0ebd7ec262945ec5c44f0c34ba0a4ccdeb3ab562eb3260c"
+    },
+    "Figure_S3": {
+      "git_blob": "b6f0250f226fd8703053437a3884c5036bcb9bde",
+      "sha256": "3ed9b1c9c8402187196335f38d1b13e9cd6b7d824eabff54b42bf626f2862e4c"
+    },
+    "Figure_S4": {
+      "git_blob": "cd73dddac5dd5c0330baa9cc8ab76c9e84480590",
+      "sha256": "c7e346cd5a3f7da0b85f9b8d796df013f9a4404f7d324720a679fb293dd4243a"
+    },
+    "Figure_S5": {
+      "git_blob": "49391c3f5e5762a5437a2d92ce0af2178f2ffdc7",
+      "sha256": "32b75cb37ac2c446b492f4958e616fff1a7d4d5635be9b984134b67f8e85cf72"
+    },
+    "Figure_S6": {
+      "git_blob": "e2448a47a4825d953c5eb7dab61edae702612d35",
+      "sha256": "27cc634c8c58490e3ad9c130e543033c4d9d3d5bfd1ef216aeba399a22279af5"
+    },
+    "Figure_S7": {
+      "git_blob": "901f128a8a58cb61cee52c386378f5dc3fce7749",
+      "sha256": "0fabf729542df5be1443b36cbc556fc4f9cb804c99c88fdcd0df58826574084f"
+    },
+    "Figure_S8": {
+      "git_blob": "849a94460724e823c2eb73c2a9c897ca45109762",
+      "sha256": "3e61d5553cca331ab53a30c854d10c98afed577ed514603125fe7ce33f2827d7"
+    },
+    "Figure_S9": {
+      "git_blob": "3d54e848dde8e84b6950740c0dbb4fe59dd2bbd0",
+      "sha256": "599ba83181d3ba49a4ec05888c0ad686b017b977933e565a201cbe14e6efdf2a"
+    },
+    "Figure_S10": {
+      "git_blob": "f20954f0e1afec0648f9ca7578e1992c2ab3c7e7",
+      "sha256": "38f079afba12a2ed17e7ab83b6bf09a656984f442eb8da4990fe2c68622cb06d"
+    }
+  },
+  "documents": {
+    "Manuscript": {
+      "tables": 6,
+      "embedded_figures": 4,
+      "pages": 18,
+      "out_of_page_text_spans": 0
+    },
+    "Supplement_S1": {
+      "tables": 2,
+      "embedded_figures": 10,
+      "pages": 14,
+      "out_of_page_text_spans": 0
+    },
+    "Supplement_S2": {
+      "tables": 7,
+      "embedded_figures": 0,
+      "pages": 9,
+      "out_of_page_text_spans": 0
+    },
+    "Cover_Letter": {
+      "tables": 0,
+      "embedded_figures": 0,
+      "pages": 2,
+      "out_of_page_text_spans": 0
+    },
+    "Highlights": {
+      "tables": 0,
+      "embedded_figures": 0,
+      "pages": 1,
+      "out_of_page_text_spans": 0
+    },
+    "Title_Page": {
+      "tables": 0,
+      "embedded_figures": 0,
+      "pages": 1,
+      "out_of_page_text_spans": 0
+    },
+    "Declarations": {
+      "tables": 0,
+      "embedded_figures": 0,
+      "pages": 2,
+      "out_of_page_text_spans": 0
+    },
+    "Competing_Interests": {
+      "tables": 0,
+      "embedded_figures": 0,
+      "pages": 1,
+      "out_of_page_text_spans": 0
+    }
+  },
+  "tables_unchanged": true,
+  "equations_unchanged": true,
+  "references_unchanged": true,
+  "references": 20,
+  "display_equations": 7,
+  "highlights_lengths": [
+    77,
+    78,
+    72,
+    76,
+    71
+  ],
+  "new_model_calls": 0,
+  "zenodo_deferred": true,
+  "zip_files": 33,
+  "zip_bytes": 12124150,
+  "zip_sha256": "06f72244a73244cc5d665e27e4deed9228d0a1d36dfd2005b9f8ce38c1521f58"
+}
