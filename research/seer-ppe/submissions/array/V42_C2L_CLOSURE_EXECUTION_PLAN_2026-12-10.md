@@ -60,3 +60,25 @@ This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been at
 
 ## Immediate user action
 Attach the exact V42-C2-K ZIP and Stage12E ZIP. If the ND bundles are stored separately, attach those too. Supply rights evidence through a restricted/redacted channel or an index identifying the actual documents and their scope. The two ZIPs serve different workstreams and must not be interchanged.
+
+
+## Read-only Roboflow project inventory snapshot (2026-12-10)
+The connected Roboflow workspace `softyyemen` was inspected read-only. No images, annotations, versions, projects, models, or settings were changed.
+
+### Existing source project
+- Project: `softyyemen/altayyar-0oflt-lafos-qqauz` (ALTAYYAR)
+- Current project image count: 2,327; unannotated: 0
+- Current splits: Train 1,625 / Valid 468 / Test 234
+- Latest listed version: v4, 2,327 images, same split counts, generation complete.
+- Labels include `Child` (312 annotations), `Persons` (2,374), and the PPE classes.
+- This snapshot does not independently establish image rights, annotation correctness, or source independence.
+
+### Research project
+- Project: `softyyemen/y-ppe-h9-v2-research` (Y-PPE-h9-v2-Research)
+- Project image count: 1,592; unannotated count reported: 1,591
+- Project split summary: Train 1,236 / Valid 356 / Test 0
+- Latest listed version: v1, 1,591 images, Train 1,235 / Valid 356, generation complete.
+- This is a distinct project/version from ALTAYYAR. Do not assume it is the approved final dataset or that its membership exactly matches the 2,193-image V4.4 record without a manifest-level reconciliation.
+
+### Required reconciliation before closure
+Compare the frozen manuscript/source manifest and the V4.4/Stage12 evidence against the two live project inventories by stable image IDs and hashes. Determine which Roboflow project/version is the actual frozen source for the manuscript and for each experiment. Do not modify either project during reconciliation. Treat the 1,591 unannotated count and the differing project totals as an audit discrepancy to explain, not as an error to silently fix.
