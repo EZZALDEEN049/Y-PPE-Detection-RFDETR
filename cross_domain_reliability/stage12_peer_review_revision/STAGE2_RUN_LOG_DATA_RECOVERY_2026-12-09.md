@@ -113,3 +113,13 @@ The logs state that class order was sourced from `data.yaml`. The table above pr
 
 ## 5. Next action
 Launch the three `workflow_dispatch` runs using the exact-SHA recovery branches listed in [STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md). Once launched, verify each run's `head_sha`, retrieve the new ZIP, compare its internal outputs with these log-derived metrics, and record the new artifact ID and SHA-256. New ZIPs must be labelled **reproduced artifacts**, not original historical archives.
+
+
+## 6. Numeric class-ID order cross-check from preserved source records
+The log summaries print class names and state that the order was loaded from the actual `data.yaml`. The original Y-PPE `data.yaml` itself is not part of the expired artifact, but the repository's contemporaneous [Y-PPE v1 audit result](../stage2_data_audit/results/Y-PPE_v1_audit_2026-09-19.md) records the actual Version-1 order:
+0 Animal; 1 Child; 2 Face Masks; 3 Gloves; 4 Goggles; 5 Hard Hat; 6 No Face Mask; 7 No Gloves; 8 No Hard Hat; 9 No Safety Attire; 10 No Safety Boots; 11 No Safety Vest; 12 Pants; 13 Persons; 14 Safety Boots; 15 Safety Vests; 16 Soft Hat.
+
+The Construction-PPE order was independently re-read from the official YAML at the pinned Ultralytics commit `42044baf5eda3d52aa4bd7d8a098375d2c7fdad7`:
+0 helmet; 1 gloves; 2 vest; 3 boots; 4 goggles; 5 none; 6 Person; 7 no_helmet; 8 no_goggle; 9 no_gloves; 10 no_boots.
+
+These class orders are now supported by preserved repository records and the pinned upstream YAML, respectively. The final clean Y-PPE export still requires its own `data.yaml` re-verification before training, as required by the Stage 2 configuration.
