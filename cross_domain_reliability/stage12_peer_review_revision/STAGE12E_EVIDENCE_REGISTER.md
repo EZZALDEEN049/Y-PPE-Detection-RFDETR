@@ -203,3 +203,8 @@ See [sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified com
 ## 10 December 2026 — Recovery 004: paired inference-resolution bootstrap reconciled
 
 [Sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `69b7b329c42f5d06ed33f58865634310ef92b6e7`. The 10,000-replicate screenshot report is superseded in verification status by the documented 100,000-replicate independent count-level audit and 15 leave-one-image-out analyses. Preserve corrected Y→C 640 TP/FP/FN 0/1/45, nominal metric-wise intervals and positive-image subset limitations. All four named files, independent audit, working response and patch H read and reconciled. No new bootstrap execution or raw private data retrieval in this intake. Original cell/matching and scene independence remain unaudited; R1.4/R2.5/R2.6 remain partial. Actual DOCX and final response anchors pending. No further training authorized. Next intake Recovery 005.
+
+
+## 10 December 2026 — consolidated master revision control
+
+The current administrative authority is [REVISION_MASTER_STATUS_2026-12-10.md](REVISION_MASTER_STATUS_2026-12-10.md), verified commit `2175cd75e77505915ed17145be530a8e49d9bf0d`. It consolidates 22 recorded work packages, all 13 reviewer dispositions and ten sequential gates; supersedes stale next-step instructions without overwriting historical evidence. Active next gate G02: recover authoritative editable manuscript and final response. G03: remaining semantic/source verification, followed by integration, rebuttal, document QA and submission. No new training; unresolved experimental requests remain disclosed, not fulfilled. No final manuscript or submission certification in this audit.
