@@ -32,7 +32,7 @@ Provide the private V42-C2-K ZIP in this conversation or place it in an authenti
 - no source photographs, credentials or identifiable metadata written to GitHub.
 
 ## Prohibited until separate authorization
-Do not run V42-C3, repeat the two-call smoke, make direct HTTP calls, send images, spend inference credits, change the root, or increase the cap. The prepared root `c232c3d2280bc99b2a207227f17ba5299bb7ec2209aac5959acf2cb8624c3174` and proposed cap `2498` remain PREPARED_NOT_AUTHORIZED. Institutional ethics determination, source-specific rights/remote-processing scope, and explicit execution authorization remain separate mandatory gates.
+Do not run V42-C3, repeat the two-call smoke, make direct HTTP calls, send images, spend inference credits, change the root, or increase the cap. The prepared root `c232c3d2280bc99b2a207227f17ba5299bb7ec2209aac5959acf2cb8624c3174` and proposed cap `2498` remain PREPARED_NOT_AUTHORIZED. The manuscript-level ethics disclosure has been closed by author decision using the prior Y-PPE study approach. No formal institutional approval, waiver or exemption is claimed. Reopen institutional routing only if the journal or competent authority explicitly requires it. Source-specific rights/remote-processing scope and explicit execution authorization remain open gates.
 
 ## Decision
 V42-C2-M records a verified blocker and a reproducible handoff, not completion. Continue with artifact recovery and fixture-only verification when the private package is available. Keep the overall V42-C2-L gate OPEN.
