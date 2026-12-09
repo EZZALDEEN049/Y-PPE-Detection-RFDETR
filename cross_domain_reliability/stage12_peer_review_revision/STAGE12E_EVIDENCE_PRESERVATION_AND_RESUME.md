@@ -46,3 +46,7 @@ Stage12E_PRIVATE_full_dataset_split_similarity_2026-12-09.zip saved in restricte
 
 ### Archive v02 — Stage 2 reconciliation addendum
 Updated private archive v02 saved in restricted Drive (2,893,802 bytes; SHA-256 e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359); remote size/hash/parent/shared=false verified. It adds reconciliation with the prior Stage 2 dHash/source-prefix PASS. Do not interpret the new pHash/ORB/SSIM candidate graph as a direct contradiction or confirmed leakage; pair-level mapping to historical ND decisions remains pending because old workflow artifacts were unavailable. Continue with prior artifact recovery and independent adjudication; preserve all original splits/labels.
+
+
+## Full-dataset similarity audit — preservation readback complete
+Public sanitized artifacts: `STAGE12E_FULL_DATASET_SPLIT_SIMILARITY_AUDIT.md`, `evidence/STAGE12E_FULL_DATASET_SPLIT_SIMILARITY_AGGREGATE.csv`, and `STAGE12E_FULL_DATASET_SPLIT_SIMILARITY_PRESERVATION.md`. The aggregate CSV and receipt were fetched back from `revision/stage12` and content-matched. Private archive v02 metadata was rechecked in the restricted Drive folder: 2,893,802 bytes; SHA-256 `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`; `shared=false`. Preserve v01 as historical archive; v02 contains the Stage 2 reconciliation addendum. No new audit computation, label/split change, retraining, or manuscript edit occurred during this preservation operation.
