@@ -53,3 +53,27 @@ The prior V42-C2-K report specifies the expected private package size as **28,46
 
 ## C2-L closure rule clarified
 C2-M is the technical bridge subtask, not the whole C2-L gate. Even after a successful fixture-only bridge test, C2-L must remain OPEN until the competent institutional ethics determination, source-specific rights/permission evidence, and remote-processing/retention scope are documented. The institutional request is prepared but not sent; this record does not imply approval or exemption.
+
+
+## Runtime capability correction — orchestration-layer connector access (2026-12-09)
+
+A subsequent capability inspection established an important distinction:
+- The native Roboflow connector action `mcp__Roboflow__models_infer` is callable from the ChatGPT host orchestration layer through the available tool orchestration interface.
+- This does **not** make that action an importable Python function inside the local benchmark process, nor does it provide a shared filesystem or SQLite connection to that process.
+- Therefore, the earlier statement that the current host does not expose a native connector callable is too broad if read as applying to the orchestration layer. The precise limitation is: **orchestration-layer access exists; direct local-Python access and durable StageStore handoff have not been demonstrated.**
+- No Roboflow inference action was invoked during this capability inspection. No image was sent and no credit was used.
+
+### Revised bridge options
+1. **Preferred — recover the original private package** (28,461 bytes; SHA-256 `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`). Inspect its actual StageStore schema and API, then build a host orchestrator that calls the native connector serially and passes exact structured envelopes into the package's supported persistence interface. The package is still absent from the repository, Actions artifacts and surfaced local/Drive results.
+2. **Alternative only after explicit design approval — add a small supported host-side persistence adapter** that preserves the package's canonical request/response schema, hashes, idempotency, cap and fail-closed semantics. Do not silently replace the original StageStore or claim equivalence until schema and test parity are demonstrated.
+3. Do not use direct HTTP, commit source images/credentials, or invoke models during bridge development.
+
+### Revised state
+- Native connector callable from orchestration layer: **AVAILABLE; not invoked in this pass**.
+- Native connector callable from local Python process: **NOT AVAILABLE / NOT DEMONSTRATED**.
+- Original private package and StageStore: **NOT RECOVERED**.
+- Durable host-to-StageStore bridge: **NOT IMPLEMENTED**.
+- Fixture-only end-to-end test using original package: **BLOCKED pending package recovery**.
+- Live pilot: **NOT AUTHORIZED**.
+
+The next concrete input remains the exact private ZIP. Once received, verify its size and SHA-256 before extraction. This capability correction narrows the technical blocker; it does not change the prohibition on V42-C3 execution.
