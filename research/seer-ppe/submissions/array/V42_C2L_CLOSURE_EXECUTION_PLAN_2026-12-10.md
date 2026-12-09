@@ -1,0 +1,62 @@
+# V42-C2-L — Closure execution plan
+Date: 2026-12-10 (Asia/Aden)
+
+## Objective
+Close the remaining V42-C2-L gates using evidence, without reopening completed work, repeating the V42-C2-F live smoke, changing the source dataset, or consuming inference credits before explicit authorization.
+
+## Current gate ledger
+
+| Gate | Current state | What is required to close it |
+|---|---|---|
+| L1 — Manuscript ethics disclosure | **CLOSED** by author decision using the prior Y-PPE study approach | Keep the approved wording consistent. Do not claim formal approval, waiver or exemption. Reopen only if the target journal or competent authority explicitly requires a formal determination. |
+| L2 — Source rights and permissions | **OPEN** | Complete a private source-by-source register. For each source group, record evidence reference, rights holder, research use, cloud processing, derived figures, publication, attribution and redistribution scope. Use CLEARED / RESTRICTED / EXCLUDE / PENDING decisions. |
+| L2b — Roboflow processing terms | **OPEN** | Verify the actual account/workspace data-processing, retention, deletion, access and training-use settings/terms. General product terms alone do not prove the workspace's settings or the source-specific permission scope. |
+| L3a — Offline connector adapter and historical response replay | **CLOSED within stated scope** | Do not repeat the 2-call smoke or offline tests already accepted. |
+| L3b — Host-to-runner StageStore bridge | **OPEN / BLOCKED** | Recover the exact private V42-C2-K ZIP and inspect its code/schema/tests; verify the package hash before extraction; run fixture-only end-to-end persistence, restart, idempotency, cap and fail-closed tests. |
+| L3c — Root, cap and schedule authorization | **OPEN** | Author explicitly approves the exact frozen root, cap, request order, models, thresholds, and failure policy in a written execution record. Preparation is not authorization. |
+| V42-C3 pilot | **NOT STARTED / HOLD** | May start only after L2, L2b, L3b and L3c are closed. Keep Test protected and describe the pilot as retrospective/development-exposed feasibility, not independent validation. |
+
+## Separate Stage12E annotation/split-audit workstream
+
+The screenshot received on 2026-12-10 reports:
+- `Stage12E_PRIVATE_full_dataset_split_similarity_2026-12-09_v02.zip`
+- 2,893,802 bytes; 21 members
+- SHA-256 `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`
+- SD/CD Contact Sheets, membership files and image-relationship records
+- Original ND bundles required for Stage 2 are absent.
+
+This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been attached or independently verified in this workspace. Stage 2 cannot be closed until the archive is directly inspected and the missing ND bundles are recovered or the Stage 2 scope is formally revised with a documented reason.
+
+## Exact artifacts needed next
+
+1. **V42-C2-K private connector ZIP**
+   - Expected size: 28,461 bytes
+   - Expected SHA-256: `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`
+   - Required to inspect original `native_connector.py`, StageStore, response ledger, manifest and tests.
+2. **Stage12E archive**
+   - Expected size: 2,893,802 bytes
+   - Screenshot-reported SHA-256: `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`
+   - Required only for the separate annotation/split-similarity audit.
+3. **Original ND bundles**
+   - Required to complete the original Stage 2 audit; not included in Stage12E according to the screenshot.
+4. **Restricted rights evidence**
+   - Source-specific licences/permissions and any correspondence establishing research, cloud-processing and publication scope. Do not upload sensitive permission records to public GitHub; provide redacted copies or a private evidence index.
+
+## Execution order
+1. Keep L1 closed; reconcile any old documents that still imply a mandatory new ethics application.
+2. Close L2/L2b from source-specific documentary evidence and actual Roboflow account settings. Exclude or restrict uncleared sources rather than assuming blanket permission.
+3. Recover and hash-verify the C2-K package; inspect it safely; run fixture-only host-to-StageStore bridge tests. No new inference calls.
+4. Obtain explicit author approval of the exact root/cap/schedule and verify the attempt ledger before any new call.
+5. Run V42-C3 only after all gates pass; persist each attempt and stop on unknown outcome, schema drift or cap.
+6. In parallel, inspect Stage12E and recover ND bundles to close the separate Stage 2 annotation/split audit.
+
+## Non-negotiable safeguards
+- No repeated V42-C2-F smoke calls.
+- No direct HTTP substitute for the authenticated native connector.
+- No image, credential, personal data or permission form committed to public GitHub.
+- No raw Test access for development or tuning.
+- No model inference, training, image transfer or credit spend before explicit approval.
+- No false closure: a gate is CLOSED only when its specified evidence is inspected and recorded.
+
+## Immediate user action
+Attach the exact V42-C2-K ZIP and Stage12E ZIP. If the ND bundles are stored separately, attach those too. Supply rights evidence through a restricted/redacted channel or an index identifying the actual documents and their scope. The two ZIPs serve different workstreams and must not be interchanged.
