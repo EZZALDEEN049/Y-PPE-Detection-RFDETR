@@ -1,0 +1,46 @@
+scope,metric,value,detail
+integrity,total_images,3094,All images in the two frozen h9_v2 manifests
+integrity,manifest_hashes_verified,2,Both dataset manifest SHA-256 values matched recorded values
+integrity,image_file_hashes_verified,3094,Every image file SHA-256 matched its manifest
+integrity,label_file_hashes_verified,3094,Every label file SHA-256 matched its manifest
+dataset_size,Construction-PPE_total,1316,"train=1046; validation=132; test=138"
+dataset_size,Y-PPE_total,1778,"train=1236; validation=356; test=186"
+exact_duplicate,within_domain_exact_pairs,1,"One byte-identical and decoded-pixel-identical pair within Y-PPE train; differing label files"
+exact_duplicate,cross_domain_exact_pairs,0,No byte-identical cross-domain pair found
+exact_duplicate,Y-PPE_duplicate_boot_box_IoU,0.857,"Second same-class matched boots box IoU=0.711"
+within_domain_split_dependence,multisplit_components,27,"DCT pHash Hamming distance <=6"
+within_domain_split_dependence,images_in_components,83,"Construction-PPE=70; Y-PPE=13"
+within_domain_split_dependence,Construction_components,21,Construction-PPE components
+within_domain_split_dependence,Y_components,6,Y-PPE components
+within_domain_split_dependence,test_images_in_components,23,"Construction-PPE test=20; Y-PPE test=3"
+cross_domain_similarity,candidate_edges,37,"DCT pHash Hamming distance <=6"
+cross_domain_similarity,components,9,Connected components
+cross_domain_similarity,images_in_components,32,Images represented in cross-domain components
+cross_domain_similarity,pHash_zero_pairs,4,"All have differing label files"
+cross_domain_similarity,SSIM_at_least_0_99_pairs,3,Of the four pHash-zero pairs
+cross_domain_similarity,remaining_pHash_zero_pair_SSIM,0.932,SSIM for the fourth pHash-zero pair
+cross_domain_annotations,same_class_Hungarian_box_matches,49,Across cross-domain candidate pairs
+cross_domain_annotations,mean_matched_box_IoU,0.578,Same-class Hungarian-matched boxes
+cross_domain_annotations,matched_boxes_IoU_at_least_0_5,32,Of 49 matched boxes
+cross_domain_annotations,matched_boxes_IoU_at_least_0_75,11,Of 49 matched boxes
+cross_domain_annotations,no_gloves_label_difference_pairs,1,"Y-PPE annotation contains no_gloves; corresponding Construction-PPE annotation does not"
+cross_domain_test_risk,Construction_test_to_Y_train_candidate_pairs,1,"pHash distance=8; SSIM=0.858; ORB ratio-test matches=804; RANSAC inliers=793"
+cross_domain_test_risk,rooftop_sequence_frames,12,"One Y-PPE train; four Construction-PPE train; seven Construction-PPE test; visual sequence candidate only"
+candidate_retrieval,within_domain_test_relevant_pairs,69,"Retrieved at pHash distance <=8; candidates, not confirmed leakage"
+candidate_retrieval,cross_domain_test_relevant_pairs,38,"Retrieved at pHash distance <=14; candidates, not confirmed leakage"
+technical_reconciliation,Stage2_dHash_candidates_on_current_derivative,8,"Two Construction-PPE pairs named in 2026-09-20 closure plus six Y-PPE pairs"
+technical_reconciliation,dHash_pHash_candidate_pair_overlap,0,"DCT pHash <=6 set contains 254 pairs; zero pair overlap with eight dHash candidates"
+technical_reconciliation,cross_domain_edges_with_ORB_matches_at_least_286,37,All 37 cross-domain pHash<=6 edges
+technical_reconciliation,cross_domain_edges_with_RANSAC_inliers_at_least_174,37,All 37 cross-domain pHash<=6 edges
+technical_reconciliation,cross_domain_edges_SSIM_at_least_0_80,34,Of 37 cross-domain pHash<=6 edges
+technical_reconciliation,median_cross_domain_SSIM,0.862,Across 37 cross-domain pHash<=6 edges
+technical_reconciliation,median_RANSAC_inliers,711,Across 37 cross-domain pHash<=6 edges
+method,pHash_bits,64,DCT perceptual hash
+method,candidate_graph_threshold,6,Hamming distance <=6
+method,retrieval_threshold,14,Broader retrieval only; not a duplicate classifier
+method,ORB_features,1500,Feature extraction setting
+method,ORB_Lowe_ratio,0.75,KNN ratio-test threshold
+method,RANSAC_homography_threshold_px,5,Homography inlier threshold
+method,SSIM_resize,320x320,Images resized to 320 by 320 for SSIM
+interpretation,confirmed_leakage,0,No candidate group is confirmed leakage by this screening alone
+interpretation,source_scene_independence,UNPROVEN,"Source/video/subject/site IDs unavailable; independent human/source adjudication pending"
