@@ -118,3 +118,6 @@ Fetched the retained full job logs for all three original Stage 2 runs and trans
 Key metrics: Y-PPE v1 Run #3/#4 each show 5,577 images, 67,209 instances, 364 issues (2 critical), 38 dHash candidates, 316 raw exact duplicate-row groups, and 8 near-identical box issues. Run #4 additionally detects three explicit filename-derived cross-split video groups. Construction-PPE shows 1,416 images, 11,521 instances, 87 issues (10 critical), 76 dHash candidates, one raw exact duplicate-row group, and no explicit filename-derived video groups.
 
 These values are log-derived. No original binary artifact contents were restored; no new workflow run has started. Manual workflow dispatch remains required. No dataset, labels, splits, model weights, predictions, training, or manuscript content were changed.
+
+
+The historical Y-PPE v1 and Construction-PPE numeric class-ID orders were cross-checked against the contemporaneous Y-PPE audit report and the pinned upstream Construction-PPE YAML. See the Stage 2 run-log recovery note. This does not waive the requirement to verify the final clean Y-PPE export's actual `data.yaml` before training.
