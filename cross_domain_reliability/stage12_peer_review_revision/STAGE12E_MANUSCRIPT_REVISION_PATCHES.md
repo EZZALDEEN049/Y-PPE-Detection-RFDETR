@@ -148,3 +148,6 @@ Subject to author verification and disclosure, supersede older counts with 150 t
 
 ### Optional patch J — batch 5 cumulative update
 If author verifies observations and approves disclosure, use updated completeness counts: 48 unconditioned records (24 per domain), candidate omission images 0 in Y-PPE and 11 in Construction-PPE (2 head, 9 hand, 2 footwear, overlapping categories). 150 existing-box ratings unchanged; 193 distinct images. Descriptive AI-assisted flags, not verified missing-label rates or operational safety violations. No causal inference or actual DOCX edit.
+
+### Optional patch J — batch 6 cumulative update
+Subject to author verification and disclosure, replace earlier counts with 180 target observations (90 per domain) and 48 unconditioned observations across 223 distinct images. 117 compatible, 34 uncertain, 29 possible spatial mismatches; 14 hand and 12 footwear flags, all in Construction-PPE. Prior 11 omission candidate images unchanged. No generalizable error rate, causal effect or independent human review established. No actual DOCX edit.
