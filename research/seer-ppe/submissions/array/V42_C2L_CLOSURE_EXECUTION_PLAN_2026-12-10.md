@@ -25,7 +25,7 @@ The Stage12E V02 ZIP was subsequently located in the connected university Drive 
 - SD/CD Contact Sheets, membership files and image-relationship records
 - Original ND bundles required for Stage 2 are absent.
 
-This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been attached or independently verified in this workspace. Stage 2 cannot be closed until the archive is directly inspected and the missing ND bundles are recovered or the Stage 2 scope is formally revised with a documented reason.
+This is **not** the V42-C2-K connector package. The Stage12E ZIP has now been directly inspected and verified. The archive does not contain the historical Stage 2 ND pair-level contact sheets/manifests. The earlier Y-PPE Stage 2 PASS remains valid for its original dHash/source-prefix scope; the ND crosswalk and the newer Stage12E source/scene independence questions remain separate unresolved items.
 
 ## Exact artifacts needed next
 
@@ -34,11 +34,12 @@ This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been at
    - Expected SHA-256: `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`
    - Required to inspect original `native_connector.py`, StageStore, response ledger, manifest and tests.
 2. **Stage12E archive**
-   - Expected size: 2,893,802 bytes
-   - Screenshot-reported SHA-256: `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`
-   - Required only for the separate annotation/split-similarity audit.
+   - **RECOVERED AND VERIFIED**; no further upload required.
+   - Size: 2,893,802 bytes; 21 members; ZIP CRC passed.
+   - SHA-256: `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`.
 3. **Original ND bundles**
-   - Required to complete the original Stage 2 audit; not included in Stage12E according to the screenshot.
+   - Not found in the inspected Drive folders/search or current GitHub Actions artifacts.
+   - Required only to reconstruct the historical pair-level Stage 2 ND crosswalk/contact-sheet evidence; do not recreate the old adjudications from memory or substitute Stage12E contact sheets.
 4. **Restricted rights evidence**
    - Source-specific licences/permissions and any correspondence establishing research, cloud-processing and publication scope. Do not upload sensitive permission records to public GitHub; provide redacted copies or a private evidence index.
 
@@ -48,7 +49,7 @@ This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been at
 3. Recover and hash-verify the C2-K package; inspect it safely; run fixture-only host-to-StageStore bridge tests. No new inference calls.
 4. Obtain explicit author approval of the exact root/cap/schedule and verify the attempt ledger before any new call.
 5. Run V42-C3 only after all gates pass; persist each attempt and stop on unknown outcome, schema drift or cap.
-6. In parallel, inspect Stage12E and recover ND bundles to close the separate Stage 2 annotation/split audit.
+6. Stage12E archive inspection is complete. Continue a targeted offline search for the original ND bundles; if unrecoverable, issue a documented scope amendment that preserves the historical Stage 2 PASS only within its original scope and treats Stage12E source/scene findings as a separate unresolved limitation.
 
 ## Non-negotiable safeguards
 - No repeated V42-C2-F smoke calls.
@@ -59,7 +60,7 @@ This is **not** the V42-C2-K connector package. The Stage12E ZIP has not been at
 - No false closure: a gate is CLOSED only when its specified evidence is inspected and recorded.
 
 ## Immediate user action
-Attach the exact V42-C2-K ZIP and Stage12E ZIP. If the ND bundles are stored separately, attach those too. Supply rights evidence through a restricted/redacted channel or an index identifying the actual documents and their scope. The two ZIPs serve different workstreams and must not be interchanged.
+The Stage12E ZIP is already recovered and verified. The only missing binary input for C2-M is the exact V42-C2-K ZIP (28,461 bytes; SHA-256 `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`). The original ND bundle remains not found after Drive/GitHub searches; continue from offline backup if available. Source-rights evidence must be reviewed privately or through a redacted evidence index.
 
 
 ## Read-only Roboflow project inventory snapshot (2026-12-10)
