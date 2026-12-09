@@ -99,3 +99,14 @@ Public sanitized report and aggregate CSV committed and fetched back from revisi
 
 ## Superseding checkpoint — Stage 2 original artifact recovery (9 December 2026)
 The original Y-PPE Stage 2 Run #3 and Run #4 review ZIPs and the Construction-PPE original visual-review ZIP were not found in the local filesystem or connected Drive. However, their original GitHub Actions logs were recovered. They prove successful upload before the final audit-gate failure: Y-PPE #3 artifact 10576277052 (21 files; 2,376,138 bytes; SHA-256 a050e22e9258179cfb005022ab180099633e15bc94972ab2376b62c4f1bded03); Y-PPE #4 artifact 10576164094 (33 files; 3,188,722 bytes; SHA-256 41b944d31e81a88a553b93044acf74b769e9004a46dc362eeb9e60273ea6829f); Construction-PPE original artifact 10592549093 (2,878 files; 361,007,963 bytes; SHA-256 3e72aeb7f4201f17da05d12ccdd8fbd165fe9c88a6722d79e1358a94541c4d9c). A Construction clean companion artifact 10593326807 (15 files; 183,428 bytes) was also identified. All relevant workflows specified 30-day retention; current artifact listing omits these records and direct download by the four artifact IDs returns 404. Exact historical ZIP bytes therefore remain unavailable. The three original failed audit jobs can be rerun at their original commits to regenerate the review bundles, subject to credential/upstream availability; any regenerated archive must be labelled reproduced, not original. No rerun was started. See [Stage 2 artifact recovery audit](STAGE2_ORIGINAL_ARTIFACT_RECOVERY_AUDIT_2026-12-09.md).
+
+
+## Superseding checkpoint — Stage 2 rerun authorization and dispatch preparation (9 December 2026)
+User authorized reproduction of Y-PPE Run #3, Y-PPE Run #4, and Construction-PPE original Stage 2. The GitHub rerun-failed-jobs endpoint rejected all three original runs (35417099735, 35418509146, 35471342526) with HTTP 403 because they were created over one month ago. No new workflow attempt was created. The original workflow YAMLs were fetched at their exact commits; both are active and declare `workflow_dispatch`.
+
+Created and verified exact-SHA temporary refs:
+- `recovery/stage2-y-ppe-run3-20260919` -> `7d0ded16ea494946709b9501b754aa7f18218c01`
+- `recovery/stage2-y-ppe-run4-20260919` -> `15d994505564342e829b8bee0057e705c87da231`
+- `recovery/stage2-construction-original-20260919` -> `77d688b7d5d7408859c1bc118e569cc2b733773b`
+
+The available GitHub connector has no workflow-dispatch write action. Actual dispatch is pending a user click in the GitHub Actions UI, selecting each corresponding temporary branch and clicking **Run workflow**. The direct workflow links and original inputs are in [STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md). No code, data, labels, splits, model weights, predictions, training, or evaluation were changed. Keep temporary refs until all newly reproduced archives are downloaded, checksum-verified, and preserved.
