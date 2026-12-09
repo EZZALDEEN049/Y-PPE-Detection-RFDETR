@@ -38,3 +38,11 @@ Do not alter the frozen split or remove selected test images post hoc. Recover s
 pHash, ORB, and SSIM are screening methods; shared backgrounds can produce false positives. Visual review was AI-assisted, not independently blinded or human-validated. Source IDs, video timestamps, subject IDs, and capture-site metadata were unavailable. No model retraining, metric recalculation, label modification, split modification, or manuscript DOCX edit was performed.
 
 Private pair-level identifiers, filenames, hash records, label comparisons, and contact sheets are retained in the restricted university Drive archive. The public repository contains only aggregate results and this sanitized report.
+
+## Reconciliation with the earlier Stage 2 / Stage 4.5 PASS
+
+The earlier Stage 2 closures dated 2026-09-20 remain recorded as PASS under their defined audit scope: zero exact cross-split byte/pixel duplicates and zero explicit video/source-prefix groups after the documented corrections. The Y-PPE closure also records seven residual dHash candidates adjudicated as non-leakage; the Construction-PPE closure records two residual dHash candidates adjudicated as false positives.
+
+This new screen is **not the same test**: it uses DCT pHash, ORB and SSIM, includes cross-domain image comparisons, and looks for broader scene/subject similarity rather than only exact duplicates or explicit filename/source prefixes. Its candidates therefore must not be treated as automatic reversals of the earlier PASS or as confirmed leakage. Pair-by-pair reconciliation against the earlier dHash review is still pending because the historical workflow artifacts/contact sheets were not retrievable in the current repository/Drive readback. The current h9_v2 manifests also contain no original source-video, subject, site or project identifiers.
+
+Accordingly, this report is a supplementary risk screen. It exposes a source/scene-independence question not settled by the earlier within-dataset exact-duplicate/source-prefix gates, especially for cross-domain train-to-test overlap. The prior PASS remains valid for its original scope; strict source/scene independence remains unproven until the new candidates are reconciled and independently adjudicated.
