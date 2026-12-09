@@ -110,3 +110,11 @@ Created and verified exact-SHA temporary refs:
 - `recovery/stage2-construction-original-20260919` -> `77d688b7d5d7408859c1bc118e569cc2b733773b`
 
 The available GitHub connector has no workflow-dispatch write action. Actual dispatch is pending a user click in the GitHub Actions UI, selecting each corresponding temporary branch and clicking **Run workflow**. The direct workflow links and original inputs are in [STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md). No code, data, labels, splits, model weights, predictions, training, or evaluation were changed. Keep temporary refs until all newly reproduced archives are downloaded, checksum-verified, and preserved.
+
+
+## Additional checkpoint — structured Stage 2 run-log metrics recovered (9 December 2026)
+Fetched the retained full job logs for all three original Stage 2 runs and transcribed their console-printed split/class counts, issue totals, dHash distance distributions, contact-sheet page counts, annotation-duplicate provenance counts, near-box issue counts, source-group findings, source archive checksum, and artifact metadata. The detailed record is [STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md](STAGE2_RUN_LOG_DATA_RECOVERY_2026-12-09.md).
+
+Key metrics: Y-PPE v1 Run #3/#4 each show 5,577 images, 67,209 instances, 364 issues (2 critical), 38 dHash candidates, 316 raw exact duplicate-row groups, and 8 near-identical box issues. Run #4 additionally detects three explicit filename-derived cross-split video groups. Construction-PPE shows 1,416 images, 11,521 instances, 87 issues (10 critical), 76 dHash candidates, one raw exact duplicate-row group, and no explicit filename-derived video groups.
+
+These values are log-derived. No original binary artifact contents were restored; no new workflow run has started. Manual workflow dispatch remains required. No dataset, labels, splits, model weights, predictions, training, or manuscript content were changed.
