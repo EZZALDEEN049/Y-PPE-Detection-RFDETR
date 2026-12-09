@@ -107,3 +107,21 @@ The exact historical ZIP files cannot be restored from the local files, current 
 The original jobs failed only at the final audit gate after successfully generating and uploading the review artifacts. Re-running their failed jobs should execute the same workflow revision and regenerate new artifacts, subject to current Roboflow credential validity and availability of the pinned upstream data. The regenerated ZIPs will have new artifact IDs and timestamps; they must be labelled as **reproduced artifacts**, not represented as the original ZIP bytes. The separate Construction-PPE clean companion can also be rerun if required.
 
 **No workflow was rerun in this recovery audit.** Explicit authorization is required before starting the three GitHub Actions reruns.
+
+
+## 8. Authorized rerun attempt and exact-SHA dispatch preparation (9 December 2026)
+The user authorized reproducing all three original review bundles. The run metadata and original workflow YAMLs were rechecked before execution:
+- Run 35417099735 is workflow `.github/workflows/roboflow-stage2-audit.yml`, head SHA `7d0ded16ea494946709b9501b754aa7f18218c01`.
+- Run 35418509146 is the same workflow, head SHA `15d994505564342e829b8bee0057e705c87da231`.
+- Run 35471342526 is workflow `.github/workflows/construction-ppe-stage2-audit.yml`, head SHA `77d688b7d5d7408859c1bc118e569cc2b733773b`.
+
+All three original runs were completed failures with one failed `audit` job each. In each run, the artifact-building and upload steps succeeded; the final audit gate failed. Calls to GitHub's rerun-failed-jobs endpoint were attempted for all three run IDs, but GitHub rejected each with HTTP 403 and the explicit message: `Unable to retry this workflow run because it was created over a month ago`. No new attempt was created by those calls.
+
+The original workflow YAMLs were fetched directly from each original commit. Both workflows are enabled and declare `workflow_dispatch`. The connected GitHub tool set in this session does not expose a workflow-dispatch write action. To allow exact-SHA dispatch through the GitHub Actions UI, the following temporary branches were created and then fetched back to verify their commit pointers:
+- `recovery/stage2-y-ppe-run3-20260919` -> `7d0ded16ea494946709b9501b754aa7f18218c01`
+- `recovery/stage2-y-ppe-run4-20260919` -> `15d994505564342e829b8bee0057e705c87da231`
+- `recovery/stage2-construction-original-20260919` -> `77d688b7d5d7408859c1bc118e569cc2b733773b`
+
+No code, data, labels, split membership, model weights, or predictions were changed. The temporary branches are refs only. The new dispatches have **not** yet been started. A user action in the GitHub Actions UI is required to select each branch and click **Run workflow**. Exact workflow links, branch names, and original input values are recorded in [Stage 2 rerun dispatch guide](STAGE2_RERUN_DISPATCH_GUIDE_2026-12-09.md).
+
+The reproduced archives, if dispatched, must be identified as new reproduced artifacts, not as recovery of the original September ZIP bytes. After completion, verify head SHA, artifact contents, size, and SHA-256 before preserving them. Keep the temporary branches until all three artifacts are verified.
