@@ -19,12 +19,12 @@ Component membership independently read from `PRIVATE_candidate_component_member
 - Same-domain: 27 components, 83 image records (Construction 70; Y-PPE 13).
 - Cross-domain: 9 components, 32 image records.
 - Four image records occur in both a same-domain and a cross-domain component:
-  - Construction train `image676.jpg`: SD-06 and CD-06.
-  - Construction train `image681.jpg`: SD-06 and CD-03.
-  - Construction train `image690.jpg`: SD-06 and CD-03.
-  - Construction val `image705.jpg`: SD-06 and CD-03.
+  - One Construction Train image occurs in both SD-06 and CD-06 membership.
+  - A second Construction Train image occurs in both SD-06 and CD-03 membership.
+  - A third Construction Train image occurs in both SD-06 and CD-03 membership.
+  - One Construction Validation image occurs in both SD-06 and CD-03 membership.
 - Therefore the unique image count across the strict 27+9 component sets is **111**, not 115 (83 + 32 - 4). This is an overlap reconciliation, not a change to component membership.
-- The two test-risk extensions are not additive components. XTEST-01's seven Construction test frames overlap SD-01/SD-03 for five frames; two frames (`image884.jpg`, `image905.jpg`) are outside the 27 strict same-domain components. The Y-PPE training frame belongs to CD-02. XTEST-02 Construction test `image708.jpg` belongs to SD-22; its Y-PPE training counterpart is in CD-03.
+- The two test-risk extensions are not additive components. XTEST-01's seven Construction Test frames overlap strict same-domain components for five frames; two frames are outside the 27 strict components. Its Y-PPE Train reference belongs to CD-02. XTEST-02's Construction Test frame belongs to SD-22; its Y-PPE Train counterpart belongs to CD-03.
 - Do not add extension image counts to 27/9 component totals.
 
 ### Canonical cross-domain component ID crosswalk
@@ -119,12 +119,12 @@ The original September GitHub Actions artifacts remain expired (30-day retention
 ## 9. V06/V13 source-to-h9_v2 crosswalk and updated protocol gate
 A separate 21–22 November source audit (softyyemen ALTAYYAR Version 3, Train/Valid only) supplies original Source IDs and pair metrics; it is not the missing September Stage 2 ND bundle. V13 contains 50 source-pair records (46 dHash candidates plus four named-site pairs), 7 high automated same-frame candidates, 43 non-high/unresolved, and no human source-family signoffs.
 
-Read-only annotation-geometry matching across the Stage 5 frozen h9_v2 bundle established exact source-to-export correspondences for 10 Source IDs (maximum normalized coordinate deviation ≤0.00040). This resolves current SD-24 and SD-25 membership and maps current CD-01/CD-09 members. It also rejects a misleading filename-only match: the current Stage 5 Train `image_153` export maps to Source ID TtoQ, not V13's high-pair Source ID zDk. The zDk source geometry has no exact match in the 1,778-image Stage 5 Y-PPE label set. The TimePhoto Validation side maps to KyVA; the Train side 6Vo remains unmapped. Full details: [V06/V13 source crosswalk](STAGE2_V06_V13_TO_STAGE12E_EXACT_SOURCE_CROSSWALK_2026-12-09.md).
+Read-only annotation-geometry matching across the Stage 5 frozen h9_v2 bundle established exact source-to-export correspondences for 10 source records (maximum normalized coordinate deviation ≤0.00040). This resolves current SD-24 and SD-25 membership and maps current CD-01/CD-09 members. It also rejects a misleading same-basename match: the current Stage 5 Train export is a different source record from the historical high-similarity candidate. One timestamped Validation-side record maps to the current export, while its Train counterpart remains unmapped. Full details are retained in the restricted Drive evidence record.
 
 ### Test exposure correction
 The Stage12E archive contains **six** contact sheets. Its test-relevant table contains 107 pairs (69 within-domain, 38 cross-domain) involving 54 unique test images (37 Construction-PPE, 17 Y-PPE). All 23 test images in strict component membership are among these 54; 31 additional test images occur in broader retrieval pairs. The rooftop and fence test contact sheets were visually inspected as part of source-integrity triage. Test pixels were therefore accessed for source-similarity review; no model outputs or test-performance values were used. The test is not accurately described as untouched/blind. Record exposure as source-integrity review only.
 
-The visual sheets show high-priority same-worker/scene candidates across train/test, particularly CD-02 rooftop (seven Construction test frames plus Construction/Y-PPE training frames) and CD-03 fence (Construction test image708 versus Y-PPE training image_158, pHash 8, SSIM 0.858075, 804 ORB matches/793 inliers). These remain source/scene candidates, not authenticated common video/worker IDs. Additional within-domain test-linked components occur in Construction and Y-PPE.
+The visual sheets show high-priority same-worker/scene candidates across Train/Test, particularly CD-02 rooftop (seven Construction Test frames plus Construction/Y-PPE Train frames) and CD-03 fence (a Construction Test frame versus a Y-PPE Train frame, pHash 8, SSIM 0.858075, 804 ORB matches/793 inliers). These remain source/scene candidates, not authenticated common video/worker IDs. Additional within-domain test-linked components occur in Construction and Y-PPE.
 
 The current h9_v2 bundle also contains one byte/pixel-identical duplicate image pair within Y-PPE Train with differing two-boot box extents (matched IoUs 0.857 and 0.711; mean 0.7837). This is an intra-Train label-consistency issue, not cross-split leakage. Four cross-domain pHash-zero pairs have non-identical image hashes and annotation-scope differences: 49 matched same-class boxes, mean IoU 0.578, 32/49 IoU≥0.5, 11/49 IoU≥0.75. Do not automatically relabel.
 
