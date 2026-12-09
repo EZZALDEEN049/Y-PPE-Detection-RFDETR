@@ -12,7 +12,17 @@ A screenshot supplied in the conversation reports that an archive was recovered 
 - Explicit limitation displayed: the archive does **not** contain the original ND bundles required for Stage 2.
 
 ## Evidence classification
-**SCREENSHOT-REPORTED — NOT ARCHIVE-VERIFIED.**
+**ARCHIVE-VERIFIED — 2026-12-10.**
+
+The exact V02 ZIP was found in the connected university Google Drive folder `Stage12_Annotation_Audit`, downloaded to the active execution workspace, and independently checked:
+- Actual size: **2,893,802 bytes**.
+- Computed SHA-256: `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359` (exact match).
+- ZIP members: **21**.
+- ZIP CRC: passed (`ZipFile.testzip() == None`).
+
+The archive's 21 member names and internal CSV/JSON structure were inspected. The archive includes full manifest hashes, pairwise pHash records, component membership/summaries, test-relevant pair metrics, annotation comparison, contact sheets, status, manual notes, and the audit script. It does not contain the historical original Stage 2 ND pair-level bundles/contact sheets.
+
+The embedded manifest has 3,094 records and reports image, label, and decoded-pixel hashes for the 3,094 source records. The original image and label payloads are not members of this ZIP; therefore this verification confirms the integrity and contents of the audit archive, not a fresh recomputation of all 3,094 source-file hashes from source bytes.
 
 The ZIP itself was not attached in the current conversation workspace at the time this record was created. Only the screenshot was available. Consequently:
 - The byte size, member count, archive integrity, and SHA-256 have not been independently recalculated in this session.
