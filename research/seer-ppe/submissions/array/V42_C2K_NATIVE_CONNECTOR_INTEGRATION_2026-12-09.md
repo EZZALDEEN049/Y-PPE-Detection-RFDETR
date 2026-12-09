@@ -34,11 +34,12 @@ The two existing V42-C2-F responses were replayed into a private SQLite ledger:
 The current ChatGPT runtime exposes the native Roboflow MCP connector to the orchestration layer but does not expose it as a local Python callable to the on-disk benchmark process. The adapter and callback contract are implemented and tested, and the previous real connector outputs are persisted. However, the full Python benchmark has not yet been driven end-to-end by the native connector. A host-side orchestration bridge is still required. Do not describe this as a completed 2,448-call native run.
 
 ## Remaining gates
-1. Obtain a competent institutional ethics determination addressing retrospective worker imagery, possible minors, secondary use, remote Roboflow processing and retention. No ethics application/approval/exemption has been obtained or independently documented.
+1. Use the ethics and image-governance disclosure adopted from the prior Y-PPE study. This closes manuscript disclosure only; no formal institutional approval, waiver or exemption is claimed. Reopen institutional routing only if required by the target journal or competent authority.
 2. Retain source-specific permission/licence evidence for processing and any redistribution. The author's affirmative attestation of prior external-image licence checks is recorded, but documents were not independently inspected.
-3. Supply/enable the host-side connector-to-runner bridge without re-running the completed smoke calls.
-4. Authorize the exact root and budget explicitly. No new V42-C3 inference is authorized by this report.
-5. Treat the pilot as retrospective and development-exposed feasibility, not independent confirmation or model-superiority evidence.
+3. Verify Roboflow remote-processing, retention, deletion and access terms for the actual account and data scope.
+4. Supply/enable the host-side connector-to-runner bridge without re-running the completed smoke calls.
+5. Authorize the exact root and budget explicitly. No new V42-C3 inference is authorized by this report.
+6. Treat the pilot as retrospective and development-exposed feasibility, not independent confirmation or model-superiority evidence.
 
 ## Files
 - [Native connector package] is provided privately to the author as a ZIP; it contains code, tests, response ledger, root manifest and replay report, but no source photographs or credentials.
