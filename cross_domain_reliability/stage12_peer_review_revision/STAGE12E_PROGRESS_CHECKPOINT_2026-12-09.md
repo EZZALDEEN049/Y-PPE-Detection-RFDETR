@@ -137,7 +137,7 @@ Detailed counts, crosswalk and limits are recorded in `STAGE2_STAGE12E_RECONCILI
 
 
 ## Additional checkpoint — source crosswalk and test exposure (9 December 2026)
-V06/V13 original-source evidence was reconciled with Stage 5 h9_v2 using saved annotation geometry. Ten Source IDs map to exact frozen exports (maximum normalized deviation ≤0.00040), resolving SD-24, SD-25, and members of CD-01/CD-09. The image_153 basename collision was resolved: current Stage 5 Train image_153 maps to Source ID TtoQ, not V13's high-pair source zDk; the zDk source is not found by exact 9-class geometry in the Stage 5 Y-PPE labels. TimePhoto Valid maps to KyVA; Train 6Vo remains unmapped.
+V06/V13 original-source evidence was reconciled with Stage 5 h9_v2 using saved annotation geometry. Ten Source IDs map to exact frozen exports (maximum normalized deviation ≤0.00040), resolving SD-24, SD-25, and members of CD-01/CD-09. A same-basename collision was resolved: the current Stage 5 Train export maps to a different source record from the historical high-pair candidate. One timestamped Validation-side record maps to the current export; its Train counterpart remains unmapped.
 
 The Stage12E archive has six contact sheets and 107 test-relevant pairs involving 54 unique test images (37 Construction, 17 Y-PPE). The test pixels were used for source-integrity screening and visual triage only; no model outputs or performance metrics were used. Test is not untouched/blind. CD-02 rooftop and CD-03 fence remain critical Train↔Test scene candidates. A byte/pixel-identical Y-PPE Train image pair has conflicting boot-box extents; four cross-domain pHash-zero pairs also show label-scope differences.
 
