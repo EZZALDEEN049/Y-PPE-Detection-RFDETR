@@ -1,0 +1,66 @@
+# RINENG-D-26-23702 — consolidated revision control, 2026-12-10
+Version 1.0 | Author decision: no new training or checkpoint continuation. | Submission gate: HOLD.
+This is an internal management record, not manuscript content, reviewer acceptance, or a new experimental result. This record supersedes outdated NEXT instructions in historical records, not the original evidence. Preserve completed analyses; reopen only on documented defect or material change. Do not merge into main automatically. No confidential reviewer quotations, private identifiers, images, weights or unpublished manuscript newly disclosed here.
+
+## Audit scope
+Read current Stage12 evidence register, checkpoint, sequential recovery entries 001–004, working response, manuscript patches, paired bootstrap reports, recovered evidence, semantic preparation and batch 7, source-scene review, source-candidate bounds, archived prediction sensitivity, Stage12F, Stage2 recovery/reconciliation/crosswalk, Stage12A/B/C and rejected managed-derivative decision, Stage11 status/literature/bootstrap/protocol, and headers/abstract excerpts of historical manuscript Markdown sources. Branch comparison listed 188 changed paths relative to main; branches diverged, do not merge. This is a targeted evidence reconciliation, not exhaustive source-code review or raw-data rerun. Current uploaded-file search returned no results; available Spaces did not include this project. Prior searches of both connected Drives did not locate the exact revised DOCX. Only available conversation context and recovered records were considered; inaccessible historical chats cannot be certified reviewed. Latest known original journal deadline 2026-12-20. No submission confirmed.
+
+## Completion ledger (do not repeat)
+| ID | Work package | Accepted scope | Evidence |
+|---|---|---|---|
+| C01 | September Stage2 clean derivatives | PASS for historical dHash/source-prefix scope; not certified scene independence | STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md |
+| C02 | Stage3 nine-class harmonization | Historical qualitative 108-panel Train/Val review and ontology closure; context partial | STAGE12E_CROSS_DOMAIN_SEMANTIC_AUDIT_PREPARATION.md |
+| C03 | Frozen original data recovery | 3094 images, 18985 objects, 6188 image/label hashes verified in historical execution | STAGE12F_HISTORICAL_RESOURCE_RECOVERY.md |
+| C04 | Six original YOLO11m runs, 12 primary cells and 12 last/best files recovered | Historical results retained; file integrity not full inference replay | STAGE12F_HISTORICAL_RESOURCE_RECOVERY.md; STAGE12E_RECOVERED_EVIDENCE_UPDATE.md |
+| C05 | Last/best sensitivity | Existing recorded analysis; no new training | historical manuscript and evidence register |
+| C06 | Both-domain structural label audit | Structural checks complete; one within-train identical-image conflicting-box pair; not semantic validation | STAGE12E_RECOVERED_EVIDENCE_UPDATE.md |
+| C07 | Filtering composition | Descriptive counts and support; not causal filtering impact | STAGE12A_VERIFIED_AND_12B_PROTOCOL.md; evidence register |
+| C08 | Stage11A dependence sensitivity | Historical strict/conservative sensitivity; not site independence | ../stage11_major_revision/STAGE11_STATUS.md |
+| C09 | Stage11E safety bootstrap | 10000 draws seed 20261009, conditional fixed models/images | ../stage11_major_revision/STAGE11E_IMAGE_CLUSTER_BOOTSTRAP.md |
+| C10 | Stage11E2 AP bootstrap | 2000 draws seed 20261009, class-presence conditioned, shared images within domain, independent domains; not site/seed uncertainty | STAGE12E_RECOVERED_EVIDENCE_UPDATE.md |
+| C11 | Boundary uncertainty | Complete-positive-image endpoint and interval envelopes; not object FNR CI | STAGE12C_UNCERTAINTY_PROTOCOL.md; evidence register |
+| C12 | R2.7 fixed-point safety measures and archived threshold diagnostics | 128 reconciled rows; 252 per-seed diagnostics; separate matching protocols; 5/5 technical checks verified | STAGE12E_R2_7_SAFETY_METRICS_VERIFICATION_2026-12-10.md |
+| C13 | no_boots geometry diagnostic | 540 object-model-threshold records; nonexclusive overlap indicators, not causal decomposition | STAGE12E_RECOVERED_EVIDENCE_UPDATE.md |
+| C14 | Resolution intervention and paired count bootstrap | 24 per-seed cells; 15 Y-positive images, 90 rows, 10000 original/100000 independent draws; 15 LOO; corrected Y->C 640 FP=1 | STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md |
+| C15 | Full frozen split/source similarity screening | 3094 images, 27 within/9 cross components; 111 unique strict-component images; candidate flags not authenticated source families | STAGE12E_FULL_DATASET_SPLIT_SIMILARITY_PRESERVATION.md; STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md |
+| C16 | Source candidate count-allocation bounds | Executed six masks, exact GT support; finite-cohort bounds not CIs or rematching | STAGE12E_SOURCE_CANDIDATE_FNR_BOUNDS_2026-12-09.md |
+| C17 | Archived per-image AP sensitivity | 12 NPZ, 1944 model-image records, six masks; full AP50/mAP50:95 exact; AP75 discrepancy 5.95e-6; no raw geometry | STAGE12E_ARCHIVED_PREDICTION_SENSITIVITY_2026-12-09.md |
+| C18 | Historical Stage11 literature/novelty/terminology preparation | Draft framing complete; final citations and actual manuscript still require checks | ../stage11_major_revision/STAGE11F_LITERATURE_NOVELTY_MATRIX.md; STAGE11_STATUS.md |
+| C19 | Semantic audit preparation and seven screening batches | Packet 486 unique images; completed screening 241 unique, 180 existing boxes and 66 unconditioned records (overlap); not human validation | STAGE12E_AI_ASSISTED_SEMANTIC_BATCH7.md |
+| C20 | Managed Roboflow derivative decision | Closed REJECTED, not successful training; original frozen data later recovered | STAGE12DR2_FINAL_DATA_DECISION.md; STAGE12F_HISTORICAL_RESOURCE_RECOVERY.md |
+| C21 | Historical Stage2 provenance recovery | Logs and metadata recovered, original ND artifact bytes missing; no automatic rerun | STAGE2_ORIGINAL_ARTIFACT_RECOVERY_AUDIT_2026-12-09.md |
+| C22 | Working manuscript patches and response | Drafts exist and include later evidence; final actual documents not checked | STAGE12E_MANUSCRIPT_REVISION_PATCHES.md; STAGE12E_RESPONSE_TO_REVIEWERS_WORKING.md |
+
+## Author decision and reviewer dispositions
+No further RF-DETR, YOLO standard-augmentation, matched-training or checkpoint resume. R2.2 additional architecture remains experimentally unfulfilled; RF-DETR is project-selected. R2.8 standard training remains unfulfilled, checkpoint sensitivity completed. R2.5 inference intervention completed, causal training/data effects unisolated. Do not count these experiments as complete or force them back into active work. Respond transparently to each request with narrower claims and residual limitations; journal may reject the rebuttal. GPU is not a current blocker. Preserve all historical weights, splits, labels and results.
+| Item | Historical disposition, not final closure | Next active verification/action |
+|---|---|---|
+| R1.1 | Addressed | final novelty comparison and anchors |
+| R1.2 | Partial | finish semantic evidence or bound claims; source/selection limits |
+| R1.3 | Addressed with source limitation | two suggested references; first abstract-only; verify claims and bibliography |
+| R1.4 | Partial | integrate resolution, geometry, support, semantic and dependence evidence; no causal attribution |
+| R1.5 | Addressed within estimand | correct boundary interpretation; distinguish nominal conditional intervals from population certainty |
+| R2.1 | Addressed | verify actual introduction and anchors |
+| R2.2 | Experiment not fulfilled | explicit single-architecture rebuttal and scope limitation |
+| R2.3 | Partial | same semantic gate as R1.2 |
+| R2.4 | Addressed analytically | sparse support and conditional uncertainty |
+| R2.5 | Partial | integrate executed inference and mask sensitivities; no causal training claim |
+| R2.6 | Partial | persistent misses without claiming absence of learned features |
+| R2.7 | Object-level analysis addressed | 5/7 technical/document checklist; final actual manuscript and response pending |
+| R2.8 | Partial | best/last rationale and explicit lack of standard-training control |
+Historical classification 6 addressed / 6 partial / 1 unfulfilled. No final comment closure certified today; do not convert these statuses into arbitrary percentages.
+
+## Ordered remaining workflow (administrative gates only)
+G01 Evidence consolidation: completion ledger established and saved; source limitations explicitly logged. PASS for targeted record reconciliation, not exhaustive verification.
+G02 Retrieve authoritative editable manuscript and final response: locate exact reconstructed RINENG-D-26-23702_Revised_Manuscript_Submitted_Baseline.docx (historical SHA-256 0897a73d624e287c013280e282187a48d5c665e051801dcff44baac70a4a60c8, 14 tables, 6 figures, 31 refs) or a newer attributable version; compare actual file with official submitted PDF. If missing, recover from author or reconstruct explicitly from verified source with limitations; never silently substitute old MANUSCRIPT_SUBMISSION_FINAL.md or committee draft. Final response actual file not verified. OPEN.
+G03 Semantic/source evidence: 241/486 distinct images screened (49.59%), 245 unused; 180 target ratings (117 compatible, 34 uncertain, 29 suspected localization), 66 unconditioned (12 C candidate omissions, 0 Y); no independent human adjudication established. Continue only unused sample IDs if completing existing protocol; validate priority flags with qualified author/reviewer and disclose AI assistance. Two raters not explicit journal requirement. Source candidate groups need authentication or explicit unresolved status. 324 test images processed in source screening, 54 in test-relevant pairs; do not claim blind/untouched or source-disjoint test. Original Stage2 ND bytes missing and exact crosswalk partial; recover only if needed, otherwise state limitations; no automatic rerun. OPEN.
+G04 Final numerical and interpretive integration: use existing C01-C22, no reruns. Full vs union archived AP gaps Y .169971 -> .188396, C .169680 -> .119477; both positive across six masks, magnitude sensitive. Original Stage6 counts vs archive AP-match counts separate; union Y->C FNR bounds [.936667,.966667] and C->Y [.986877,.997375] are count bounds, not CIs; archive union FNR .9300/.984252 separate. Preserve no_boots FP correction. 100000-draw paired precision CI [-.374359,-.044715], recall [-.294872,.088889], F1 [-.333759,.082197]. Positive-image-only and nominal intervals; exploratory unless prespecified. No source-disjoint, field safety, architecture-independent or causal claims. OPEN for actual document integration.
+G05 Resolve unfulfilled requests with explicit rebuttal: no new training; finalize rationale for last.pt, state standard-augmentation control not done, narrow architecture conclusions, explain targeted interventions and unresolved confounding. Author approval of scope-limited response and residual risk needed. OPEN.
+G06 Manuscript revision: integrate latest verified evidence and limitations, remove stale duplicate optional patches, keep primary results unchanged; verify abstract/methods/results/discussion/conclusion, tables/figures and citations. No internal stage numbering in publication. OPEN.
+G07 Point-by-point response: all 13 IDs, exact original comments in private document, actions or rebuttal, actual page/line/table anchors and evidence; no claims of unexecuted work. OPEN.
+G08 Final scientific/editorial QA: check references (including full-text limitations), equations, units, denominators, figure labels, data/code availability and DOI links, author declarations, AI disclosure and image rights, journal current requirements. OPEN.
+G09 Submission package: final editable manuscript, response, figures/supplement, declarations and other files as journal requires; author approval and verified package. OPEN.
+G10 Journal resubmission: actual Editorial Manager upload and submission confirmation only after approved package. OPEN; no automatic submission.
+
+## Version control and handoff
+Active next gate G02, then G03 onward; no repeat of completed ledger packages. Treat missing or unverified items as open, not failed or nonexistent. G01 scope completion is not global progress or submission readiness. Preserve exact historical source hashes and private archives in prior records. Update this master record and evidence register after each confirmed gate; retain old versions through Git history. Final manuscript cannot be certified error-free or delivered as a final revised document until authoritative source is recovered and checked. 
