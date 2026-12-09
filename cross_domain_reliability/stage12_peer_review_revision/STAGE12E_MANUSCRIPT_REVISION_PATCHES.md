@@ -160,3 +160,7 @@ Do not insert as a final result yet. The full-dataset screening suggests that im
 
 ### Conditional patch K — reconciliation with prior Stage 2 integrity closure
 Before adding any split-dependence statement, explicitly distinguish the earlier Stage 2 PASS (exact duplicates and explicit source-prefix groups under dHash/manual adjudication) from the supplementary DCT-pHash/ORB/SSIM screen. Do not imply that the earlier PASS was invalidated; state that broader scene/source independence remains unproven because source IDs are absent and pair-level reconciliation is pending. Do not call candidates confirmed leakage or change the frozen split post hoc. If independently confirmed, add a limitation and perform a prespecified group-wise sensitivity evaluation. No DOCX edit.
+
+
+### Preservation status — full-dataset similarity evidence
+The full-dataset report, sanitized aggregate CSV and preservation receipt are now saved and readback-verified on `revision/stage12`; private archive v02 is retained in the restricted Drive audit folder with its size/SHA-256/parent/non-shared metadata verified. This is an evidence-preservation milestone only. Do not convert candidate similarities into a confirmed leakage statement, do not reverse the earlier Stage 2 PASS outside its original scope, and do not insert final manuscript wording until source provenance, historical pair-level reconciliation and independent adjudication are complete. No DOCX was edited.
