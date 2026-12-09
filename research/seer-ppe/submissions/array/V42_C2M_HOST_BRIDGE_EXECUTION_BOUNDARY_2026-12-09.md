@@ -1,7 +1,7 @@
 # V42-C2-M — Host-bridge execution boundary and handoff
 Date: 2026-12-09 (Asia/Aden)
 
-**Status: BLOCKED AT HOST INTEGRATION BOUNDARY. No new inference, network request, image transfer, training, Test access, or source-data modification was performed in this pass.**
+**Status: BLOCKED AT HOST INTEGRATION BOUNDARY. No new model inference, Roboflow request, image transfer, training, Test access, or source-data modification was performed in this pass. Read-only GitHub and Drive metadata searches were used for artifact recovery.**
 
 ## Evidence re-opened
 - V42-C2-L local revalidation record: four source identities matched (raw SHA-256, decoded RGB SHA-256, dimensions and byte counts); native connector adapter 5/5, preflight 10/10, selection 10/10. The combined rerun timed out and is not a combined pass.
