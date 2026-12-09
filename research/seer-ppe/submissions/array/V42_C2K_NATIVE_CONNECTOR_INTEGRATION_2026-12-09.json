@@ -1,0 +1,59 @@
+{
+  "stage": "V42-C2-K_NATIVE_CONNECTOR_INTEGRATION",
+  "date": "2026-12-09",
+  "prior_smoke_adopted": true,
+  "prior_smoke_calls": 2,
+  "new_inference_calls": 0,
+  "source_preflight": {
+    "matched": 4,
+    "raw_sha256": 4,
+    "rgb_sha256": 4,
+    "dimensions": 4
+  },
+  "transport_kind": "roboflow_native_connector",
+  "root_sha256": "c232c3d2280bc99b2a207227f17ba5299bb7ec2209aac5959acf2cb8624c3174",
+  "generation_requests": 1296,
+  "nominal_evaluation_requests": 1152,
+  "nominal_total_requests": 2448,
+  "proposed_pilot_cap": 2498,
+  "reserve": 50,
+  "root_status": "PREPARED_NOT_AUTHORIZED",
+  "connector_response_replay": {
+    "attempts": 2,
+    "succeeded": 2,
+    "structured_responses": 2,
+    "sqlite_integrity": "ok",
+    "capture_kind": "structured_tool_return_not_http_wire",
+    "sqlite_sha256": "0fe8e989817b7391535fd0d08051794d4211dd8ded781cb53763bf1d56df4339",
+    "response_hashes": [
+      "cb2ffc4de78ed898c4a925bf981d26bc82cc4867d5e3b77719858f008aad672e",
+      "d1e48e3c863105589e6044864e0d9e7bf939333505e62d2bcb0b221228ab9e53"
+    ],
+    "models": [
+      {
+        "model_id": "altayyar-0oflt-lafos-qqauz/2",
+        "model_package_id": "7ee34fce76456d9ff4cfe6e7049aad1e",
+        "predictions": 5
+      },
+      {
+        "model_id": "altayyar-0oflt-lafos-qqauz-ty5nh/1",
+        "model_package_id": "9cabe999151428d2e2e9fb145a75c813",
+        "predictions": 5
+      }
+    ]
+  },
+  "tests": {
+    "native_connector": 5,
+    "engine_regression": 44,
+    "execution": "separate successful runs"
+  },
+  "package_sha256": "981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999",
+  "package_bytes": 28461,
+  "limits": [
+    "Prior smoke input used an asset URL; provider-ingress byte identity was not independently verified",
+    "Structured connector return serialization is not HTTP wire capture",
+    "Current ChatGPT runtime does not expose native MCP connector as a local Python callable; host-side orchestration bridge remains required",
+    "Ethics determination and exact pilot authorization remain open"
+  ],
+  "execution_status": "OFFLINE_ADAPTER_AND_RESPONSE_REPLAY_COMPLETE; V42-C3_NOT_RUN"
+}
