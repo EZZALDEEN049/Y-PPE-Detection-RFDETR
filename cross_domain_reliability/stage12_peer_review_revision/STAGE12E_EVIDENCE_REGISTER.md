@@ -138,3 +138,13 @@ Important distinction: these are values transcribed from logs, not recovered art
 
 
 The Stage 2 run-log recovery note was further cross-checked against the contemporaneous Y-PPE v1 audit report and the pinned official Construction-PPE YAML. Both historical numeric class-ID orders are now preserved in the recovery note; the final clean Y-PPE export still requires its own `data.yaml` verification before any new training.
+
+
+### Stage 2 ↔ Stage 12E reconciliation and exclusion-manifest audit (9 December 2026)
+Recovered and checksum-verified the private Stage12E h9_v2 similarity archive (2,893,802 bytes; SHA-256 `e4b94571d47dafb2fb36aa8426210092bb0d045ea500a3a43493d6118ad93359`). The archive contains 21 files, including the candidate membership table, full hash manifest, pHash/ORB/SSIM tables and five contact sheets; it does not contain the original September Stage 2 ND bundles.
+
+Reconciliation found 27 SD components/83 image records and 9 CD components/32 image records, with four images overlapping both membership sets (Construction image676, image681, image690 and val image705). The unique image count across strict component sets is 111, not 115. The two test-risk extensions overlap existing components and are not additive. Canonical CD IDs are the code-generated membership IDs; the five legacy contact-sheet labels CD-05–CD-09 are cross-mapped in [the reconciliation report](STAGE2_STAGE12E_RECONCILIATION_AND_EXCLUSION_AUDIT_2026-12-09.md).
+
+Manifest arithmetic was checked: Y-PPE v2 has 39 unique exclusions (30 train, 9 validation) and 26 retain records, with no duplicate file/split exclusion key. Construction-PPE has 64 unique exclusions (55 train, 9 validation), no test exclusions and no duplicate file/split key; these exclusions cover 74 distinct ND IDs, while ND015 and ND030 are false positives. The 74 pair IDs are not 74 image exclusions. Exact Y-PPE ND-to-SD/CD mapping remains unavailable because the pair-to-filename manifest was not recovered. Construction original filenames are not present under the same names in the current h9_v2 component manifest, preventing a deterministic filename-only crosswalk.
+
+Stage 2 dHash and Stage 12E pHash/ORB/SSIM have different thresholds and scopes; Stage 2 was within-dataset only and cannot be used to claim it assessed cross-domain CD components. AI-assisted triage remains provisional; independent human/source adjudication is pending. Frozen splits and test identities remain unchanged. No retraining is justified solely by perceptual candidates.
