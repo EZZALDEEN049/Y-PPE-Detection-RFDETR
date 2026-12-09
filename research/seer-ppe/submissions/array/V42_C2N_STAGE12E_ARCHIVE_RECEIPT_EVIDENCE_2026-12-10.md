@@ -24,36 +24,34 @@ The archive's 21 member names and internal CSV/JSON structure were inspected. Th
 
 The embedded manifest has 3,094 records and reports image, label, and decoded-pixel hashes for the 3,094 source records. The original image and label payloads are not members of this ZIP; therefore this verification confirms the integrity and contents of the audit archive, not a fresh recomputation of all 3,094 source-file hashes from source bytes.
 
-The ZIP itself was not attached in the current conversation workspace at the time this record was created. Only the screenshot was available. Consequently:
-- The byte size, member count, archive integrity, and SHA-256 have not been independently recalculated in this session.
-- The 21 members have not been listed or inspected.
-- The Contact Sheets, membership files, and image-relationship records have not been opened or validated.
-- No Stage 2 processing has been performed from this archive.
-- The absent original ND bundles have not been reconstructed or substituted.
-
-The current workspace contained the screenshot file `/mnt/data/image.webp` (45,148 bytes), not the ZIP archive. This path is an execution-workspace observation, not evidence about the user's local folder.
+The ZIP was downloaded from the connected university Drive and inspected directly. All 21 member names and their sizes were listed; the embedded reports, status JSON, manifest, membership table, component summaries, test-pair metrics, duplicate comparisons and manual-review notes were read. The archive contains no original Stage 2 ND pair-level review bundles/contact sheets. The original 3,094 source image/label payloads are not included, so this pass did not recompute their individual hashes from the original bytes.
 
 ## Research interpretation
-This recovery may support continuation of the split-similarity and annotation-audit documentation, subject to direct archive inspection. It does not establish completion of the original Stage 2 task and does not replace the missing ND bundles.
+The Stage12E archive inspection is complete. It supports the split-similarity and annotation-audit record, but it does not replace the missing original Stage 2 ND pair-level review evidence. The archived screening identifies source/scene-independence risks, not confirmed leakage; its visual triage was AI-assisted and source/video/site/subject provenance was unavailable.
 
 This Stage12E archive is a separate artifact from the V42-C2-K private native-connector/StageStore package (previously specified as 28,461 bytes with SHA-256 `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`). Do not conflate the two packages or use one as a substitute for the other.
 
-## Required next verification when the ZIP is supplied
-1. Compute SHA-256 over the received ZIP and compare exactly with the screenshot-reported digest.
-2. Confirm byte size and list all 21 members without extracting unsafe paths.
-3. Inspect each member's type, size, and internal metadata; identify SD/CD Contact Sheets, membership files, and relation records.
-4. Validate membership counts and split labels against the frozen source manifest.
-5. Recompute or independently verify any reported similarity links using the archived evidence and recorded thresholds.
-6. Preserve the original archive unchanged; write derived audit outputs to a separate versioned directory.
-7. Record the missing ND bundles as an explicit blocker for Stage 2. Do not infer their contents.
+## Completed verification
+1. ZIP byte size and SHA-256 recalculated and matched the screenshot-reported values.
+2. All 21 members listed; ZIP CRC test passed.
+3. Member types/sizes and the core CSV/JSON reports were inspected.
+4. Manifest and component counts were independently recomputed from the archived CSVs.
+5. Test-relevant pair counts and exact duplicate hashes were cross-checked against the archive's status/report.
+6. The original ZIP was preserved unchanged; no source dataset was modified.
+
+## Remaining work
+1. Recover the original Stage 2 ND pair-level contact sheets/manifests if they exist in offline author storage.
+2. If unrecoverable, formally separate the original Stage 2 dHash/source-prefix PASS from the newer Stage12E pHash/ORB/SSIM source/scene risk audit. Do not recreate historic ND decisions from memory.
+3. Obtain source/video/site/subject provenance and independent human adjudication before calling candidate components confirmed leakage or asserting source/scene independence.
 
 ## Current disposition
-- Screenshot metadata captured: **RECORDED**
-- ZIP integrity and SHA-256: **PENDING DIRECT FILE**
-- 21-member inspection: **PENDING DIRECT FILE**
-- SD/CD membership and relation validation: **PENDING DIRECT FILE**
-- Original ND bundle recovery: **OPEN**
-- Stage 2 completion: **NOT COMPLETE**
+- Stage12E archive found in connected Drive: **COMPLETE**
+- ZIP integrity and SHA-256: **VERIFIED**
+- 21-member inspection: **COMPLETE**
+- Manifest/component aggregate cross-checks: **COMPLETE**
+- Original ND bundle recovery: **NOT FOUND / OPEN**
+- Historical Stage 2 PASS: **RETAINED FOR ITS ORIGINAL SCOPE**
+- Broader Stage12E source/scene independence: **UNRESOLVED**
 - V42-C2-M connector bridge: **SEPARATE OPEN WORKSTREAM**
 
 No model inference, Roboflow request, image upload, training, Test access, or source-data modification was performed in this pass.
