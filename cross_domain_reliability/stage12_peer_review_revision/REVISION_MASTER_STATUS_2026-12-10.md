@@ -64,3 +64,31 @@ G10 Journal resubmission: actual Editorial Manager upload and submission confirm
 
 ## Version control and handoff
 Active next gate G02, then G03 onward; no repeat of completed ledger packages. Treat missing or unverified items as open, not failed or nonexistent. G01 scope completion is not global progress or submission readiness. Preserve exact historical source hashes and private archives in prior records. Update this master record and evidence register after each confirmed gate; retain old versions through Git history. Final manuscript cannot be certified error-free or delivered as a final revised document until authoritative source is recovered and checked. 
+
+
+## G02 update — official submitted PDF received and verified, 2026-12-10
+
+Author uploaded the Editorial Manager PDF for RINENG-D-26-23702 in the current conversation. Direct local PDF read succeeded.
+- Filename: RINENG-D-26-23702 (1).pdf
+- Bytes: 2314223; SHA-256: e565e8edeb2b2686d3b82e0571c9b26a3ae7e8913ee71067c606be74b91044c6.
+- 27 pages: submission metadata 1–3; cover letter 4; competing-interest declaration 5; highlights 6; manuscript 7–26 (original numbered lines 1–647, Tables 1–7, Figures 1–6, references 1–29); editable title-page rendering 27.
+- PDF contains no embedded file attachments. Page 7 has an Editorial Manager hyperlink to the original Manuscript.docx, not the actual Word bytes. The authenticated source download was not attempted; no access credential or token published.
+- This is the official original submission baseline, consistent with the historical integration record, not the later reconstructed revised DOCX (14 tables, six figures, 31 references). The PDF SHA-256 is newly recorded for the supplied bytes; no previously recorded PDF hash was compared.
+- Preserve author-supplied PDF unchanged and private. Only metadata and mapping below are committed; no full confidential manuscript or PDF copied into public GitHub.
+
+### Source anchor map for later integration (original PDF lines, not revised anchors)
+| Requirement | Original lines | Verified need |
+|---|---|---|
+| R1.1/R2.1 | 28–85 | refine comparison and novelty without architecture novelty |
+| R1.2/R2.3 | 106–163, 221–232, 362–374 | integrate existing structural/semantic evidence with bounded claims |
+| R1.3 | 44–85, 573–646 | verify two requested studies and references |
+| R1.4/R2.5/R2.6 | 301–374, 391–447 | integrate existing diagnostics and fixed-checkpoint resolution intervention, not causal training claims |
+| R1.5/R2.4 | 241–252, 326–355, 478–483 | report completed AP bootstrap and distinct boundary-aware image endpoint |
+| R2.7 | 199–213, 295–361 | integrate additional count-level safety metrics using separate protocols |
+| R2.2/R2.8 | 87–99, 165–186, 391–413, 462–473 | scope to YOLO11m; preserve best/last sensitivity; explicitly unfulfilled training controls |
+| Cross-cutting integrity | 133–159, 253–266, 375–390, 474–492 | disclose later source-integrity review/test-image exposure, six-mask sensitivity, residual source dependence; retain original frozen cohort |
+| Final QA | 529–572 and supplementary submission pages | confirm data/code availability, permissions, AI assistance disclosure and declarations |
+
+Directly observed historical gap: lines 478–483 explicitly state that AP bootstrap is not reported. The completed Stage11E2 evidence must supersede this statement at G04/G06. Lines 148 and 267–273 refer to original processing/AI scope; distinguish the subsequent revision-stage visual screening, not rewrite history. Original manuscript contains internal stage terminology and duplicate supplementary-methods sentence at 157–159, to be cleaned during G06. No new scientific analysis or source modification performed.
+
+G02 remains OPEN/PARTIAL: official PDF baseline recovered; exact revised editable DOCX and final response still not recovered or directly checked. Use author-supplied revised Word if available; otherwise reconstruct explicitly from this verified baseline plus existing evidence patches during integration, without redoing completed analyses. No claim that PDF is latest revision or final manuscript. No new training.
