@@ -213,3 +213,8 @@ The current administrative authority is [REVISION_MASTER_STATUS_2026-12-10.md](R
 ## 10 December 2026 — official submission PDF recovered (G02 partial)
 
 See [master status G02 update](REVISION_MASTER_STATUS_2026-12-10.md), commit `9ea72d8a4fd77c6571b4c81fec8c419995f77a63`. Author-supplied 27-page PDF read directly, SHA-256 e565e8edeb2b2686d3b82e0571c9b26a3ae7e8913ee71067c606be74b91044c6. Original manuscript pages 7–26, 7 tables, 6 figures, 29 references. No embedded Word attachment. Original baseline is not the later revised DOCX; actual revised Word and final response remain open. Preserve private source; no manuscript edits or new training. Original line anchors mapped in master.
+
+
+## 10 December 2026 — author clarification: final manuscript is the final integration deliverable
+
+[Master status clarification](REVISION_MASTER_STATUS_2026-12-10.md), verified commit `5ae7b87c84ef02138656e9a0c0bb21c2131876b0`. G02 baseline recovery closed within revised scope; the author-supplied official PDF is the authoritative baseline. Do not search for a final revised DOCX as a prerequisite; intermediate historical drafts are not final. Next gate G03 (remaining scientific, semantic and source evidence), followed by evidence lock, all 13 responses/rebuttals, integrated manuscript, final anchored response, QA and resubmission. No new training. Full response coverage is not full experimental fulfillment or journal acceptance. No manuscript edits or new analyses in this update.
