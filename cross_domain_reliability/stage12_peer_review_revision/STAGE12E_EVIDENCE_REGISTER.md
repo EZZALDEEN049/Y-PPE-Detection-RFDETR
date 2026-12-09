@@ -188,3 +188,8 @@ Recovered three distinct Y_RFDETR_s17 attempts from Drive; histories must not be
 ## 10 December 2026 — R2.7 independent verification and sequential handoff
 
 See [R2.7 verification and closure gate](STAGE12E_R2_7_SAFETY_METRICS_VERIFICATION_2026-12-10.md). Original Stage 6 metrics, both threshold CSVs and all 128 reconciled GitHub records independently checked; no discrepancies. Technical calculation gate 5/5; final manuscript and response readbacks pending (5/7 administrative checklist). Prior recorded integration is preserved; no current DOCX edit. Author decision: no new training or checkpoint continuation; unfulfilled empirical requests remain explicitly unfulfilled and require transparent scope-limited response, not invented results. Existing historical stages remain immutable. Continue conversation intake and reconcile the ordered master plan before claiming global closure.
+
+
+## 10 December 2026 — sequential conversation recovery index
+
+See [sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `3b2f3582af9d22f1fe8a182a2ad6d1e19b162fc8`. Recovery 001 (R2.7 calculations) and 002 (historical working-record integration) reconciled against existing branch history. Five named artifacts verified at historical and current refs; do not regress later manuscript integration or diagnostic evidence to an earlier snapshot. Actual final DOCX and response readback remain pending. No training or main-branch changes authorized. Next recovery ID: 003.
