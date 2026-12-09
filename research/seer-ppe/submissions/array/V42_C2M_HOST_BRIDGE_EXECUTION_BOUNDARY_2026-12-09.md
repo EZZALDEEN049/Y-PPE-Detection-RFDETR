@@ -36,3 +36,20 @@ Do not run V42-C3, repeat the two-call smoke, make direct HTTP calls, send image
 
 ## Decision
 V42-C2-M records a verified blocker and a reproducible handoff, not completion. Continue with artifact recovery and fixture-only verification when the private package is available. Keep the overall V42-C2-L gate OPEN.
+
+
+## Follow-up artifact recovery audit (same checkpoint)
+A further read-only recovery search was completed before requesting the package again:
+- Recursively inspected the branch Git tree (836 entries). The V42 paths contain reports, the JavaScript benchmark core and synthetic integration harness; no committed `native_connector.py`, private StageStore package, SQLite response ledger, or connector ZIP was present.
+- GitHub Releases API returned no releases.
+- Inspected Actions artifacts for the V42-C2-K integration commits. The only artifacts on the relevant public engineering runs were `SEER-PPE-V34B-Scientific-Figures` ZIPs (approximately 2.88 MB); no V42 connector package was attached.
+- Current branch checks for commit `a33c7b0124ff80a6278a2848cb2670ec29ef1790` completed successfully. The engineering job explicitly runs public-safe synthetic tests; the read-only readiness job validates existing source/Person–PPE gates. Neither job executes the private V42 native connector or proves the C2-M bridge.
+- The current local upload directory contains no V42 connector ZIP. Searches of the first returned Drive result pages in both connected accounts did not surface a matching package; this is not treated as an exhaustive Drive search.
+
+The prior V42-C2-K report specifies the expected private package size as **28,461 bytes** and SHA-256 as `981c845c38e46ba9f76f1c9d6240dc528d671940c531e5972590852c863b6999`. These are the package identity checks to apply on receipt. Do not accept a ZIP based on filename alone; verify the SHA-256 before extraction, inspect archive members safely, and compare the included response-ledger hash with the recorded `0fe8e989817b7391535fd0d08051794d4211dd8ded781cb53763bf1d56df4339`.
+
+## Result of the recovery audit
+**The private package is not recoverable from the repository tree, available Actions artifacts, or currently surfaced local files.** No substitute package was fabricated. The next action is to attach the exact V42-C2-K ZIP in this chat. After receipt, first verify byte count and SHA-256, then inspect and run only fixture-based tests. This is the remaining material input for C2-M; no further code changes can be safely made against an unavailable implementation.
+
+## C2-L closure rule clarified
+C2-M is the technical bridge subtask, not the whole C2-L gate. Even after a successful fixture-only bridge test, C2-L must remain OPEN until the competent institutional ethics determination, source-specific rights/permission evidence, and remote-processing/retention scope are documented. The institutional request is prepared but not sent; this record does not imply approval or exemption.
