@@ -34,3 +34,6 @@ Stage12E_PRIVATE_semantic_batch4_evidence_2026-12-09.zip saved privately (249073
 
 ## Batch 5 — verified private archive and superseding resume point
 Stage12E_PRIVATE_semantic_batch5_evidence_2026-12-09.zip saved privately (4808342 bytes; SHA-256 c1ba19635226ca0d7a9e36339b2f2c6a269e25b6ad6f88fd5f86a9a61aabb6d3). Remote size/hash/parent/shared=false verified. Aggregate and report committed. 193/486 distinct IDs; 150 target judgments and 48 unconditioned records. 293 unused IDs. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH5.md. Full human review remains incomplete.
+
+## Batch 6 — verified archive and superseding resume point
+Stage12E_PRIVATE_semantic_batch6_evidence_2026-12-09.zip saved privately (2758612 bytes, SHA-256 69c18f84c458caacd59829a8c2084895de4332e9b4adad1dc24287fb908b82a5). Remote size/hash/parent/shared=false verified. Aggregate and report committed. 223/486 distinct IDs; 180 target records and 48 unconditioned records. 263 unused IDs; full human protocol remains incomplete. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH6.md.
