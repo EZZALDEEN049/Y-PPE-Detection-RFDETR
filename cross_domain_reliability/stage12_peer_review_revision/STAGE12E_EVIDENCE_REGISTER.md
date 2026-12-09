@@ -198,3 +198,8 @@ See [sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified com
 ## 10 December 2026 — Recovery 003: historical manuscript integration reconciled
 
 [Sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `5155376c88f37c0f613ba87b8372aa86a5c9be63`. Historical anchor f749d4db confirms 6 addressed, 6 partial, 1 not experimentally fulfilled among 13 reviewer items. Recorded reconstructed manuscript identity preserved; actual DOCX not recovered by current searches, so final document readback and anchors remain pending. Do not treat historical addressed status as final closure or journal acceptance. No further training authorized; preserve unresolved experimental requests with truthful scope-limited rebuttals. Next intake: Recovery 004. No new experiments or manuscript edits.
+
+
+## 10 December 2026 — Recovery 004: paired inference-resolution bootstrap reconciled
+
+[Sequential recovery log](REVISION_SEQUENTIAL_RECOVERY_LOG.md), verified commit `69b7b329c42f5d06ed33f58865634310ef92b6e7`. The 10,000-replicate screenshot report is superseded in verification status by the documented 100,000-replicate independent count-level audit and 15 leave-one-image-out analyses. Preserve corrected Y→C 640 TP/FP/FN 0/1/45, nominal metric-wise intervals and positive-image subset limitations. All four named files, independent audit, working response and patch H read and reconciled. No new bootstrap execution or raw private data retrieval in this intake. Original cell/matching and scene independence remain unaudited; R1.4/R2.5/R2.6 remain partial. Actual DOCX and final response anchors pending. No further training authorized. Next intake Recovery 005.
