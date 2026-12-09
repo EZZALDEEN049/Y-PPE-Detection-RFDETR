@@ -31,3 +31,6 @@ Stage12E_PRIVATE_semantic_priority_evidence_2026-12-09.zip saved privately; 1983
 
 ## Batch 4 — verified backup and superseding resume point
 Stage12E_PRIVATE_semantic_batch4_evidence_2026-12-09.zip saved privately (2490731 bytes; SHA-256 c67ec296f0d3ccc50d17f8ef3888c1d8442b3be70a017f1bfc3df6d9eb72d1a9). Remote size/hash/parent/shared=false verified. Aggregate and report committed. 181/486 distinct IDs, 150 target judgments and 36 unconditioned records; previous separate eight re-reviews not recounted. 305 unused IDs remain. Full human protocol remains incomplete. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH4.md.
+
+## Batch 5 — verified private archive and superseding resume point
+Stage12E_PRIVATE_semantic_batch5_evidence_2026-12-09.zip saved privately (4808342 bytes; SHA-256 c1ba19635226ca0d7a9e36339b2f2c6a269e25b6ad6f88fd5f86a9a61aabb6d3). Remote size/hash/parent/shared=false verified. Aggregate and report committed. 193/486 distinct IDs; 150 target judgments and 48 unconditioned records. 293 unused IDs. See STAGE12E_AI_ASSISTED_SEMANTIC_BATCH5.md. Full human review remains incomplete.
