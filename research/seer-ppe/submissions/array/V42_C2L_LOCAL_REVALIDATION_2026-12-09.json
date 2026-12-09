@@ -1,0 +1,100 @@
+{
+  "stage": "V42-C2-L_LOCAL_REVALIDATION",
+  "date": "2026-12-09",
+  "network_calls": 0,
+  "inference_calls": 0,
+  "source_preflight": {
+    "status": "PASS",
+    "all_four_exact": true,
+    "images": [
+      {
+        "id": "I01",
+        "bytes": 682962,
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "exif_orientation": 1,
+        "raw_sha256": "0a88212c8c76ecffcb609527ab83688c55db3e2a3ed1ea0e0cd0b0ec33095a18",
+        "rgb_sha256": "084b95711f40aefe4dfba75d876fa40e633d7d6ca6b317c7c9f43e0ff641012c"
+      },
+      {
+        "id": "I02",
+        "bytes": 107395,
+        "dimensions": [
+          1080,
+          810
+        ],
+        "exif_orientation": 1,
+        "raw_sha256": "774c06207b547f4d59c58ac6cbbe4b5fdb7f52f5aa1b362f2c197ed302af339f",
+        "rgb_sha256": "cc6a0d0dfba14b7485c355455f4be4b640044954afd13ea21d12a5538d8cfec7"
+      },
+      {
+        "id": "I03",
+        "bytes": 43351,
+        "dimensions": [
+          1200,
+          800
+        ],
+        "exif_orientation": 1,
+        "raw_sha256": "e4ba7c3d7f07be3a3e063136d8e122ae0e950dffbb464763e7a798fb2e9773f9",
+        "rgb_sha256": "d1a5656dcbedb8596ba95e4bbceb43490a52e2061494cd0ab06c7af6028b6c49"
+      },
+      {
+        "id": "I04",
+        "bytes": 104868,
+        "dimensions": [
+          1080,
+          810
+        ],
+        "exif_orientation": 1,
+        "raw_sha256": "7693a94ef589ae7336b45315003f78ee4f171e9832e0e34745d277deafe41b7c",
+        "rgb_sha256": "f8f54fa211ff7436ca4b2795d2dbcdc4f4e6dab8fa1304d735b116c7d18e1b36"
+      }
+    ]
+  },
+  "offline_tests": {
+    "native_connector": {
+      "passed": 5,
+      "total": 5
+    },
+    "preflight": {
+      "passed": 10,
+      "total": 10
+    },
+    "selection": {
+      "passed": 10,
+      "total": 10
+    },
+    "historical_engine_regression": {
+      "passed": 44,
+      "total": 44,
+      "source": "earlier separate successful run"
+    },
+    "combined_current_rerun": "timed out after native connector suite; not counted as combined pass"
+  },
+  "ethics": {
+    "drafts_prepared_en_ar": true,
+    "submitted": false,
+    "determination": false,
+    "minor_permissions": "not available where applicable per author",
+    "committee_identity": "not verified",
+    "routing": "General Administration of Scientific Research, Vice Presidency for Graduate Studies and Scientific Research, Taiz University; request referral to competent ethics body"
+  },
+  "rights": {
+    "third_party_license_check_author_attestation": true,
+    "source_specific_documents_independently_reviewed": false,
+    "remote_processing_scope_verified": false
+  },
+  "bridge": {
+    "callback_adapter_tests_pass": true,
+    "fixture_replay": true,
+    "host_side_connector_to_python_runner": false
+  },
+  "pilot": {
+    "root_sha256": "c232c3d2280bc99b2a207227f17ba5299bb7ec2209aac5959acf2cb8624c3174",
+    "cap": 2498,
+    "status": "PREPARED_NOT_AUTHORIZED"
+  },
+  "overall": "OPEN"
+}
