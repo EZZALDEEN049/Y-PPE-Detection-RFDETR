@@ -1,0 +1,27 @@
+# G03 — Batch 21: final five unused Construction-PPE images and ten Y-PPE targets
+Date 2026-12-10. Fifteen new unique images screened with original label verification. No training, inference, dataset modification or manuscript editing.
+
+## Pre-execution and methods
+Revision branch identical to checkpoint 3381837f2ac901123197c550f882245ce8b66e86; latest restricted Drive semantic archive Batch20. No previous Batch21 in checked sources; inaccessible historical conversations cannot be exhaustively searched. Batch20 ZIP SHA256 and CRC verified; original admin key, private review packet and source-similarity v02 SHA256 matched recorded values. The prior local assembled frozen ZIP was truncated (241549312 bytes, SHA256 91ce1dd4dd56515fe2e9f5c9a56e7e5b43630e2caeab3d433d0ed8e4148c7eab), excluded. Reassembled three original parts (94371840/94371840/74033378 bytes), resulting 262777058 bytes, SHA256 dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9 matching historical fingerprint; CRC passed.
+Used Batch20 remaining_after.csv: 71 unique unused positive-only IDs within original 486-member key. As author requested, selected all five remaining C images (2 no_gloves/3 no_helmet) and ten Y images (3 no_boots/4 no_gloves/3 no_helmet; extra glove allocation reflects largest remaining class membership). Processed sorted domains and classes no_boots/no_gloves/no_helmet in order by ascending SHA256 UTF-8 "20261210|batch21-positive|{dataset}|{class}|{audit_id}", excluding selected IDs. One original class-matching box per image chosen by ascending SHA256 "20261210|batch21-box|{audit_id}|{zero_based_row_index}". Actual C train=5; Y train/val/test 6/3/1. Not representative or split-balanced; no model outcomes used. All 15 original image/label pairs matched frozen manifest hashes and packet raw bytes matched original images. Parsed 103 original YOLO rows (C26/Y77), all structurally valid under finite values, integer class IDs 0–8, positive dimensions and normalized boundaries tolerance 1e-6. Zero exact numeric duplicates, zero same-class IoU>=0.50 pairs. EXIF orientation all 1. Directly viewed all fifteen full-image/highlighted box and raw/highlighted crop panels. No independent human reviewer or blinding.
+
+## Results
+| Domain | Targets | Compatible | Uncertain | Suspected localization |
+|---|---:|---:|---:|---:|
+| C |5|1|1|3|
+| Y |10|8|2|0|
+| Total |15|9|3|3|
+
+| Class | Compatible | Uncertain | Suspected localization |
+|---|---:|---:|---:|
+| no_boots |1|2|0|
+| no_gloves |4|1|1|
+| no_helmet |4|0|2|
+
+C suspected localization: hand-state box mainly encloses sweatshirt fabric and tip of thumb, excludes visible thumb base/hand edge, with pocket occlusion and extent convention unresolved; one head-state box primarily covers upper chest/shoulder and lower chin edge, excluding nearly entire visible head; another small head-state box lies predominantly on background above and left of head, intersecting only small hair edge. C hand target spanning overlapping hands, instrument and background uncertain as intended hand and visible extent are ambiguous. C full head/face target compatible, with no visible hard hat. Y two small blurred or partly occluded foot regions uncertain in state and extent; open sandal, four visible bare-hand and three crown/head-covering targets compatible with visual region interpretation. Nonconstruction contexts and stock watermarks observed; no occupational noncompliance, PPE certification, image-license determination or causal attribution. Findings exploratory, not adjudicated errors. No new completeness or source-pair endpoint.
+
+## Cumulative
+430/486 unique screened (88.48%); 56 unused, all Y positive-only (25 train/21 val/10 test; 13 no_boots, 27 no_gloves, 16 no_helmet). No unused C IDs remain within the selected 486-image sample; this does not imply all C labels or endpoints are reviewed. 269 target judgments (166 compatible, 47 uncertain, 56 suspected localization). Unconditioned 166/180 unchanged; 14 distinct-endpoint observations pending on previously viewed images. Candidate negative omission images C23/Y1 unchanged. Batches8–21 targeted source checks 189/189, 1115 label rows, zero invalid or exact numeric duplicate rows; ten same-class IoU>=.50 pairs across five images, five >=.75 across three, unchanged. No qualified human ratings, source identity authentication or population prevalence estimate. Priority 99-image human packet predates Batch14–21. G03 OPEN; R1.2/R2.3 partial.
+
+## Preservation
+Restricted ZIP Stage12E_PRIVATE_semantic_batch21_evidence_2026-12-10.zip, 1790497 bytes, 39 entries, SHA256 cc15e2b541a02e50304031614ad73419b3b92396096ffa1a52ed59fd626e123d. Local CRC passed. Drive metadata SHA256, size, intended parent, shared=false and owner-only permissions matched. Contains fifteen original label files, fifteen panels, deterministic selection, actual observations, remaining-before/after lists, structural checks, status and captured code (not independent replay). No private IDs, labels or images committed publicly. Next Batch22 from 56 unused Y-only IDs; if fifteen-image allocation retained, choose 5 per negative class subject to actual support. No training, inference, dataset or manuscript changes.
