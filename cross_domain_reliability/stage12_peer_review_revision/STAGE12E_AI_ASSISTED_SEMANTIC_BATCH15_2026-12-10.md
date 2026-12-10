@@ -1,0 +1,34 @@
+# G03 — Batch 15: mixed-endpoint exploratory semantic screening and frozen label verification
+Date 2026-12-10. Author requested 15 new unique images. Executed 9 unconditioned completeness screens and 6 positive-only target judgments; keep endpoints separate. No training, inference, dataset or manuscript changes.
+
+## Pre-execution and provenance
+Revision branch identical to checkpoint 94ffa1d076e941ab376d7370b6e13e781679503e and restricted Drive folder latest screening archive Batch14; no previous Batch15 in checked sources. Unavailable chats cannot be exhaustively searched. Batch14 evidence ZIP, original admin key, review packet and source-similarity v02 SHA256 matched recorded fingerprints. The local temporary G03_frozen_source.zip failed its expected hash and was only 179372032 bytes; it was excluded from analysis. Reassembled the three locally recovered original Stage5 parts (94371840, 94371840, 74033378 bytes) to a new archive of 262777058 bytes, SHA256 dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9, matching historical fingerprint; ZIP CRC passed. No data replacement or modification. Batch14 archive CRC passed. Read 161 unique unused IDs, subset of original 486-member key; 16 unconditioned members and 145 positive-only.
+
+## Deterministic selection and execution
+Completeness endpoint: up to two unused unconditioned IDs per dataset/split, ascending SHA256 UTF-8 "20261210|batch15-unconditioned|{dataset}|{split}|{audit_id}". Actual Y train/val/test 2/2/2; C train/val/test 2/1/0; 9 total. To meet the requested 15 distinct images without substituting exhausted strata, selected six positive-only IDs, one per domain and negative class, processing domains in sorted order and classes no_boots/no_gloves/no_helmet, ascending SHA256 UTF-8 "20261210|batch15-positive|{dataset}|{class}|{audit_id}", excluding previously selected IDs. Selected one exact original class-matching box per target by ascending SHA256 "20261210|batch15-box|{audit_id}|{zero_based_row_index}". This is a documented mixed-endpoint allocation change, not a representative random sample or equal split allocation; actual C target images all train, Y train/val 1/2.
+All 15 original images and label files matched frozen manifest hashes; review packet raw bytes matched frozen raw bytes. Parsed all 80 label rows (C38/Y42); all valid with finite normalized coordinates, class IDs 0–8, positive dimensions and boundary tolerance 1e-6. Zero exact numeric duplicate rows and zero same-class pairs IoU>=0.50. Examined raw/overlay pairs for unconditioned images, full image and highlighted original-box crops for target images, with additional magnified crops for ambiguous/localization findings. No independent human reviewer or blinding; no model outcomes used.
+
+## Completeness endpoint
+| Domain | Images | Possible negative-state omission | No clear omission | Uncertain | Not assessable |
+|---|---:|---:|---:|---:|---:|
+| Y |6|0|4|0|2|
+| C |3|1|2|0|0|
+| Total |9|1|6|0|2|
+One C validation rotated/noisy image has at least one apparently bare hand, no hand-state rows; original no_gloves class count zero. Dark low-cut footwear protection unclear and not counted as another omission. This verifies class absence, not a confirmed error or missing instance count. Y product-only helmet and goggles images have no worn state assessable; Y garment-display images carry negative-state labels outside evident construction context. No-clear-omission is limited to assessable regions.
+
+## Existing target-box endpoint
+| Domain | Target boxes | Compatible | Uncertain | Suspected localization |
+|---|---:|---:|---:|---:|
+| Y |3|2|1|0|
+| C |3|1|0|2|
+| Total |6|3|1|2|
+C no_boots target overlaps rear shoe/striped sock/ground and excludes most of front shoe; C no_helmet target spans eyes/nose/ear but excludes crown/hair. Both are suspected localization differences relative to target-region interpretation, not confirmed errors or evidence of causal learning failure. C bare hand target, Y bare foot target and Y apparently bare hand against stonework compatible with visible content. Y distant head uncertain: dark region could be hair or headwear; insufficient resolution. Context and annotation policies remain unresolved. No relabeling.
+
+## Scene lead
+One new C train image shares distinctive fence/stone wall/signage/curb appearance with the two C validation/test images flagged in Batch9. Both newly compared pairs have archived pHash Hamming distance 28, absent from prior <=14 and test-relevant pair tables; all three images outside strict component membership. Earlier images referenced only for new pair comparison, not re-rated. Possible shared setting, not authenticated source identity, same person, or confirmed leakage. No change to original components, masks, labels or estimates.
+
+## Cumulative
+340/486 unique screened (69.95885%, 69.96%); 146 unused (7 unconditioned-member, 139 positive-only). Unconditioned screens 159 (Y81/C78), candidate omission images C23/Y1. Target judgments 186 (120 compatible, 35 uncertain, 31 suspected localization), distinct from completeness observations. Batches8–15 targeted original-label verification 99/99, 535 rows, zero invalid or exact duplicate rows; ten same-class IoU>=0.50 pairs across five images, five >=0.75 across three; all 15 flagged image-class records across 12 possible omission images textually absent. Not population error prevalence, no independent human validation. Qualified human ratings remain unavailable; priority 99-image human packet predates Batch14/15. Source identity unresolved. R1.2/R2.3 partial, G03 OPEN.
+
+## Preservation and next
+Restricted ZIP Stage12E_PRIVATE_semantic_batch15_evidence_2026-12-10.zip, 3655759 bytes, 42 entries, SHA256 26b034d95d9864911adfe4f4fa74beedb3ff142b78c45671b047fc56a865136a. Local CRC pass; Drive metadata size/SHA256/parent/shared=false owner-only matched. Includes 15 panels, 15 original label files, separate observation CSVs, selection/remaining lists, structural/flag/scene outputs, captured code and status. Code captured from actual operations and visual observations, not independent re-execution. Private IDs, images and label rows not committed publicly. Remaining unused unconditioned strata C train/val/test 2/0/0, Y 3/1/1. Under capped two-per-stratum rule Batch16 can take six new unconditioned images; one remains in Y train. If author prioritizes completing unused unconditioned membership, may explicitly take all seven and allocate additional distinct positive-only targets; record change. Full unconditioned endpoint has 21 pending observations (7 unused plus 14 previously screened for a distinct target endpoint). Do not repeat completed judgments. No new training, inference or manuscript changes.
