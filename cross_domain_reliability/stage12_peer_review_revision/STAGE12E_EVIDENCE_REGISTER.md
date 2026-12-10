@@ -1,6 +1,6 @@
 # Stage 12E — revision evidence register
 
-Roboflow training route closed at Stage12D-R2. No new training performed. This branch contains draft manuscript patches and a proposed point-by-point response, plus a manual audit protocol and reproducible descriptive safety metrics. The manuscript PDF and old response DOCX have not been overwritten. The manuscript's editable source is needed to integrate patches. The author must confirm historical checkpoint rationale and supply human review ratings before any claims of completed review.
+Roboflow training route closed at Stage12D-R2. No new training performed. This branch contains draft manuscript patches and a proposed point-by-point response, plus a manual audit protocol and reproducible descriptive safety metrics. The manuscript PDF and old response DOCX have not been overwritten. The manuscript's editable source is needed to integrate patches. The author has confirmed that original image-level human review and iterative annotation/box correction were performed as a single-curator process; this is recorded as completed (author-attested). Do not require a second reviewer unless the journal explicitly requires one. No independent second-rater agreement is available.
 
 | Evidence | Run / artifact |
 |---|---|
@@ -9,12 +9,12 @@ Roboflow training route closed at Stage12D-R2. No new training performed. This b
 | Exact image endpoint intervals | 47719725711 / 16016738242 |
 | Historical duplicate-label discrepancy and export outliers | 47949391928 / 16118038110 |
 | Additional safety metrics | evidence/stage12e_safety_class_metrics.csv and evidence/stage12e_safety_direction_metrics.csv, calculated from archived Stage11E full-precision estimates with integer and denominator checks |
-| Manual review | deterministic sampling and empty private forms; actual human review pending |
+| Original author review | completed during dataset preparation and iterative annotation/box correction (single-curator; author-attested) |\n| Optional independent second-rater review | 99-image A/B packet prepared; no returned ratings; no inter-rater agreement claimed; not a journal-mandated requirement |
 
 All new numeric evidence is diagnostic/descriptive, not a new detector trial. R2.2, R2.8 standard training, R2.5 intervention, R1.2/R2.3 cross-domain semantic validation and R2.7 operational false-alarm analysis remain incomplete.
 
 ## 8 December 2026 — recovered evidence update
-See [verified update](STAGE12E_RECOVERED_EVIDENCE_UPDATE.md) and [reconciled safety metrics](evidence/stage12e_safety_metrics_reconciled.csv). This update supersedes earlier unavailability statements: both frozen datasets and six YOLO checkpoints are available; Stage 11E2 AP bootstrap completed, cross-domain structural audit completed, archived confidence diagnostics and focused CPU no_boots geometry diagnostics completed. R2.7 object-level FPPI and recall/precision/F1 evidence is available; operational alert rates remain unmeasured. No human visual review or inter-rater agreement was performed. No new training. R2.2, R2.5 causal interventions and R2.8 standard training remain open. The working patches and response are not the final manuscript or submitted letter.
+See [verified update](STAGE12E_RECOVERED_EVIDENCE_UPDATE.md) and [reconciled safety metrics](evidence/stage12e_safety_metrics_reconciled.csv). This update supersedes earlier unavailability statements: both frozen datasets and six YOLO checkpoints are available; Stage 11E2 AP bootstrap completed, cross-domain structural audit completed, archived confidence diagnostics and focused CPU no_boots geometry diagnostics completed. R2.7 object-level FPPI and recall/precision/F1 evidence is available; operational alert rates remain unmeasured. Original author-performed single-curator human image review was performed; no independent second-rater review or inter-rater agreement was performed. No new training. R2.2, R2.5 causal interventions and R2.8 standard training remain open. The working patches and response are not the final manuscript or submitted letter.
 
 ## 9 December 2026 — submitted-baseline manuscript integration and closure register
 
@@ -31,7 +31,7 @@ Status below was checked against the original decision letter and the revised Wo
 | R1.5 | Addressed within stated estimand | §2.9, §3.1, §3.4, Tables 3, 10–11: degenerate CIs flagged, exact complete-image endpoint, AP bootstrap | Site-level/scene-dependent uncertainty remains unestimated; exact image endpoint is distinct from object FNR |
 | R2.1 | Addressed | Introduction and §1.1 | Final response anchors |
 | R2.2 | Not experimentally fulfilled | §2.1 and §4.1 limit scope to YOLO11m | Complete and evaluate an additional architecture under comparable data/protocol; RF-DETR Small is project-selected, not explicitly named as a reviewer requirement |
-| R2.3 | Partial | §2.2, §2.7, §3.5, §4.1: both-domain structural audit, mapping and filtering documentation | Stronger semantic labeling consistency evidence; no claim of independent human review or agreement. Two human raters were an internal proposed method, not an explicit journal request |
+| R2.3 | Partial | §2.2, §2.7, §3.5, §4.1: both-domain structural audit, mapping and filtering documentation | Stronger semantic labeling consistency evidence; original author single-curator visual review is documented, but no independent second-rater agreement is claimed. Two human raters were an internal proposed method, not an explicit journal request |
 | R2.4 | Addressed analytically | §2.9, Tables 10–12, §4.1: object and positive-image support, boundary-aware uncertainty | Small samples remain a limitation; no claim of additional data, sites, or representativeness |
 | R2.5 | Partial; intervention open | §§3.3–3.5, Tables 8, 12–13, Discussion | Controlled targeted intervention(s) to distinguish effects of class support/imbalance, scale, labeling or training; present analyses do not causally isolate them |
 | R2.6 | Partial | §§3.3–3.5, Tables 8 and 13, §3.7, Discussion: no_boots persists at low confidence and across last/best; geometric diagnostics | Training/annotation/visibility mechanisms not established; no inference of absent learned representation solely from low recall |
