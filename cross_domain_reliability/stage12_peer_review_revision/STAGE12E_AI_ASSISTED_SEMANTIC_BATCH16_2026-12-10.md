@@ -1,0 +1,29 @@
+# G03 — Batch 16: completion of unused unconditioned membership and eight target judgments
+Date 2026-12-10. Executed 15 new distinct image screens and original label checks as requested. No training, inference, data modifications or manuscript editing.
+
+## Pre-execution and selection
+Revision branch identical to checkpoint 314d2fda000b490a1c7531fdbf80379ca0670759; latest restricted Drive screening archive Batch15. No prior Batch16 in checked sources; inaccessible historical chats cannot be exhaustively searched. SHA256 of Batch15, original admin key, review packet, source-similarity v02 and reassembled frozen Stage5 archive all matched documented fingerprints. Batch15 and frozen archive CRC passed. Used the 146 unique unused IDs in Batch15 remaining_after.csv, all within 486-member key. Author approved 7 unconditioned plus 8 positive-only new images. Selected all seven remaining unused unconditioned IDs in SHA256 order "20261210|batch16-unconditioned|{dataset}|{split}|{audit_id}", Y train/val/test 3/1/1, C 2/0/0. For positive-only, selected one per domain and negative class, plus one additional no_boots per domain, processing sorted domains and classes no_boots/no_gloves/no_helmet/no_boots, ascending SHA256 "20261210|batch16-positive|{dataset}|{class}|{audit_id}", excluding earlier selections. All eight selected targets happen to be training images; not a balanced split or representative random sample. One class-matching original box per image selected by ascending SHA256 "20261210|batch16-box|{audit_id}|{zero_based_row_index}". The extra no_boots allocation prioritizes the sparse failure class and is explicitly documented. No model outcomes used in selection.
+
+All 15 original image and label SHA256 values match archived frozen manifest, packet raw bytes match original images. Parsed 67 original rows (C35/Y32): all structurally valid (integer IDs 0–8, finite coordinates, positive dimensions and normalized bounds with tolerance 1e-6), zero exact numeric duplicate rows and zero same-class IoU>=0.50 pairs. Directly inspected seven raw/overlay pairs and eight full image/highlighted original-box crops. No independent human reviewer or blinding.
+
+## Unconditioned completeness endpoint
+| Domain | Images | Candidate negative-state omission | No clear negative omission | Uncertain | Not assessable |
+|---|---:|---:|---:|---:|---:|
+| Y |5|0|3|1|1|
+| C |2|0|2|0|0|
+| Total |7|0|5|1|1|
+One Y product-only athletic-style shoe labeled boots has no assessable worn state; protection certification cannot be inferred. One Y cropped portrait has obscured hand state and a visible helmet without helmet row; another Y image has yellow glove-like regions at bottom crop without gloves row. Both implicated positive classes are absent in original text; separate possible positive-state omissions (2 image-class records), not counted as negative omissions; policy and visibility unadjudicated. C food/social setting carries no_helmet and no_gloves labels, not evidence of occupational noncompliance. No-clear-omission is limited to assessable regions.
+
+## Existing-box target endpoint
+| Domain | Target judgments | Compatible | Uncertain | Suspected localization |
+|---|---:|---:|---:|---:|
+| Y |4|3|1|0|
+| C |4|2|0|2|
+| Total |8|5|1|2|
+C no_gloves target mainly covers shirt/neck and microphone-adjacent area rather than most of visible hand; C no_boots target covers grass and part of an athletic-style shoe, excluding much of shoe. Both suspected localization findings, not confirmed annotation errors. C socked infant foot and non-hard-hat headwear targets compatible with visual label interpretation, nonoccupational contexts. Y bare hand holding tablet, fabric-covered head without visible hard hat and foot in open sandal compatible. Y product-only sandal sole labeled no_boots is uncertain under object versus worn-state interpretation. Do not infer PPE certification, occupational safety violations or causal learning effects. No new source pair comparisons performed; source identity remains unresolved.
+
+## Cumulative
+355/486 unique screened (73.04527%, 73.05%); 131 unused, all positive-only. Unconditioned screens 166/180 planned (Y86/C80), 14 additional unconditioned observations pending on previously screened distinct target images; no previously completed endpoint repeated. Negative-state candidate omission images C23/Y1 unchanged. Existing target judgments 194 (125 compatible, 36 uncertain, 33 suspected localization). Batches8–16 direct original-label checks 114/114, 602 rows, zero invalid and exact duplicate rows; 10 same-class IoU>=0.50 pairs across five images (5 >=0.75 across three). 15/15 previously flagged negative image-class records absent across 12 images; the two new positive-state records are separate. Not a prevalence estimate, independent validation, or proof of semantic equivalence. Qualified human ratings still zero; 99-image priority packet predates Batch14–16. R1.2/R2.3 partial, G03 OPEN.
+
+## Preservation and next
+Restricted ZIP Stage12E_PRIVATE_semantic_batch16_evidence_2026-12-10.zip: 3220730 bytes, 42 entries, SHA256 7097fe9ab19af2267a4f97b97f15344f6aeac6e6cc4b4a28708203a4bb314673. Local CRC pass; remote metadata size/SHA256/intended parent/shared=false owner-only matched. Contains original label bytes, 15 panels, separate observations, membership, row/overlap/class absence outputs, captured code/status; not independent replay. No private identifiers or pixels in public GitHub. Next Batch17 from 131 unused positive-only IDs; remaining C train/val/test 28/1/0, Y 51/35/16. Preserve target endpoint and distinguish additional 14 completeness observations on previously viewed images; completing that different endpoint is not repeating a prior judgment. Human adjudication and source authentication still pending. No new training, inference, dataset or manuscript changes.
