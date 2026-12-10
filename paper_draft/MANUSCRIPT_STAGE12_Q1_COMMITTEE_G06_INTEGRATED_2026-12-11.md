@@ -80,7 +80,7 @@ A subsequent conservative filtering step addressed the risk that dropping a nons
 
 The final image-membership rule excluded an image if it would become empty after nine-class harmonization or if it contained at least one critical unmatched source annotation. If an image contained both shared and nonshared annotations, it was otherwise retained. The same annotation-only rule was applied to train, validation, and test. No model prediction, loss, confidence score, or test metric contributed to membership decisions. However, the author-performed review and later revision-stage supplementary semantic/source-integrity audits did include selected held-out image pixels. These post-training checks did not change the frozen labels, split membership, model selection, or evaluation metrics. Accordingly, the test sets should not be described as fully blind or untouched.
 
-**Table M1. Prespecified image filtering after ontology harmonization.**
+**Table 1. Prespecified image filtering after ontology harmonization.**
 
 | Dataset | Split | Pre-filter images | Excluded | Final images |
 |---|---|---:|---:|---:|
@@ -214,7 +214,7 @@ The degradation was reproduced across all three seeds. Y-PPE-trained mAP50:95 ga
 
 The separate image-level bootstrap estimated mean in-domain minus cross-domain mAP50:95 gaps of 0.169971 (95% percentile interval 0.135033–0.212810) for Y-PPE-trained models and 0.169680 (0.136881–0.205328) for Construction-PPE-trained models. These intervals are conditional on the six fixed checkpoints and class-presence-conditioned image resampling; they do not represent uncertainty across sites or training-seed populations.
 
-**Table 1. Primary in-domain and cross-domain performance (mean ± SD across three seeds).**
+**Table 2. Primary in-domain and cross-domain performance (mean ± SD across three seeds).**
 
 | Training domain | Test condition | mAP50:95 | mAP50 | mAP75 | Precision | Recall | F1 |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -235,7 +235,7 @@ For Y-PPE-trained models, the three negative-state classes had non-zero in-domai
 
 The reverse direction differs. Construction-PPE-trained models already had near-floor in-domain recall: 0.027 for `no_helmet`, 0.020 for `no_gloves`, and 0.000 for `no_boots`. Cross-domain recall on Y-PPE was 0.024, 0.015, and 0.000, respectively. The small additional recall differences for `no_helmet` and `no_gloves` under the primary final-epoch policy mean that these results cannot be interpreted primarily as transfer loss; low in-domain operating-point performance is already present.
 
-**Table 2. PPE-negative-state recall at the frozen operating point (mean ± SD across three seeds).**
+**Table 3. PPE-negative-state recall at the frozen operating point (mean ± SD across three seeds).**
 
 | Train/Test condition | no_helmet | no_gloves | no_boots |
 |---|---:|---:|---:|
@@ -244,7 +244,7 @@ The reverse direction differs. Construction-PPE-trained models already had near-
 | Construction-PPE → Construction-PPE | 0.027 ± 0.000 | 0.020 ± 0.000 | 0.000 ± 0.000 |
 | Construction-PPE → Y-PPE | 0.024 ± 0.041 | 0.015 ± 0.007 | 0.000 ± 0.000 |
 
-**Table 2b. Separation of in-domain operating-point performance from additional transfer loss.**
+**Table 4. Separation of in-domain operating-point performance from additional transfer loss.**
 
 | Source training domain | Class | In-domain recall | Cross-domain recall | Additional transfer loss |
 |---|---|---:|---:|---:|
@@ -273,9 +273,9 @@ For Construction-PPE → Y-PPE:
 
 At the primary operating point, `no_boots` had a 100% object-level three-seed consensus false-negative fraction in both transfer directions. In Y-PPE → Construction-PPE this accompanies a recall decrease from 0.367 to 0.000; in Construction-PPE → Y-PPE, `no_boots` was already undetected in-domain.
 
-Image-cluster bootstrap intervals for the non-boundary class outcomes are shown in Table 3b. For `no_boots`, all sampled objects were missed, producing degenerate bootstrap distributions; the resulting 0.000–0.000 recall and 1.000–1.000 consensus-FN intervals are not informative about unseen outcomes and are therefore marked as not estimable in Table 3b. A distinct image-level complete-failure endpoint with exact interval envelopes is reported separately.
+Image-cluster bootstrap intervals for the non-boundary class outcomes are shown in Table 6. For `no_boots`, all sampled objects were missed, producing degenerate bootstrap distributions; the resulting 0.000–0.000 recall and 1.000–1.000 consensus-FN intervals are not informative about unseen outcomes and are therefore marked as not estimable in Table 6. A distinct image-level complete-failure endpoint with exact interval envelopes is reported separately.
 
-**Table 3. Three-seed consensus false negatives for PPE-negative-state classes.**
+**Table 5. Three-seed consensus false negatives for PPE-negative-state classes.**
 
 | Transfer direction | Class | GT objects | Missed by all three seeds | Consensus FN rate |
 |---|---|---:|---:|---:|
@@ -286,7 +286,7 @@ Image-cluster bootstrap intervals for the non-boundary class outcomes are shown 
 | Construction-PPE → Y-PPE | no_gloves | 88 | 85 | 96.6% |
 | Construction-PPE → Y-PPE | no_boots | 30 | 30 | 100.0% |
 
-**Table 3b. Image-cluster bootstrap uncertainty for cross-domain safety outcomes.**
+**Table 6. Image-cluster bootstrap uncertainty for cross-domain safety outcomes.**
 
 | Transfer direction | Class | Mean recall (95% CI) | Consensus FN rate (95% CI) |
 |---|---|---:|---:|
@@ -297,7 +297,7 @@ Image-cluster bootstrap intervals for the non-boundary class outcomes are shown 
 | Construction-PPE → Y-PPE | no_gloves | 0.015 (0.000–0.034) | 0.966 (0.925–1.000) |
 | Construction-PPE → Y-PPE | no_boots | 0.000 (—) | 1.000 (—) |
 
-Note: the em dash indicates a degenerate bootstrap distribution that does not provide an informative interval for unseen outcomes. Table 7 reports a different image-level estimand with exact interval envelopes.
+Note: the em dash indicates a degenerate bootstrap distribution that does not provide an informative interval for unseen outcomes. Table 10 reports a different image-level estimand with exact interval envelopes.
 
 ### 3.5 Dataset-side diagnostics
 
@@ -335,7 +335,7 @@ For Construction-PPE-trained models, mean in-domain mAP50:95 increased from 0.25
 
 The class-level interpretation was more checkpoint-sensitive than the aggregate result. For Y-PPE-trained models, `best.pt` retained negative-state transfer losses: `no_helmet` 0.262 → 0.117, `no_gloves` 0.458 → 0.046, and `no_boots` 0.433 → 0.000. For Construction-PPE-trained models, `best.pt` increased in-domain `no_helmet` and `no_gloves` recall to 0.198 and 0.092, while cross-domain recall on Y-PPE was 0.000 and 0.011; `no_boots` remained 0.000 in both domains. Thus, the aggregate gap persisted under both checkpoint policies, whereas the in-domain versus transfer decomposition for some classes depended on checkpoint policy.
 
-**Table 4. Validation-selected `best.pt` sensitivity summary (mean ± SD across three seeds).**
+**Table 7. Validation-selected `best.pt` sensitivity summary (mean ± SD across three seeds).**
 
 | Training domain | Test domain | mAP50:95 | Fixed-point recall | Fixed-point F1 | no_helmet recall | no_gloves recall | no_boots recall |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -348,7 +348,7 @@ The class-level interpretation was more checkpoint-sensitive than the aggregate 
 
 The primary fixed-operating-point counts were further summarized across the three negative-state classes. The pooled metrics show that cross-domain micro recall was 0.0615 for Y-PPE → Construction-PPE and 0.0126 for Construction-PPE → Y-PPE. Both cross-domain directions had zero worst-class recall because `no_boots` recall was zero. The C→Y pooled precision of 1.000 is based on only five true positives and 391 false negatives and should not be interpreted as reliable detection. FPPI is the number of unmatched object predictions per image per fixed model relative to the annotation reference; it is not an operational alarm rate.
 
-**Table 5. Class-specific safety metrics at the primary fixed operating point.**
+**Table 8. Class-specific safety metrics at the primary fixed operating point.**
 
 | Train → Test | Class | TP | FP | FN | Recall | FNR | Precision | F1 | FPPI |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -367,7 +367,7 @@ The primary fixed-operating-point counts were further summarized across the thre
 
 Note: precision is undefined (—) when no positive predictions are produced.
 
-**Table 6. Pooled negative-state reliability at the primary fixed operating point.**
+**Table 9. Pooled negative-state reliability at the primary fixed operating point.**
 
 | Train → Test | Seed–object opportunities | Seed–image opportunities | TP | FP | FN | Micro recall | Micro FNR | Macro recall | Macro FNR | Precision | F1 | FPPI |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -378,11 +378,11 @@ Note: precision is undefined (—) when no positive predictions are produced.
 
 The 103 Y→C and 132 C→Y pooled object opportunities underlying the consensus-miss fractions are not independent observations; each object is evaluated by three fixed seed models. The corresponding pooled consensus missed fractions were 93/103 (0.90291) and 128/132 (0.96970).
 
-The archived AP-match threshold diagnostic was calculated by filtering saved post-NMS AP-match flags, not by rematching boxes at each confidence threshold. Between confidence 0.25 and 0.001, Y→C micro recall increased from 0.06796 to 0.11974 while FPPI increased from 0.36473 to 1.27536; C→Y recall increased from 0.01515 to 0.03788 while FPPI increased from 0.00000 to 0.08602. At confidence 0.25, 11 of 36 seed–class recall comparisons differed from the primary fixed-point evaluation because the matching procedures differ. These diagnostic counts are therefore not substituted for Table 5 or Table 6, and no test-set threshold was selected.
+The archived AP-match threshold diagnostic was calculated by filtering saved post-NMS AP-match flags, not by rematching boxes at each confidence threshold. Between confidence 0.25 and 0.001, Y→C micro recall increased from 0.06796 to 0.11974 while FPPI increased from 0.36473 to 1.27536; C→Y recall increased from 0.01515 to 0.03788 while FPPI increased from 0.00000 to 0.08602. At confidence 0.25, 11 of 36 seed–class recall comparisons differed from the primary fixed-point evaluation because the matching procedures differ. These diagnostic counts are therefore not substituted for Table 8 or Table 9, and no test-set threshold was selected.
 
 A focused CPU geometry diagnostic examined all 20 test images containing `no_boots` (45 annotated objects) using the six fixed models. At confidence 0.001, no same-class predicted box overlapped a `no_boots` annotation at IoU ≥ 0.50 in either cross-domain direction. No non-person prediction overlapped at IoU ≥ 0.10 in 27/45 Y→C and 72/90 C→Y object–model opportunities. Boots predictions overlapped at IoU ≥ 0.50 in 0/45 and 6/90 opportunities, respectively. These nonexclusive overlap indicators are not a one-to-one error taxonomy and do not identify causal mechanisms; the CPU prediction protocol is distinct from archived AP matching.
 
-**Table 7. Complete-image three-seed consensus-failure endpoint and exact interval envelope.**
+**Table 10. Complete-image three-seed consensus-failure endpoint and exact interval envelope.**
 
 | Direction | Class | GT objects | Class-positive images (m) | Complete-failure images (q) | Observed q/m range | 95% exact interval/envelope |
 |---|---|---:|---:|---:|---:|---:|
@@ -397,7 +397,7 @@ Here, a complete-failure image is a class-positive image in which every ground-t
 
 The inference-resolution comparison evaluated the six original checkpoints at 640 and 960 pixels on class-positive subsets. For Y-PPE-trained models evaluated on the 15 Y-PPE images containing `no_boots`, precision, recall, and F1 decreased at 960 pixels. Only the nominal paired precision interval excluded zero; all 15 leave-one-image-out point differences were negative. Other source/test combinations retained zero true positives at both resolutions. This is an exploratory inference-only diagnostic, not a training-resolution or data intervention.
 
-**Table 8. Inference-resolution sensitivity for Y-PPE-trained models on Y-PPE `no_boots`-positive images.**
+**Table 11. Inference-resolution sensitivity for Y-PPE-trained models on Y-PPE `no_boots`-positive images.**
 
 | Metric | 640 px | 960 px | Difference (960−640) | Nominal paired 95% image-bootstrap interval |
 |---|---:|---:|---:|---:|
