@@ -1,0 +1,41 @@
+# G03 — final semantic audit consolidation and bounded disposition
+Date 2026-12-10. Executed numerical reconciliation of stored observations from Batches 1–26, original-label checks and source-retrieval membership. No new visual judgments, training, inference, label/split changes or manuscript editing. Prior branch checkpoint 512d315598d162483f11d8bc8690d8e5f69d027a identical before execution.
+
+## Evidence basis and reproducibility
+Reopened all 26 semantic evidence ZIPs, CRC checked and recorded local SHA256 inventory; exact original admin key, frozen Stage5 archive (SHA256 dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9), original-label verification and source-similarity v02 archives. Read primary observation CSVs; excluded the eight historical AI re-review records from primary denominators (all eight remained uncertain). Reconciled dataset/split/source filename where stored with original 486-ID key; set equality, unique image–class target keys and completeness IDs verified. The original preparation JSON reports 416 positive-stratum memberships (185 C,231 Y), 333 distinct positive members and 180 unconditioned members, original union 486, and 1458 ordinary human form rows per reviewer. The separately listed preparation script fetch returned 404; the original key, preparation JSON and actual records were accessible. Reconciliation is not independent visual adjudication or replay of historical judgments.
+
+## Table A: target-level screening (one selected box per assessed image–class membership)
+| Domain | Negative class | Selected memberships | Assessed | Compatible | Uncertain | Suspected localization | Not assessed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| C | no_boots |32|31|7|6|18|1|
+| C | no_gloves |74|52|21|8|23|22|
+| C | no_helmet |79|43|21|7|15|36|
+| Y | no_boots |72|61|48|13|0|11|
+| Y | no_gloves |90|75|66|9|0|15|
+| Y | no_helmet |69|63|50|13|0|6|
+| Total | |416|325|213|56|56|91|
+
+325 target records comprise 321 distinct images (C123/Y198). Four additional records concern distinct classes on previously targeted images; zero duplicate image–class or image–class–box keys. C126 assessments (49/21/56), Y199 (164/35/0). 325/416=78.125% of recorded positive-stratum memberships, not all target objects. The missing 91 comprise C59/Y32, including 12 distinct positive-stratum images with no target judgment (covered by completeness screens). Memberships not assessed are retained explicitly, not imputed or silently discarded. 486/486 image coverage and 180/180 completeness screens do not establish completion of the original category-level human protocol.
+
+## Table B: image-level completeness screening
+| Domain | Screened | Possible negative omission | No clear omission | Legacy binary not flagged | Uncertain | Not assessable |
+|---|---:|---:|---:|---:|---:|---:|
+| C |90|24|50|9|7|0|
+| Y |90|1|57|15|5|12|
+| Total |180|25|107|24|12|12|
+
+180 distinct planned IDs, 90/domain; no pending image-level completeness IDs. Legacy binary non-flags kept separate, not presumed assessable or complete. The 25 flagged images yield 31 negative image–class candidates (C: no_boots 4, no_gloves 20, no_helmet 6; Y: no_gloves 1). All original implicated classes absent textually, not confirmed required labels or missing instances. Denominators include unassessable images. No-clear-omission is not completeness proof. 505 primary records, 15 shared IDs across endpoints, 321+180−15=486 distinct (Y283/C203). Do not pool endpoints as independent observations or estimate population error prevalence.
+
+## Original-label reconciliation
+Re-read original image/label bytes and normalized rows for 259 distinct previously directly checked images plus 12 additional flagged images; checked SHA256 against exact frozen manifest and prior counts/hashes where applicable. 259 prior: 1688 rows, 14 same-class IoU>=.50 pairs across nine images. Additional 12: 78 rows, one person-box pair IoU .638471, zero invalid or exact duplicates. Combined 271 distinct images (C105/Y166), 1766 rows (C702/Y1064), zero invalid or exact numeric duplicate rows; 15 same-class IoU>=.50 pairs across ten images, eight >=.75 across six. The additional 14 implicated negative image–class candidates on 12 new direct-check images were all absent; combined 31/31 in 25 images. Positive-state flags remain separate. This is a targeted subset, not a new claim of full semantic validation. No relabeling.
+
+## Source and human limits
+Verified similarity archive tables: 3094 frozen image inventory, 27 same-domain components/83 records, nine cross-domain components/32 records, 111 distinct component IDs after overlap of four image memberships; 107 test-related pair rows (69 within,38 cross), 54 distinct test IDs (C37/Y17). Semantic sample has 122 test IDs (C49/Y73). Intersection 14; union 162 distinct test IDs (C75/Y87). The union is recorded semantic membership plus similarity retrieval, not proof all retrieval candidates individually visually adjudicated. All 324 test images were subject to source-integrity computation. Disclose post-training semantic/source test-pixel exposure, no performance-driven selection; no assertion of untouched/blind test. Source/video/session/site identity unavailable, repeated-scene and near-identical cross-domain candidates unresolved, exact within-Y-train duplicate has differing boxes. Earlier audit scopes remain valid within limits. Prior six-mask archived AP sensitivity retains positive mean in-to-cross gap in both directions; full .169971/.169680, union .188396/.119477, magnitude sensitive. Stage6 count-allocation bounds YC [.936667,.966667], CY [.986877,.997375] are not CIs; distinct from archived AP-match rescoring. No new prediction analysis. No strict source-disjoint or causal claim.
+
+Original human forms inspected: 1458 rows per reviewer, separate duplicate case; priority 99-image handoff 297 rows per reviewer. Actual ratings blank in inspected files. Targeted searches in both accessible Drive accounts and restricted folder did not find completed ratings; cannot exclude external/unavailable records. Zero actual ratings available, no inter-rater agreement. Priority packet predates Batches14–26. Human/source gates not passed. No inference of PPE certification or occupational noncompliance from appearance.
+
+## Scientific disposition and handoff
+Consolidation COMPLETE. Fixed-cohort results lock may proceed (G04 ready within that scope). G03 full scientific validation NOT PASSED: 91 positive-stratum memberships not assessed, qualified human validation and source authentication unresolved, no controlled causal experiment. Recommend bounded administrative closure with explicit limitations, not unconditional closure or author approval presumed. R1.2 and R2.3 remain partial: stronger structural, textual and exploratory evidence, not proven semantic equivalence or controlled filtering sensitivity. R2.6 remains partial: failure diagnostics, not evidence that representations were absent or causal mechanisms isolated. No new training/inference; no change to frozen data, splits, primary results or submitted manuscript. Actual integration and revised page/line anchors remain pending. Continue G04 without treating G03 limitations as resolved.
+
+## Preservation
+Restricted G03_PRIVATE_final_semantic_consolidation_2026-12-10.zip: 81341 bytes, 15 members, SHA256 56f20f2ac03f0ad81a7df73eadc5c8f4b47d6f41e9216220d52918c45dd6d78c. Local CRC passed; remote SHA256/size/parent and owner-only/shared=false metadata verified. Contains normalized primary records, unassessed memberships, all candidate class text checks, original-label reconciliation, overlap and test-union tables, archive hash inventory, aggregate manuscript-ready tables, bounded English interpretation, captured executed consolidation cells and corrected export step (not independent replay). A categorical-column join initially failed; corrected and exported verified tables. No private image IDs, filenames, labels, pixels, confidential review text or full manuscript committed publicly.
