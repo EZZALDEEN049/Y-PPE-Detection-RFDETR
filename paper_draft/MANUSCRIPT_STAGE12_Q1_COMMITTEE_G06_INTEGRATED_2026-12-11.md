@@ -52,6 +52,10 @@ Two source domains were used:
 
 Three independent seeds were completed for each source domain: 17, 42, and 2026. Each model was evaluated on the held-out test set of its own source domain and the held-out test set of the alternate domain, producing 12 evaluation cells. Here, zero-shot cross-domain evaluation means that a source-domain model is evaluated on the alternate target domain without any target-domain training, fine-tuning, adaptation, checkpoint reselection, or threshold tuning.
 
+The sequence of harmonization, training, bidirectional evaluation, and post-evaluation diagnostics is summarized in Fig. 1.
+
+**Figure 1.** Experimental workflow for the bidirectional cross-dataset reliability study. The two datasets were harmonized and filtered using annotation-only rules before the six YOLO11m runs. Each final-epoch checkpoint was evaluated in-domain and on the alternate dataset. Post-training diagnostic and sensitivity analyses did not alter the primary checkpoints, labels, or split membership.
+
 ### 2.2 Dataset sources, provenance, and harmonized class space
 
 The first source corpus was the localized Y-PPE dataset developed for PPE monitoring in Yemeni development-project environments. The original corpus contains 2,327 annotated images, 16,520 annotated instances, and 17 classes. The thesis documentation describes the primary images as routine field documentation obtained through formal coordination with the Social Fund for Development and partner civil-society organizations, supplemented by a limited number of vetted open-access images for rare/contextual categories. The public Roboflow Universe project currently declares the dataset under CC BY 4.0 [9]. This public license declaration is reported as source-platform metadata; the available study documentation does not provide a separate institutional approval identifier specifically for public redistribution of the primary field images.
@@ -72,6 +76,8 @@ Because the source ontologies are not identical, the benchmark used a prespecifi
 
 The mapping retained only classes with sufficiently aligned object/state meaning and localization targets. Y-PPE `No Safety Vest` was excluded because Construction-PPE has no direct `no_vest` class. Construction-PPE `no_goggle` and `none` were excluded because no strict Y-PPE semantic counterparts were established. The three negative-state classes are treated as dataset-defined visual categories; their labels do not independently establish that a worker was violating a site-specific occupational rule.
 
+The retained nine-class mapping and excluded source categories are summarized in Fig. 2.
+
 The primary researcher reports that all images underwent human visual review during dataset preparation, before and after training, and throughout annotation and bounding-box correction. This is an author-attested single-curator review, not an independent two-rater study; inter-rater agreement was not measured. A historical pre-training semantic review documented 108 visual panels (six examples per class per dataset, drawn from training and validation images). Its recorded judgments supported comparable object/state definitions and localization-region types for `no_helmet`, `no_gloves`, and `no_boots`, while contextual equivalence was rated partial. This evidence supports a shared visual ontology but does not establish full contextual equivalence or validate the labels as occupational violations.
 
 A two-step deterministic harmonization and filtering procedure was frozen before model training. The initial ontology mapping preserved every cleaned source image in its original split, mapped only the nine shared classes, dropped nonshared annotation rows, and converted retained Y-PPE polygon annotations to enclosing axis-aligned bounding boxes. This keep-all transformation produced 1,595/459/234 Y-PPE train/validation/test images and 1,077/134/141 Construction-PPE images.
@@ -90,6 +96,8 @@ The final image-membership rule excluded an image if it would become empty after
 | Construction-PPE | train | 1,077 | 31 | 1,046 |
 | Construction-PPE | validation | 134 | 2 | 132 |
 | Construction-PPE | test | 141 | 3 | 138 |
+
+**Figure 2.** Semantic mapping from the Y-PPE and Construction-PPE source ontologies to the nine-class benchmark. Shared classes were retained only where object/state meaning and localization targets were sufficiently aligned. Nonshared categories were excluded rather than force-mapped. The negative-state classes represent dataset-defined visual categories, not independently validated occupational violations.
 
 The final Y-PPE-h9-v2 derivative contains 9,471 retained shared-class instances and Construction-PPE-h9-v2 contains 9,514. Their frozen manifest fingerprints were `82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8` and `59469299ba67355dbcb0e725851f73d244a7ad6e93522d44601be3c8323d3c14`, respectively. Because the membership rule uses source annotations, the final benchmark should be interpreted as the prespecified **structurally harmonizable subset** of each cleaned source dataset rather than the full source population. Full exclusion manifests, reason counts, and before/after class-support tables are retained in the project repository/workflow artifacts and can be supplied as supplementary material.
 
@@ -214,6 +222,8 @@ The degradation was reproduced across all three seeds. Y-PPE-trained mAP50:95 ga
 
 The separate image-level bootstrap estimated mean in-domain minus cross-domain mAP50:95 gaps of 0.169971 (95% percentile interval 0.135033–0.212810) for Y-PPE-trained models and 0.169680 (0.136881–0.205328) for Construction-PPE-trained models. These intervals are conditional on the six fixed checkpoints and class-presence-conditioned image resampling; they do not represent uncertainty across sites or training-seed populations.
 
+The aggregate in-domain and cross-domain mAP50:95 means are compared in Fig. 3; the paired seed-level gaps are shown in Fig. 4.
+
 **Table 2. Primary in-domain and cross-domain performance (mean ± SD across three seeds).**
 
 | Training domain | Test condition | mAP50:95 | mAP50 | mAP75 | Precision | Recall | F1 |
@@ -222,6 +232,10 @@ The separate image-level bootstrap estimated mean in-domain minus cross-domain m
 | Y-PPE | Construction-PPE | 0.121 ± 0.003 | 0.293 ± 0.017 | 0.079 ± 0.001 | 0.711 | 0.382 | 0.497 |
 | Construction-PPE | In-domain | 0.252 ± 0.004 | 0.467 ± 0.002 | 0.241 ± 0.010 | 0.921 | 0.580 | 0.712 |
 | Construction-PPE | Y-PPE | 0.082 ± 0.005 | 0.187 ± 0.011 | 0.057 ± 0.004 | 0.766 | 0.209 | 0.328 |
+
+**Figure 3.** In-domain and cross-domain mAP50:95 for Y-PPE-trained and Construction-PPE-trained YOLO11m models. Bars show the mean across seeds 17, 42, and 2026; error bars show sample standard deviation.
+
+**Figure 4.** Seed-level mAP50:95 domain-generalization gaps, defined as in-domain minus cross-domain performance for the same source-domain seed. Each point represents one of the three fixed seed realizations.
 
 ### 3.2 Fixed operating-point reliability
 
@@ -255,6 +269,10 @@ The reverse direction differs. Construction-PPE-trained models already had near-
 | Construction-PPE | no_gloves | 0.020 | 0.015 | 0.005 |
 | Construction-PPE | no_boots | 0.000 | 0.000 | 0.000 |
 
+The class-specific recall profile across the four train/test conditions is visualized in Fig. 5.
+
+**Figure 5.** Mean recall for the dataset-defined PPE-negative-state classes no_helmet, no_gloves, and no_boots at the frozen confidence threshold. The in-domain Construction-PPE row is included to distinguish low baseline operating-point recall from additional transfer loss.
+
 ### 3.4 Consensus failure across seeds
 
 The deterministic consensus audit showed that many cross-domain PPE-negative-state objects were missed by all three seed realizations of the same architecture and training protocol. This quantifies persistence across the three fixed training realizations; it is not independent replication across architectures, sites, or source populations.
@@ -285,6 +303,10 @@ Image-cluster bootstrap intervals for the non-boundary class outcomes are shown 
 | Construction-PPE → Y-PPE | no_helmet | 14 | 13 | 92.9% |
 | Construction-PPE → Y-PPE | no_gloves | 88 | 85 | 96.6% |
 | Construction-PPE → Y-PPE | no_boots | 30 | 30 | 100.0% |
+
+The class-wise three-seed consensus false-negative fractions are visualized in Fig. 6.
+
+**Figure 6.** Cross-domain object-level consensus false-negative fractions for no_helmet, no_gloves, and no_boots. Consensus denotes a ground-truth object missed by all three seed models trained on the same source domain; it indicates persistence across these fixed training realizations, not independent replication across architectures or sites.
 
 **Table 6. Image-cluster bootstrap uncertainty for cross-domain safety outcomes.**
 
