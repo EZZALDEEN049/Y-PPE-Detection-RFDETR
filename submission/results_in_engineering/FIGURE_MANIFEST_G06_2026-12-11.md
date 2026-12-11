@@ -1,7 +1,7 @@
 # Figure manifest — G06 integrated manuscript
 Date: 11 December 2026
 Target: Results in Engineering
-Status: **ALL 12 FIGURE ASSETS CREATED, UPLOADED, AND READBACK-VERIFIED; EMBEDDING IN FORMATTED MANUSCRIPT REMAINS OPEN**
+Status: **ALL 6 FIGURES EMBEDDED IN THE FINAL LINE-NUMBERED WORD MANUSCRIPT; 12 SEPARATE PNG/PDF SOURCE ASSETS STORED AND READBACK-VERIFIED**
 
 ## Required figures
 | Figure | Proposed filename | Content | Source |
@@ -90,3 +90,11 @@ This is an editable working revision, not yet the final journal-upload file. Fin
 - The current Supplementary Methods Word file is https://docs.google.com/document/d/1x1jiZFDUB2H3FK5xlCTwKrd4LGwHENJE/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true (A4 landscape; seven editable tables).
 - QA preview was generated with ReportLab and visually inspected. Main manuscript preview: 19 pages; the compact Table 9 is legible, and Figures 1–6 and Tables 1–11 were rendered. This preview is not the journal PDF.
 - Supplementary preview: 12 landscape pages; seven tables were rendered, including the 12-column supporting table and the six-column Supplementary Table S1. This preview is not the final supplementary upload file.
+
+
+## Final manuscript integration readback — 11 December 2026
+- Final Word manuscript: [Drive file](https://drive.google.com/file/d/1AE6ZK5hVgRAE9yErpDTcERHfvr6xHGPX/view).
+- Final line-numbered PDF: [Drive file](https://drive.google.com/file/d/1sE8Bkp2du7dDvdtlzT9BPwILZhv79JPH/view).
+- Readback verified six embedded images, six separate figure captions, 11 editable tables, continuous line numbering, page numbering, and LTR table direction.
+- The PDF contains 29 pages. Figures 1–6 were visually inspected in the rendered PDF. The six separate PNG and six vector PDF assets remain in the figure-asset folder above.
+- Figure integration is complete; remaining tasks concern author approval and final submission package authorization, not figure creation or placement.
