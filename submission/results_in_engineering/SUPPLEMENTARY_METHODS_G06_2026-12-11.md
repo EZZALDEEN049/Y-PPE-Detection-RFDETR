@@ -374,6 +374,17 @@ For the three PPE-negative-state classes, counts were pooled across the three fi
 
 The class-specific fixed-point counts and derived measures are reported in the main manuscript Tables 8 and 9. The pooled consensus missed fractions were 93/103 for Y-PPE → Construction-PPE and 128/132 for Construction-PPE → Y-PPE. Repeated seed-object opportunities are not independent object or worker samples.
 
+**Supplementary Table S1. Pooled seed-object and seed-image denominators and confusion counts at the primary fixed operating point.**
+
+| Train → Test | Seed-object opportunities | Seed-image opportunities | TP | FP | FN | Micro recall | Micro FNR | Macro recall | Macro FNR | Precision | F1 | FPPI |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Y → Y | 396 | 558 | 126 | 41 | 270 | 0.31818 | 0.68182 | 0.32641 | 0.67359 | 0.75449 | 0.44760 | 0.07348 |
+| C → C | 309 | 414 | 6 | 15 | 303 | 0.01942 | 0.98058 | 0.01554 | 0.98446 | 0.28571 | 0.03636 | 0.03623 |
+| Y → C | 309 | 414 | 19 | 156 | 290 | 0.06149 | 0.93851 | 0.05211 | 0.94789 | 0.10857 | 0.07851 | 0.37681 |
+| C → Y | 396 | 558 | 5 | 0 | 391 | 0.01263 | 0.98737 | 0.01299 | 0.98701 | 1.00000 | 0.02494 | 0.00000 |
+
+FPPI is calculated relative to the three seed-model evaluations and the full test-image count. It is not an operational alert rate.
+
 ## S12. Supplementary semantic and structural audit record
 
 The primary researcher reports that all images underwent human visual review during dataset preparation, before and after training, and throughout annotation/bounding-box correction. This is a single-curator author-attested review. No independent second-rater assessment or inter-rater agreement is available.
