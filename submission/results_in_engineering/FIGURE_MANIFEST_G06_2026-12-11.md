@@ -1,7 +1,7 @@
 # Figure manifest — G06 integrated manuscript
 Date: 11 December 2026
 Target: Results in Engineering
-Status: **FIGURE ASSETS NOT YET CREATED OR EMBEDDED**
+Status: **ALL 12 FIGURE ASSETS CREATED, UPLOADED, AND READBACK-VERIFIED; EMBEDDING IN FORMATTED MANUSCRIPT REMAINS OPEN**
 
 ## Required figures
 | Figure | Proposed filename | Content | Source |
@@ -53,3 +53,10 @@ Each figure is available as a 600-dpi PNG and a vector PDF. PNG metadata was che
 **Verification:** Drive folder listing returned all 12 assets with expected MIME types and nonzero file sizes. Local PNG dimensions and DPI metadata were checked; PDF files were generated as vector exports. These assets are generated and stored, but they have not yet been embedded in the formatted Word manuscript or inspected in the final page layout.
 
 **Remaining:** embed each figure near its first citation, verify caption numbering and in-text references, and inspect the rendered Word/PDF layout.
+
+## Status reconciliation — 11 December 2026
+The initial status line above supersedes the obsolete statement that the assets had not been created. A readback of the designated Drive folder returned exactly 12 nonempty files: six PNG assets and six vector PDF assets, Figures 1–6. All have nonzero stored sizes and the expected MIME types. The per-file Drive IDs and URLs are recorded above. The folder reports the assets as not shared; this is expected for private project storage and is not evidence of public availability.
+
+**Verified complete:** figure generation, upload, Drive listing/readback, and prior local PNG dimension/DPI checks recorded in the changelog.
+
+**Still open:** embedding the figures into the formatted editable manuscript; verifying in-text first mentions, caption sequence, sizing, page breaks, and rendered PDF legibility. No claim is made that final manuscript layout has been inspected.
