@@ -290,3 +290,18 @@ The two reviewer-suggested references [30] and [31] are already present in the c
 A provisional duplicate manuscript draft created during this continuation was deleted immediately; the canonical G06 manuscript and preserved Stage12 source remain unchanged. No training, inference, threshold tuning, label edits, split changes, or primary metric recomputation occurred.
 
 See `STAGE12E_G06_CONTINUATION_AUDIT_2026-12-11.md` and `STAGE12E_G06_RESUMPTION_CHECKPOINT_2026-12-11.md`. Current gate status: G03 administratively closed with limitations; G04 complete; G05 response draft pending author approval; G06 integrated Markdown and supplement exist, figure callouts/embedding and Word/PDF/layout QA remain open; G07 response draft exists, final anchors and approval pending; G08–G10 open. Next action is figure integration into a formatted editable manuscript, followed by rendered-PDF inspection and G07 anchor updates.
+
+
+
+
+## 11 December 2026 — editable Google Doc and Word manuscript created
+
+- Native editable Google Doc: https://docs.google.com/document/d/1BJRt79C5qgkv9s4MFM0mfwd86x4TRcPn2YHRugwqov8/edit
+- Word export (Drive copy): https://docs.google.com/document/d/1oMpHj5b20S_vNGqHOJswrQgnBi9iw_Gf/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
+- Local editable Word file: `/mnt/data/RINENG-D-26-23702_G06_Editable_Manuscript_2026-12-11.docx` (1,358,304 bytes; created/re-saved and read back using `python-docx`).
+- The native Google Doc contains all six embedded figures and eleven editable tables. The DOCX readback verified 262 paragraphs, 11 tables, six inline figures, one A4 section, and page-number footer. Table dimensions: 7×5, 5×8, 5×4, 7×5, 7×5, 7×4, 5×8, 13×10, 5×13, 7×7, 4×5.
+- Figures and Word file are stored in the connected Drive working folder: https://drive.google.com/drive/folders/1xwJcQ2tSqECtWrh_tJXc7rUphNngXgMm.
+
+**G06 remains OPEN for visual/layout QA.** In particular, inspect the wide 13-column Table 9, table and figure page breaks, repeated table headers, caption placement, and reference formatting. The current Word file is an editable working revision, not the final upload package. Final revised page/line anchors are not yet assigned.
+
+G07 response draft remains in GitHub at `STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md`; it must be synchronized to the final Word layout before submission.
