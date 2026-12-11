@@ -305,3 +305,18 @@ See `STAGE12E_G06_CONTINUATION_AUDIT_2026-12-11.md` and `STAGE12E_G06_RESUMPTION
 **G06 remains OPEN for visual/layout QA.** In particular, inspect the wide 13-column Table 9, table and figure page breaks, repeated table headers, caption placement, and reference formatting. The current Word file is an editable working revision, not the final upload package. Final revised page/line anchors are not yet assigned.
 
 G07 response draft remains in GitHub at `STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md`; it must be synchronized to the final Word layout before submission.
+
+
+
+
+## 11 December 2026 — Table 9 correction and current G06 v03 files
+
+- The main-text pooled safety Table 9 was reduced from 13 to eight columns after layout QA showed the 13-column version was too compressed. It now reports derived pooled metrics; the seed-object/seed-image denominators and TP/FP/FN counts are in Supplementary Table S1 (six columns).
+- Current integrated Markdown SHA-1: `060816ada4660acee733fce584d8ec94c189b59a`.
+- Current main Word manuscript v03: https://docs.google.com/document/d/1nIPGYKIA9I_OtNLA-EtQuSLVxum-sQaW/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true. It was generated/re-saved and read back with `python-docx`; it contains 11 tables and six embedded figures. Earlier v01/v02 Word exports are superseded.
+- Current Supplementary Methods Markdown SHA-1: `1a594691a76030d78492845b5145056d57462b02`.
+- Supplementary Methods Word file (A4 landscape, seven editable tables): https://docs.google.com/document/d/1x1jiZFDUB2H3FK5xlCTwKrd4LGwHENJE/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true.
+- ReportLab QA previews were created and inspected: main manuscript 19 pages; supplement 12 landscape pages. The compact main Table 9 is legible; Tables 1–11 and Figures 1–6 render. These are internal QA renderings, not final journal PDFs and do not replace inspection in Word/compatible software.
+- G07 response draft updated for Supplementary Table S1; current blob SHA-1: `08315f2c87d18c7f273ab6eaf098c9f2fd9a77be`.
+
+**G06 status:** integrated main manuscript, six figures, supplementary methods, main Word v03, and supplementary Word file now exist. G06/G08 remain open for actual Word layout inspection, final journal-specific requirements verification, line numbering, page/line anchors, and author approval. G07 remains a working response draft until those anchors are added.
