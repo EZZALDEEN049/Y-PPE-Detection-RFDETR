@@ -254,3 +254,26 @@ QA readback verified all 31 references are cited, all numeric in-text citations 
 The 10 December author clarification recorded above states that the final revised manuscript and final response are the outcome of G06/G07, not prerequisite artifacts that must be recovered before work proceeds. This clarification supersedes the later 11 December G02 recovery-check wording that reopened G02 pending recovery of an exact reconstructed December DOCX. **G02 is CLOSED within its intended scope of recovering the authoritative original submitted baseline.** The exact December reconstructed working DOCX was not recovered and is not required as a blocker; the author-supplied original Editorial Manager PDF and current GitHub Markdown working source are the reconstruction inputs. The newly integrated G06 Markdown is a newly produced revision artifact, not a recovered historical DOCX. Word formatting and rendered-layout QA belong to G06/G08/G09.
 
 Current gate summary: G03 administratively closed with limitations; G04 numerical lock complete; G05 rebuttal draft complete but approval pending; G06 integrated Markdown working draft created and QA/formatting open; G07–G10 open. Do not claim final reviewer closure, author approval, or resubmission.
+
+
+
+
+## 11 December 2026 — G06 figures/supplement and G07 response draft
+
+### G06 artifacts
+- Main manuscript: `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_G06_INTEGRATED_2026-12-11.md`, current blob SHA-1 `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`. The source baseline `MANUSCRIPT_STAGE12_Q1_COMMITTEE_FINAL.md` remains unchanged.
+- Supplementary Methods: `submission/results_in_engineering/SUPPLEMENTARY_METHODS_G06_2026-12-11.md`, blob SHA-1 `7c68ecc63817246347f530eb8708ecd73b681bdc`.
+- Figure manifest: `submission/results_in_engineering/FIGURE_MANIFEST_G06_2026-12-11.md`; all six figures have been reconstructed as 600-dpi PNG and vector PDF files, visually inspected, and uploaded to Google Drive folder https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr. Figures 2 and 4 were refined after visual inspection.
+- Table captions in the integrated manuscript are now sequentially numbered Tables 1–11. Tables 8 and 9 retain the fixed-point class-specific and pooled safety metrics previously cross-checked against the G04 CSV.
+- G06 integration changelog: `STAGE12E_G06_INTEGRATION_CHANGELOG_2026-12-11.md` updated with the current source SHA, figures, supplement, and table numbering.
+
+**G06 remains OPEN:** the figures are not yet embedded in a formatted Word manuscript; editable DOCX/PDF generation, final layout inspection, supplementary-file reconciliation, and final page/line anchors remain outstanding.
+
+### G07 response artifact
+- Point-by-point response: `cross_domain_reliability/stage12_peer_review_revision/STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md`, blob SHA-1 `82ef8c8b8830ae10f67ce8e1f7e16b19ff9f2fde`.
+- It includes the detailed five Reviewer 1 and eight Reviewer 2 comments from the 30 November decision email and maps each response to the current G06 manuscript.
+- G07 remains a working draft. Final page/line anchors depend on the formatted manuscript and author approval remains pending.
+- The response explicitly states that R2.2, the controlled training/data intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. R1.2/R2.3, R1.4/R2.6, and R2.4 are bounded/partial, not represented as fully resolved.
+
+### Current gate summary
+G02 closed within original-submission-baseline recovery scope; G03 administratively closed with limitations; G04 numerical lock complete; G05 rebuttal draft complete but author approval pending; G06 integrated Markdown and supporting assets created but Word/PDF/layout QA open; G07 point-by-point response draft created but page/line anchors and author approval pending; G08–G10 open. No resubmission package is final or ready for upload.
