@@ -347,3 +347,14 @@ The author explicitly confirms that the immediate priority is **not manuscript p
 
 ### Status and handoff
 **Active gate: reviewer-comment evidence audit and rebuttal completion (G07 priority).** Manuscript preparation and submission packaging are deferred. No manuscript, Word, PDF, supplementary file, training run, inference run, or analysis was modified/performed by this priority clarification. This entry supersedes any immediate next-step instruction that prioritizes layout, figure/table correction, PDF review, or submission-package assembly ahead of reviewer-comment closure.
+
+
+## 11 December 2026 — G07 comment audit commenced: R1.1
+
+R1.1 has been audited against the verbatim `Original comment` block in the G07 Google Doc and the current G06 line-numbered manuscript PDF/DOCX. Audit record: `STAGE12E_G07_COMMENT_AUDIT_2026-12-11.md`, commit `b78085c8da3359a7afb1ae4b763c5dedb1cc5b6a`.
+
+Disposition: **Substantively addressed — provisional close, minor clarification recommended.** The manuscript explicitly disclaims novelty in domain shift/adaptation and identifies a narrower evaluation contribution: bidirectional frozen zero-shot gaps, separation of low in-domain negative-state recall from incremental transfer loss, three-seed consensus misses, and checkpoint/split-source sensitivity. No additional experiment is needed for R1.1. Proposed response wording is in the audit file and is not yet inserted into G07. No manuscript/G07 edits were made.
+
+Source caveat: a standalone original Editorial Manager decision/reviewer-report file has not yet been located in either connected Drive account. The exact wording was retrieved from G07's `Original comment` block and has not yet been independently compared character-by-character with the journal source. Thus R1.1 remains provisionally, not finally, closed pending original-letter comparison and author approval.
+
+Next audit item: R1.2. Continue reviewer-comment auditing before any manuscript production or submission formatting.
