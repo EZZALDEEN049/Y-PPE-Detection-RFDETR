@@ -376,7 +376,7 @@ Note: precision is undefined (—) when no positive predictions are produced.
 | Y → C | 0.06149 | 0.93851 | 0.05211 | 0.94789 | 0.10857 | 0.07851 | 0.37681 |
 | C → Y | 0.01263 | 0.98737 | 0.01299 | 0.98701 | 1.00000 | 0.02494 | 0.00000 |
 
-The full pooled seed-object and seed-image denominators and TP/FP/FN counts are provided in Supplementary Table S1.
+The full pooled seed-object and seed-image denominators and TP/FP/FN counts are provided in Supplementary Table S6.
 
 The 103 Y→C and 132 C→Y pooled object opportunities underlying the consensus-miss fractions are not independent observations; each object is evaluated by three fixed seed models. The corresponding pooled consensus missed fractions were 93/103 (0.90291) and 128/132 (0.96970).
 
