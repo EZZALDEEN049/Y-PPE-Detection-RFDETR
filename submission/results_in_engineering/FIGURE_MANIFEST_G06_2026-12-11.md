@@ -69,3 +69,15 @@ A direct text audit of the canonical integrated manuscript found 11 sequential t
 - Figure 6 → Table 5.
 
 The figure manifest and manuscript require a controlled insertion pass. Add each figure callout at the first relevant discussion point, insert the final caption and asset placeholder, and then verify the numbering against the journal-formatted Word/PDF. Do not infer that image generation/upload constitutes manuscript embedding.
+
+
+## Embedded manuscript verification — 11 December 2026
+
+The six figure assets are now embedded in the editable native Google Docs manuscript and its Word export:
+- Native Google Doc: https://docs.google.com/document/d/1BJRt79C5qgkv9s4MFM0mfwd86x4TRcPn2YHRugwqov8/edit
+- Editable Word file in Drive: https://docs.google.com/document/d/1oMpHj5b20S_vNGqHOJswrQgnBi9iw_Gf/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
+- Drive folder: https://drive.google.com/drive/folders/1xwJcQ2tSqECtWrh_tJXc7rUphNngXgMm
+
+The Word file was exported from the native Google Doc and re-saved/read back with `python-docx`. Verified structure: 262 paragraphs, 11 editable tables, six embedded inline figures, one A4 section, and a page-number footer. Table dimensions were verified in order: 7×5, 5×8, 5×4, 7×5, 7×5, 7×4, 5×8, 13×10, 5×13, 7×7, and 4×5. The DOCX file size is 1,358,304 bytes.
+
+This is an editable working revision, not yet the final journal-upload file. Final visual inspection is still required, especially for the wide 13-column pooled-metric table (Table 9), figure/table page breaks, and any cross-page table layout. Revised page/line anchors remain pending.
