@@ -54,3 +54,42 @@ Durable handoff checkpoint for continuing the reviewer-revision workflow. This i
 - Confirmed the current Markdown manuscript blob SHA above.
 - Identified the available Google Drive Word/Docs copies as older Oct 2026 sources, not the later reviewer-revision baseline.
 - No manuscript content, labels, splits, weights, model outputs, or primary results were changed in creating this checkpoint.
+
+
+
+
+## 11 December 2026 — superseding execution checkpoint
+
+This addendum supersedes the earlier sections above wherever they describe the manuscript as not yet integrated, figures as unavailable, or G02 as still blocked on recovering a reconstructed December DOCX.
+
+### Current G06 manuscript sources
+- Preserved baseline Markdown (unchanged): `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_FINAL.md`, blob SHA-1 `ec2f28ce657d438bf402417ace8889b71aad554e`.
+- Integrated Markdown: `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_G06_INTEGRATED_2026-12-11.md`, current blob SHA-1 `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`.
+- Native editable Google Doc with six embedded figures and eleven editable tables: https://docs.google.com/document/d/1BJRt79C5qgkv9s4MFM0mfwd86x4TRcPn2YHRugwqov8/edit
+- Editable Word export created/re-saved using `python-docx`: `/mnt/data/RINENG-D-26-23702_G06_Editable_Manuscript_2026-12-11.docx`; Drive copy https://docs.google.com/document/d/1oMpHj5b20S_vNGqHOJswrQgnBi9iw_Gf/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
+- DOCX readback: 262 paragraphs, 11 tables, six inline figures, one A4 section, page-number footer; 1,358,304 bytes. Table dimensions: 7×5, 5×8, 5×4, 7×5, 7×5, 7×4, 5×8, 13×10, 5×13, 7×7, 4×5.
+- Figure assets: six 600-dpi PNG and six vector PDF files, uploaded and readback-verified in https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr. Figure 2 and 4 were refined after visual inspection.
+- Updated figure manifest: `submission/results_in_engineering/FIGURE_MANIFEST_G06_2026-12-11.md`.
+- Updated supplementary methods: `submission/results_in_engineering/SUPPLEMENTARY_METHODS_G06_2026-12-11.md`, blob SHA-1 `7c68ecc63817246347f530eb8708ecd73b681bdc`.
+- Current journal requirements record: `submission/results_in_engineering/TARGET_JOURNAL_AND_REVISION_REQUIREMENTS_2026-12-11.md`. Historical Automation in Construction submission files are not authoritative for this Results in Engineering revision.
+
+### G07 response
+- Point-by-point response draft: `cross_domain_reliability/stage12_peer_review_revision/STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md`, blob SHA-1 `82ef8c8b8830ae10f67ce8e1f7e16b19ff9f2fde`.
+- Includes all five detailed Reviewer 1 and eight detailed Reviewer 2 comments.
+- Final page/line anchors remain pending; G07 is not final until aligned to the stable Word layout and author-approved.
+
+### G06 remaining work
+1. Visually inspect the DOCX layout; especially wide 13-column Table 9, table/figure page breaks, repeated table headers, figure captions, and references.
+2. Reconcile the supplementary file format and include all required supplementary source/data artifacts.
+3. Verify all table/figure cross-references after layout.
+4. Add continuous line numbering only after content is frozen, then assign actual page/line anchors.
+5. Synchronize G07 responses with those actual anchors.
+6. Final author approval, final package freeze, and upload checks remain outstanding.
+
+### G02 scope resolution
+The 10 December author clarification that the final revised manuscript is the output of G06/G07 supersedes the later recovery-check wording that reopened G02 while searching for a December revised DOCX. G02 is closed within its intended scope of recovering the authoritative original submitted baseline. The original submitted PDF and current GitHub Markdown source are the reconstruction inputs; the newly created G06 integrated manuscript is a new revision artifact, not a recovered historical DOCX.
+
+### Current gate state
+G02 closed within baseline-recovery scope; G03 administratively closed with limitations; G04 numerical lock complete; G05 response draft complete but author approval pending; G06 integrated manuscript/figures/supplement/Word working file created but visual/layout QA open; G07 point-by-point response draft created but anchors and approval pending; G08–G10 open.
+
+No new model training, inference, threshold selection, label edit, split change, or primary metric recomputation was performed during this G06/G07 document integration.
