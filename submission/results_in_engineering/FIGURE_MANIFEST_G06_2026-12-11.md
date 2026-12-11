@@ -81,3 +81,12 @@ The six figure assets are now embedded in the editable native Google Docs manusc
 The Word file was exported from the native Google Doc and re-saved/read back with `python-docx`. Verified structure: 262 paragraphs, 11 editable tables, six embedded inline figures, one A4 section, and a page-number footer. Table dimensions were verified in order: 7×5, 5×8, 5×4, 7×5, 7×5, 7×4, 5×8, 13×10, 5×13, 7×7, and 4×5. The DOCX file size is 1,358,304 bytes.
 
 This is an editable working revision, not yet the final journal-upload file. Final visual inspection is still required, especially for the wide 13-column pooled-metric table (Table 9), figure/table page breaks, and any cross-page table layout. Revised page/line anchors remain pending.
+
+
+### Current Word manuscript version after compact Table 9
+- Current DOCX v03: https://docs.google.com/document/d/1nIPGYKIA9I_OtNLA-EtQuSLVxum-sQaW/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
+- DOCX v03 uses the compact eight-column Table 9; full seed-object/seed-image denominators and pooled TP/FP/FN counts are in Supplementary Table S1.
+- Earlier Word exports v01 and v02 are superseded by v03 and retained only as version history.
+- The current Supplementary Methods Word file is https://docs.google.com/document/d/1x1jiZFDUB2H3FK5xlCTwKrd4LGwHENJE/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true (A4 landscape; seven editable tables).
+- QA preview was generated with ReportLab and visually inspected. Main manuscript preview: 19 pages; the compact Table 9 is legible, and Figures 1–6 and Tables 1–11 were rendered. This preview is not the journal PDF.
+- Supplementary preview: 12 landscape pages; seven tables were rendered, including the 12-column supporting table and the six-column Supplementary Table S1. This preview is not the final supplementary upload file.
