@@ -320,3 +320,30 @@ G07 response draft remains in GitHub at `STAGE12E_G07_POINT_BY_POINT_RESPONSE_20
 - G07 response draft updated for Supplementary Table S1; current blob SHA-1: `08315f2c87d18c7f273ab6eaf098c9f2fd9a77be`.
 
 **G06 status:** integrated main manuscript, six figures, supplementary methods, main Word v03, and supplementary Word file now exist. G06/G08 remain open for actual Word layout inspection, final journal-specific requirements verification, line numbering, page/line anchors, and author approval. G07 remains a working response draft until those anchors are added.
+
+
+## 11 December 2026 — Author priority clarification and rebuttal-first execution order
+
+The author explicitly confirms that the immediate priority is **not manuscript production, formatting, figure/table placement, PDF rendering, or submission packaging**. Preserve the current G06 manuscript/Word/PDF/Supplementary Methods artifacts as working outputs only; do not spend the next work cycle on further manuscript preparation. The immediate objective is to resolve, answer, and evidence-map all 13 reviewer comment items before treating manuscript production as the active task.
+
+### Current working evidence state
+- G03 and G04 are recorded as administratively closed / numerical results locked, subject to their documented limitations.
+- G05 rebuttal drafting exists; G07 point-by-point response file is available and its current header states that page/line anchors have been inserted against the 29-page line-numbered G06 v3 manuscript. Author approval and unresolved experimental requests remain pending.
+- G06 artifacts now exist in Drive (editable Word, line-numbered Word/PDF, Supplementary Methods Word/PDF), but their existence does **not** make manuscript production the current priority and does not establish reviewer-comment closure.
+- G07 is the active workstream: independently audit all original reviewer comments (13 items), current responses, supporting evidence, and actual disposition. Verify every response claim against source evidence; identify any response that is generic, incomplete, overclaims, or lacks a concrete manuscript-change/evidence anchor.
+
+### Non-negotiable scientific boundaries
+- Do not initiate manuscript layout/formatting or submission-package polishing until the reviewer-response audit has reached a documented disposition for all 13 comments and the author has reviewed the proposed responses.
+- No new training is authorized. R2.2 additional detector architecture remains experimentally unfulfilled; the standard-augmentation control in R2.8 remains experimentally unfulfilled; controlled training/data causal attribution requested under R2.5 remains unresolved. Do not represent diagnostics or inference-resolution sensitivity as substitutes for these experiments.
+- Preserve distinctions between author single-curator review and independent second-rater validation; dataset-defined visual labels and contextual equivalence; candidate source/scene similarity and authenticated source identity; object-level and image-level uncertainty estimands; fixed-point safety metrics and operational safety validation.
+- A complete written response to 13/13 comments is not equivalent to experimental fulfillment, independent validation, or reviewer acceptance. Where a request cannot be fulfilled under the no-training decision, prepare a specific, evidence-grounded, transparent rebuttal and state the residual limitation without claiming the experiment was completed.
+
+### Ordered next actions (rebuttal-first)
+1. Retrieve and reconcile the original editor/reviewer decision letter and all 13 verbatim comments against the current G07 response; preserve exact item numbering and wording.
+2. Build a comment-by-comment evidence matrix: reviewer request; evidence actually available; analysis/experiment performed; manuscript section/table/figure affected; what remains unfulfilled; response adequacy; required author decision.
+3. Audit each response against the underlying evidence files and current G06 text, not merely against the response draft. Correct unsupported, inconsistent, or overstated statements.
+4. Resolve response strategy for every partially addressed/unfulfilled item, especially R1.2/R2.3, R1.4/R2.6, R2.2, R2.4, R2.5, R2.7, and R2.8. No forced closure: explicitly mark residual limitations.
+5. Present the consolidated 13-item disposition and proposed final rebuttal wording for author approval. Only after this gate is approved should G06 manuscript revision/layout and final G07 page/line synchronization be resumed.
+
+### Status and handoff
+**Active gate: reviewer-comment evidence audit and rebuttal completion (G07 priority).** Manuscript preparation and submission packaging are deferred. No manuscript, Word, PDF, supplementary file, training run, inference run, or analysis was modified/performed by this priority clarification. This entry supersedes any immediate next-step instruction that prioritizes layout, figure/table correction, PDF review, or submission-package assembly ahead of reviewer-comment closure.
