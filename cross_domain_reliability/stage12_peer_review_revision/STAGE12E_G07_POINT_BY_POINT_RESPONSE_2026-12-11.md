@@ -206,9 +206,9 @@ We agree that near-zero recall requires additional investigation, but low recall
 
 **Response**
 
-We added class-specific and pooled negative-state precision, recall, FNR, F1, and FPPI at the primary fixed operating point. The main-text pooled summary is presented in a compact eight-column Table 9; the full seed-object and seed-image denominators and pooled TP/FP/FN counts are supplied in Supplementary Table S1. We also report three-seed consensus missed fractions. FPPI is explicitly defined relative to unmatched predictions and the number of test images; it is not presented as a field alarm rate. The study did not measure worker-level compliance, operational false-alarm burden, alert latency, or incident reduction, and the revised manuscript does not claim operational safety validation.
+We added class-specific and pooled negative-state precision, recall, FNR, F1, and FPPI at the primary fixed operating point. The main-text pooled summary is presented in a compact eight-column Table 9; the full seed-object and seed-image denominators and pooled TP/FP/FN counts are supplied in Supplementary Table S6. We also report three-seed consensus missed fractions. FPPI is explicitly defined relative to unmatched predictions and the number of test images; it is not presented as a field alarm rate. The study did not measure worker-level compliance, operational false-alarm burden, alert latency, or incident reduction, and the revised manuscript does not claim operational safety validation.
 
-**Changes in manuscript:** §§2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S1.  
+**Changes in manuscript:** §§2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S6.  
 **Status:** Additional object-level safety-oriented metrics addressed; operational validation not performed.  
 **Final page/line:** To be inserted after Word layout.
 
