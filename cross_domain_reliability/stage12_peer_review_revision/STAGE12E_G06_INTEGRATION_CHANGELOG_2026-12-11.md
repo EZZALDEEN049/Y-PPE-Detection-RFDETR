@@ -8,7 +8,7 @@ Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL
 - Preserved source manuscript: `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_FINAL.md`
 - Source manuscript blob SHA-1: `ec2f28ce657d438bf402417ace8889b71aad554e`
 - Integrated working manuscript: `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_G06_INTEGRATED_2026-12-11.md`
-- Integrated manuscript blob SHA-1 at readback: `84a35d6cec81cbd85ec7c0518a415eaab6366d78`
+- Integrated manuscript blob SHA-1 at readback: `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`
 - Integrated draft length at readback: 503 lines; approximately 9,328 whitespace-delimited words; 31 sequential references.
 - The source manuscript was not overwritten. The integrated version is a new working artifact, not a final formatted DOCX or journal-ready package.
 
@@ -91,3 +91,32 @@ Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL
 - G06 is not complete merely because this integrated Markdown draft exists.
 - No independent source-disjoint test set, second-rater agreement, causal training intervention, additional architecture comparison, standard-augmentation control, or operational safety validation is claimed.
 - The manuscript is not yet approved by the author, formatted for final submission, or uploaded to Editorial Manager.
+
+
+## Additional G06 progress — figures, supplementary methods, and G07 handoff
+
+### Figures 1–6
+- Reconstructed all six figures from the verified manuscript/G04 summary values using Matplotlib.
+- Generated six 600-dpi PNG files and six vector PDF files; PNG pixel dimensions and DPI metadata were checked.
+- Visually inspected all six figures. Figures 2 and 4 were refined to improve table fit and seed-axis readability.
+- Uploaded all 12 assets to the connected Google Drive folder: https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr
+- The current Results in Engineering figure manifest records captions, placements, file links, and verification status: `submission/results_in_engineering/FIGURE_MANIFEST_G06_2026-12-11.md`.
+- Figures are not yet embedded in a formatted Word manuscript; final placement/layout QA remains open.
+
+### Supplementary methods
+- Created `submission/results_in_engineering/SUPPLEMENTARY_METHODS_G06_2026-12-11.md` (blob SHA-1 `7c68ecc63817246347f530eb8708ecd73b681bdc`).
+- Updated the former stale supplementary methods to reflect post-training selected test-pixel review, the G03 semantic audit, broader similarity screen, six-mask AP sensitivity, mAP bootstrap, complete-image endpoint, safety metrics, and inference-resolution diagnostics.
+- Replaced outdated claims that mAP bootstrap uncertainty was unavailable and that test-image pixels were never examined.
+
+### G07 point-by-point response
+- Created `cross_domain_reliability/stage12_peer_review_revision/STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md` (blob SHA-1 `82ef8c8b8830ae10f67ce8e1f7e16b19ff9f2fde`).
+- It includes all five detailed Reviewer 1 comments and all eight detailed Reviewer 2 comments from the 30 November 2026 decision email, with responses mapped to the integrated manuscript.
+- It explicitly identifies R2.2, the controlled training/data intervention component of R2.5, and the standard-augmentation component of R2.8 as experimentally unfulfilled. It also retains partial dispositions for semantic equivalence, sparse support, and causal failure mechanisms.
+- Final page/line anchors remain pending until the Word manuscript layout is stable.
+
+### Updated G06 verification
+- The main manuscript table captions are now consecutively numbered Tables 1–11; the former Methods table M1 is Table 1.
+- The two G04 fixed-point tables were renumbered as Tables 8 and 9 after the sequential numbering change; the numeric values are unchanged from the previously verified tables and still match the G04 CSV.
+- The manuscript source SHA is now `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`.
+- The original source manuscript remains unchanged.
+- The integrated manuscript remains Markdown. No editable Word/PDF manuscript has yet been generated or inspected.
