@@ -49,3 +49,18 @@ Proceed without waiting for a repeated status explanation:
 
 ## Submission gate
 Do not mark G05/G06 complete, create an immutable submission tag, or claim the manuscript is ready until the full reviewer-comment traceability audit, manuscript integration, reference verification, numerical reconciliation, and final page/line checks are complete.
+
+
+## Superseding discovery — canonical G06/G07 artifacts located
+After this checkpoint was first committed, the existing project master record and canonical G06 changelog were inspected. They identify a more complete, already integrated manuscript that was not included in the earlier abbreviated file listing:
+- `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_G06_INTEGRATED_2026-12-11.md` (blob SHA-1 `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`).
+- `submission/results_in_engineering/SUPPLEMENTARY_METHODS_G06_2026-12-11.md` (blob SHA-1 `7c68ecc63817246347f530eb8708ecd73b681bdc`).
+- `cross_domain_reliability/stage12_peer_review_revision/STAGE12E_G07_POINT_BY_POINT_RESPONSE_2026-12-11.md` (blob SHA-1 `82ef8c8b8830ae10f67ce8e1f7e16b19ff9f2fde`).
+- `cross_domain_reliability/stage12_peer_review_revision/STAGE12E_G06_INTEGRATION_CHANGELOG_2026-12-11.md` (current changelog).
+
+These canonical artifacts supersede the proposed next-action sequence above. The provisional duplicate manuscript created during this session was deleted immediately to avoid competing G06 versions. The preserved Stage12 source manuscript remains unchanged. No substantive content from the deleted duplicate is needed: the canonical integrated draft already includes the two reviewer-suggested references, G04 evidence, semantic/source limitations, and all reviewer-specific scope restrictions.
+
+## Correct current handoff
+G03 administratively closed with limitations; G04 numerical lock complete; G05 response draft prepared, approval pending; G06 integrated Markdown and supplementary methods exist, while figure embedding/Word-PDF formatting/layout QA remain open; G07 point-by-point response draft exists, with final page/line anchors and author approval pending. G08–G10 remain open.
+
+Next action: continue G06 by reconciling the canonical manuscript, supplementary methods, figure manifest, and actual Drive assets. Resolve the contradictory figure-manifest status (its header says assets not created while its appended record says all 12 files were created and uploaded). Do not regenerate figures or recreate manuscript/response drafts already present. Do not create a second G06 manuscript.
