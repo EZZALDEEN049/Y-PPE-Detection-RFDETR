@@ -1,0 +1,243 @@
+# Point-by-point response to the reviewers
+**Manuscript:** RINENG-D-26-23702  
+**Title:** Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring: A Multi-Seed Bidirectional Evaluation  
+**Target journal:** Results in Engineering  
+**Status:** working response draft aligned to the G06 integrated manuscript; final page/line anchors and author approval are pending.
+
+Dear Editor,
+
+We thank the Editor and the reviewers for their detailed assessment. We have revised the manuscript to clarify the scope of the contribution, strengthen the literature comparison, document the dataset harmonization and annotation-review evidence, add uncertainty and safety-oriented analyses, and narrow interpretations that were not supported by controlled experiments.
+
+The revised manuscript remains a YOLO11m-only, bidirectional multi-seed case study. We have not completed an additional detector-architecture comparison, a standard-augmentation training control, or a controlled training/data intervention. We therefore identify these requests as experimentally unfulfilled rather than implying that diagnostic analyses are substitutes for the requested experiments. Similarly, we distinguish the author's original single-curator review from independent second-rater validation, and we do not claim full contextual label equivalence or source-disjoint test sets.
+
+The integrated working manuscript is currently maintained as a Markdown source. Exact revised page and line numbers will be inserted after the editable Word manuscript is formatted and checked. The section and table locations below are therefore provisional anchors, not final page/line references.
+
+---
+
+## Reviewer 1
+
+### R1.1 — Research gap and scientific contribution
+
+**Original comment**
+
+> The research gap and scientific contribution should be clarified more explicitly. Cross-domain generalization and domain adaptation have already been extensively investigated in construction-site object detection. The authors should explain how the proposed bidirectional evaluation differs from previous studies and clarify its methodological contribution beyond applying an existing YOLO11m architecture to two datasets.
+
+**Response**
+
+We agree. The revised Introduction no longer frames the work as a new detection architecture, a domain-adaptation method, or the first demonstration of domain shift in construction monitoring. Instead, it defines the study's narrower contribution through explicit reliability estimands: bidirectional in-domain versus cross-domain mAP50:95 gaps across three fixed training seeds; separation of low in-domain negative-state recall from additional transfer loss; object-level three-seed consensus misses; and sensitivity to checkpoint policy and candidate split/source dependence.
+
+The manuscript now distinguishes this evaluation question from prior work focused on detector development or target-domain adaptation. It also states that the conclusions are specific to the evaluated YOLO11m protocol and the two filtered datasets.
+
+**Changes in manuscript:** Introduction, contributions, and §1.1; Abstract and Conclusion.  
+**Status:** Addressed by revised framing.  
+**Final page/line:** To be inserted after Word layout.
+
+### R1.2 — Dataset harmonization, annotation consistency, and filtering
+
+**Original comment**
+
+> The consistency of the dataset harmonization procedure should be examined more carefully. Although the authors harmonize nine PPE classes across two datasets, differences in annotation policies and class definitions may influence the reported detection performance. The authors should provide stronger evidence that the same PPE states are annotated consistently across datasets, particularly for no_helmet, no_gloves, and no_boots.
+
+**Response**
+
+We agree that matching class names alone does not establish semantic equivalence. The revised manuscript now separates four distinct evidence sources.
+
+First, the primary researcher reports that all images underwent visual review during original dataset preparation and iterative annotation/bounding-box correction. This is an author-attested single-curator review; it is not an independent second-rater study, and no inter-rater agreement is claimed.
+
+Second, the historical pre-training semantic review documented 108 visual panels (six examples per class per dataset, drawn from training and validation images). Its recorded judgments supported comparable object/state definitions and localization-region types for the three negative-state classes, while contextual equivalence was only partial. We therefore describe the classes as dataset-defined visual categories, not as fully context-validated occupational violations.
+
+Third, the structural audit covered 1,778 Y-PPE images (9,471 retained objects) and 1,316 Construction-PPE images (9,514 retained objects). It found no exact duplicate annotation rows or opposite-state overlaps meeting IoU ≥ 0.50. It did identify one byte-identical pair within Y-PPE training with differing boots-box geometry (matched IoUs 0.857 and 0.711); both records were retained unchanged.
+
+Fourth, the supplementary revision-stage review packet comprised 486 unique images. The structured AI-assisted target-membership table assessed 325/416 selected image–class memberships (213 compatible, 56 uncertain, 56 possible localization discrepancies); 91 memberships were not assessed in that specific table. A separate 180-image completeness screen was completed, and 31 candidate image–class label-absence cases were recorded across 25 images. These are screening observations, not confirmed annotation errors or a dataset-wide prevalence estimate. The 91 memberships are unassessed only in that supplementary table; they are not images never reviewed during original curation.
+
+We also clarify that selected held-out image pixels were examined during post-training semantic/source-integrity audits. These audits did not change frozen labels, split membership, model selection, or primary evaluation metrics. Accordingly, we no longer describe the test sets as blind or untouched. Full contextual equivalence and source/scene independence remain unresolved limitations.
+
+**Changes in manuscript:** §§2.2, 2.7, 2.10, 3.5, and 4.1; Supplementary Methods §§S7 and S12; Figure 2.  
+**Status:** Partially addressed. Full contextual equivalence and independent second-rater agreement are not established.  
+**Final page/line:** To be inserted after Word layout.
+
+### R1.3 — Recent PPE literature and suggested studies
+
+**Original comment**
+
+> The literature review should be strengthened by incorporating additional recent studies on deep-learning-based PPE monitoring on construction sites. Although the authors discuss several relevant studies, the review does not sufficiently address recent investigations involving different object detection architectures, image acquisition sources, and their implications for detection reliability under varying construction-site conditions.  
+>
+> In this regard, the authors are encouraged to cite and critically discuss the following studies: 1) Safety Helmet Monitoring on Construction Sites Using YOLOv10 and Advanced Transformer Architectures with Surveillance and Body-Worn Cameras, 2) Automated Non-PPE Detection on Construction Sites Using YOLOv10 and Transformer Architectures for Surveillance and Body-Worn Cameras with Benchmark Datasets.  
+>
+> These studies are particularly relevant because they investigate different detection architectures and camera perspectives, which may offer useful insights into the effects of image acquisition conditions and dataset characteristics on detection performance. The authors should critically discuss the relevant findings rather than merely adding citations. In particular, they should explain how differences in camera perspectives, datasets, and detection architectures may influence cross-domain generalization and the reliability of safety-critical PPE monitoring. Such discussion would strengthen the scientific foundation of the manuscript and help clarify its contribution relative to existing research.
+
+**Response**
+
+We have added both suggested studies as references [30] and [31] and discussed their relevance in §1.1. The revised text explains that the first study evaluates safety-helmet monitoring using surveillance and body-worn imagery and compares convolutional and transformer backbones within YOLOv10. The second extends to multiple dataset-defined non-PPE categories and examines multiple camera/data sources and transformer backbones.
+
+We do not compare their reported performance numerically with the present results because the datasets, class definitions, annotation policies, model protocols, and evaluation settings differ. We also explicitly avoid treating the second study's non-shoes category as semantically equivalent to the present no_boots class. The discussion positions these studies as complementary evidence on acquisition viewpoint, architecture, and category-specific detection rather than as directly comparable cross-domain estimands.
+
+**Changes in manuscript:** §1.1 and References [30]–[31]; the related-work discussion also retains the construction-domain and domain-adaptation literature.  
+**Status:** Addressed in the working manuscript.  
+**Final page/line:** To be inserted after Word layout.
+
+### R1.4 — Interpretation of safety-critical false negatives and possible mechanisms
+
+**Original comment**
+
+> The interpretation of safety-critical false-negative results should be strengthened. The manuscript reports extremely low recall for certain PPE-negative classes, even within the training domain. For example, Construction-PPE-trained models exhibit zero in-domain recall for no_boots. The authors should investigate whether these failures are primarily associated with class imbalance, annotation inconsistencies, insufficient visual information, or model limitations. Additional class-specific error analysis would strengthen the interpretation.
+
+**Response**
+
+We agree that the original descriptive analysis alone could not identify the cause of the failures. The revised manuscript adds class-specific fixed-point precision, recall, FNR, F1, and FPPI; pooled micro/macro negative-state metrics; archived AP-match confidence diagnostics; a focused CPU geometry diagnostic for no_boots; a 640-versus-960 inference-resolution sensitivity analysis; and finite-cohort source-mask FNR bounds.
+
+The new analyses identify persistent detection failures and show that low training support and the absence of large training instances are plausible correlates. They do not isolate class imbalance, visibility, annotation policy, or architecture as causal factors. The inference-resolution comparison did not improve the observed metrics in the inspected Y-PPE-positive subset; only the precision interval excluded zero. We have therefore revised the Discussion to distinguish observed diagnostics from causal explanations and to avoid claiming that the model necessarily failed to learn a representation.
+
+**Changes in manuscript:** §§3.3, 3.5, 3.6, 3.8, and 4; Tables 8–11; Supplementary Methods §S13.  
+**Status:** Partially addressed. A controlled training/data intervention and causal error decomposition were not completed.  
+**Final page/line:** To be inserted after Word layout.
+
+### R1.5 — Boundary-aware uncertainty for sparse and clustered outcomes
+
+**Original comment**
+
+> The statistical uncertainty analysis should be strengthened, particularly for classes with very few observations. Table 6 reports confidence intervals of 1.000-1.000 for the consensus false-negative rates of no_boots. However, these intervals result from bootstrap samples in which every observed instance was missed and should not imply certainty about performance on unseen data. The authors should consider uncertainty methods that appropriately handle boundary estimates and small clustered samples and clarify the limitations of the current bootstrap approach.
+
+**Response**
+
+We agree. The revised manuscript no longer presents the degenerate no_boots object-level bootstrap intervals as informative uncertainty intervals. The point estimates remain, but the degenerate confidence-interval entries are marked as non-informative. We added a distinct complete-image three-seed consensus-failure endpoint and report exact two-sided Clopper–Pearson intervals or envelopes over feasible image-level failure counts.
+
+For no_boots, complete-failure observations were 5/5 class-positive images for Y-PPE → Construction-PPE (95% interval 0.478–1.000) and 15/15 for Construction-PPE → Y-PPE (0.782–1.000). We explicitly state that this is a different image-level estimand, conditional on the fixed models and an independent/exchangeable-image assumption; it is not an object-level FNR interval and does not resolve scene/site dependence. Separately, a 2,000-replicate image-level bootstrap was completed for mAP50:95, with class-presence-conditioned image resampling.
+
+**Changes in manuscript:** §§2.9, 3.1, 3.4, and 3.8; Tables 6 and 10; Supplementary Methods §S8.  
+**Status:** Addressed within the stated conditional estimands and limitations.  
+**Final page/line:** To be inserted after Word layout.
+
+---
+
+## Reviewer 2
+
+### R2.1 — Innovation and analytical contribution
+
+**Original comment**
+
+> The study's innovation needs to be highlighted more and compared more clearly with existing research on cross-domain object detection. The author has already discussed the research progress in the field in the introduction, but hasn't fully explained what new analytical capabilities the evaluation framework proposed in this paper adds compared to existing studies.
+
+**Response**
+
+We agree. The Introduction now identifies the specific analytical capability as separating aggregate bidirectional transfer gaps from low in-domain negative-state recall, while examining persistence across three fixed seeds and sensitivity to checkpoint policy and split/source dependence. We explicitly state that the contribution is an evaluation-oriented reliability analysis, not a new detector or domain-adaptation algorithm.
+
+**Changes in manuscript:** Contributions and §1.1; Abstract and Conclusion.  
+**Status:** Addressed by revised framing.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.2 — Additional detector architecture
+
+**Original comment**
+
+> Just using the YOLO11m model for experiments isn't enough to fully support the universality of the research conclusions. Although the author has made it clear that the results don't represent other detection architectures, the paper's research topic involves the cross-domain reliability of PPE detection systems, and it's hard to tell based on just a single model whether the performance drop observed is model-independent.
+
+**Response**
+
+We agree that a single architecture cannot establish model-independent degradation. No additional architecture comparison was completed for the final held-out analysis. The original plan considered RF-DETR, but no completed RF-DETR runs were available for inclusion in the final comparison. We have therefore narrowed the manuscript title, Abstract, contribution statements, Discussion, and Conclusion to the evaluated YOLO11m protocol and explicitly state that architecture-independent transfer degradation is not established.
+
+This is a scope limitation, not a substitute for the requested additional-architecture experiment.
+
+**Changes in manuscript:** §§2.1, 3.7, 4.1, and Conclusion.  
+**Status:** Experimentally unfulfilled; scope and limitation disclosed.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.3 — Dataset category mapping and labeling consistency
+
+**Original comment**
+
+> Dataset category mapping and labeling consistency issues can seriously affect cross-domain experiment results, so more thorough validation is needed.
+
+**Response**
+
+See R1.2. The revised manuscript separates the original author-performed single-curator review, the historical 108-panel semantic review, structural checks, and the later AI-assisted supplementary screen. We do not claim full contextual equivalence, independent second-rater agreement, or confirmed missing annotations. The test-pixel exposure and unresolved source/scene independence are also disclosed.
+
+**Changes in manuscript:** §§2.2, 2.7, 2.10, 3.5, and 4.1; Supplementary Methods §§S7 and S12.  
+**Status:** Partially addressed; semantic equivalence remains bounded.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.4 — Small test samples and sparse class support
+
+**Original comment**
+
+> Both datasets have a small number of samples, and some key categories don't have enough test samples, which might affect the stability of the conclusions.
+
+**Response**
+
+We agree. The revised manuscript reports class-positive image counts alongside object counts in the complete-image consensus-failure analysis. It also adds an image-level endpoint with exact interval envelopes for sparse classes, while retaining the original object-level estimates and explaining their different estimands. For no_boots, the class-positive test support is five Construction-PPE images and 15 Y-PPE images. No new independent sites or test images were added; sparse support remains a limitation, and no broad population generalization is claimed.
+
+**Changes in manuscript:** §§2.9, 3.4, 3.8, and 4.1; Table 10; Supplementary Methods §S8.  
+**Status:** Partially addressed through additional uncertainty reporting; sparse external support remains.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.5 — Targeted experiments to identify performance-drop factors
+
+**Original comment**
+
+> The reasons for the drop in the model's cross-domain performance aren't fully understood yet, and more targeted experiments are needed. The author analyzed the potential reasons for the drop in cross-domain performance based on metrics like dataset category distribution, target scale, and class imbalance. However, the current analysis mainly stays at the level of statistical description and can't clearly pinpoint how different factors specifically affect the model's performance.
+
+**Response**
+
+We agree that the completed diagnostics do not isolate causal effects. We added a focused no_boots geometry analysis, archived confidence-threshold diagnostics, a fixed-checkpoint 640-versus-960 inference-resolution comparison, and deterministic finite-cohort FNR bounds for the union of candidate source/scene images. The resolution comparison is an inference-only diagnostic; it is not a training-resolution or data intervention. No matched sampling, reweighting, standard-augmentation, or controlled training/data intervention was completed. The revised Discussion and Limitations explicitly state that causal attribution remains unresolved.
+
+**Changes in manuscript:** §§3.5, 3.6, 3.8, and 4.1; Tables 8–11; Supplementary Methods §§S7 and S13.  
+**Status:** Partially addressed; the requested controlled training/data intervention remains unfulfilled.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.6 — Near-zero recall and learning-failure interpretation
+
+**Original comment**
+
+> The recall rate for some categories is close to zero, and we need to further investigate the reasons for the learning failure. Such a low recall rate indicates that the model hasn't effectively learned with the current training setup.
+
+**Response**
+
+We agree that near-zero recall requires additional investigation, but low recall alone does not prove that a detector has failed to learn a representation. The revised analysis separates low in-domain operating-point recall from additional transfer loss, reports the validation-selected `best.pt` sensitivity, and adds confidence, geometry, and inference-resolution diagnostics. The no_boots failure persists under both checkpoint policies, but the manuscript no longer attributes it to a single unverified cause or equates a missed detection with proof of absent feature learning.
+
+**Changes in manuscript:** §§3.3, 3.7, 3.8, and 4; Tables 3, 4, and 8–11; Supplementary Methods §S13.  
+**Status:** Partially addressed; causal learning-failure mechanism remains unestablished.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.7 — Safety-oriented evaluation metrics
+
+**Original comment**
+
+> The evaluation metrics for cross-domain reliability are still not comprehensive enough, and it's recommended to add performance analysis that meets actual safety monitoring needs.
+
+**Response**
+
+We added class-specific and pooled negative-state precision, recall, FNR, F1, and FPPI at the primary fixed operating point. We also report three-seed consensus missed fractions. FPPI is explicitly defined relative to unmatched predictions and the number of test images; it is not presented as a field alarm rate. The study did not measure worker-level compliance, operational false-alarm burden, alert latency, or incident reduction, and the revised manuscript does not claim operational safety validation.
+
+**Changes in manuscript:** §§2.5, 3.8, and 4.1; Tables 8 and 9.  
+**Status:** Additional object-level safety-oriented metrics addressed; operational validation not performed.  
+**Final page/line:** To be inserted after Word layout.
+
+### R2.8 — Standard training controls and last.pt versus best.pt
+
+**Original comment**
+
+> The model training setup might affect the reliability of the experiment results, so we need to add control experiments with the standard training strategy. At the same time, we should explain more clearly why we chose last.pt as the main evaluation weight instead of the more commonly used best.pt from the validation set.
+
+**Response**
+
+We agree that checkpoint policy and augmentation policy are separate methodological choices. The revised Methods explains that `last.pt` defines the common final-epoch endpoint after the fixed 100-epoch schedule, while `best.pt` is a validation-selected checkpoint policy. We report the separate `best.pt` sensitivity analysis across all 12 held-out cells and show that aggregate cross-domain gaps remain positive under both checkpoint policies. This rationale is presented as a methodological distinction; it is not claimed to be a contemporaneously documented statement of the author's original motivation, which was not preserved in the available run records.
+
+The primary training recipe disabled online stochastic augmentation. No separate standard-augmentation control run was completed, and we explicitly acknowledge that limitation rather than claiming that the standard-training request was fulfilled.
+
+**Changes in manuscript:** §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §S9.  
+**Status:** Partially addressed. Checkpoint sensitivity is complete; standard-augmentation control remains experimentally unfulfilled.  
+**Final page/line:** To be inserted after Word layout.
+
+---
+
+## Outstanding items before this response can be finalized
+
+1. Complete the final Word manuscript layout and inspect the rendered PDF.
+2. Verify that Figures 1–6 are embedded in the manuscript at the locations cited and that their separate source files are included.
+3. Confirm whether Tables 8–11 should remain in the main text or move to supplementary material under the journal's current requirements.
+4. Verify all supplementary files and data/code availability links.
+5. Replace every provisional section/table anchor with actual revised page and line numbers.
+6. Retain the full original reviewer comments above and cross-check every response against the final manuscript.
+7. Obtain author approval of the final response and the explicitly unfulfilled experimental requests.
+
+**Submission status:** This is a working point-by-point response, not a final rebuttal. R2.2, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. R1.2/R2.3, R1.4/R2.6, and R2.4 remain partially addressed within the stated evidence and limitations.
