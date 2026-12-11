@@ -32,3 +32,25 @@ Status: **FIGURE ASSETS NOT YET CREATED OR EMBEDDED**
 - Embed Figures 1–6 near their first citation in the Word manuscript and retain separate source files.
 - The current GitHub and Drive search found the historical figure manifest but no discrete figure image files. These figures must therefore be reconstructed from verified source values and the captions above.
 - Do not claim figure completion until each file is generated, visually inspected, and readback-verified.
+
+
+## Asset generation and storage — 11 December 2026
+
+<badge status omitted>
+All six figures were reconstructed from the locked G04/manuscript values, visually inspected, and stored in Google Drive in the folder:
+https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr
+
+Each figure is available as a 600-dpi PNG and a vector PDF. PNG metadata was checked: all six images report approximately 600 dpi. The PDF source files are retained separately. Figures 2 and 4 were refined after visual inspection to improve table fit and seed-axis readability.
+
+| Figure | PNG | PDF |
+|---|---|---|
+| 1 | https://drive.google.com/file/d/1bL6zFLpDlK2VRNnCCIq2ahlKPU1zWbAU/view | https://drive.google.com/file/d/1WrCtBnjbnOn2RxsN5cdZkYlCMVtRBTt7/view |
+| 2 | https://drive.google.com/file/d/1OE28HjHgojoBWg1e_BTYdyOuktwYC4bs/view | https://drive.google.com/file/d/1qFjep7iG6PU1orTZUxAr_r9psn--Td8G/view |
+| 3 | https://drive.google.com/file/d/1N2YSItUNwuyDdSM1-8zY_x__LJx6sjpO/view | https://drive.google.com/file/d/1Ekf7BoHtwr1-3zQlRNIb_WA0jrXibmMx/view |
+| 4 | https://drive.google.com/file/d/1gNdiICq-Ax9eqEvSdjTXdAJROYtsbY5e/view | https://drive.google.com/file/d/1WX2dM0GRiOB6D_K7uyf_ita4rRlt9u6T/view |
+| 5 | https://drive.google.com/file/d/1W7ojI-VVyYnsJl9XnnRGI7CZG4XcOws3/view | https://drive.google.com/file/d/13-p4XZJSIkvSvU8olsIanqnIRopjKGXh/view |
+| 6 | https://drive.google.com/file/d/16xRDpDfDay-NtpBHZSjGzyVM7yzfyhaz/view | https://drive.google.com/file/d/1Jo9vgSRPjVh1P-8gtgADIzawdlY7sdv-/view |
+
+**Verification:** Drive folder listing returned all 12 assets with expected MIME types and nonzero file sizes. Local PNG dimensions and DPI metadata were checked; PDF files were generated as vector exports. These assets are generated and stored, but they have not yet been embedded in the formatted Word manuscript or inspected in the final page layout.
+
+**Remaining:** embed each figure near its first citation, verify caption numbering and in-text references, and inspect the rendered Word/PDF layout.
