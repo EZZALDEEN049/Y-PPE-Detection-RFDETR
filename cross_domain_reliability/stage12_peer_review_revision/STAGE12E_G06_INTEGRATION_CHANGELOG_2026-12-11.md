@@ -120,3 +120,14 @@ Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL
 - The manuscript source SHA is now `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`.
 - The original source manuscript remains unchanged.
 - The integrated manuscript remains Markdown. No editable Word/PDF manuscript has yet been generated or inspected.
+
+
+### Editable manuscript and Word export — 11 December 2026
+- Created a native editable Google Doc: https://docs.google.com/document/d/1BJRt79C5qgkv9s4MFM0mfwd86x4TRcPn2YHRugwqov8/edit
+- Embedded all six figures in the native document and inserted the eleven Markdown tables as editable Google Docs tables.
+- Exported the native document to DOCX, then re-saved/read back the DOCX using `python-docx`:
+  `/mnt/data/RINENG-D-26-23702_G06_Editable_Manuscript_2026-12-11.docx`
+- Drive copy: https://docs.google.com/document/d/1oMpHj5b20S_vNGqHOJswrQgnBi9iw_Gf/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
+- Readback checks: 262 paragraphs, 11 editable tables, six inline figures, one A4 section, and a page-number footer. Table dimensions were verified: 7×5, 5×8, 5×4, 7×5, 7×5, 7×4, 5×8, 13×10, 5×13, 7×7, 4×5.
+- Word file size: 1,358,304 bytes. It is an editable working revision, not yet the final journal-upload version.
+- Remaining layout QA: inspect wide 13-column Table 9, table/figure page breaks, repeated headers, caption placement, and reference formatting. Do not assign final page/line anchors until this QA is complete.
