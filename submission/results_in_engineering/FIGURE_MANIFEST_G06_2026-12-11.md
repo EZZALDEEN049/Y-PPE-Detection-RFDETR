@@ -60,3 +60,12 @@ The initial status line above supersedes the obsolete statement that the assets 
 **Verified complete:** figure generation, upload, Drive listing/readback, and prior local PNG dimension/DPI checks recorded in the changelog.
 
 **Still open:** embedding the figures into the formatted editable manuscript; verifying in-text first mentions, caption sequence, sizing, page breaks, and rendered PDF legibility. No claim is made that final manuscript layout has been inspected.
+
+
+## Manuscript cross-reference audit — 11 December 2026
+A direct text audit of the canonical integrated manuscript found 11 sequential table captions (Tables 1–11), but no explicit Figure 1–6 callouts or figure captions in the Markdown manuscript. Therefore, the six image/PDF assets are present in Drive but are **not yet integrated into the manuscript text**. The figure-to-table data sources remain:
+- Figure 3 → Table 2.
+- Figure 5 → Table 3.
+- Figure 6 → Table 5.
+
+The figure manifest and manuscript require a controlled insertion pass. Add each figure callout at the first relevant discussion point, insert the final caption and asset placeholder, and then verify the numbering against the journal-formatted Word/PDF. Do not infer that image generation/upload constitutes manuscript embedding.
