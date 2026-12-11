@@ -355,6 +355,24 @@ R1.1 has been audited against the verbatim `Original comment` block in the G07 G
 
 Disposition: **Substantively addressed — provisional close, minor clarification recommended.** The manuscript explicitly disclaims novelty in domain shift/adaptation and identifies a narrower evaluation contribution: bidirectional frozen zero-shot gaps, separation of low in-domain negative-state recall from incremental transfer loss, three-seed consensus misses, and checkpoint/split-source sensitivity. No additional experiment is needed for R1.1. Proposed response wording is in the audit file and is not yet inserted into G07. No manuscript/G07 edits were made.
 
-Source caveat: a standalone original Editorial Manager decision/reviewer-report file has not yet been located in either connected Drive account. The exact wording was retrieved from G07's `Original comment` block and has not yet been independently compared character-by-character with the journal source. Thus R1.1 remains provisionally, not finally, closed pending original-letter comparison and author approval.
+Source correction (11 December 2026): the original journal decision email dated 30 November 2026 was located in Gmail. The R1.1 numbered comment matches the private G07 source. The earlier statement that the original source had not been located is superseded. Author approval remains outstanding.
 
 Next audit item: R1.2. Continue reviewer-comment auditing before any manuscript production or submission formatting.
+
+
+## 11 December 2026 — R1.2 dataset harmonization and filtering audit
+
+R1.2 was audited against the original journal decision email dated 30 November 2026, the private G07 working/final responses, G06 line-numbered manuscript v3, G06 Supplementary Methods, Stage3 semantic-harmonization records, Stage4.5 filter code/workflow logs, and Stage12E/12F evidence.
+
+Audit record: `STAGE12E_G07_COMMENT_AUDIT_2026-12-11.md` (R1.2 section; updated in the same audit file).
+
+Disposition: **PARTIALLY ADDRESSED — do not close yet.** The nine-class mapping, negative-state visual definitions, historical 108-panel review, author-attested single-curator image review, structural audit, filtering rule, supplementary screening, and test-pixel exposure limitations are documented. However:
+- the reviewer’s overarching concern about unequal filtering is not sufficiently addressed in the current R1.2 rebuttal, despite substantial differential attrition (Y-PPE 22.29% vs Construction-PPE 2.66%) and negative-class support reductions;
+- complete policy-level equivalence and independent inter-rater agreement are not established;
+- the AI-assisted screen is not reproducible at model level;
+- the final row-level exclusion-manifest artifact is no longer retrievable (GitHub Actions artifact 10612876023 returns 404 after its 30-day retention); and
+- an earlier Stage4.5 policy note differs from the final all-harmonized-empty exclusion implementation and needs an explicit supersession record.
+
+Required next actions: add Supplementary Methods §§S1–S2 and Tables S1–S3 to the response anchors; make differential attrition and class-support changes explicit in the rebuttal and main-text/limitations narrative; disclose the absence of full source policy equivalence; regenerate and checksum the row-level exclusion manifest or correct its availability claim; and mark the earlier filter-policy note as superseded. No new detector training is required. No manuscript, G07 final response, labels, splits, checkpoints, or metrics were modified.
+
+The original journal email source has now been located, correcting the earlier R1.1 source caveat. Continue with R1.3 only after R1.2 corrections are recorded; do not proceed to manuscript production/layout ahead of the 13-comment audit.
