@@ -4,6 +4,8 @@
 **Target journal:** Results in Engineering  
 **Status:** working response draft aligned to the G06 integrated manuscript; final page/line anchors and author approval are pending.
 
+**Page/line convention:** References below point to the final line-numbered 29-page manuscript (G06 v3 PDF/Word). Table and figure captions carry line numbers; table-cell contents are identified by table number and page.
+
 Dear Editor,
 
 We thank the Editor and the reviewers for their detailed assessment. We have revised the manuscript to clarify the scope of the contribution, strengthen the literature comparison, document the dataset harmonization and annotation-review evidence, add uncertainty and safety-oriented analyses, and narrow interpretations that were not supported by controlled experiments.
@@ -30,7 +32,7 @@ The manuscript now distinguishes this evaluation question from prior work focuse
 
 **Changes in manuscript:** Introduction, contributions, and §1.1; Abstract and Conclusion.  
 **Status:** Addressed by revised framing.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 1–3, lines 6–100; p. 27, lines 653–666.
 
 ### R1.2 — Dataset harmonization, annotation consistency, and filtering
 
@@ -54,7 +56,7 @@ We also clarify that selected held-out image pixels were examined during post-tr
 
 **Changes in manuscript:** §§2.2, 2.7, 2.10, 3.5, and 4.1; Supplementary Methods §§S7 and S12; Figure 2.  
 **Status:** Partially addressed. Full contextual equivalence and independent second-rater agreement are not established.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 5–7, lines 120–190; pp. 9–12, lines 255–343; p. 19, lines 427–446; pp. 25–26, lines 595–642; Supplementary Methods §§S7 and S12, Supplementary Tables S1–S7.
 
 ### R1.3 — Recent PPE literature and suggested studies
 
@@ -74,7 +76,7 @@ We do not compare their reported performance numerically with the present result
 
 **Changes in manuscript:** §1.1 and References [30]–[31]; the related-work discussion also retains the construction-domain and domain-adaptation literature.  
 **Status:** Addressed in the working manuscript.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 2–3, lines 52–100; p. 29, lines 760–762.
 
 ### R1.4 — Interpretation of safety-critical false negatives and possible mechanisms
 
@@ -90,7 +92,7 @@ The new analyses identify persistent detection failures and show that low traini
 
 **Changes in manuscript:** §§3.3, 3.5, 3.6, 3.8, and 4; Tables 8–11; Supplementary Methods §S13.  
 **Status:** Partially addressed. A controlled training/data intervention and causal error decomposition were not completed.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 14–16, lines 374–393; pp. 19–24, lines 427–551; pp. 25–26, lines 595–642.
 
 ### R1.5 — Boundary-aware uncertainty for sparse and clustered outcomes
 
@@ -106,7 +108,7 @@ For no_boots, complete-failure observations were 5/5 class-positive images for Y
 
 **Changes in manuscript:** §§2.9, 3.1, 3.4, and 3.8; Tables 6 and 10; Supplementary Methods §S8.  
 **Status:** Addressed within the stated conditional estimands and limitations.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** p. 11, lines 296–317; pp. 16–18, lines 394–425; p. 23, lines 532–545.
 
 ---
 
@@ -124,7 +126,7 @@ We agree. The Introduction now identifies the specific analytical capability as 
 
 **Changes in manuscript:** Contributions and §1.1; Abstract and Conclusion.  
 **Status:** Addressed by revised framing.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 1–3, lines 6–100; p. 27, lines 653–666.
 
 ### R2.2 — Additional detector architecture
 
@@ -140,7 +142,7 @@ This is a scope limitation, not a substitute for the requested additional-archit
 
 **Changes in manuscript:** §§2.1, 3.7, 4.1, and Conclusion.  
 **Status:** Experimentally unfulfilled; scope and limitation disclosed.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** p. 4, lines 102–119; pp. 7–8, lines 191–216; pp. 20–21, lines 480–500; pp. 25–27, lines 595–666.
 
 ### R2.3 — Dataset category mapping and labeling consistency
 
@@ -154,7 +156,7 @@ See R1.2. The revised manuscript distinguishes the author-attested review of eve
 
 **Changes in manuscript:** §§2.2, 2.7, 2.10, 3.5, and 4.1; Supplementary Methods §§S7 and S12.  
 **Status:** Partially addressed; semantic equivalence remains bounded.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 5–7, lines 120–190; pp. 9–12, lines 255–343; p. 19, lines 427–446; pp. 25–26, lines 595–642; Supplementary Methods §§S7 and S12, Supplementary Tables S1–S7.
 
 ### R2.4 — Small test samples and sparse class support
 
@@ -168,7 +170,7 @@ We agree. The revised manuscript reports class-positive image counts alongside o
 
 **Changes in manuscript:** §§2.9, 3.4, 3.8, and 4.1; Table 10; Supplementary Methods §S8.  
 **Status:** Partially addressed through additional uncertainty reporting; sparse external support remains.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** p. 11, lines 296–317; pp. 16–18, lines 394–425; p. 23, lines 532–545; pp. 25–26, lines 595–642.
 
 ### R2.5 — Targeted experiments to identify performance-drop factors
 
@@ -182,7 +184,7 @@ We agree that the completed diagnostics do not isolate causal effects. We added 
 
 **Changes in manuscript:** §§3.5, 3.6, 3.8, and 4.1; Tables 8–11; Supplementary Methods §§S7 and S13.  
 **Status:** Partially addressed; the requested controlled training/data intervention remains unfulfilled.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 9–12, lines 255–343; pp. 19–24, lines 427–551; pp. 25–26, lines 595–642.
 
 ### R2.6 — Near-zero recall and learning-failure interpretation
 
@@ -196,7 +198,7 @@ We agree that near-zero recall requires additional investigation, but low recall
 
 **Changes in manuscript:** §§3.3, 3.7, 3.8, and 4; Tables 3, 4, and 8–11; Supplementary Methods §S13.  
 **Status:** Partially addressed; causal learning-failure mechanism remains unestablished.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 14–16, lines 374–393; pp. 20–24, lines 480–551; pp. 25–26, lines 595–642.
 
 ### R2.7 — Safety-oriented evaluation metrics
 
@@ -210,7 +212,7 @@ We added class-specific and pooled negative-state precision, recall, FNR, F1, an
 
 **Changes in manuscript:** §§2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S6.  
 **Status:** Additional object-level safety-oriented metrics addressed; operational validation not performed.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** p. 9, lines 229–254; pp. 21–22, lines 501–512; pp. 25–26, lines 595–642.
 
 ### R2.8 — Standard training controls and last.pt versus best.pt
 
@@ -226,7 +228,7 @@ The primary training recipe disabled online stochastic augmentation. No separate
 
 **Changes in manuscript:** §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §S9.  
 **Status:** Partially addressed. Checkpoint sensitivity is complete; standard-augmentation control remains experimentally unfulfilled.  
-**Final page/line:** To be inserted after Word layout.
+**Final page/line:** pp. 7–8, lines 191–216; p. 20, lines 480–500; pp. 25–26, lines 595–642.
 
 ---
 
