@@ -277,3 +277,16 @@ Current gate summary: G03 administratively closed with limitations; G04 numerica
 
 ### Current gate summary
 G02 closed within original-submission-baseline recovery scope; G03 administratively closed with limitations; G04 numerical lock complete; G05 rebuttal draft complete but author approval pending; G06 integrated Markdown and supporting assets created but Word/PDF/layout QA open; G07 point-by-point response draft created but page/line anchors and author approval pending; G08–G10 open. No resubmission package is final or ready for upload.
+
+
+## 11 December 2026 — G06 continuation audit and figure status reconciliation
+
+The continuation session read back the canonical integrated manuscript, Supplementary Methods, G06 changelog, G07 point-by-point response, and the Google Drive figure folder. The canonical G06 artifacts already existed and supersede the earlier assumption that initial integration still needed to be created. The canonical manuscript is `paper_draft/MANUSCRIPT_STAGE12_Q1_COMMITTEE_G06_INTEGRATED_2026-12-11.md` (SHA-1 `7de524487b5e78dfd67ee80e5dcd40ce5e10f999`); Supplementary Methods SHA-1 `7c68ecc63817246347f530eb8708ecd73b681bdc`; G07 response SHA-1 `82ef8c8b8830ae10f67ce8e1f7e16b19ff9f2fde`.
+
+Drive folder `RINENG G06 Figure Assets 2026-12-11` readback returned exactly 12 nonempty assets: six PNGs and six vector PDFs (Figures 1–6). The figure manifest header was contradictory (stated assets not created while its appended record documented their creation/upload); its status was corrected. A direct text scan of the canonical manuscript found no Figure 1–6 callouts/captions, so figure assets are stored but not yet integrated into the manuscript. The figure manifest now records this open task.
+
+The two reviewer-suggested references [30] and [31] are already present in the canonical manuscript. Their DOI metadata were rechecked against publisher/index records; the ASCE paper was available at publisher abstract level only, while the Scientific Reports paper had publisher/index and UCL repository records. No unsupported cross-study numerical comparison is introduced.
+
+A provisional duplicate manuscript draft created during this continuation was deleted immediately; the canonical G06 manuscript and preserved Stage12 source remain unchanged. No training, inference, threshold tuning, label edits, split changes, or primary metric recomputation occurred.
+
+See `STAGE12E_G06_CONTINUATION_AUDIT_2026-12-11.md` and `STAGE12E_G06_RESUMPTION_CHECKPOINT_2026-12-11.md`. Current gate status: G03 administratively closed with limitations; G04 complete; G05 response draft pending author approval; G06 integrated Markdown and supplement exist, figure callouts/embedding and Word/PDF/layout QA remain open; G07 response draft exists, final anchors and approval pending; G08–G10 open. Next action is figure integration into a formatted editable manuscript, followed by rendered-PDF inspection and G07 anchor updates.
