@@ -1,6 +1,6 @@
 # G06 — manuscript integration changelog
 Date: 11 December 2026
-Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL FORMATTING OPEN**
+Status: **FINAL FORMATTED G06 MANUSCRIPT AND SUPPLEMENTARY FILES PRODUCED; FINAL QA READBACK COMPLETE; AUTHOR APPROVAL GATES OPEN**
 
 ## Source and output identity
 - Repository: `EZZALDEEN049/Y-PPE-Detection-RFDETR`
@@ -150,3 +150,43 @@ Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL
 - Verify the supplementary 12-column table remains legible in landscape.
 - Confirm all journal-specific file-format and supplementary upload requirements in Editorial Manager.
 - Only after those checks, freeze content, add continuous line numbering, and assign final page/line anchors for G07.
+
+
+## Final document production and readback — 11 December 2026
+
+### Final main manuscript
+- Editable Word: https://drive.google.com/file/d/1AE6ZK5hVgRAE9yErpDTcERHfvr6xHGPX/view
+- Rendered PDF: https://drive.google.com/file/d/1sE8Bkp2du7dDvdtlzT9BPwILZhv79JPH/view
+- 29 pages, six embedded figures, 11 editable tables, 31 sequential references, 240-word abstract, six keywords.
+- Continuous line numbering and page numbering enabled. All manuscript text and tables use left-to-right direction. Figure captions are separate paragraphs; all six figures have in-text callouts.
+- Readback verification: six inline images, 11 tables, no tracked insertions/deletions, no residual RTL/bidi flags, Supplementary Table S6 cross-reference correct.
+- PDF visually inspected at all six figure pages and the principal multi-column table pages. No clipped table columns or split table rows were observed in the final main manuscript.
+
+### Final Supplementary Methods
+- Editable Word: https://drive.google.com/file/d/1lKryyHByqaoINoAe2aUoUSKOhZxKfEtO/view
+- Rendered PDF: https://drive.google.com/file/d/1M830lGD_MqUstYYyqtnGuTavUb18YvZb/view
+- 12 pages; seven sequentially captioned supplementary tables (S1–S7). All tables were constrained to the A4 text width; previously clipped columns in wide tables are now visible.
+- S12 distinguishes author-attested single-curator review from the AI-assisted post-hoc screens, records 180/180 completeness-screen completion and the 14 previously pending outcomes, and discloses that the AI tool/model/version/developer was not retained in the archive.
+- The main manuscript now cites the pooled denominators as Supplementary Table S6.
+
+### Final point-by-point response
+- Editable Word: https://drive.google.com/file/d/1MT4j54FVRvpHgm5uriP0DtCSZHdkrtb0/view
+- Rendered PDF: https://drive.google.com/file/d/11wA31bzodDYdF_ldOugMcbNubTZUBvr8/view
+- 10 pages; all five Reviewer 1 and eight Reviewer 2 comments retained; 13 page/line anchors inserted against the 29-page line-numbered manuscript.
+- R2.2, the controlled training/data intervention component of R2.5, and the standard-augmentation control component of R2.8 remain explicitly unfulfilled.
+
+### Figure source files
+- Six 600-dpi PNGs and six vector PDFs are stored and readback-verified in: https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr
+- The six figures are embedded in the final manuscript; the separate source assets are retained for Editorial Manager upload.
+
+### Final QA checks
+- 31 references are sequential; all numeric in-text citations map to the reference list, and all references are cited.
+- Abstract: 240 words. Keywords: six.
+- No tracked changes were found in the final Word manuscript. LTR/bidi flags were removed and checked.
+- The GitHub repository is public; the manuscript's data/code statement points to the public `revision/stage12` branch. An immutable tag/commit identifier is deferred until author approval and final submission freeze.
+- The Elsevier generative-AI disclosure statement is included for manuscript-preparation assistance. Author confirmation of the exact wording remains required.
+- The archived AI-assisted screening record does not preserve the specific tool, model/version, or developer. This is disclosed as a reproducibility limitation; author must approve retaining the exploratory screen or choose to remove it from the submission.
+- No new training, inference, threshold tuning, label modification, split modification, or primary metric recomputation was performed during document production.
+
+## G06 disposition
+G06 document integration, figure embedding, Word/PDF production, supplementary-table formatting, and rendered-layout QA are complete. G06 is not authorized for submission until the author approval gates in the G07 response and the master status are resolved.
