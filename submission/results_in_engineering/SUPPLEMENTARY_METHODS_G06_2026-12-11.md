@@ -1,11 +1,12 @@
-# Supplementary Methods — G06 integrated revision
+# Supplementary Methods
 
 **Manuscript:** RINENG-D-26-23702
 **Target journal:** Results in Engineering
-**Status:** working supplementary file; final cross-reference and layout QA pending
 
 ## S1. Semantic harmonization
-The source datasets used non-identical label spaces. Shared classes were retained only where object/state meaning and localization target were sufficiently aligned.
+The source datasets used non-identical label spaces. Shared classes were retained only where object/state meaning and localization target were sufficiently aligned. The source-to-canonical mapping is summarized in Supplementary Table S1.
+
+**Supplementary Table S1. Mapping from the two source ontologies to the nine-class canonical benchmark.**
 
 | Canonical class | Y-PPE source label | Construction-PPE source label |
 |---|---|---|
@@ -29,14 +30,14 @@ The negative-state labels represent dataset-defined visual states. Their presenc
 ## S2. Conservative structural filtering
 
 ### S2.1 Initial ontology-mapping transformation
-the initial ontology-mapping step preserved all cleaned source images in their original splits, retained only annotations belonging to the nine-class shared ontology, and wrote an empty label file when an image had no retained shared annotation. Y-PPE retained polygons were converted deterministically to enclosing axis-aligned bounding boxes.
+The initial ontology-mapping step preserved all cleaned source images in their original splits, retained only annotations belonging to the nine-class shared ontology, and wrote an empty label file when an image had no retained shared annotation. Y-PPE retained polygons were converted deterministically to enclosing axis-aligned bounding boxes.
 
 Pre-filter image counts were:
 - Y-PPE: 1,595 train / 459 validation / 234 test.
 - Construction-PPE: 1,077 train / 134 validation / 141 test.
 
 ### S2.2 Critical source relationships
-The the conservative filtering procedure audit treated the following excluded-to-retained relationships as critical:
+The conservative filtering audit treated the following excluded-to-retained relationships as critical:
 
 - Y-PPE `Child` → `Persons`
 - Y-PPE `No Safety Attire` → `Persons`
@@ -81,6 +82,10 @@ The rule is based only on source annotation labels and box geometry. No model pr
 
 ### S2.5 Executed exclusions
 
+Image exclusions by dataset and split are summarized in Supplementary Table S2.
+
+**Supplementary Table S2. Pre-filter, excluded, and final image counts by dataset and split.**
+
 | Dataset | Split | Pre-filter | Excluded | Final |
 |---|---|---:|---:|---:|
 | Y-PPE | train | 1,595 | 359 | 1,236 |
@@ -100,6 +105,10 @@ Construction-PPE excluded 36 images: 35 with `critical_unmatched:none` only and 
 
 ### S2.6 Final class support by split
 
+The retained object counts for each canonical class and split are reported in Supplementary Table S3.
+
+**Supplementary Table S3. Class support by dataset and split after harmonization and filtering.**
+
 | Dataset | Split | person | helmet | gloves | vest | boots | goggles | no_helmet | no_gloves | no_boots |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Y-PPE-h9-v2 | train | 1298 | 1227 | 821 | 822 | 941 | 531 | 113 | 677 | 226 |
@@ -116,7 +125,7 @@ Whole-image exclusion changed the retained class distribution. Relative reductio
 The same predeclared annotation-only membership rule was applied to train, validation, and test before model training. No model prediction, loss, confidence, or test metric contributed to membership decisions. However, the author-performed single-curator review and later revision-stage supplementary semantic/source-integrity audits did include selected held-out image pixels. These post-training checks did not change the frozen labels, split membership, model selection, or primary evaluation metrics. The test sets therefore should not be described as blind or untouched. Because source annotations influence membership, the resulting test sets represent the **structurally harmonizable subset** of each source dataset rather than the complete cleaned source population.
 
 ### S2.9 Reproducibility evidence
-The final the conservative filtering procedure artifact is:
+The final conservative filtering artifact is:
 - workflow run: `35536050231`
 - artifact ID: `10612876023`
 - head SHA: `eb87aa14dab07d7546e713c2d5eb68ef583f2d5a`
@@ -204,7 +213,7 @@ The primary checkpoint policy was the final epoch `last.pt`. Validation-selected
 
 ## S4. Held-out evaluation and matching algorithm
 
-The the primary held-out evaluation evaluator was frozen before held-out evaluation and used:
+The primary held-out evaluator was frozen before held-out evaluation and used:
 - image size: 640;
 - AP confidence floor: 0.001;
 - fixed operating confidence: 0.25;
@@ -213,7 +222,7 @@ The the primary held-out evaluation evaluator was frozen before held-out evaluat
 - no test-time augmentation;
 - batch size: 8.
 
-The primary evaluator code SHA recorded with the the primary held-out evaluation outputs was:
+The primary evaluator code SHA recorded with the held-out evaluation outputs was:
 `f02f7f44772ac67ff820610721ec828a38de1b1a`.
 
 ### S4.1 AP evaluation
@@ -264,6 +273,10 @@ The three seeds are repeated training realizations of the same architecture, sou
 Qualitative examples were selected deterministically by SHA-256 ordering of `image path | class | ground-truth index`, preventing manual cherry-picking of illustrative failures.
 
 ## S6. Full primary per-seed held-out results
+
+The complete per-seed held-out results for all 12 train/test cells are provided in Supplementary Table S4.
+
+**Supplementary Table S4. Full primary per-seed held-out results under the fixed last.pt protocol.**
 
 | Run | Test | Type | mAP50:95 | mAP50 | mAP75 | Precision | Recall | F1 | no_helmet recall | no_gloves recall | no_boots recall |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -337,7 +350,9 @@ The feasible q/m range and the envelope of two-sided pointwise 95% Clopper–Pea
 
 ## S9. Validation-selected checkpoint sensitivity
 
-A separate sensitivity analysis evaluated the validation-selected `best.pt` checkpoint from each of the six completed training runs under the unchanged primary held-out evaluation settings. No retraining, target-domain adaptation, threshold tuning, or test-informed checkpoint selection was performed.
+A separate sensitivity analysis evaluated the validation-selected `best.pt` checkpoint from each of the six completed training runs under the unchanged primary held-out evaluation settings. No retraining, target-domain adaptation, threshold tuning, or test-informed checkpoint selection was performed. The 12-cell summary is reported in Supplementary Table S5.
+
+**Supplementary Table S5. Validation-selected best.pt sensitivity summary across the 12 train/test cells.**
 
 | Training domain | Test domain | mAP50:95 mean ± SD | Recall mean ± SD | F1 mean ± SD | no_helmet recall | no_gloves recall | no_boots recall |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -374,7 +389,9 @@ For the three PPE-negative-state classes, counts were pooled across the three fi
 
 The class-specific fixed-point counts and derived measures are reported in the main manuscript Tables 8 and 9. The pooled consensus missed fractions were 93/103 for Y-PPE → Construction-PPE and 128/132 for Construction-PPE → Y-PPE. Repeated seed-object opportunities are not independent object or worker samples.
 
-**Supplementary Table S1. Pooled seed-object and seed-image denominators and confusion counts at the primary fixed operating point.**
+The pooled seed-object and seed-image denominators and confusion counts are provided in Supplementary Table S6.
+
+**Supplementary Table S6. Pooled seed-object and seed-image denominators and confusion counts at the primary fixed operating point.**
 
 | Train → Test | Seed-object opportunities | Seed-image opportunities | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|
@@ -411,7 +428,9 @@ The focused diagnostic examined all 20 test images containing `no_boots` (45 ann
 
 ### S13.3 Inference-resolution sensitivity
 
-The six original checkpoints were evaluated at input sizes 640 and 960 on the `no_boots`-positive subsets (Y-PPE: 15 images, 30 annotations; Construction-PPE: five images, 15 annotations), with confidence 0.25, NMS IoU 0.70, and class-matching IoU 0.50. For Y-PPE-trained models evaluated on the 15 Y-PPE-positive images, the metrics were:
+The six original checkpoints were evaluated at input sizes 640 and 960 on the `no_boots`-positive subsets (Y-PPE: 15 images, 30 annotations; Construction-PPE: five images, 15 annotations), with confidence 0.25, NMS IoU 0.70, and class-matching IoU 0.50. For Y-PPE-trained models evaluated on the 15 Y-PPE-positive images, the metrics are reported in Supplementary Table S7.
+
+**Supplementary Table S7. Inference-resolution sensitivity for Y-PPE-trained models on Y-PPE no_boots-positive images.**
 
 | Metric | 640 px | 960 px | Difference (960−640) | Nominal paired 95% image-bootstrap interval |
 |---|---:|---:|---:|---:|
