@@ -135,14 +135,14 @@ Status: **INTEGRATED WORKING DRAFT CREATED — SCIENTIFIC/EDITORIAL QA AND FINAL
 
 ### G06 table-width correction and current v03 package — 11 December 2026
 - QA identified that the original 13-column main-text Table 9 was too compressed in portrait layout.
-- Main-text Table 9 was reduced to eight derived pooled metrics (micro/macro recall and FNR, precision, F1, FPPI). Full seed-object/seed-image denominators and TP/FP/FN counts were moved to six-column Supplementary Table S1.
+- Main-text Table 9 was reduced to eight derived pooled metrics (micro/macro recall and FNR, precision, F1, FPPI). Full seed-object/seed-image denominators and TP/FP/FN counts were moved to six-column Supplementary Table S6.
 - The integrated Markdown source was updated; current blob SHA-1: `060816ada4660acee733fce584d8ec94c189b59a`.
-- Supplementary Methods updated with the six-column Supplementary Table S1; current blob SHA-1: `1a594691a76030d78492845b5145056d57462b02`.
+- Supplementary Methods updated with the six-column Supplementary Table S6; current blob SHA-1: `1a594691a76030d78492845b5145056d57462b02`.
 - The native Google Doc was updated accordingly. Current Word manuscript v03 was exported and re-saved/read back with `python-docx`: https://docs.google.com/document/d/1nIPGYKIA9I_OtNLA-EtQuSLVxum-sQaW/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true
 - Earlier Word versions v01 and v02 are superseded by v03.
 - Supplementary Methods Word file created/read back with `python-docx`: https://docs.google.com/document/d/1x1jiZFDUB2H3FK5xlCTwKrd4LGwHENJE/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true. It is A4 landscape and contains seven editable tables.
 - ReportLab QA previews were created and visually inspected. Main manuscript: 19-page approximation; Table 9 is now legible, Tables 1–11 and Figures 1–6 render. Supplementary Methods: 12-page landscape approximation with seven tables. These are internal QA previews, not journal submission PDFs.
-- Current G07 response draft was updated to reference Supplementary Table S1; blob SHA-1: `08315f2c87d18c7f273ab6eaf098c9f2fd9a77be`.
+- Current G07 response draft was updated to reference Supplementary Table S6; blob SHA-1: `08315f2c87d18c7f273ab6eaf098c9f2fd9a77be`.
 
 ### Remaining G06/G08 checks
 - Inspect the actual Word rendering in Word/compatible software, since ReportLab QA is an approximation and cannot prove identical pagination.
