@@ -369,12 +369,14 @@ Note: precision is undefined (—) when no positive predictions are produced.
 
 **Table 9. Pooled negative-state reliability at the primary fixed operating point.**
 
-| Train → Test | Seed–object opportunities | Seed–image opportunities | TP | FP | FN | Micro recall | Micro FNR | Macro recall | Macro FNR | Precision | F1 | FPPI |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Y → Y | 396 | 558 | 126 | 41 | 270 | 0.31818 | 0.68182 | 0.32641 | 0.67359 | 0.75449 | 0.44760 | 0.07348 |
-| C → C | 309 | 414 | 6 | 15 | 303 | 0.01942 | 0.98058 | 0.01554 | 0.98446 | 0.28571 | 0.03636 | 0.03623 |
-| Y → C | 309 | 414 | 19 | 156 | 290 | 0.06149 | 0.93851 | 0.05211 | 0.94789 | 0.10857 | 0.07851 | 0.37681 |
-| C → Y | 396 | 558 | 5 | 0 | 391 | 0.01263 | 0.98737 | 0.01299 | 0.98701 | 1.00000 | 0.02494 | 0.00000 |
+| Train → Test | Micro recall | Micro FNR | Macro recall | Macro FNR | Precision | F1 | FPPI |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Y → Y | 0.31818 | 0.68182 | 0.32641 | 0.67359 | 0.75449 | 0.44760 | 0.07348 |
+| C → C | 0.01942 | 0.98058 | 0.01554 | 0.98446 | 0.28571 | 0.03636 | 0.03623 |
+| Y → C | 0.06149 | 0.93851 | 0.05211 | 0.94789 | 0.10857 | 0.07851 | 0.37681 |
+| C → Y | 0.01263 | 0.98737 | 0.01299 | 0.98701 | 1.00000 | 0.02494 | 0.00000 |
+
+The full pooled seed-object and seed-image denominators and TP/FP/FN counts are provided in Supplementary Table S1.
 
 The 103 Y→C and 132 C→Y pooled object opportunities underlying the consensus-miss fractions are not independent observations; each object is evaluated by three fixed seed models. The corresponding pooled consensus missed fractions were 93/103 (0.90291) and 128/132 (0.96970).
 
