@@ -2,7 +2,7 @@
 **Manuscript:** RINENG-D-26-23702  
 **Title:** Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring: A Multi-Seed Bidirectional Evaluation  
 **Target journal:** Results in Engineering  
-**Status:** working response draft aligned to the G06 integrated manuscript; final page/line anchors and author approval are pending.
+**Status:** page/line anchors inserted against the final line-numbered G06 v3 manuscript; author approval and unresolved experimental requests remain pending.
 
 **Page/line convention:** References below point to the final line-numbered 29-page manuscript (G06 v3 PDF/Word). Table and figure captions carry line numbers; table-cell contents are identified by table number and page.
 
@@ -12,7 +12,7 @@ We thank the Editor and the reviewers for their detailed assessment. We have rev
 
 The revised manuscript remains a YOLO11m-only, bidirectional multi-seed case study. We have not completed an additional detector-architecture comparison, a standard-augmentation training control, or a controlled training/data intervention. We therefore identify these requests as experimentally unfulfilled rather than implying that diagnostic analyses are substitutes for the requested experiments. Similarly, we distinguish the author's original single-curator review from independent second-rater validation, and we do not claim full contextual label equivalence or source-disjoint test sets.
 
-The integrated working manuscript is currently maintained as a Markdown source. Exact revised page and line numbers will be inserted after the editable Word manuscript is formatted and checked. The section and table locations below are therefore provisional anchors, not final page/line references.
+The revised editable manuscript and its rendered PDF have been formatted and checked. The page/line references below correspond to the 29-page line-numbered G06 v3 manuscript. The response retains explicit scope limitations for the experiments that were not completed.
 
 ---
 
@@ -228,18 +228,18 @@ The primary training recipe disabled online stochastic augmentation. No separate
 
 **Changes in manuscript:** §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §S9.  
 **Status:** Partially addressed. Checkpoint sensitivity is complete; standard-augmentation control remains experimentally unfulfilled.  
-**Final page/line:** pp. 7–8, lines 191–216; p. 20, lines 480–500; pp. 25–26, lines 595–642.
+**Final page/line:** pp. 7–8, lines 191–216; pp. 20–21, lines 480–500 (including Table 7, p. 21, line 499); pp. 25–26, lines 595–642.
 
 ---
 
-## Outstanding items before this response can be finalized
+## Remaining author and submission gates
 
-1. Complete the final Word manuscript layout and inspect the rendered PDF.
-2. Verify that Figures 1–6 are embedded in the manuscript at the locations cited and that their separate source files are included.
-3. Confirm whether Tables 8–11 should remain in the main text or move to supplementary material under the journal's current requirements.
-4. Verify all supplementary files and data/code availability links.
-5. Replace every provisional section/table anchor with actual revised page and line numbers.
-6. Retain the full original reviewer comments above and cross-check every response against the final manuscript.
-7. Obtain author approval of the final response and the explicitly unfulfilled experimental requests.
+1. Confirm the AI-use declaration in the manuscript accurately describes the author's use of ChatGPT for manuscript organization, language editing, and consistency checking.
+2. Approve the transparent limitation that the archived exploratory AI-assisted visual-screening record does not preserve the specific tool, model/version, or developer. If that limitation is not acceptable, remove the AI-screening results from the submission and revise the R1.2/R2.3 response accordingly; do not infer a model version.
+3. Approve the scope-limited disposition of the experimentally unfulfilled requests: R2.2 (additional architecture), the controlled training/data intervention component of R2.5, and the standard-augmentation control component of R2.8.
+4. Confirm the final data/code availability links and the exact supplementary-file inventory in Editorial Manager.
+5. Retain the full original reviewer comments above and obtain author approval of the final rebuttal.
 
-**Submission status:** This is a working point-by-point response, not a final rebuttal. R2.2, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. R1.2/R2.3, R1.4/R2.6, and R2.4 remain partially addressed within the stated evidence and limitations.
+Tables 8–11 remain in the main manuscript because they provide the safety-oriented and diagnostic results added in direct response to the reviewers. Supplementary Tables S1–S7 provide the extended mapping, support, per-seed, checkpoint, denominator, and resolution details.
+
+**Submission status:** The response has actual page/line anchors and is aligned with the formatted G06 v3 manuscript. It is not yet an approved final rebuttal. R2.2, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. R1.2/R2.3, R1.4/R2.6, and R2.4 remain partially addressed within the evidence and limitations stated in the manuscript.
