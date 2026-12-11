@@ -8,11 +8,11 @@ For each reviewer item, preserve the comment text as recorded in the current G07
 
 ## R1.1 — Research gap and scientific contribution
 
-### Reviewer comment (verbatim as preserved in G07)
-> The research gap and scientific contribution should be clarified more explicitly. Cross-domain generalization and domain adaptation have already been extensively investigated in construction-site object detection. The authors should explain how the proposed bidirectional evaluation differs from previous studies and clarify its methodological contribution beyond applying an existing YOLO11m architecture to two datasets.
+### Reviewer request (paraphrased; full wording retained in the private G07 source)
+The reviewer asks for stronger evidence that the nine-class mapping is semantically defensible across the two datasets, that differences in annotation policy and class definitions have been considered, and that the three negative-state categories (no_helmet, no_gloves, no_boots) represent comparable visual states. The overarching Reviewer 1 assessment also explicitly raises the effect of unequal filtering.
 
 ### Evidence inspected
-1. Google Drive G07 working response: `RINENG-D-26-23702_G07_Response_to_Reviewers_Working` (Google Doc ID `1XqwSBa64EPrvaBDe4AYP5VV-Lq4gq23e6pKravW6j4s`). The R1.1 response labels the item “Addressed by revised framing”.
+1. Private Google Drive G07 working response; its R1.1 comment block was checked against the original journal decision email dated 30 November 2026. The R1.1 response labels the item “Addressed by revised framing”.
 2. Google Drive G06 line-numbered manuscript: `RINENG-D-26-23702_G06_Manuscript_Final_LineNumbered_v3.pdf` (Drive file ID `1sE8Bkp2du7dDvdtlzT9BPwILZhv79JPH`). Direct text extraction inspected pages 1–3 and 27.
 3. Editable line-numbered G06 manuscript: `RINENG-D-26-23702_G06_Manuscript_Final_LineNumbered_v3.docx` (Google Doc ID `1AE6ZK5hVgRAE9yErpDTcERHfvr6xHGPX`), with Introduction and related-work paragraphs read directly.
 4. Current G07 response points to manuscript pp. 1–3, lines 6–100, and p. 27, lines 653–666. PDF page extraction confirms the related-work/research-gap discussion occupies p. 2 lines 31–65 and p. 3 lines 66–100; the conclusion is on p. 27 and includes the stated scope limitations.
@@ -44,5 +44,139 @@ For each reviewer item, preserve the comment text as recorded in the current G07
 **Substantively addressed — provisional close, with a minor clarification recommended.**
 - No additional experiment is required to answer R1.1 because the requested issue is principally the framing and distinction of the contribution.
 - The existing response is directionally accurate. The proposed wording is more explicit about the difference from adaptation and multi-site studies and the precise analytical contribution.
-- Do not mark R1.1 finally closed until the standalone original reviewer report is compared against the G07 quotation and the author approves the final response.
+- The original journal decision email dated 30 November 2026 has now been located in Gmail. Its R1.1 numbered comment was compared with the G07 source and matches. R1.1 remains provisional only pending author approval of the final response.
 - No manuscript or G07 response edits were made in this audit. Manuscript production remains deferred until all 13 comments have been audited.
+
+
+---
+
+## R1.2 — Dataset harmonization, annotation consistency, and filtering
+
+### Original-source verification
+The original journal decision email titled “Your Submission”, dated 30 November 2026, was retrieved from the connected Gmail account. The numbered Reviewer 1 comment on dataset harmonization was compared with the private G07 `Original comment` block and matches. The reviewer's overarching assessment also raises the effect of unequal filtering; that broader concern is included in this audit because it is directly relevant to R1.2. The confidential verbatim wording is not reproduced in this public repository record.
+
+### Evidence inspected
+1. **Private G07 working and final response files.** R1.2 is currently classified as “Partially addressed”. The current response accurately discloses single-curator review, partial contextual equivalence, AI-assisted screening limitations, and post-training inspection of selected held-out pixels. Its “Changes in manuscript” list, however, cites Supplementary Methods §§S7 and S12 but omits the directly relevant §§S1–S2 and Supplementary Tables S1–S3.
+2. **G06 line-numbered manuscript PDF v3**, pages 5–7 (Methods §2.2, lines 120–190), pages 9–10 (§2.7, lines 255–280), pages 11–12 (§2.10 and results, lines 293–343), page 19 (§3.5, lines 427–446), and pages 25–26 (§4.1, lines 595–642).
+3. **G06 Supplementary Methods PDF**, §§S1–S2 and S12, Supplementary Tables S1–S3, and the filtering-support discussion in S2.7.
+4. **Stage 3 semantic audit record**, dated 20 September 2026: `Stage3_semantic_harmonization_closure_2026-09-20.md`, `semantic_review_final_2026-09-20.csv`, `ontology_frozen_v1.yaml`, and `build_semantic_harmonization_bundle.py`.
+5. **Stage 4.5 filtering evidence**, including `Stage4_5_conservative_adjudication_decision_2026-09-20.md`, `Stage4_5_adjudication_and_policy_2026-09-20.md`, `stage4_5_label_completeness_audit.py`, `apply_stage4_5_conservative_filter.py`, the final freeze workflow, and successful workflow run 35536050231/job 106145160100.
+6. **Stage 12E semantic evidence**, including `STAGE12E_CROSS_DOMAIN_SEMANTIC_AUDIT_PREPARATION.md`, `STAGE12E_AI_ASSISTED_SEMANTIC_BATCH7.md`, and `STAGE12E_G03_AUTHOR_HUMAN_REVIEW_CORRECTION_2026-12-11.md`.
+7. **Stage 12F recovery record**, confirming recovery of the two final filtered derivatives and verification of 3,094 images, 18,985 objects, 6,188 image/label file hashes, and both frozen manifest fingerprints.
+
+### Evidence findings
+
+#### A. Ontology and semantic comparability
+- The frozen ontology maps nine canonical classes between Y-PPE and Construction-PPE. It excludes Y-PPE `No Safety Vest`, Construction-PPE `no_goggle`, and Construction-PPE `none` because strict one-to-one counterparts were not established.
+- Y-PPE polygon annotations were deterministically converted to enclosing axis-aligned bounding boxes; the original source annotations were not modified.
+- The three negative-state definitions are explicitly bounded: uncovered head/head region; bare or unprotected hand region; and non-boot/non-safety-footwear or exposed-foot region. These are dataset-defined visual categories, not independently verified workplace violations.
+- The historical Stage 3 audit generated 108 visual panels: six class-positive examples per dataset for each of the nine candidate classes, drawn from train and validation only. The test split was not used in that pre-training visual audit.
+- The class-level review CSV records **YES** for object-definition match and box-extent match, but **PARTIAL** for contextual match for each of no_helmet, no_gloves, and no_boots. The CSV contains class-level decisions, not 108 independent per-image ratings or an inter-rater statistic. The deterministic sampling code selects examples per class; 108 panels should not be described as 108 unique independent images.
+- The Stage 3 preparation record states that a complete Construction-PPE annotation manual was not established by that protocol. Therefore, the evidence supports a visually defined ontology, not full source-policy equivalence.
+
+**Assessment:** The manuscript accurately reports the visual comparability result and partial context match. It must not imply that annotation policies were fully harmonized or independently validated.
+
+#### B. Original human curation and independent review
+- The primary researcher attests that every image underwent human visual review before and after training and during iterative annotation/bounding-box correction. This is a completed **single-curator, author-attested** quality-control process.
+- No independent second-rater assessment or inter-rater agreement is available. This is not evidence that no human review occurred; it is a limit on independent reproducibility and agreement estimation.
+- The 108-panel historical semantic audit is separate from the later Stage12E supplementary screening and must not be conflated with it.
+
+**Assessment:** G06 correctly distinguishes original author review from independent second-rater validation. No mandatory two-rater requirement has been identified in the original reviewer wording; do not invent one.
+
+#### C. Structural annotation audit
+- The audit covered 1,778 Y-PPE images (9,471 retained objects) and 1,316 Construction-PPE images (9,514 retained objects), i.e. the complete final filtered cohorts.
+- It found no exact duplicate annotation rows and no opposite-state overlap pairs meeting IoU ≥ 0.50.
+- One byte-identical image pair within Y-PPE training had differing boots-box geometry (matched IoUs 0.857 and 0.711). Both records were retained unchanged.
+- These checks concern label-file structure, geometry and selected overlap criteria. They do not prove semantic completeness, contextual equivalence, or source independence.
+
+**Assessment:** Useful supporting evidence, but not a substitute for semantic adjudication. The retained duplicate pair is a disclosed residual annotation inconsistency.
+
+#### D. Revision-stage supplementary screening
+- The private Stage12E packet comprised 486 unique images: 416 selected image–class memberships (333 unique class-positive images) and 180 unconditioned image memberships, with 27 image overlaps between the two sampling designs.
+- The structured AI-assisted target-membership table assessed 325/416 memberships: 213 compatible, 56 uncertain, and 56 possible localization discrepancies. The other 91 memberships were unassessed in that specific table.
+- The separate image-level completeness screen was completed for 180/180 planned images. Fourteen previously pending screens yielded one possible negative omission, 11 with no clear omission, and two uncertain observations.
+- The audit recorded 31 candidate image–class label-absence cases across 25 images. Textual absence alone does not establish a missing annotation; visibility, context, and source annotation policy remain relevant.
+- The batch record reports 241 unique image IDs inspected across the AI-assisted batches by batch 7, with 245 packet images not yet used in that AI-assisted screening. Thus, “486-image packet” is the sampling-frame size, not a claim that all 486 images received completed AI-assisted review.
+- The archived record does not identify the specific AI tool, model/version, or developer. These flags are therefore exploratory and not reproducible at model level. They were not used to change labels, splits, model selection, or primary metrics.
+
+**Assessment:** G06 and G07 correctly avoid presenting these AI-assisted flags as confirmed annotation errors, prevalence estimates, or independent human agreement. Retain this limitation.
+
+#### E. Filtering rule and unequal filtering effects
+The final implemented rule is deterministic and annotation-only:
+- Map the nine shared classes and convert Y-PPE polygons to enclosing axis-aligned boxes.
+- For prespecified critical excluded-to-retained source relationships, classify a source box as structurally matched if IoU ≥ 0.50 or if at least 80% of the excluded-box area is contained within a candidate retained box.
+- Exclude an image if it becomes empty after nine-class harmonization or contains at least one critical unmatched annotation.
+- Apply the same image-membership rule to train, validation, and test. The rule uses source annotation labels and box geometry, not model predictions, loss, confidence, or test metrics.
+
+The final executed exclusions in Supplementary Table S2 were:
+| Dataset | Pre-filter images | Excluded | Final images | Exclusion rate |
+|---|---:|---:|---:|---:|
+| Y-PPE | 2,288 | 510 | 1,778 | 22.29% |
+| Construction-PPE | 1,352 | 36 | 1,316 | 2.66% |
+
+The difference is 19.63 percentage points; the Y-PPE exclusion rate is approximately 8.37 times the Construction-PPE rate. Split-specific exclusion rates were Y-PPE 22.51%/22.44%/20.51% and Construction-PPE 2.88%/1.49%/2.13% for train/validation/test, respectively.
+
+Supplementary Methods §S2.7 reports that conservative filtering changed negative-state class support from the initial ontology-mapping step to final v2 by:
+| Class | Y-PPE reduction | Construction-PPE reduction |
+|---|---:|---:|
+| no_boots | 43.0% | 19.1% |
+| no_helmet | 34.8% | 10.9% |
+| no_gloves | 26.0% | 9.2% |
+
+The Y-PPE reason-token counts (282 harmonized_empty, 171 critical_unmatched:Soft Hat, 113 critical_unmatched:Child, 73 critical_unmatched:No Safety Attire) overlap and must not be summed as mutually exclusive image counts. Construction-PPE excluded 36 images: 35 with critical_unmatched:none only and one with both none-unmatched and harmonized_empty.
+
+**Assessment:** The final filtering rule is documented and its counts are present in the supplement, but the unequal attrition and class-support changes are not explicitly integrated into the current G07 R1.2 response and are not highlighted in the main-text narrative. This is a substantive rebuttal omission because the original Reviewer 1 overview explicitly raises unequal filtering. The paper correctly limits inference to the structurally harmonizable subsets, but should make the differential attrition and its implications more visible.
+
+#### F. Test-pixel exposure and source independence
+- The original pre-training Stage 3 semantic sample used train/validation images only, and the final Stage 4.5 filtering decision used annotation metadata and geometry without opening test pixels.
+- Selected held-out image pixels were nevertheless examined in later author-performed and revision-stage post-training semantic/source-integrity audits. These checks did not alter frozen labels, split membership, model selection, or primary metrics.
+- The manuscript correctly states that test sets must not be described as blind or untouched. Broader source/video/subject/site/session independence remains unverified.
+
+**Assessment:** The current G06 disclosure is appropriate. Do not claim source-disjoint or untouched test data.
+
+### Additional traceability findings
+1. **Expired workflow artifact:** the final Stage 4.5 workflow log confirms successful upload of artifact 10612876023 with SHA-256 digest `24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f` and a 30-day retention setting. The current GitHub Actions artifact listing is empty and a direct artifact download returns 404. Searches of the connected Drive and repository did not locate a preserved row-level exclusion manifest. The filtering scripts, workflow logs, final decision record, counts, and final dataset fingerprints remain available, but the original row-level artifact was not re-opened in this audit. The statement in G06 that full exclusion manifests are retained and can be supplied should be verified; otherwise regenerate the manifests from the frozen source inputs and pinned script, checksum and archive them, or narrow the availability statement.
+2. **Earlier policy-note discrepancy:** an earlier Stage 4.5 policy note describes retaining Y-PPE harmonized-empty images when their excluded annotation set is exactly Animal. The final filter implementation and final freeze decision exclude every harmonized-empty image, without that exception. G06 matches the final implementation. The earlier policy note should be explicitly marked as superseded by the final freeze, with the policy change and rationale documented, so the repository does not retain two apparently conflicting rules.
+3. The final Stage12F recovery verifies the final filtered dataset bundle and manifest hashes; it does not by itself recover the expired row-level exclusion manifest.
+
+### Critical assessment
+**What is adequately addressed**
+- A prespecified nine-class mapping and explicit excluded classes are documented.
+- The negative-state categories are defined as visual states, with the context limitation stated.
+- A historical pre-training visual audit and original author-curator review are disclosed.
+- Structural checks and one residual duplicate-image box discrepancy are reported.
+- The deterministic filtering rule, final image counts, final class support, and final cohort interpretation are documented.
+- Post-training held-out image inspection and the absence of independent second-rater agreement are disclosed.
+
+**What remains insufficient**
+- Full annotation-policy equivalence is not established; a complete Construction-PPE annotation manual was not established in the Stage 3 audit.
+- The 108-panel evidence is a small qualitative sample with class-level outcomes, not independent per-image validation or inter-rater reliability.
+- The Stage12E AI-assisted screen is non-reproducible at model level and cannot be treated as validated annotation adjudication.
+- Differential filtering is quantitatively large and affects the three negative-state supports, but the current rebuttal does not explain this sufficiently.
+- The row-level exclusion manifest is not presently retrievable from the expired workflow artifact; its claimed availability must be corrected or the manifest regenerated and archived.
+- The earlier Stage 4.5 policy note and final implemented rule need an explicit supersession record.
+
+### Recommended manuscript and response corrections
+1. In the G07 R1.2 “Changes in manuscript” list, add Supplementary Methods §§S1–S2 and Supplementary Tables S1–S3. Retain the existing references to §§2.2, 2.7, 2.10, 3.5, and 4.1; Supplementary Methods §§S7 and S12; and Figure 2.
+2. Add a concise main-text statement of the unequal filtering rates (22.3% Y-PPE versus 2.7% Construction-PPE) and the largest negative-class support reductions, or explicitly direct the reader to Supplementary Methods §S2.7 and explain why these unequal changes limit representativeness.
+3. State that policy-level equivalence could not be fully established because complete source annotation manuals were not available/established in the audit, and that the historical panel review rated contextual equivalence as partial.
+4. Preserve the distinction between the original author-performed single-curator review and the separate, incomplete AI-assisted supplementary screen. Do not claim independent human agreement.
+5. Correct the claim that row-level exclusion manifests remain available unless they are regenerated and archived with a verifiable checksum.
+6. Mark the earlier Stage 4.5 animal-only empty-image exception note as superseded by the final implementation, with the reason for the final policy recorded.
+7. Do not change frozen labels, split membership, checkpoints, or primary metrics merely to make the audit appear complete. No new training is required for this comment.
+
+### Proposed response wording (for author approval; not yet inserted into G07)
+> We agree that matching class names alone does not establish semantic equivalence. We therefore used a prespecified nine-class ontology based on object/state definition and localization target, excluded source categories without defensible one-to-one counterparts, and converted Y-PPE polygon annotations to enclosing axis-aligned bounding boxes for the shared detection task. A historical pre-training review prepared 108 visual panels (six class-positive examples per dataset for each of the nine classes, drawn from training and validation images). For no_helmet, no_gloves, and no_boots, the recorded class-level judgments were YES for object-definition match and box-extent match, but PARTIAL for contextual equivalence. The original primary researcher also attests that all images underwent human visual review and iterative annotation/bounding-box correction; this was a single-curator process, not independent multi-rater validation. No complete Construction-PPE annotation manual was established in the audit, and no inter-rater agreement is available. We therefore interpret the negative-state labels as dataset-defined visual categories rather than fully context-validated occupational violations.
+>
+> We additionally performed structural checks across the final filtered cohorts (1,778 Y-PPE images/9,471 retained objects and 1,316 Construction-PPE images/9,514 retained objects). No exact duplicate annotation rows or opposite-state overlaps at IoU ≥ 0.50 were found. One byte-identical pair within Y-PPE training had differing boots-box geometry (IoUs 0.857 and 0.711); both records were retained and this residual inconsistency is disclosed. A later supplementary AI-assisted screen assessed 325/416 selected image–class memberships (213 compatible, 56 uncertain, and 56 possible localization discrepancies); 91 memberships were not assessed in that specific table. A separate image-level completeness screen was completed for 180/180 planned images. The 31 candidate label-absence cases across 25 images are screening flags, not confirmed annotation errors or a prevalence estimate. The archived record does not identify the AI tool/model version or developer, so these flags are exploratory and not a validated or independently reproducible annotation method.
+>
+> The final annotation-only filtering rule was applied consistently to train, validation, and test before model training. It excluded images that became empty after nine-class mapping or contained a critical unmatched excluded annotation, using prespecified structural criteria (IoU ≥ 0.50 or at least 80% excluded-box containment). This removed 510/2,288 Y-PPE images (22.3%) and 36/1,352 Construction-PPE images (2.7%). The unequal filtering also changed negative-class support: no_boots/no_helmet/no_gloves decreased by 43.0%/34.8%/26.0% in Y-PPE and 19.1%/10.9%/9.2% in Construction-PPE. We now make clear that the final test cohorts represent the structurally harmonizable subsets of the source datasets, not the full source populations, and that these changes may affect representativeness. The filtering decisions used source annotation metadata and geometry, not model predictions or test metrics. Selected held-out image pixels were inspected only in later post-training audits; no labels, split membership, model selection, or primary metrics were changed. Full contextual equivalence and source/scene independence therefore remain limitations.
+
+### Disposition
+**Partially addressed — do not close yet.**
+
+The response and manuscript contain substantial, appropriately bounded evidence, but the rebuttal does not yet address the unequal filtering effect with sufficient prominence. Full policy-level semantic equivalence and independent inter-rater agreement are not established. The AI-assisted screening is exploratory and not model-reproducible. The row-level exclusion manifest is not currently retrievable from the expired workflow artifact, and the older policy note conflicts with the final all-empty exclusion rule.
+
+**No additional detector training is required.** R1.2 can be answered through transparent reporting, correction of the response and manuscript emphasis, and restoration of filtering-artifact traceability. Final closure depends on those corrections and author approval; do not claim that complete semantic equivalence has been proven.
+
+No manuscript, G07 final response, labels, splits, checkpoints, or metrics were modified during this audit.
