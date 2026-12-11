@@ -36,7 +36,6 @@ Status: **FIGURE ASSETS NOT YET CREATED OR EMBEDDED**
 
 ## Asset generation and storage — 11 December 2026
 
-<badge status omitted>
 All six figures were reconstructed from the locked G04/manuscript values, visually inspected, and stored in Google Drive in the folder:
 https://drive.google.com/drive/folders/1p4y6HDH6eU_VzPQj5Kr4JukqDVNyHvqr
 
