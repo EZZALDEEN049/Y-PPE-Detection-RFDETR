@@ -93,3 +93,27 @@ The 10 December author clarification that the final revised manuscript is the ou
 G02 closed within baseline-recovery scope; G03 administratively closed with limitations; G04 numerical lock complete; G05 response draft complete but author approval pending; G06 integrated manuscript/figures/supplement/Word working file created but visual/layout QA open; G07 point-by-point response draft created but anchors and approval pending; G08–G10 open.
 
 No new model training, inference, threshold selection, label edit, split change, or primary metric recomputation was performed during this G06/G07 document integration.
+
+
+
+
+## 11 December 2026 — latest v03 superseding state
+
+This addendum supersedes the earlier G06 file-version and Table 9 layout notes.
+
+- Integrated Markdown SHA-1: `060816ada4660acee733fce584d8ec94c189b59a`.
+- Main Word manuscript v03: https://docs.google.com/document/d/1nIPGYKIA9I_OtNLA-EtQuSLVxum-sQaW/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true. Local file: `/mnt/data/RINENG-D-26-23702_G06_Editable_Manuscript_v03_2026-12-11.docx`.
+- Main Table 9 is now eight columns. Full seed-object/seed-image denominators and TP/FP/FN counts are in Supplementary Table S1 (six columns). This resolves the main-text table-width issue identified in QA.
+- Supplementary Methods Markdown SHA-1: `1a594691a76030d78492845b5145056d57462b02`.
+- Supplementary Word file: https://docs.google.com/document/d/1x1jiZFDUB2H3FK5xlCTwKrd4LGwHENJE/edit?usp=drivesdk&ouid=105368177576267275146&rtpof=true&sd=true. Local file: `/mnt/data/RINENG-D-26-23702_G06_Supplementary_Methods_v01_2026-12-11.docx`. It is A4 landscape and has seven editable tables.
+- ReportLab QA previews: main manuscript 19-page approximation; supplementary methods 12-page landscape approximation. These previews were inspected for table/figure readability but are not final journal PDFs. Actual Word/compatible-software rendering still requires review.
+- Updated G07 response SHA-1: `08315f2c87d18c7f273ab6eaf098c9f2fd9a77be`.
+
+### Next execution sequence
+1. Open Word v03 and the supplementary DOCX in a compatible editor; inspect page breaks, table header repetition, figure positions, reference formatting, and wide supplementary tables.
+2. Confirm the current Results in Engineering Guide for Authors and Editorial Manager file requirements.
+3. Freeze manuscript/supplement content; add continuous line numbering and record final page/line anchors.
+4. Update G07 response anchors and verify each response against the final files.
+5. Complete G08 cross-file/numerical/reference QA and G09 upload package freeze.
+
+No training, inference, threshold selection, annotation change, split change, or primary metric recomputation was performed during this layout work.
