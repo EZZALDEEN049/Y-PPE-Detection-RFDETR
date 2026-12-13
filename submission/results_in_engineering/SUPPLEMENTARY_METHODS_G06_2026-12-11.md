@@ -425,7 +425,7 @@ The archived AP-match diagnostic filtered saved post-NMS AP-match flags; it did 
 - Y-PPE → Construction-PPE micro recall increased from 0.06796 to 0.11974, while FPPI increased from 0.36473 to 1.27536.
 - Construction-PPE → Y-PPE micro recall increased from 0.01515 to 0.03788, while FPPI increased from 0.00000 to 0.08602.
 
-At confidence 0.25, 11 of 36 seed–class recall comparisons differed from the primary fixed-point evaluation because the matching procedures differ. These diagnostics are not substituted for the primary fixed-point counts and were not used to select a test threshold.
+Because this diagnostic filters saved post-NMS AP-match flags rather than rematching raw boxes at each confidence threshold, it is reported as a separate sensitivity analysis and is not directly interchangeable with the primary fixed-point counts. It was not used to select a test threshold.
 
 ### S13.2 Focused CPU geometry diagnostic
 
