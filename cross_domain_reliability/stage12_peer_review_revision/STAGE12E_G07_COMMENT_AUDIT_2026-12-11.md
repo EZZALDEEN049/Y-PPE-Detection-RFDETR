@@ -180,3 +180,78 @@ The response and manuscript contain substantial, appropriately bounded evidence,
 **No additional detector training is required.** R1.2 can be answered through transparent reporting, correction of the response and manuscript emphasis, and restoration of filtering-artifact traceability. Final closure depends on those corrections and author approval; do not claim that complete semantic equivalence has been proven.
 
 No manuscript, G07 final response, labels, splits, checkpoints, or metrics were modified during this audit.
+
+
+---
+
+## R1.3 — Recent PPE literature and reviewer-suggested studies
+
+### Original-source verification
+The original journal decision email, “Your Submission”, dated 30 November 2026 (manuscript RINENG-D-26-23702), was retrieved from Gmail. The full R1.3 comment was checked against the G07 `Original comment` block. The wording and both suggested titles match. The reviewer asks for critical discussion of:
+1. Wang et al., “Safety Helmet Monitoring on Construction Sites Using YOLOv10 and Advanced Transformer Architectures with Surveillance and Body-Worn Cameras,” DOI: 10.1061/JCEMD4.COENG-16760.
+2. Wang, “Automated non-PPE detection on construction sites using YOLOv10 and transformer architectures for surveillance and body worn cameras with benchmark datasets,” DOI: 10.1038/s41598-025-12468-8.
+
+### Independent bibliographic verification
+
+**Study [30] — ASCE / Journal of Construction Engineering and Management**
+- Title: *Safety Helmet Monitoring on Construction Sites Using YOLOv10 and Advanced Transformer Architectures with Surveillance and Body-Worn Cameras*.
+- Authors: Seunghyeon Wang, Sungman Park, Jaejun Kim, and Juhyung Kim.
+- Journal: *Journal of Construction Engineering and Management*, 151(11), article 04025186.
+- Published online 3 September 2025; issue November 2025.
+- DOI: `10.1061/JCEMD4.COENG-16760`.
+- The ASCE publisher abstract was directly inspected. It confirms that the study uses YOLOv10 for safety-helmet versus non-safety-helmet detection from surveillance and body-worn images; compares CNN backbones with ViT, Swin Transformer, PVT, MobileViT, and Axial Transformer; and validates on four benchmark datasets.
+- The publisher abstract reports Swin Transformer mAP 94.24% for surveillance images and 90.86% for body-worn camera images. The reported AP50 values are 96.55%/91.92% (safety/non-safety helmet) for surveillance and 93.25%/88.47% for body-worn imagery.
+- Full-text access was not available through the publisher page during this audit. Therefore, claims beyond the official publisher abstract (e.g. detailed split protocol, exact per-benchmark procedures, annotation details, and full limitations) have not been independently checked against the complete article. Do not claim full-text verification.
+
+**Study [31] — Scientific Reports**
+- Title: *Automated non-PPE detection on construction sites using YOLOv10 and transformer architectures for surveillance and body worn cameras with benchmark datasets*.
+- Author: Seunghyeon Wang.
+- Journal: *Scientific Reports*, 15, Article 27043 (2025), published 25 July 2025.
+- DOI: `10.1038/s41598-025-12468-8`; PMID 40715598; PMCID PMC12297540.
+- The full open-access article was inspected through the Nature/Springer Nature page and its PMC-indexed full-text content.
+- It evaluates YOLOv10 with ViT, Swin Transformer, and PVT backbones for multiple dataset-defined non-PPE categories (non-helmet, non-mask, non-vest, non-glove, and non-shoes). It combines site surveillance, body-worn footage, and public benchmark sources. It reports 85,875 initially extracted on-site images, a selected 2,297-image site subset, 530 SHWD images, and 565 SHCVP images, for 3,392 images before the described augmentation process.
+- The article describes 42 surveillance cameras across seven Korean construction sites and body-worn cameras on 35 workers at five of those sites. It reports random 60/20/20 image partitioning and selectively applies eight augmentation techniques to 102 non-safety-helmet images, producing 816 augmented images.
+- The abstract reports Swin-based YOLOv10 AP50 values of 92.4% non-helmet, 88.17% non-mask, 87.17% non-vest, 85.36% non-glove, and 83.48% non-shoes, with overall AP50 87.32%.
+- The study reports performance differences across acquisition conditions (including illumination, near/far field, indoor/outdoor, and worker overlap) and external benchmark testing. Its design is not equivalent to a frozen bidirectional cross-dataset transfer experiment; its reported performance should not be treated as directly comparable to the current manuscript's metrics.
+
+### Manuscript implementation verified in G06
+The current G06 line-numbered PDF v3 was inspected directly:
+- Page 2, lines 52–65: general PPE monitoring literature and the first reviewer-suggested study.
+- Page 3, lines 66–100: the second suggested study, its categories/data sources, explicit warning against numerical comparison, distinction between non-shoes and no_boots, and the narrowed research-gap statement.
+- Page 29, lines 760–762: full reference entries [30] and [31].
+
+The inserted discussion states that:
+- Study [30] compares CNN and transformer backbones within YOLOv10 for helmet/non-helmet detection across surveillance and body-worn images and reports four benchmark datasets.
+- Study [31] extends to multiple dataset-defined non-PPE categories and includes multiple image sources/viewpoints.
+- Numerical results are not directly compared because datasets, class definitions, annotation policies, model protocols, and evaluation settings differ.
+- Non-shoes is not assumed semantically equivalent to the present dataset-defined no_boots class.
+
+### Critical assessment of the adequacy of the discussion
+
+**What is correct and supported**
+1. Both suggested studies are cited and bibliographic metadata/DOIs are verified.
+2. The stated architecture families and acquisition modalities for study [30] are supported by the ASCE publisher abstract.
+3. The multiple categories, data sources, and reported AP50 figures for study [31] are supported by the full open-access article.
+4. The manuscript correctly avoids direct numerical comparison across non-equivalent datasets/protocols.
+5. The distinction between non-shoes and no_boots is methodologically necessary and appropriately stated.
+6. The two studies are positioned as adjacent PPE-monitoring work, not as evidence that the current paper's bidirectional cross-domain estimand has already been tested in an equivalent design.
+
+**Residual issue**
+The current §1.1 discussion is accurate but remains relatively compressed. It describes differences in camera viewpoints, dataset composition, and architectures, but does not explicitly state the observed within-study performance differences by acquisition modality in study [30] (mAP 94.24% surveillance versus 90.86% body-worn), nor connect this example explicitly to the risk of conflating acquisition-viewpoint effects with dataset/domain effects. Study [31] also reports performance variation by illumination, viewing distance, and scene crowding/overlap; the current manuscript does not name these findings specifically. These details would strengthen the critical synthesis requested by the reviewer. They are not required to establish that the two papers were cited, but they are a reasonable minor enhancement to the discussion.
+
+A second limitation is that full text for study [30] was not accessible in this audit; only the official ASCE publisher abstract and metadata were independently verified. The discussion must remain within those abstract-supported claims.
+
+### Proposed response wording (for author approval; not yet inserted into G07)
+> We thank the reviewer for identifying these two relevant recent studies. We have included both papers in the revised literature review and critically distinguished their scope and evidence from the present evaluation. Wang et al. (2025, *Journal of Construction Engineering and Management*, DOI: 10.1061/JCEMD4.COENG-16760) evaluate YOLOv10-based helmet/non-helmet detection using surveillance and body-worn camera imagery and compare CNN backbones with ViT, Swin Transformer, PVT, MobileViT, and Axial Transformer backbones. Their publisher-reported results differ by acquisition modality (Swin-based mAP 94.24% for surveillance imagery and 90.86% for body-worn imagery), illustrating that camera viewpoint/acquisition conditions can be relevant to PPE detection performance. Wang (2025, *Scientific Reports*, DOI: 10.1038/s41598-025-12468-8) extends YOLOv10-based evaluation to multiple dataset-defined non-PPE categories using site surveillance, body-worn footage, and public benchmark sources, and reports performance variation across illumination, viewing distance, indoor/outdoor conditions, and worker overlap. These studies therefore provide relevant evidence on architecture and acquisition-condition sensitivity. However, their datasets, category definitions, annotation procedures, and evaluation protocols differ from our frozen bidirectional cross-dataset design. We therefore do not compare their AP values numerically with our results, and we do not equate their non-shoes category with our dataset-defined no_boots class. We have used these studies to contextualize the relevance of acquisition modality and dataset composition, while retaining the narrower scope of our own evaluation.
+
+### Disposition
+**Substantively addressed — provisional close, minor clarification recommended.**
+- The exact reviewer request and both suggested papers have been verified.
+- The citations, bibliography entries, and main-text discussion are present in G06.
+- The bibliographic records and DOI identifiers are independently verified.
+- Study [31] has been checked against the full open-access article; study [30] has been checked against the official ASCE publisher abstract only, not its full text.
+- No additional experiment is required for R1.3.
+- A concise addition reporting the acquisition-modality mAP difference in study [30] and the acquisition-condition findings in study [31] would make the critical discussion more explicit. This is a text-level enhancement, not a new experiment.
+- Do not finally close R1.3 until the proposed enhancement (if accepted) is actually inserted and checked in G06, and the author approves the final response.
+
+No manuscript or G07 response edits were made during this audit. R1.2 remains open and its outstanding evidence/response corrections are not superseded by the R1.3 review.
