@@ -376,3 +376,18 @@ Disposition: **PARTIALLY ADDRESSED — do not close yet.** The nine-class mappin
 Required next actions: add Supplementary Methods §§S1–S2 and Tables S1–S3 to the response anchors; make differential attrition and class-support changes explicit in the rebuttal and main-text/limitations narrative; disclose the absence of full source policy equivalence; regenerate and checksum the row-level exclusion manifest or correct its availability claim; and mark the earlier filter-policy note as superseded. No new detector training is required. No manuscript, G07 final response, labels, splits, checkpoints, or metrics were modified.
 
 The original journal email source has now been located, correcting the earlier R1.1 source caveat. Continue with R1.3 only after R1.2 corrections are recorded; do not proceed to manuscript production/layout ahead of the 13-comment audit.
+
+
+## 13 December 2026 — R1.3 independent literature verification completed
+
+R1.3 was checked against the original 30 November 2026 journal decision email and the current G06 line-numbered PDF v3. Both reviewer-suggested studies, the citation entries [30]–[31], DOI metadata, and the related-work discussion were inspected.
+
+Independent source verification:
+- Study [30] (DOI 10.1061/JCEMD4.COENG-16760): ASCE publisher metadata and official abstract verified, including YOLOv10, CNN/transformer backbones, surveillance/body-worn camera modalities, four benchmark datasets, and reported mAP differences (94.24% surveillance vs 90.86% body-worn for Swin). Full text was not accessible in this audit; claims are limited to the official abstract.
+- Study [31] (DOI 10.1038/s41598-025-12468-8): full open-access Scientific Reports article inspected. The dataset sources, camera acquisition modalities, YOLOv10 backbone comparisons, multiple non-PPE classes, random split, selective augmentation, AP50 results, and acquisition-condition findings were checked.
+
+G06 implementation is present at p.2 lines 52–65, p.3 lines 66–100, and p.29 lines 760–762. The discussion correctly avoids direct numerical comparison across different datasets/protocols and does not equate non-shoes with no_boots.
+
+Disposition: **SUBSTANTIVELY ADDRESSED — PROVISIONAL CLOSE; MINOR CLARIFICATION RECOMMENDED.** No experiment is needed. A concise addition explicitly reporting study [30]'s surveillance/body-worn mAP difference and study [31]'s illumination/view-distance/scene-overlap findings would strengthen the critical discussion. Final closure requires the author-approved response and, if the suggested enhancement is adopted, verification that it was actually inserted into G06. No manuscript or G07 edits were made. R1.2 remains open and its required corrections remain outstanding.
+
+Audit details: `STAGE12E_G07_COMMENT_AUDIT_2026-12-11.md` (R1.3 section).
