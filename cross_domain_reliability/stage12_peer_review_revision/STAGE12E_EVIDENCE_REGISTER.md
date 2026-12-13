@@ -371,3 +371,7 @@ R1.5 has been independently checked against the existing manuscript, supplementa
 The Stage 11E2 mAP50:95 image-cluster bootstrap was also confirmed from archived outputs: 12/12 archive reconstructions have zero validator delta; the replicate file contains 2,000 rows; and all six percentile intervals recomputed from those archived rows match the summary CSV. No model inference or bootstrap rerun was performed. The stale Stage 12C statement that Stage 11E2 remained blocked has been corrected.
 
 **Disposition:** R1.5 is addressed within the stated conditional estimands and limitations. No further bootstrap or training analysis is required for this comment. Exact page/line anchors remain pending regeneration of the final line-numbered G06 PDF.
+
+## 14 December 2026 — R2.1 independent audit
+
+R2.1 was checked against the current G06 Abstract, Introduction contributions, §1.1, Conclusion, and G07 response. The reviewer-suggested YOLOv10 studies and the Cross-HNM cross-site study were verified against publisher/index records. G06 already provides an evidence-bounded distinction between detector/adaptation studies and the present bidirectional YOLO11m reliability-evaluation design. G07 has been strengthened to state the comparison explicitly and to avoid algorithmic-novelty or architecture-independent claims. **R2.1 is addressed by revised framing and comparative positioning.** No experiments or metric analyses were repeated. The next comment is R2.2.
