@@ -360,3 +360,14 @@ The independent audit is recorded in [STAGE12E_R1.4_INDEPENDENT_AUDIT_2026-12-14
 **R1.4 remains partially addressed.** The available evidence establishes persistent class-specific failures and supports training support/scale differences as plausible correlates. It does not identify a primary causal mechanism. Annotation inconsistency is not established as the primary cause; visual information was not directly measured; and architecture-specific limitations cannot be isolated from a single completed architecture. The exact 11/36 recall-comparison count in G06/S13.1 remains unverified from the currently accessible per-seed comparison artifact; the distinct 23/36 negative-class TP/FP/FN-triple discrepancy is verified and must not be substituted for it.
 
 No new training, inference, threshold selection, checkpoint selection, label changes, split changes, or primary-metric recomputation occurred in the R1.4 audit.
+## 14 December 2026 — R1.4 response update and R1.5 uncertainty audit
+
+### R1.4
+The approved expanded R1.4 response has been inserted into G07. G06 §3.8 and Supplementary Methods §S13.1 have both removed the previously reported recall-only seed–class disagreement count because its source comparison file was not available. No replacement count has been inserted. The distinct TP/FP/FN protocol difference remains described only as an evaluation-protocol distinction in the independent audit; it is not substituted for the removed recall count. R1.4 remains partially addressed because the evidence does not identify a primary causal mechanism.
+
+### R1.5
+R1.5 has been independently checked against the existing manuscript, supplementary methods, archived Stage 11E bootstrap CSV, Stage 12C boundary-uncertainty protocol/script, and the completed Stage 11E2 Drive outputs. The original safety bootstrap remains a 10,000-replicate image-cluster analysis conditional on fixed models; the degenerate no_boots bootstrap intervals are explicitly marked non-informative in G06 Table 6. The separate complete-image three-seed endpoint reports 5/5 and 15/15 complete-failure images with exact 95% Clopper–Pearson intervals 0.478–1.000 and 0.782–1.000, respectively, and is correctly distinguished from object-level FNR and site-level uncertainty.
+
+The Stage 11E2 mAP50:95 image-cluster bootstrap was also confirmed from archived outputs: 12/12 archive reconstructions have zero validator delta; the replicate file contains 2,000 rows; and all six percentile intervals recomputed from those archived rows match the summary CSV. No model inference or bootstrap rerun was performed. The stale Stage 12C statement that Stage 11E2 remained blocked has been corrected.
+
+**Disposition:** R1.5 is addressed within the stated conditional estimands and limitations. No further bootstrap or training analysis is required for this comment. Exact page/line anchors remain pending regeneration of the final line-numbered G06 PDF.
