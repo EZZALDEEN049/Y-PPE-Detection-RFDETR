@@ -125,13 +125,16 @@ Whole-image exclusion changed the retained class distribution. Relative reductio
 The same predeclared annotation-only membership rule was applied to train, validation, and test before model training. No model prediction, loss, confidence, or test metric contributed to membership decisions. However, the author-performed single-curator review and later revision-stage supplementary semantic/source-integrity audits did include selected held-out image pixels. These post-training checks did not change the frozen labels, split membership, model selection, or primary evaluation metrics. The test sets therefore should not be described as blind or untouched. Because source annotations influence membership, the resulting test sets represent the **structurally harmonizable subset** of each source dataset rather than the complete cleaned source population.
 
 ### S2.9 Reproducibility evidence
-The final conservative filtering artifact is:
-- workflow run: `35536050231`
-- artifact ID: `10612876023`
-- head SHA: `eb87aa14dab07d7546e713c2d5eb68ef583f2d5a`
-- artifact digest: `sha256:24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f`
 
-The artifact contains the two exclusion manifests, structural summaries, filtering summaries, and final dataset summaries.
+The final conservative filtering workflow was recorded as:
+- workflow run: 35536050231
+- artifact ID: 10612876023
+- head SHA: eb87aa14dab07d7546e713c2d5eb68ef583f2d5a
+- artifact digest: sha256:24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f
+
+The historical workflow artifact contained the two row-level exclusion manifests, structural summaries, filtering summaries, and final dataset summaries. The artifact has expired and is no longer retrievable. A recovery attempt on 13 December 2026 stopped before the filtering stage because the current upstream Construction-PPE release asset no longer matches the byte-identical source archive pinned by the frozen pipeline. No replacement artifact or row-level exclusion manifests were produced, and no substitute source dataset was used. Accordingly, the original row-level exclusion manifests are not currently available and are not claimed as recovered.
+
+The repository retains the final workflow and policy records, aggregate exclusion counts by split, filtering summaries, before/after class-support table, final dataset summaries, and frozen dataset fingerprints. Exact row-level reconstruction requires recovery and checksum verification of the original Construction-PPE source archive (SHA-256 bef8dcb599aa4e9d9f5e602cb6fa7143d3c84d7f6a0ff40463d7f2a4c2632ccc) before rerunning the frozen pipeline.
 
 ## S3. Training protocol and exact Ultralytics configuration
 
