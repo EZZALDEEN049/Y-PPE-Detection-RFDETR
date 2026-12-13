@@ -244,12 +244,17 @@ These are persistent output-level failures under the evaluated datasets, checkpo
 
 **Response**
 
-We added class-specific and pooled negative-state precision, recall, FNR, F1, and FPPI at the primary fixed operating point. The main-text pooled summary is presented in a compact eight-column Table 9; the full seed-object and seed-image denominators and pooled TP/FP/FN counts are supplied in Supplementary Table S6. We also report three-seed consensus missed fractions. FPPI is explicitly defined relative to unmatched predictions and the number of test images; it is not presented as a field alarm rate. The study did not measure worker-level compliance, operational false-alarm burden, alert latency, or incident reduction, and the revised manuscript does not claim operational safety validation.
+We added class-specific and pooled negative-state precision, recall, FNR, F1, and false positives per image (FPPI) at the frozen primary operating point (confidence 0.25; class-matched IoU 0.50; NMS IoU 0.70). The cross-domain pooled negative-state micro recall was 0.0615 for Y-PPE → Construction-PPE and 0.0126 for Construction-PPE → Y-PPE, with corresponding micro FNR values of 0.9385 and 0.9874; worst-class recall was zero in both directions because `no_boots` recall was zero.
 
-**Changes in manuscript:** §§2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S6.  
-**Status:** Additional object-level safety-oriented metrics addressed; operational validation not performed.  
-**Final page/line:** p. 9, lines 229–254; pp. 21–22, lines 501–512; pp. 25–26, lines 595–642.
+The paired precision/recall interpretation is important for safety: Construction-PPE → Y-PPE pooled precision is 1.000, but this is based on only five true positives alongside 391 false negatives and must not be interpreted as reliable detection. The corresponding micro recall is 0.0126 and F1 is 0.0249. FPPI is defined as unmatched object predictions divided by the three seed-model evaluations of the test images (FP/[3 × N_test]); it is an annotation-relative object-level measure, not a field alarm rate.
 
+Table 8 reports class-specific TP/FP/FN, precision, recall, FNR, F1, and FPPI; Table 9 reports pooled micro/macro measures. Supplementary Table S6 supplies the full seed-object and seed-image denominators and pooled TP/FP/FN counts. Three-seed consensus missed fractions and the separately caveated confidence diagnostic provide additional failure characterization. The archived reconciled count table was checked against the stated formulas: all 16 fixed-point class/pooled rows reproduce their reported recall, FNR, precision, F1, and FPPI from TP/FP/FN and seed-image denominators.
+
+These measures improve object-detection-level safety reporting but do not constitute operational validation. The study did not measure worker-level compliance, event-level or time-based alarm rates, operational false-alarm burden, alert latency, incident reduction, or prospective site performance. The revised manuscript does not claim these outcomes.
+
+**Changes in manuscript:** §§2.4–2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S6.  
+**Status:** Addressed at the object-detection evaluation level. Operational/field validation was not performed and is not claimed.  
+**Final page/line:** Section-based anchors: §§2.4–2.5, 3.8, and 4.1; Tables 8 and 9; Supplementary Table S6. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R2.8 — Standard training controls and last.pt versus best.pt
 
 **Original comment**
