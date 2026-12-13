@@ -130,12 +130,15 @@ For no_boots, complete-failure observations were 5/5 class-positive images for Y
 
 **Response**
 
-We agree. The Introduction now identifies the specific analytical capability as separating aggregate bidirectional transfer gaps from low in-domain negative-state recall, while examining persistence across three fixed seeds and sensitivity to checkpoint policy and split/source dependence. We explicitly state that the contribution is an evaluation-oriented reliability analysis, not a new detector or domain-adaptation algorithm.
+We agree that the contribution must be distinguished from prior work on construction-site detection, domain adaptation, and cross-site generalization. The revised Introduction now discusses the two reviewer-suggested YOLOv10 studies [30,31], which compare detector backbones across surveillance and body-worn camera perspectives and extend evaluation to multiple PPE-negative categories. It also discusses Cross-HNM [3], which proposes a cross-site hard-negative-mining method and evaluates generalization across multiple construction sites and detector architectures, alongside prior domain-adaptation studies [4,11–13]. These studies establish that architecture comparison, target adaptation, and cross-site generalization are active research directions. Because their datasets, class definitions, annotation policies, and evaluation protocols differ, the manuscript does not make direct numerical performance comparisons.
 
-**Changes in manuscript:** Contributions and §1.1; Abstract and Conclusion.  
-**Status:** Addressed by revised framing.  
-**Final page/line:** pp. 1–3, lines 6–100; p. 27, lines 653–666.
+The present study makes a narrower evaluation-oriented contribution rather than proposing a new detector or domain-adaptation algorithm. Its analytical design combines: (i) bidirectional zero-shot in-domain versus cross-domain mAP50:95 gaps; (ii) three fixed training seeds per source domain; (iii) explicit separation of low in-domain PPE-negative-state recall from additional cross-domain recall loss; (iv) class-specific and three-seed consensus-miss analysis; and (v) checkpoint-policy and split/source-dependence sensitivity analyses. This combination makes it possible to distinguish aggregate transfer degradation from safety-class failures that are already present in-domain, while showing whether the observed patterns persist across the completed seed realizations and sensitivity checks.
 
+The manuscript also states the limits of this contribution: the experiment includes only YOLO11m and two filtered datasets, and it does not establish architecture-independent degradation, source-disjoint generalization, or causal mechanisms. We therefore describe the contribution as a bounded reliability-evaluation design, not as a new general-purpose evaluation framework or a new detection method.
+
+**Changes in manuscript:** Abstract; Introduction contributions; §1.1 and References [3], [4], [11]–[13], [30], and [31]; Conclusion.  
+**Status:** Addressed by revised framing and explicit comparison with the relevant detection, adaptation, and cross-site-generalization literature. No new detector or adaptation algorithm is claimed.  
+**Final page/line:** Section-based anchors: Abstract; Introduction contributions; §1.1; Conclusion. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R2.2 — Additional detector architecture
 
 **Original comment**
