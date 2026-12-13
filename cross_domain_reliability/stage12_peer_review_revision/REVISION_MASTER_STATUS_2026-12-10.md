@@ -474,3 +474,10 @@ Created `STAGE12E_G07_V04_TO_G06_V04_SECTION_CROSSWALK_2026-12-14.md` (commit `a
 The R1.3/AI disclosure patch is now at commit `9252208577f37f51dfd92c4f0b9b6942ed59aa9c`, including proposed G07 R1.3 response wording. It remains a patch only. No Word document or supplementary DOCX was edited. The 13-comment crosswalk is complete at section level; final page/line re-anchoring remains blocked until the author-approved G06 source is frozen and rendered.
 
 **Current closeout decision:** G06 v04 remains the working editable source, but is not yet the submission-frozen source. G07 v04 remains a working response, not submission-locked. Submission gate remains HOLD. No new training, inference, checkpoint change, label/split change, or primary-metric recomputation was performed.
+
+
+## 14 December 2026 — DOCX structural QA of v04 artifacts
+
+Created `STAGE12E_G06_V04_STRUCTURAL_QA_2026-12-14.md` (commit `ca15f6ddc5998f22785a5d40c2546cb3654de5e3`). The exact G06 v04, Supplement v04, and G07 v04 DOCX packages were inspected. G06 contains 264 paragraphs, 11 non-empty tables, and six embedded inline images; Supplement contains 273 paragraphs and seven non-empty tables; G07 contains 246 paragraphs. No tracked changes, Word comments, or TODO/TBD placeholders were found. The tested main/supplement table pairs matched exactly: G06 Table 1 ↔ Supplementary Table S2, G06 Table 7 ↔ Supplementary Table S5, and G06 Table 11 ↔ Supplementary Table S7. No native Word line-numbering was found in the v04 files, so a separate line-numbered PDF must be generated after content freeze. Visual page-fit and figure/caption checks remain outstanding.
+
+**Disposition:** DOCX structural QA PASS within its stated scope. It does not close scientific, statistical, reference/DOI, ethics, visual-layout, or submission QA. The previously identified content/version blockers remain. No Word file was modified.
