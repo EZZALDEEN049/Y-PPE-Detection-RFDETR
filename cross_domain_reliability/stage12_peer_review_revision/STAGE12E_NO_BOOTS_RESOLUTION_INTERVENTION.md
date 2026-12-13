@@ -1,7 +1,7 @@
 # Stage 12E — no_boots input-resolution intervention
 
 **Date:** 9 December 2026  
-**Status:** execution PASS; scientific result is no improvement at higher inference resolution  
+**Status:** execution PASS; count-level independent audit PASS; exploratory inference-only result shows no improvement at higher resolution  
 **Training:** none  
 **Evaluator:** original Stage 6 fixed-operating-point evaluator, Git blob SHA `6aca23dbd6a16e60ddce03f682e37c37c50636b9`  
 **Runtime:** Ultralytics 8.4.156; CPU inference  
@@ -59,14 +59,13 @@ For Y-trained models evaluated on Y-PPE, pooled precision is 33/(33+3) = 0.9167 
 - `Stage12_Failure_Diagnostics/no_boots_resolution_summary.csv`
 - `Stage12_Failure_Diagnostics/no_boots_resolution_status.json`
 
-The screenshots supplied by the author show the run completed with 24 rows and `NO_BOOTS_RESOLUTION_INTERVENTION: PASS`. The CSV/JSON artifacts themselves were not independently downloaded or re-read during this register update.
+The screenshots supplied by the author show the run completed with 24 rows and `NO_BOOTS_RESOLUTION_INTERVENTION: PASS`. The subsequent count-level audit recovered the 24-row per-seed CSV, the 90-row image × seed × resolution table, the summary CSV, and status JSON from Drive. All 90 design keys were unique and complete; the six Y/Y seed-resolution cells and aggregate point estimates were reproduced. The original notebook source and prediction-to-ground-truth matching were not independently replayed. See [independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md).
 
 
 ## Subsequent paired image-cluster bootstrap
 
-The subsequent Y-trained/Y-PPE paired comparison is documented in [STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md). The Colab screenshot reports 15 image clusters, three fixed seeds (17, 42, 2026), and 10,000 bootstrap replicates. For 960 minus 640, the reported differences were -0.2108 in precision (95% interval [-0.3756, -0.0455]), -0.1000 in recall ([-0.2963, 0.0889]), and -0.1367 in F1 ([-0.3351, 0.0839]). The precision interval excludes zero; the recall and F1 intervals include zero.
+The subsequent Y-trained/Y-PPE paired comparison is documented in [STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md](STAGE12E_NO_BOOTS_PAIRED_IMAGE_BOOTSTRAP.md). The original Colab screenshot reported 15 image clusters, three fixed seeds (17, 42, 2026), and 10,000 bootstrap replicates. Its original nominal 95% intervals were precision [-0.3756025, -0.0454506], recall [-0.2962963, 0.0888889], and F1 [-0.3351119, 0.0838575].
 
-These intervals are conditional on the three fixed checkpoints and the 15 positive Y-PPE image clusters. The raw per-image table and executed source cell have not yet been independently retrieved and audited; do not describe this as a completed independent reproducibility audit.
+A subsequent count-level independent audit recovered the 90-row image × seed × resolution table and reproduced the pooled point estimates. It then used 100,000 paired image-cluster draws, keeping all three fixed-seed predictions grouped within each sampled image. The independently calculated nominal 95% intervals were precision [-0.37435897, -0.04471545], recall [-0.29487179, 0.08888889], and F1 [-0.33375864, 0.08219718]. These are close to, but not identical to, the original 10,000-draw screenshot intervals because the resampling run and finite Monte Carlo draws differ. G06 Table 11 and Supplementary Table S7 report the independently audited 100,000-draw intervals. Only the precision interval excludes zero.
 
-## Independent count-level audit (9 December 2026)
-The original per-seed and summary CSVs were recovered. The Y→C 640 FP count was corrected from 0 to 1; all other aggregate cells agree. The 90-row Y→Y image table independently reproduced the paired bootstrap conclusions. See [independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md). The executed Colab source and detector matching were not independently replayed.
+The independent audit confirms the count-level table and bootstrap computation, not the original executed notebook source or the detector's prediction-to-ground-truth matching implementation. The three intervals are nominal and metric-wise, with no multiplicity adjustment; inference is conditional on 15 positive-image clusters and three fixed checkpoints. The comparison remains exploratory and does not isolate a training/data mechanism. See [independent audit](STAGE12E_PAIRED_BOOTSTRAP_INDEPENDENT_AUDIT.md).
