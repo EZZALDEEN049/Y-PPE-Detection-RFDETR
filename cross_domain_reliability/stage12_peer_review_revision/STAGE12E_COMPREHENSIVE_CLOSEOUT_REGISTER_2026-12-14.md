@@ -161,3 +161,16 @@ This task must not be confused with the reviewer-response disposition for R1.2/R
 ## 10. Change log
 
 - 2026-12-14: Created this comprehensive checkpoint after reading the current `revision/stage12` repository records, the G06/G07/supplement Markdown sources, and the current editable Drive v04 files. Corrected the earlier “editable files not found” status, recorded the G06 v3/v04 anchor mismatch, recorded the missing AI declaration in G06 v04 DOCX relative to the Markdown/v3 source, and downgraded R1.3 to provisional pending a stronger critical synthesis.
+
+
+## 14 December 2026 — R1.3 and AI-disclosure patch prepared (not yet integrated)
+
+A source-checked patch was added at `STAGE12E_G06_V04_R1.3_AND_AI_DISCLOSURE_PATCH_2026-12-14.md` (commit `ee2d6e795179a57c3ae307e8cc4235a9c6d2207f`). It contains:
+- A proposed replacement for the brief YOLOv10 literature paragraph in G06 v04, including the reported AP50/mAP results from the ASCE abstract [30] and the full-text five-class and external-benchmark findings from Scientific Reports [31]. The ASCE full text was not accessed; only publisher abstract/metadata were used.
+- Explicit caveats that the reported camera-stream difference in [30] is not itself a controlled transfer estimand; [31] reports a random 60/20/20 image split, external benchmark evaluation restricted to non-helmet, and no equivalence between non-shoes and the present no_boots class.
+- Proposed Methods/Supplementary Methods/Limitations language to distinguish the 486-image packet, 180/180 completeness screen, 325/416 target-membership table, and 31 candidate label-absence cases, and to disclose that the AI screening tool/model/version/developer were not preserved.
+- A proposed manuscript-preparation AI declaration, subject to author confirmation.
+
+The official Elsevier generative-AI policy page was checked on 14 December 2026. It requires a separate manuscript-preparation declaration identifying the tool and purpose and confirming human review/accountability; it also says AI use within the research process should be described in Methods. This confirms that the omission of the declaration from G06 v04 and the missing model-level provenance for the exploratory visual screen require resolution, not silent omission.
+
+**Status change:** R1.3 remains PROVISIONAL — patch drafted and source-checked, but not inserted into the G06 v04 Word file; G07 response and page/line anchors remain unchanged. AI declaration/Methods disclosure remain author-confirmation and integration gates. No G06/G07/supplement Word file was edited in this step. No training, inference, label/split changes, or primary-metric recomputation was performed.
