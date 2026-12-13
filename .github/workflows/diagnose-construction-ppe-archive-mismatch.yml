@@ -1,0 +1,156 @@
+name: Diagnose Current Construction-PPE Archive Without Extraction
+
+on:
+  push:
+    branches:
+      - recovery/stage2-construction-ppe-2026-12
+    paths:
+      - .github/workflows/diagnose-construction-ppe-archive-mismatch.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out recovery branch
+        uses: actions/checkout@v4
+
+      - name: Download preserved mismatch evidence from prior run
+        uses: actions/download-artifact@v4
+        with:
+          name: stage2-Construction-PPE-official-REPRODUCED-49116484014
+          run-id: 49116484014
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-run-artifact
+
+      - name: Inspect ZIP central directory and CRCs without extracting
+        id: inspect
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/prior-run-artifact"
+          python - "${ROOT}" "${RUNNER_TEMP}/zip_structure_manifest.json" <<'PY'
+          import collections, hashlib, json, re, sys, zipfile
+          from datetime import datetime, timezone
+          from pathlib import Path, PurePosixPath
+
+          root = Path(sys.argv[1])
+          out = Path(sys.argv[2])
+          candidates = list(root.rglob("construction-ppe.zip"))
+          if len(candidates) != 1:
+              raise RuntimeError(f"Expected exactly one construction-ppe.zip, found {len(candidates)}")
+          archive = candidates[0]
+
+          h = hashlib.sha256()
+          with archive.open("rb") as f:
+              for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                  h.update(chunk)
+
+          with zipfile.ZipFile(archive) as zf:
+              infos = zf.infolist()
+              names = [i.filename for i in infos]
+              if len(names) != len(set(names)):
+                  raise RuntimeError("Duplicate ZIP member names found")
+
+              unsafe = []
+              for info in infos:
+                  p = PurePosixPath(info.filename)
+                  if p.is_absolute() or ".." in p.parts:
+                      unsafe.append(info.filename)
+              if unsafe:
+                  raise RuntimeError(f"Unsafe ZIP member paths: {unsafe[:10]}")
+
+              image_ext = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+              image_counts = collections.Counter()
+              label_counts = collections.Counter()
+              class_yaml = None
+              roots = set()
+              for info in infos:
+                  p = PurePosixPath(info.filename)
+                  if p.parts:
+                      roots.add(p.parts[0])
+                  parts = p.parts
+                  if len(parts) >= 3 and parts[-3] in {"images", "labels"} and parts[-2] in {"train", "val", "valid", "test"}:
+                      split = "val" if parts[-2] == "valid" else parts[-2]
+                      if parts[-3] == "images" and Path(parts[-1]).suffix.lower() in image_ext:
+                          image_counts[split] += 1
+                      elif parts[-3] == "labels" and Path(parts[-1]).suffix.lower() == ".txt":
+                          label_counts[split] += 1
+                  if p.name in {"data.yaml", "construction-ppe.yaml"} and info.file_size < 100000:
+                      candidate = zf.read(info).decode("utf-8", errors="replace")
+                      if "names:" in candidate:
+                          class_yaml = candidate
+
+              bad_crc = zf.testzip()
+              yaml_classes = []
+              if class_yaml:
+                  in_names = False
+                  for line in class_yaml.splitlines():
+                      if re.match(r"^\s*names\s*:", line):
+                          in_names = True
+                          continue
+                      if in_names:
+                          m = re.match(r"^\s*\d+\s*:\s*(.+?)\s*$", line)
+                          if m:
+                              yaml_classes.append(m.group(1).strip().strip("'\""))
+                          elif line and not line[0].isspace():
+                              break
+
+              result = {
+                  "classification": "DIAGNOSTIC ONLY — MISMATCHED ARCHIVE; NOT EXTRACTED",
+                  "archive_path_in_downloaded_artifact": str(archive.relative_to(root)),
+                  "archive_size_bytes": archive.stat().st_size,
+                  "archive_sha256": h.hexdigest(),
+                  "zip_member_count": len(infos),
+                  "total_uncompressed_member_bytes": sum(i.file_size for i in infos),
+                  "total_compressed_member_bytes": sum(i.compress_size for i in infos),
+                  "top_level_roots": sorted(roots),
+                  "image_counts_by_split": dict(image_counts),
+                  "label_txt_counts_by_split": dict(label_counts),
+                  "class_names_from_yaml": yaml_classes,
+                  "yaml_excerpt": class_yaml[:12000] if class_yaml else None,
+                  "crc_test_result": "PASS" if bad_crc is None else f"FAIL: {bad_crc}",
+                  "unsafe_member_paths": unsafe,
+                  "duplicate_member_names": len(names) - len(set(names)),
+                  "extraction_performed": False,
+                  "inspected_at_utc": datetime.now(timezone.utc).isoformat()
+              }
+              out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+              print(json.dumps(result, indent=2))
+          PY
+
+      - name: Write summary
+        if: always()
+        shell: bash
+        run: |
+          FILE="${RUNNER_TEMP}/zip_structure_manifest.json"
+          if [ -f "$FILE" ]; then
+            python - "$FILE" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          d=json.load(open(sys.argv[1], encoding="utf-8"))
+          print("## Current Construction-PPE archive — non-extractive inspection")
+          print(f"- SHA-256: {d['archive_sha256']}")
+          print(f"- Size: {d['archive_size_bytes']} bytes")
+          print(f"- ZIP members: {d['zip_member_count']}")
+          print(f"- Images by split: {d['image_counts_by_split']}")
+          print(f"- Labels by split: {d['label_txt_counts_by_split']}")
+          print(f"- Classes: {d['class_names_from_yaml']}")
+          print(f"- ZIP CRC test: {d['crc_test_result']}")
+          print("- Extraction performed: false")
+          PY
+          fi
+
+      - name: Upload small diagnostic manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: construction-ppe-current-archive-structure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zip_structure_manifest.json
+          if-no-files-found: warn
+          retention-days: 30
