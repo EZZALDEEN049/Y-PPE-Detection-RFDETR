@@ -81,3 +81,10 @@ This declaration is not a substitute for the separate Methods/limitations disclo
 - Elsevier generative-AI policy for journals, updated December 2026: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals
 
 **Patch status:** drafted and source-checked; not yet applied to G06 v04 DOCX or Supplementary Methods v04 DOCX. The Word files remain unchanged.
+
+
+## 9. Proposed G07 response text for R1.3 — use only after manuscript integration
+
+> We have expanded §1.1 to provide a critical comparison of both suggested studies rather than adding citations alone. For Wang et al. [30], we report the Swin-Transformer results separately for surveillance and body-worn camera imagery and clarify that these camera-stream figures are not, by themselves, a controlled source-held-out generalization estimate. For Wang [31], we summarize the five-category AP50 results, the reported external-benchmark performance range, and the reported sensitivity to object scale, illumination, far-field views, and overlapping workers. We also clarify that the external benchmark evaluation was restricted to non-helmet and that the paper reports a random image-level 60/20/20 split rather than a site-grouped holdout. The revised discussion therefore positions these studies as complementary evidence on acquisition conditions and architecture, while avoiding numerical comparison with the present study because the datasets, category definitions, annotation policies, and evaluation protocols differ. In particular, we do not equate the non-shoes category with the present no_boots class.
+
+**Do not insert final page/line anchors here yet.** Refresh them only after the final G06 Word file is rendered to the line-numbered PDF and independently read back.
