@@ -278,11 +278,12 @@ No separate standard-augmentation control run was completed. The `best.pt` sensi
 
 ## Remaining author and submission gates
 
-1. Confirm the AI-use declaration in the manuscript accurately describes the author's use of ChatGPT for manuscript organization, language editing, and consistency checking.
+1. Confirm whether ChatGPT also assisted with statistical/code review, data interpretation, or preparation of reviewer responses during manuscript preparation. The current generative-AI declaration covers manuscript organization, language editing, and consistency checking; broaden it if that wording does not capture the full use.
 2. Approve the transparent limitation that the archived exploratory AI-assisted visual-screening record does not preserve the specific tool, model/version, or developer. If that limitation is not acceptable, remove the AI-screening results from the submission and revise the R1.2/R2.3 response accordingly; do not infer a model version.
 3. Approve the scope-limited disposition of the experimentally unfulfilled requests: R2.2 (additional architecture), the controlled training/data intervention component of R2.5, and the standard-augmentation control component of R2.8.
 4. Confirm the final data/code availability links and the exact supplementary-file inventory in Editorial Manager.
-5. Retain the full original reviewer comments above and obtain author approval of the final rebuttal.
+5. Confirm from institutional/source records whether an ethics approval or exemption identifier exists. The current manuscript states that no formal identifier is present in the available source materials; do not invent one.
+6. Retain the full original reviewer comments above and obtain author approval of the final rebuttal.
 
 Tables 8–11 remain in the main manuscript because they provide the safety-oriented and diagnostic results added in direct response to the reviewers. Supplementary Tables S1–S7 provide the extended mapping, support, per-seed, checkpoint, denominator, and resolution details.
 
