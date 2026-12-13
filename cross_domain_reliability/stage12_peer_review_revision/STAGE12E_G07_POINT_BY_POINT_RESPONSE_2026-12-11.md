@@ -227,12 +227,15 @@ This is an exploratory inference-resolution sensitivity analysis, not a training
 
 **Response**
 
-We agree that near-zero recall requires additional investigation, but low recall alone does not prove that a detector has failed to learn a representation. The revised analysis separates low in-domain operating-point recall from additional transfer loss, reports the validation-selected `best.pt` sensitivity, and adds confidence, geometry, and inference-resolution diagnostics. The no_boots failure persists under both checkpoint policies, but the manuscript no longer attributes it to a single unverified cause or equates a missed detection with proof of absent feature learning.
+We agree that near-zero recall represents a serious detector-level failure at the evaluated operating point and requires careful interpretation. However, recall alone does not establish that the model failed to learn a visual representation. The results show different patterns by training domain. For Y-PPE-trained models, `no_boots` recall was 0.367 ± 0.033 in-domain and 0.000 on Construction-PPE under the primary final-epoch policy; the validation-selected `best.pt` sensitivity gave 0.433 ± 0.067 in-domain and 0.000 cross-domain. For Construction-PPE-trained models, `no_boots` recall was 0.000 both in-domain and cross-domain under both `last.pt` and `best.pt`. Thus, the evidence distinguishes additional transfer failure for Y-PPE training from near-zero in-domain operating-point performance for Construction-PPE training; it does not support one uniform causal explanation.
 
-**Changes in manuscript:** §§3.3, 3.7, 3.8, and 4; Tables 3, 4, and 8–11; Supplementary Methods §S13.  
-**Status:** Partially addressed; causal learning-failure mechanism remains unestablished.  
-**Final page/line:** pp. 14–16, lines 374–393; pp. 20–24, lines 480–551; pp. 25–26, lines 595–642.
+The three-seed consensus audit found that all 15 `no_boots` objects in Y-PPE → Construction-PPE and all 30 objects in Construction-PPE → Y-PPE were missed by all three fixed seeds. The focused geometry diagnostic found no same-class predicted box overlapping a `no_boots` annotation at IoU ≥ 0.50 in either cross-domain direction at confidence 0.001. The 640-versus-960 inference-resolution comparison did not recover cross-domain true positives, and the `best.pt` checkpoint sensitivity did not remove the zero cross-domain `no_boots` recall.
 
+These are persistent output-level failures under the evaluated datasets, checkpoints, matching rules, and thresholds. They do not identify whether the underlying cause is representation learning, confidence calibration, localization, object visibility/scale, annotation semantics, or another factor. The current evidence contains no direct representation-level probing or controlled training/data intervention. We therefore describe the detector failure without claiming that the model learned no useful features or that a specific learning mechanism has been identified.
+
+**Changes in manuscript:** §§3.3, 3.4, 3.5, 3.7, 3.8, and 4; Tables 3–8; Supplementary Methods §S13.  
+**Status:** Partially addressed. The output-level failure is corroborated across seeds, checkpoint policies, confidence/geometry diagnostics, and inference resolution; the causal learning-failure mechanism remains unestablished.  
+**Final page/line:** Section-based anchors: §§3.3–3.5, 3.7–3.8, and 4; Tables 3–8; Supplementary Methods §S13. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R2.7 — Safety-oriented evaluation metrics
 
 **Original comment**
