@@ -87,14 +87,21 @@ We do not compare their reported performance numerically with the present result
 
 **Response**
 
-We agree that the original descriptive analysis alone could not identify the cause of the failures. The revised manuscript adds class-specific fixed-point precision, recall, FNR, F1, and FPPI; pooled micro/macro negative-state metrics; archived AP-match confidence diagnostics; a focused CPU geometry diagnostic for no_boots; a 640-versus-960 inference-resolution sensitivity analysis; and finite-cohort source-mask FNR bounds.
+We agree that class-specific safety failures require interpretation beyond aggregate detection metrics. At the frozen operating point, Construction-PPE-trained models produced no true-positive no_boots detections either in-domain (0 TP, 45 FN opportunities) or on Y-PPE (0 TP, 90 FN opportunities). Y-PPE-trained models achieved 33 TP and 57 FN opportunities in-domain, but no true positives on Construction-PPE (0 TP, 45 FN opportunities). The three-seed consensus audit further showed that all 15 Y-PPE-to-Construction-PPE and all 30 Construction-PPE-to-Y-PPE no_boots objects were missed by all three seeds in the respective transfer directions.
 
-The new analyses identify persistent detection failures and show that low training support and the absence of large training instances are plausible correlates. They do not isolate class imbalance, visibility, annotation policy, or architecture as causal factors. The inference-resolution comparison did not improve the observed metrics in the inspected Y-PPE-positive subset; only the precision interval excluded zero. We have therefore revised the Discussion to distinguish observed diagnostics from causal explanations and to avoid claiming that the model necessarily failed to learn a representation.
+The dataset audit identified lower Construction-PPE no_boots training support (74 versus 226 instances) and a different size distribution (77.0% small, 23.0% medium, and no large training instances, compared with 30.5% small, 21.2% medium, and 48.2% large in Y-PPE). These are plausible correlates, but they are not sufficient explanations: all 30 no_boots objects in the Construction-PPE-to-Y-PPE test set were missed across small, medium, and large bins, including 14 large objects. Construction-PPE no_helmet also had substantially higher training support (352 instances) but near-floor in-domain recall.
 
-**Changes in manuscript:** §§3.3, 3.5, 3.6, 3.8, and 4; Tables 8–11; Supplementary Methods §S13.  
-**Status:** Partially addressed. A controlled training/data intervention and causal error decomposition were not completed.  
-**Final page/line:** pp. 14–16, lines 374–393; pp. 19–24, lines 427–551; pp. 25–26, lines 595–642.
+The structural annotation audit found no exact duplicate annotation rows or opposite-state overlaps at IoU >= 0.50, although one byte-identical Y-PPE training-image pair had differing boots-box geometry. The supplementary AI-assisted screening remains exploratory, and no independent second-rater agreement is available. We therefore cannot identify annotation inconsistency as the primary cause.
 
+The focused geometry diagnostic found no same-class no_boots overlap at IoU >= 0.50 in either cross-domain direction at confidence 0.001. Increasing inference resolution from 640 to 960 did not recover cross-domain no_boots true positives; the paired analysis on 15 Y-PPE positive images showed lower point estimates at 960, with only the nominal precision interval excluding zero. These diagnostics do not establish that the targets were visually unobservable, because systematic visibility and occlusion measurements were not performed.
+
+The archived AP-match threshold diagnostic filters saved post-NMS AP-match flags rather than rematching raw boxes at each confidence threshold. It is therefore reported as a separate sensitivity analysis and is not treated as interchangeable with the primary fixed-point evaluation. No unsupported seed-class recall-disagreement count is reported.
+
+Finally, only YOLO11m was completed in the current comparative experiment. No additional architecture or controlled training/data intervention was completed. Consequently, the study cannot determine whether the failures are primarily attributable to class imbalance, annotation semantics, insufficient visual information, or architecture-specific limitations. We have revised the interpretation to present support and scale differences as plausible correlates, not causal findings, and identify controlled interventions and additional architectures as future work.
+
+**Changes in manuscript:** §§3.3, 3.5, 3.6, 3.8, and 4; Tables 8–11; Supplementary Methods §§S7 and S13.  
+**Status:** Partially addressed. The class-specific and diagnostic evidence is now reported with bounded interpretation; a controlled training/data intervention and causal error decomposition were not completed.  
+**Final page/line:** Section-based anchors are listed above. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R1.5 — Boundary-aware uncertainty for sparse and clustered outcomes
 
 **Original comment**
@@ -109,7 +116,7 @@ For no_boots, complete-failure observations were 5/5 class-positive images for Y
 
 **Changes in manuscript:** §§2.9, 3.1, 3.4, and 3.8; Tables 6 and 10; Supplementary Methods §S8.  
 **Status:** Addressed within the stated conditional estimands and limitations.  
-**Final page/line:** p. 11, lines 296–317; pp. 16–18, lines 394–425; p. 23, lines 532–545.
+**Final page/line:** Section-based anchors: §§2.9, 3.1, 3.4, and 3.8; Tables 6 and 10; Supplementary Methods §S8. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 
 ---
 
@@ -248,4 +255,4 @@ The primary training recipe disabled online stochastic augmentation. No separate
 
 Tables 8–11 remain in the main manuscript because they provide the safety-oriented and diagnostic results added in direct response to the reviewers. Supplementary Tables S1–S7 provide the extended mapping, support, per-seed, checkpoint, denominator, and resolution details.
 
-**Submission status:** The response has actual page/line anchors and is aligned with the formatted G06 v3 manuscript. It is not yet an approved final rebuttal. R2.2, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. R1.2/R2.3, R1.4/R2.6, and R2.4 remain partially addressed within the evidence and limitations stated in the manuscript.
+**Submission status:** R1.2 and R2.3 are closed as reviewer-response items within the available evidence and explicitly disclosed limitations. R1.4 remains partially addressed; the revised response does not claim causal identification of the safety-critical failures. R1.5 is addressed within the stated conditional estimands and limitations. R2.4 and R2.6 remain partially addressed. R2.2, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled. Exact page/line anchors must be refreshed after regeneration of the final line-numbered G06 PDF; author approval and the remaining submission gates are still pending.
