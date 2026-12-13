@@ -105,7 +105,7 @@ Lowering confidence increases aggregate negative-state micro recall, but FPPI al
 
 This diagnostic filters archived post-NMS AP-match flags; it does not rematch raw boxes at each confidence threshold. It must remain separate from the primary Stage6 fixed-point matching protocol. The independent archived-prediction audit verifies that 90/108 all-class seed–class TP/FP/FN triples and 23/36 negative-class triples differ in at least one count between the two protocols.
 
-**Traceability issue:** G06 §3.8 and Supplementary Methods §S13.1 additionally state that 11/36 negative-class seed–class recall comparisons differ. That exact recall-only count was not independently reconstructed from the currently accessible per-seed Stage6 comparison table. The 23/36 count above refers to TP/FP/FN triples and is not interchangeable with the 11/36 recall count. Retain the 11/36 statement only if the source comparison table is archived and can be re-read; otherwise remove the exact count and retain the protocol distinction.
+**Traceability issue:** G06 §3.8 and Supplementary Methods §S13.1 previously contained a recall-only seed–class disagreement count that could not be reconstructed from the currently accessible per-seed Stage6 comparison table. That unsupported count has been removed from both documents. The separately verified 23/36 figure refers to negative-class TP/FP/FN triples and is not interchangeable with a recall-only comparison count.
 
 ### E. Focused CPU geometry diagnostic
 
@@ -145,7 +145,7 @@ These are deterministic finite-cohort allocation bounds, not confidence interval
 1. **Causal attribution remains unresolved.** No controlled class-balanced sampling, class reweighting, annotation correction, visibility intervention, or comparable second-architecture experiment was completed.
 2. **Visual information is not directly measured.** The inference-resolution comparison is exploratory and cannot substitute for a structured visibility/occlusion audit or training intervention.
 3. **Annotation inconsistency is not established as the primary mechanism.** The available structural and AI-assisted evidence is bounded and does not provide independent human adjudication.
-4. **The exact 11/36 recall-difference count needs source traceability** as specified in §3D.
+4. **The previously reported recall-only disagreement count lacked source traceability and has been removed** from G06 and Supplementary Methods; no substitute count has been inserted.
 5. **The inference-resolution bootstrap is conditional on 15 images and three fixed checkpoints.** It does not quantify training-seed or site-level uncertainty.
 6. **The source-mask bounds are not actual subset rescoring** and must not be described as revised test performance.
 7. Exact page/line anchors must be refreshed after the final line-numbered G06 PDF is regenerated.
@@ -156,7 +156,7 @@ These are deterministic finite-cohort allocation bounds, not confidence interval
 
 No new training or inference is required to provide an evidence-bounded response. If the authors intend to identify a primary cause rather than report plausible correlates, a prespecified controlled intervention is required (for example, a class-support intervention with unchanged data/splits and fixed evaluation), with annotation/visibility adjudication or a second architecture considered as separate questions. These are additional experiments, not completed evidence.
 
-### Proposed response strengthening (for author approval; not inserted into G07)
+### Approved response strengthening (inserted into G07 on 14 December 2026)
 
 > We agree that class-specific safety failures require interpretation beyond aggregate detection metrics. At the frozen operating point, Construction-PPE-trained models produced no true-positive no_boots detections either in-domain (0 TP, 45 FN opportunities) or on Y-PPE (0 TP, 90 FN opportunities). Y-PPE-trained models achieved 33 TP and 57 FN opportunities in-domain, but no true positives on Construction-PPE (0 TP, 45 FN opportunities). The three-seed consensus audit further showed that all 15 Y-PPE-to-Construction-PPE and all 30 Construction-PPE-to-Y-PPE no_boots objects were missed by all three seeds in the respective transfer directions.
 >
@@ -172,6 +172,6 @@ No new training or inference is required to provide an evidence-bounded response
 
 - R1.4: **Partially addressed; do not close as a causal-mechanism question.**
 - Existing class-specific and diagnostic evidence: **verified at count/summary level within the scopes stated above.**
-- Exact 11/36 recall-comparison claim: **not independently reproduced from the currently accessible comparison artifact.**
+- The previously reported recall-only comparison count: **removed from G06 and Supplementary Methods because its source comparison file was not available; no substitute count was inserted.**
 - No retraining, new inference, label edits, split changes, checkpoint changes, or primary-metric changes were performed.
-- G06 and G07 were not modified for R1.4 during this audit.
+- G06 and Supplementary Methods were updated to remove the unsupported recall-only count; G07 now contains the approved expanded R1.4 response. No new training, inference, threshold selection, or primary-metric recomputation was performed.
