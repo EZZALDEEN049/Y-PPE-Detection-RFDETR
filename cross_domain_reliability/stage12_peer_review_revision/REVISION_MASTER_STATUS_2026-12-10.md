@@ -465,3 +465,12 @@ A source-checked patch was added at `STAGE12E_G06_V04_R1.3_AND_AI_DISCLOSURE_PAT
 The official Elsevier generative-AI policy page was checked on 14 December 2026. It requires a separate manuscript-preparation declaration identifying the tool and purpose and confirming human review/accountability; it also says AI use within the research process should be described in Methods. This confirms that the omission of the declaration from G06 v04 and the missing model-level provenance for the exploratory visual screen require resolution, not silent omission.
 
 **Status change:** R1.3 remains PROVISIONAL — patch drafted and source-checked, but not inserted into the G06 v04 Word file; G07 response and page/line anchors remain unchanged. AI declaration/Methods disclosure remain author-confirmation and integration gates. No G06/G07/supplement Word file was edited in this step. No training, inference, label/split changes, or primary-metric recomputation was performed.
+
+
+## 14 December 2026 — G07 v04 to G06 v04 crosswalk completed
+
+Created `STAGE12E_G07_V04_TO_G06_V04_SECTION_CROSSWALK_2026-12-14.md` (commit `a7ff6a892b2fe0fea63963d35eb6860d8c45abd2`). It maps all 13 reviewer items to the current G06 v04 sections, tables, figures, and supplementary sections. The section-level mapping is generally consistent; the audit isolates five cross-document blockers: (1) R1.3 is marked addressed in G07 although the current G06 v04 discussion is still high-level; (2) G07 discloses missing AI-screen tool/model/version/developer details but G06/Supplement v04 omit that provenance limitation; (3) G07 says 180/180 while G06/Supplement v04 do not state the explicit denominator; (4) the manuscript-preparation AI declaration is absent from G06 v04 DOCX; and (5) all G07 page/line anchors point to G06 v3, not v04.
+
+The R1.3/AI disclosure patch is now at commit `9252208577f37f51dfd92c4f0b9b6942ed59aa9c`, including proposed G07 R1.3 response wording. It remains a patch only. No Word document or supplementary DOCX was edited. The 13-comment crosswalk is complete at section level; final page/line re-anchoring remains blocked until the author-approved G06 source is frozen and rendered.
+
+**Current closeout decision:** G06 v04 remains the working editable source, but is not yet the submission-frozen source. G07 v04 remains a working response, not submission-locked. Submission gate remains HOLD. No new training, inference, checkpoint change, label/split change, or primary-metric recomputation was performed.
