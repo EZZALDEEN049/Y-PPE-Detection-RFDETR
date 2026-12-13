@@ -375,3 +375,8 @@ The Stage 11E2 mAP50:95 image-cluster bootstrap was also confirmed from archived
 ## 14 December 2026 — R2.1 independent audit
 
 R2.1 was checked against the current G06 Abstract, Introduction contributions, §1.1, Conclusion, and G07 response. The reviewer-suggested YOLOv10 studies and the Cross-HNM cross-site study were verified against publisher/index records. G06 already provides an evidence-bounded distinction between detector/adaptation studies and the present bidirectional YOLO11m reliability-evaluation design. G07 has been strengthened to state the comparison explicitly and to avoid algorithmic-novelty or architecture-independent claims. **R2.1 is addressed by revised framing and comparative positioning.** No experiments or metric analyses were repeated. The next comment is R2.2.
+
+
+## 14 December 2026 — R2.2 independent audit
+
+R2.2 was checked against G06 §§2.1 and 4.1, G07 R2.2, the Stage 5 RF-DETR checkpoint-recovery audit, the Stage 12D readiness/gpu gates, and available Drive run-artifact searches. No completed second-architecture held-out comparison was evidenced. The latest documented RF-DETR S17 attempt remains incomplete (validation logs through epoch index 49; no final last_ema.pth or run_manifest_post), and the remaining RF-DETR matrix is not documented as complete. The 9 December T4 screenshot proves device allocation only, not the full runtime/training gate. **R2.2 remains experimentally unfulfilled; the manuscript and response disclose this limitation accurately.** No training or test inference was launched.
