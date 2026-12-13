@@ -405,3 +405,34 @@ R2.7 was checked against G06 §§2.4–2.5 and 3.8, Tables 8–9, Supplementary 
 ## 14 December 2026 — R2.8 independent audit
 
 R2.8 was checked against all six Stage 5 `args.yaml` files, run manifests, console logs, `results.csv` files, the Stage 11D preflight/status JSON, 12-cell best-checkpoint CSVs, and G06/Supplementary Methods. The six runs share the same core 100-epoch YOLO11m configuration and optimizer resolution (AdamW, lr 0.000769, momentum 0.9, decayed weight decay 0.0005); all six final training CSVs contain 100 epoch rows. Y_YOLO_s2026 resumed from its own checkpoint at epoch 73 and completed to epoch 100. The active detection augmentation probabilities are zero and `augmentations: []`; the saved `augment:false` flag is not the training-transform switch, and `auto_augment`/`erasing` are classification-only. Stage 11D completed all 12 best.pt evaluation cells with no training or test-informed tuning; all six seed-level aggregate gaps remained positive. **R2.8 remains partially addressed because no standard-augmentation control was run; the original historical motivation for last.pt was not recorded.** No training or test inference was repeated during this audit.
+
+
+## 14 December 2026 — comprehensive closeout checkpoint and document readback
+
+See `STAGE12E_COMPREHENSIVE_CLOSEOUT_REGISTER_2026-12-14.md` for the full G01–G10 ledger, 13-comment matrix, evidence preservation rules, Drive file identifiers/checksums, document mismatches, author decisions, and ordered closeout workflow.
+
+### Current editable deliverables located in Drive
+
+The institutional Drive account was searched and the following current editable files were directly read as text; SHA-256 values were obtained from Drive metadata:
+- G06 editable manuscript v04: ID `1dqeEb5JCl0qaTYZzxhbIXmyiJfRhW-Yp`; SHA-256 `fc71dad39e5ad0ec40cc5a853427fd2f2dbe4c8ac595ae7523c739e237a0f3cd`.
+- G07 response v04: ID `1w154mX19IkiDYjztT-ewdB4iTV63YuQ6`; SHA-256 `c33bef7d203c386afa253af21fa526707624b2b5a3e6f547ea511394976cac7f`.
+- Supplementary Methods v04: ID `18GD83WMYZdvJDQJ6ImuA-h_LwiPaEjuk`; SHA-256 `e443a8bfe7b13b863bcfb1fb9decf9f675d4da50aac5830452d8a52cff7a1599`.
+
+This corrects earlier “editable files not found” statements. The exact historical revised DOCX checksum `0897a73d624e287c013280e282187a48d5c665e051801dcff44baac70a4a60c8` remains unrecovered; do not conflate that historical source with the current v04 working manuscript.
+
+### Newly detected issues
+
+- G07 v04 anchors to G06 v3. The line-numbered PDF located is G06 v3 (11 Dec), whereas the current editable manuscript is G06 v04 (14 Dec) and differs in text. Final line/page anchors are therefore not yet verified for v04.
+- The G06 v04 DOCX text omits the generative-AI declaration present in the G06 Markdown source and G06 v3 Word/PDF. Resolve this mismatch and confirm the statement accurately reflects actual AI use and current journal requirements.
+- G06 v04 §1.1 describes the two reviewer-suggested YOLOv10 studies at a high level but does not yet show the study-specific findings needed for the critical synthesis requested in R1.3. The G07 v04 “addressed” label is provisional pending manuscript strengthening; the ASCE paper was previously checked from publisher abstract/metadata, not full text.
+- No matching G06 v04 line-numbered PDF or G07 v04 response PDF was identified in the targeted searches. Regenerate both from the approved source and read them back before G08/G09.
+
+### Corrected current status
+
+G01 targeted consolidation PASS (not exhaustive); G02 original PDF baseline verified and current G06 v04 editable source located, while historical revised DOCX provenance remains unresolved; G03 administratively closed with explicit semantic/source limitations; G04 numerical evidence lock COMPLETE; G05 draft awaiting author approval; G06 and G07 editable v04 files exist but need content/version reconciliation; G08 and G09 remain OPEN; G10 has not been performed.
+
+The G07 working classification remains 7 addressed, 5 partially addressed, and 1 experimentally unfulfilled. This is not a global progress percentage. R2.2 remains experimentally unfulfilled; the controlled training/data intervention in R2.5 and standard-augmentation control in R2.8 also remain unfulfilled. R1.4/R2.6 retain unresolved causal mechanisms; R2.4 retains sparse-support/site-dependence limitations. R1.2/R2.3 are closed as response items within disclosed limitations, while original row-level exclusion-manifest recovery remains a separate open provenance task.
+
+Stage 4.5 recovery remains blocked: historical artifact `10612876023` expired; Actions run `49110180506` failed during Construction-PPE source retrieval before filtering and produced no manifests. The original Construction-PPE archive fingerprint must be recovered and matched before any rerun. The current upstream asset is not a substitute.
+
+**Submission gate: HOLD.** The existing no-new-training/no-checkpoint-continuation author decision remains in force unless explicitly changed. This checkpoint involved no training, inference, threshold tuning, checkpoint reselection, data/label/split changes, or primary-metric recomputation.
