@@ -391,3 +391,12 @@ G06 implementation is present at p.2 lines 52–65, p.3 lines 66–100, and p.29
 Disposition: **SUBSTANTIVELY ADDRESSED — PROVISIONAL CLOSE; MINOR CLARIFICATION RECOMMENDED.** No experiment is needed. A concise addition explicitly reporting study [30]'s surveillance/body-worn mAP difference and study [31]'s illumination/view-distance/scene-overlap findings would strengthen the critical discussion. Final closure requires the author-approved response and, if the suggested enhancement is adopted, verification that it was actually inserted into G06. No manuscript or G07 edits were made. R1.2 remains open and its required corrections remain outstanding.
 
 Audit details: `STAGE12E_G07_COMMENT_AUDIT_2026-12-11.md` (R1.3 section).
+
+
+## 13 December 2026 — R1.2 Exclusion Manifest recovery attempt
+
+Historical Stage4.5 artifact `10612876023` from run `35536050231` has expired: artifact listing is empty and direct download returns 404. The original upload log confirms 8 files, ZIP SHA-256 `24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f`, and 30-day retention, but the log does not contain the CSV rows. Google Drive searches did not find the ZIP or individual manifests.
+
+The frozen filter code, audit protocol, workflow, Stage2 correction scripts/manifests, and Stage5 deterministic reconstruction script remain in GitHub. Roboflow metadata confirms the Y-PPE v2 source is 2,327 images before Stage2 corrections; this is not yet the 2,288-image Stage4.5 input. A YOLOv8 export was accepted by Roboflow, but the connected tools expose no dataset-export download action; no archive was retrieved. A workflow push-trigger change and 90-day artifact retention were committed as `493e00695c7bdc96db5ce19938bd1856a657a267`; commit workflow-run lookup returned no run. Thus the frozen reconstruction has **not** executed and no new manifest or checksum exists.
+
+R1.2 remains **OPEN**. Do not claim recovery. No training, inference, labels, splits, manuscript, or G07 response changed. Next: manually dispatch the frozen Stage4.5 workflow in GitHub Actions if no push run appears, then download and validate the new artifact and both CSV manifests (510 Y-PPE, 36 Construction-PPE) and compute SHA-256. R1.4 remains on hold.
