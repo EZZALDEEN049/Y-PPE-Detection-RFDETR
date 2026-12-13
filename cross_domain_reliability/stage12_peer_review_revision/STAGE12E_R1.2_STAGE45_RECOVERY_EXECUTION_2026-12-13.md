@@ -52,4 +52,13 @@ Recover the original archive (or an independently verified byte-identical copy) 
 
 If the byte-identical archive cannot be recovered, any reconstruction from Roboflow metadata/source must be treated as a separate provenance-recovery procedure, validated against the frozen source manifests and approved before it replaces the original workflow input. Do not silently substitute the November-2026 dataset.
 
-**R1.2 remains OPEN. R1.4 remains on hold.**
+**Historical recovery disposition:** the row-level manifest recovery task remains open. R1.2 and R2.3 reviewer-response items are closed within the evidence limits disclosed in G06/G07. R1.4 may proceed; the outstanding manifest-recovery task is retained as a separate provenance limitation.
+
+
+## Reviewer-response closure update — 14 December 2026
+
+The G06 manuscript and G07 point-by-point response have been revised to disclose the unequal filtering rates and negative-class support changes, correct the row-level manifest availability statements, and mark the preliminary Animal-only empty-image exception as superseded by the final executed rule.
+
+**Reviewer-response disposition:** R1.2 and R2.3 are closed within the explicitly stated evidence limits. This does not mean that the row-level exclusion manifests were recovered. The historical artifact remains expired, the 13 December recovery attempt produced no manifests, and the exact-source recovery task remains open as a separate provenance item.
+
+**Next reviewer audit:** R1.4 may proceed. The unresolved row-level manifest recovery is retained as a limitation and is not treated as a reason to defer the R1.4 audit. No source substitution, label edit, split change, retraining, or primary-metric recomputation was performed.
