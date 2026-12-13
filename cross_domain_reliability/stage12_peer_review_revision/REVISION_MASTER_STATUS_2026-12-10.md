@@ -412,3 +412,43 @@ Root cause confirmed: the upstream URL is mutable. The frozen 2026 source expect
 Both connected Drive accounts were searched; no byte-identical original archive was found. The downstream `Construction-PPE-h9-v2` folders are not the raw source. Roboflow public project exports were not substituted because byte identity and split equivalence were not established.
 
 This supersedes the previous next-step instruction to manually dispatch the workflow after commit `493e00695c7bdc96db5ce19938bd1856a657a267`: that commit did trigger run #2, but the run failed before Stage4.5 and produced no artifact. **R1.2 remains OPEN; R1.4 remains on hold.** Next prerequisite is recovery of the original archive (or a verified byte-identical copy), then checksum-first execution and validation of both manifests (510 Y-PPE; 36 Construction-PPE). No labels, splits, training, inference, checkpoints, manuscript, or primary metrics changed.
+
+
+## 14 December 2026 — comprehensive closeout checkpoint and current editable-file correction
+
+This dated addendum must be read with `STAGE12E_COMPREHENSIVE_CLOSEOUT_REGISTER_2026-12-14.md`, which is the detailed control record for G01–G10, all 13 reviewer items, evidence preservation, document-version alignment, author decisions, and remaining submission gates.
+
+**Repository checkpoint:** branch `revision/stage12`; branch head before this checkpoint commit was `05c1ac80bf40fc7ff92eb1d1394278d8eb05ad6f`.
+
+### Correction to earlier G02/G06/G07 source status
+
+A targeted search and direct text read of the institutional Google Drive account located the current editable files:
+- G06 editable manuscript v04 (14 Dec), Drive ID `1dqeEb5JCl0qaTYZzxhbIXmyiJfRhW-Yp`, SHA-256 `fc71dad39e5ad0ec40cc5a853427fd2f2dbe4c8ac595ae7523c739e237a0f3cd`;
+- G07 response v04 (14 Dec), Drive ID `1w154mX19IkiDYjztT-ewdB4iTV63YuQ6`, SHA-256 `c33bef7d203c386afa253af21fa526707624b2b5a3e6f547ea511394976cac7f`;
+- Supplementary Methods v04 (14 Dec), Drive ID `18GD83WMYZdvJDQJ6ImuA-h_LwiPaEjuk`, SHA-256 `e443a8bfe7b13b863bcfb1fb9decf9f675d4da50aac5830452d8a52cff7a1599`.
+
+This supersedes the earlier statement that no current editable G06/G07/supplement files could be located. It does **not** restore the exact historical revised DOCX with SHA-256 `0897a73d624e287c013280e282187a48d5c665e051801dcff44baac70a4a60c8`; G06 v04 is the current editable working source and must be reconciled/frozen as such.
+
+### Newly verified blockers before final closeout
+
+1. G07 v04 explicitly anchors its page/line references to the 29-page G06 v3. The current G06 editable file is v04 and differs from v3. The line-numbered G06 PDF located in Drive is v3, dated 11 Dec; no corresponding v04 line-numbered PDF was identified in the targeted searches. Re-render and line-number the approved v04 manuscript, then verify all 13 response anchors against that exact PDF.
+2. The G06 v04 DOCX text contains Funding, Competing interests, Author contributions, and Ethics/image-governance declarations, but does not contain the generative-AI declaration that appears in the G06 Markdown source and G06 v3 Word/PDF. Resolve and align this before final submission, with author confirmation and current journal-policy verification.
+3. G06 v04 §1.1 includes high-level descriptions of references [30] and [31] but does not yet provide the specific study findings needed for a sufficiently critical synthesis. G07 v04 marks R1.3 addressed; the independent audit had treated it as provisional with a minor clarification recommended. R1.3 remains provisional until the manuscript-level critical comparison is strengthened and checked.
+4. G07 v04 is an editable response, not a final response PDF aligned to a newly regenerated G06 v04 PDF. The previously located G07 final PDF is dated 11 Dec and is not evidence of a final v04 response.
+
+### Current gate status
+
+- G01: PASS for targeted evidence consolidation only; not an exhaustive review of every historical source.
+- G02: original Editorial Manager PDF baseline is verified; current G06 v04 editable source now exists. Historical exact revised DOCX remains unrecovered; distinguish historical provenance from the current working source.
+- G03: administratively closed with explicit limitations; 486/486 image coverage and 180/180 completeness screens are preserved; single-curator review is author-attested; source/site/session independence and independent second-rater agreement are not established.
+- G04: numerical evidence lock COMPLETE; preserve all estimands and archived analyses without unnecessary reruns.
+- G05: scope-limited rebuttal draft prepared; author approval remains pending.
+- G06: current editable v04 found; final source reconciliation, R1.3 strengthening, AI declaration alignment, and final freeze remain.
+- G07: current editable v04 found; re-anchor all comments to final G06 v04 PDF and obtain author approval.
+- G08: OPEN — independent scientific/statistical/editorial/ethical/journal-format QA.
+- G09: OPEN — final submission package and checksum manifest.
+- G10: NOT PERFORMED — no resubmission confirmation exists.
+
+The working G07 count remains 7 addressed, 5 partially addressed, and 1 experimentally unfulfilled; this is a comment classification, not a project-completion percentage. R2.2 remains experimentally unfulfilled; the controlled training/data intervention in R2.5 and standard-augmentation control in R2.8 also remain unfulfilled. R1.4/R2.6 retain unresolved causal mechanisms; R2.4 retains sparse-support/site-dependence limitations. R1.2/R2.3 are closed as reviewer-response items within disclosed limitations, while original row-level manifest recovery remains a separate open provenance task.
+
+**Submission gate remains HOLD.** Existing author instruction of no new training/checkpoint continuation remains in force unless explicitly changed. No new training, inference, threshold tuning, checkpoint reselection, dataset modification, label/split change, or primary-metric recomputation was performed in this checkpoint.
