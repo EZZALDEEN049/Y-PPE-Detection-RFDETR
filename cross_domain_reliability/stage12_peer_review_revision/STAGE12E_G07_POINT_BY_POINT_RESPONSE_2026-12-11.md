@@ -263,14 +263,17 @@ These measures improve object-detection-level safety reporting but do not consti
 
 **Response**
 
-We agree that checkpoint policy and augmentation policy are separate methodological choices. The revised Methods explains that `last.pt` defines the common final-epoch endpoint after the fixed 100-epoch schedule, while `best.pt` is a validation-selected checkpoint policy. We report the separate `best.pt` sensitivity analysis across all 12 held-out cells and show that aggregate cross-domain gaps remain positive under both checkpoint policies. This rationale is presented as a methodological distinction; it is not claimed to be a contemporaneously documented statement of the author's original motivation, which was not preserved in the available run records.
+We agree that the training recipe and checkpoint policy are separate sources of methodological sensitivity. The six completed YOLO11m runs used the same core configuration: 100 epochs, 640-pixel input, batch size 8, two workers, deterministic seeds 17/42/2026 per source domain, pretrained `yolo11m.pt`, AMP, no early stopping, and `optimizer=auto`. All six training logs resolve `optimizer=auto` to AdamW with learning rate 0.000769, momentum 0.9, and weight decay 0.0005 for decayed parameter groups. The Y-PPE seed-2026 run resumed from its own `last.pt` at epoch 73 and continued through epoch 100; its final results file contains 100 epoch rows, so this is a resumed continuation of the same run, not an additional seed.
 
-The primary training recipe disabled online stochastic augmentation. No separate standard-augmentation control run was completed, and we explicitly acknowledge that limitation rather than claiming that the standard-training request was fulfilled.
+The primary detection-training recipe disabled the active stochastic detection transforms by setting their probabilities to zero and using `augmentations: []`. We clarify the Ultralytics 8.4.156 semantics in Supplementary §S3: the saved `augment: false` field is a test-time augmentation setting, whereas the training transform pipeline is selected by `mode='train'` and controlled by the individual transform probabilities. `auto_augment` and `erasing` are classification-only settings and do not apply to these detection runs.
 
-**Changes in manuscript:** §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §S9.  
-**Status:** Partially addressed. Checkpoint sensitivity is complete; standard-augmentation control remains experimentally unfulfilled.  
-**Final page/line:** pp. 7–8, lines 191–216; pp. 20–21, lines 480–500 (including Table 7, p. 21, line 499); pp. 25–26, lines 595–642.
+The primary analysis uses `last.pt` as the common terminal checkpoint after the fixed 100-epoch schedule. `best.pt` is a separate validation-selected checkpoint policy. The completed Stage 11D sensitivity evaluation contains all 12 train/test cells across the six validation-selected checkpoints; its status record confirms 12 cells, no training, and no test-informed tuning. All six seed-level mAP50:95 gaps remained positive under `best.pt`. The mean `best.pt` gaps were 0.191 for Y-PPE training and 0.170 for Construction-PPE training, compared with positive gaps under `last.pt`. This supports persistence of the aggregate transfer gap across checkpoint policies; it does not establish that `last.pt` is universally superior. The original contemporaneous reason for choosing `last.pt` was not preserved in the run records, so we present the final-epoch rationale as the current methodological distinction rather than inventing a historical motivation.
 
+No separate standard-augmentation control run was completed. The `best.pt` sensitivity analysis changes checkpoint policy only; it is not a standard-augmentation or training-recipe control. Robustness to a conventional stochastic-augmentation recipe therefore remains experimentally untested.
+
+**Changes in manuscript:** §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §§S3 and S9.  
+**Status:** Partially addressed. Training configuration and checkpoint sensitivity are documented and audited; standard-augmentation control remains experimentally unfulfilled.  
+**Final page/line:** Section-based anchors: §§2.3, 3.7, and 4.1; Table 7; Supplementary Methods §§S3 and S9. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ---
 
 ## Remaining author and submission gates
