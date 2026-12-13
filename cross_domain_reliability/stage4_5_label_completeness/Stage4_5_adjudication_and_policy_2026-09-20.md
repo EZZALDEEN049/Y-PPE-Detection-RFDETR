@@ -1,6 +1,6 @@
 # Stage 4.5 adjudication and correction policy — 2026-09-20
 
-**Status:** correction policy frozen before Stage 5 training.
+**Historical status (20 September 2026):** preliminary correction policy frozen before Stage 5 training. **Current implementation status:** superseded by the final Stage 4.5 conservative freeze; see the supersession record at the end of this file.
 
 ## Evidence reviewed
 
