@@ -349,7 +349,7 @@ A complete-image consensus-failure event is a class-positive image in which ever
 
 `max(0, m - d) ≤ q ≤ m - I(d > 0)`.
 
-The feasible q/m range and the envelope of two-sided pointwise 95% Clopper–Pearson intervals over feasible q are reported. For `no_boots`, complete-failure observations were 5/5 images in Y-PPE → Construction-PPE (95% interval 0.478–1.000) and 15/15 images in Construction-PPE → Y-PPE (0.782–1.000). This is a distinct image-level estimand, not an interval for object-level FNR. It assumes independent exchangeable class-positive images conditional on fixed models and does not account for site/scene dependence.
+The class-positive image/object support (m/n) was 23/37 for `no_helmet`, 22/51 for `no_gloves`, and 5/15 for `no_boots` in Y-PPE → Construction-PPE; and 12/14, 45/88, and 15/30, respectively, in Construction-PPE → Y-PPE. The feasible q/m range and the envelope of two-sided pointwise 95% Clopper–Pearson intervals over feasible q are reported in manuscript Table 10. For `no_boots`, complete-failure observations were 5/5 images in Y-PPE → Construction-PPE (95% interval 0.478–1.000) and 15/15 images in Construction-PPE → Y-PPE (0.782–1.000). This is a distinct image-level estimand, not an interval for object-level FNR. The 10,000 bootstrap replicates are resampling draws, not additional independent images. The endpoint assumes independent exchangeable class-positive images conditional on fixed models and does not account for site/scene dependence.
 
 ## S9. Validation-selected checkpoint sensitivity
 
