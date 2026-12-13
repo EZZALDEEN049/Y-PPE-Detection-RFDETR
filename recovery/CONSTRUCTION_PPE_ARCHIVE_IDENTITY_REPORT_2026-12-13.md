@@ -116,3 +116,43 @@ A second workflow downloaded the preserved evidence artifact from run `491164840
 This confirms the downloaded archive is a valid ZIP and is internally consistent, but it is structurally the November replacement, not the legacy 1,416-image/11-class/three-split dataset. The current documentation page also describes a later December addition; that later documentation state must not be confused with the inspected November 3 archive, whose actual contents were counted above.
 
 Diagnostic run: https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/49117937196
+
+
+## Additional recovery search — 13 December 2026
+
+### Connected Google Drive
+
+Searched both connected Drive accounts using the exact historical filename, SHA-256, byte size, and metadata filters for names containing `construction`, `ppe`, `stage2`, `zip`, and archive-related terms. No original `construction-ppe.zip` or file matching the historical checksum/size was returned. No ZIP archive was returned by the tested MIME-type filters.
+
+Two Drive folders named `Construction-PPE-h9-v2` were found. Their `data.yaml` files identify Stage11A filtered derivatives with nine classes (`person`, `helmet`, `gloves`, `vest`, `boots`, `goggles`, `no_helmet`, `no_gloves`, `no_boots`) and paths under the Stage11A dependence/sensitivity workflow. These are not the original 11-class Ultralytics archive and were not used as substitutes.
+
+### Historical CDN object identifier
+
+A public independent download manifest records the exact old redirect target:
+
+- Old CDN object UUID: `77f1f9a8-5399-4310-af88-c1e1154fa0df`
+- CDN host/path: `release-assets.githubusercontent.com/github-production-release-asset/521807533/77f1f9a8-5399-4310-af88-c1e1154fa0df`
+- Download time: `2026-10-18T23:48:54.845727+00:00`
+- Size and SHA-256 match the historical identity above.
+- The manifest explicitly states `signed_query_removed: true`.
+
+The manifest therefore preserves the old storage-object UUID but not the signed query required to retrieve that historical redirect target. The unsigned CDN URL could not be opened through the available retrieval path. Exact-UUID GitHub code search returned the same manifest, not another copy of the archive or a usable signed URL.
+
+Source: https://github.com/andreiamaral/pucpr-sri-defesa/blob/541b4c5faebf734d7615ba1cfd5e548bdc70b54a/atividades/05_visao_yolo/experimento/resultados/download_manifest.json
+
+### Other public copies investigated
+
+- `andreiamaral/pucpr-sri-trabalho-final` records that its owner preserved a local original ZIP and excluded it from portable synchronization. Its public Git tree contains only the 141-image test subset under `datasets/original`, not the full 1,416-image dataset or ZIP. The recorded local path belongs to that external repository owner and is not accessible here.
+- `phppp-1701/PPE_Project` records a 26 October 2026 download with the exact 178,415,813-byte size and SHA-256, and reports 2,852 ZIP entries. Its public Git tree contains a data card/README, not the archive binary.
+- `ThunderWZL/Summer-projects` and `Pandulc/e-ovrt_datasets` contain provenance/audit metadata for the legacy archive, but their inspected Git trees contain no Construction-PPE ZIP.
+- The inspected public repositories and code-search results did not expose a complete original archive binary or a complete extracted 1,416-image copy that could be accepted as the original ZIP.
+
+### Upstream change record
+
+Ultralytics PR #27015 (`Correct Construction-PPE naming and provenance`, merged 3 November 2026) confirms that the November dataset archive was renamed from `construction-ppe-v2.zip` to the canonical `construction-ppe.zip` URL. The currently published release asset was created on 3 November 2026 and matches the 647,666,037-byte / `e5817aa9…` replacement. The PR does not expose the deleted legacy asset's numeric GitHub release-asset ID.
+
+PR: https://github.com/ultralytics/ultralytics/pull/27015
+
+### Current recovery status
+
+The old CDN object UUID is a stronger locator than the generic release URL, but it is not a retrievable file without the missing signed query or another independently held copy. Exact archive recovery remains **unresolved**. No Roboflow export, derivative reconstruction, archive substitution, model training, or Stage 2 rerun has been performed.
