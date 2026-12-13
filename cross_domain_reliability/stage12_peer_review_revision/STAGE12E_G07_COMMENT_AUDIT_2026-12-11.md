@@ -255,3 +255,30 @@ A second limitation is that full text for study [30] was not accessible in this 
 - Do not finally close R1.3 until the proposed enhancement (if accepted) is actually inserted and checked in G06, and the author approves the final response.
 
 No manuscript or G07 response edits were made during this audit. R1.2 remains open and its outstanding evidence/response corrections are not superseded by the R1.3 review.
+
+
+### R1.2 — Exclusion-manifest recovery attempt (13 December 2026)
+
+**Historical artifact recovery result: NOT RECOVERABLE from the expired GitHub Actions artifact.**
+- Historical run: `35536050231`; job `106145160100` completed successfully.
+- Artifact: `stage4-5-conservative-harmonized-v2-evidence`; artifact ID `10612876023`.
+- Historical upload log confirms 8 files were uploaded, ZIP size 29,942 bytes, ZIP SHA-256 `24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f`, and retention was 30 days.
+- Current artifact listing returns an empty array; direct artifact retrieval returns HTTP 404. Connected Drive searches for both dataset exclusion manifests and the ZIP returned no matching files.
+- The historical job log is preserved and confirms successful artifact upload; it does **not** contain the manifest row contents. The ZIP digest cannot reconstruct the ZIP or its CSV members.
+
+**Reconstruction feasibility findings**
+- The final filtering implementation is available at `cross_domain_reliability/stage4_5_label_completeness/apply_stage4_5_conservative_filter.py`. It writes the required CSV fields (`logical_split, physical_split, file_stem, image_name, label_name, risk_reasons`) from the Stage 4.5 per-image risk CSV and applies the final all-harmonized-empty-or-any-critical-unmatched rule.
+- The frozen Stage 4.5 workflow and Stage5 reconstruction script identify the source acquisition and all deterministic transformations, including Y-PPE Roboflow Version 2, pinned Construction-PPE download, Stage2 correction manifests, Stage4.5 audit, and final H9 manifest fingerprints.
+- The accessible Roboflow project/version metadata confirms the Y-PPE Version 2 source currently has 2,327 images (1,625 train, 468 valid, 234 test) and 17 classes. This is the upstream export before Stage2 corrections, not the 2,288-image Stage4.5 audit input.
+- A Roboflow export request for Y-PPE Version 2 (YOLOv8) was accepted and returned a temporary export link, but the available connector has no dataset-export download action. A direct download attempt was blocked because the URL had not been opened through the approved browser flow. No source archive was obtained in this session.
+- The repository's frozen workflow was amended to retain the same 90-day artifact and permit a push-triggered rerun on `revision/stage12` when that workflow file changes (commit `493e00695c7bdc96db5ce19938bd1856a657a267`). The commit-run lookup returned no run; therefore **no reconstruction run has started**. No manifest was generated.
+
+**Disposition**
+- Historical CSV recovery: failed (artifact expired).
+- Reproduction from pinned source inputs: technically specified but not yet executed.
+- Manifest row-level verification and SHA-256: NOT RUN.
+- Do not claim R1.2 filtering-artifact traceability restored.
+- No training, inference, label edits, split edits, or manuscript edits occurred.
+- R1.2 remains OPEN. The final all-empty exclusion implementation remains the executed policy; the earlier animal-only exception policy is historical/superseded by the final workflow and should be explicitly marked as such in the policy record after the regenerated run is verified.
+
+**Next required operation:** execute the frozen Stage4.5 reconstruction workflow in GitHub Actions (manual workflow_dispatch from the repository UI if the push-triggered run is not created), wait for success, download the 90-day evidence artifact, inspect both CSVs, validate 510 Y-PPE and 36 Construction-PPE rows and split counts, and calculate SHA-256 for each manifest and the archived bundle. Only then update the R1.2 response and status.
