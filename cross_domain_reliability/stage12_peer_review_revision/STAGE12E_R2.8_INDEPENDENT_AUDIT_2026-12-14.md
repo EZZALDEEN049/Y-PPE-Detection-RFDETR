@@ -60,4 +60,4 @@ No separate standard-augmentation control run was found in the six-run experimen
 - Standard-augmentation control: **not completed**.
 - Historical original rationale for choosing `last.pt`: not preserved; do not invent it.
 - No training or held-out inference was repeated for this audit.
-- Next reviewer comment in sequence: R2.9 (manuscript scope, deployment and external-validity claims).
+- R2.8 is the final numbered Reviewer 2 comment present in the current G07 response. No R2.9 comment is present in the response file; after the author decision on the standard-augmentation control, proceed to the revision-wide consistency and submission-gate audit.
