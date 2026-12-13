@@ -182,12 +182,26 @@ We also report the unequal filtering effects and their implications for the repr
 
 **Response**
 
-We agree. The revised manuscript reports class-positive image counts alongside object counts in the complete-image consensus-failure analysis. It also adds an image-level endpoint with exact interval envelopes for sparse classes, while retaining the original object-level estimates and explaining their different estimands. For no_boots, the class-positive test support is five Construction-PPE images and 15 Y-PPE images. No new independent sites or test images were added; sparse support remains a limitation, and no broad population generalization is claimed.
+We agree that the effective support for class-specific conclusions is substantially smaller than the total test-set size. The held-out cohorts contain 186 Y-PPE and 138 Construction-PPE images, but the three PPE-negative-state categories occur in the following numbers of class-positive images and annotated objects:
 
-**Changes in manuscript:** §§2.9, 3.4, 3.8, and 4.1; Table 10; Supplementary Methods §S8.  
-**Status:** Partially addressed through additional uncertainty reporting; sparse external support remains.  
-**Final page/line:** p. 11, lines 296–317; pp. 16–18, lines 394–425; p. 23, lines 532–545; pp. 25–26, lines 595–642.
+| Transfer direction | Class | Positive images | GT objects |
+|---|---|---:|---:|
+| Y-PPE → Construction-PPE | no_helmet | 23 | 37 |
+| Y-PPE → Construction-PPE | no_gloves | 22 | 51 |
+| Y-PPE → Construction-PPE | no_boots | 5 | 15 |
+| Construction-PPE → Y-PPE | no_helmet | 12 | 14 |
+| Construction-PPE → Y-PPE | no_gloves | 45 | 88 |
+| Construction-PPE → Y-PPE | no_boots | 15 | 30 |
 
+Table 6 retains the image-cluster bootstrap intervals for mean recall and three-seed consensus false-negative rate. The no_boots bootstrap distributions are degenerate because all observed objects were missed; G06 correctly marks those intervals as non-informative rather than interpreting them as certainty. The 10,000 bootstrap replicates do not increase the number of independent class-positive test images.
+
+To provide boundary-aware uncertainty for a different, explicitly defined endpoint, Table 10 reports the complete-image consensus-failure event and pointwise exact Clopper–Pearson interval/envelopes. For no_boots, the observed complete-failure samples are 5/5 images (95% interval 0.478–1.000) and 15/15 images (0.782–1.000). For no_helmet and no_gloves, the complete-failure image counts are partially identified because the archived aggregate outputs do not retain the per-image allocation of detected objects; Table 10 therefore reports feasible q/m ranges and interval envelopes. This image-level endpoint is not an object-level recall/FNR interval.
+
+The exact image-level intervals assume independent exchangeable class-positive images conditional on the three fixed models. Original site, session, and source-scene identifiers are unavailable, so that independence assumption cannot be empirically established and site/scene-level uncertainty is not quantified. No additional test images or independent sites were added. The revision therefore improves denominator transparency and uncertainty reporting, but it cannot remove sparse support or establish stable population rates; conclusions remain limited to the evaluated filtered cohorts.
+
+**Changes in manuscript:** §§2.9, 3.4, 3.8, and 4.1; Tables 6 and 10; Supplementary Methods §S8.3.  
+**Status:** Partially addressed through image-level denominator reporting and boundary-aware uncertainty. Sparse external support and unmeasured site/scene dependence remain.  
+**Final page/line:** Section-based anchors: §§2.9, 3.4, 3.8, and 4.1; Tables 6 and 10; Supplementary Methods §S8.3. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R2.5 — Targeted experiments to identify performance-drop factors
 
 **Original comment**
