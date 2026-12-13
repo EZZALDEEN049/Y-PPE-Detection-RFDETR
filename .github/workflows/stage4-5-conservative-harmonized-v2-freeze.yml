@@ -2,6 +2,11 @@ name: Stage 4.5 Conservative Harmonized v2 Freeze
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - revision/stage12
+    paths:
+      - '.github/workflows/stage4-5-conservative-harmonized-v2-freeze.yml'
 
 permissions:
   contents: read
@@ -241,4 +246,4 @@ jobs:
             ${{ runner.temp }}/s45v2/audit/Y-PPE/structural_summary.json
             ${{ runner.temp }}/s45v2/audit/Construction-PPE/structural_summary.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
