@@ -343,3 +343,20 @@ See [G03 author human-review correction](STAGE12E_G03_AUTHOR_HUMAN_REVIEW_CORREC
 ## 11 December 2026 — G02 editable-source recovery check
 
 Searched both connected Google Drive accounts and the revision/stage12 GitHub repository for the exact reconstructed editable source RINENG-D-26-23702_Revised_Manuscript_Submitted_Baseline.docx (historical SHA-256 0897a73d624e287c013280e282187a48d5c665e051801dcff44baac70a4a60c8) and for a matching response file; no exact revised DOCX or final response artifact was found. Available Google Docs include Automation in Construction - Manuscript - FINAL (modified 9 Oct 2026), Manuscript_FINAL.docx (modified 9 Oct 2026), and the 21 Oct editorial source-import document; none is verified as the later 14-table/6-figure/31-reference revised baseline. The author-supplied original Editorial Manager PDF remains verified (27 pages; SHA-256 e565e8edeb2b2686d3b82e0571c9b26a3ae7e8913ee71067c606be74b91044c6). Do not silently substitute an older draft or PDF for the revised editable manuscript. G02 remains OPEN pending recovery of the exact revised DOCX/response or an explicitly approved reconstruction from verified sources with limitations. No manuscript editing performed.
+
+
+## 14 December 2026 — current reviewer-response status and independent R1.4 audit
+
+This dated addendum supersedes earlier status statements in this historical register where they conflict with the current verified G06/G07 v04 readback.
+
+### R1.2 and R2.3
+R1.2 and R2.3 are **closed as reviewer-response items within the available evidence and explicitly disclosed limitations**. G06/G07 now report unequal filtering and its class-support effects, correct the row-level exclusion-manifest availability statements, distinguish original single-curator review from exploratory AI-assisted screening, and do not claim complete annotation-policy equivalence or independent inter-rater agreement. The preliminary Stage 4.5 Animal-only harmonized-empty exception is marked as superseded by the final all-empty exclusion implementation.
+
+The separate row-level exclusion-manifest recovery task remains open. The historical workflow artifact is expired; the 13 December 2026 recovery attempt produced no manifests because the current upstream Construction-PPE asset differs from the byte-identical source archive required by the frozen pipeline. This provenance limitation is disclosed in G06 and Supplementary Methods §S2.9 and is not treated as recovered.
+
+### R1.4
+The independent audit is recorded in [STAGE12E_R1.4_INDEPENDENT_AUDIT_2026-12-14.md](STAGE12E_R1.4_INDEPENDENT_AUDIT_2026-12-14.md). The class-specific fixed-point metrics, support/scale distributions, Stage7B consensus-failure records, focused CPU geometry CSVs, archived threshold diagnostics, resolution sensitivity counts, and source-mask allocation bounds were re-opened and reconciled at the scopes stated in that audit.
+
+**R1.4 remains partially addressed.** The available evidence establishes persistent class-specific failures and supports training support/scale differences as plausible correlates. It does not identify a primary causal mechanism. Annotation inconsistency is not established as the primary cause; visual information was not directly measured; and architecture-specific limitations cannot be isolated from a single completed architecture. The exact 11/36 recall-comparison count in G06/S13.1 remains unverified from the currently accessible per-seed comparison artifact; the distinct 23/36 negative-class TP/FP/FN-triple discrepancy is verified and must not be substituted for it.
+
+No new training, inference, threshold selection, checkpoint selection, label changes, split changes, or primary-metric recomputation occurred in the R1.4 audit.
