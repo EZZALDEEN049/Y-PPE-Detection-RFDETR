@@ -210,12 +210,15 @@ The exact image-level intervals assume independent exchangeable class-positive i
 
 **Response**
 
-We agree that the completed diagnostics do not isolate causal effects. We added a focused no_boots geometry analysis, archived confidence-threshold diagnostics, a fixed-checkpoint 640-versus-960 inference-resolution comparison, and deterministic finite-cohort FNR bounds for the union of candidate source/scene images. The resolution comparison is an inference-only diagnostic; it is not a training-resolution or data intervention. No matched sampling, reweighting, standard-augmentation, or controlled training/data intervention was completed. The revised Discussion and Limitations explicitly state that causal attribution remains unresolved.
+We agree that the descriptive dataset-side diagnostics do not isolate causal effects. One targeted inference-time comparison was completed: the six fixed YOLO11m checkpoints were evaluated at 640 and 960 pixels on the 15 Y-PPE test images containing `no_boots` (30 annotated objects), with three fixed seeds and paired image-cluster resampling. For the Y-trained/Y-PPE subset, pooled TP decreased from 33 to 24, FP increased from 3 to 10, and FN increased from 57 to 66; recall decreased from 0.3667 to 0.2667, precision from 0.9167 to 0.7059, and F1 from 0.5238 to 0.3871.
+
+The recovered 90-row image × seed × resolution table was independently audited at the count level. The independent 100,000-draw paired image-cluster intervals reported in Table 11 and Supplementary Table S7 are: precision difference −0.2108 (95% CI −0.3744 to −0.0447), recall difference −0.1000 (−0.2949 to 0.0889), and F1 difference −0.1367 (−0.3338 to 0.0822). Only the nominal precision interval excludes zero. The estimates are conditional on 15 image clusters and three fixed checkpoints; the original notebook source and prediction-to-ground-truth matching were not independently replayed. Other source/test combinations retained zero true positives at both input sizes.
+
+This is an exploratory inference-resolution sensitivity analysis, not a training-resolution, object-scale, augmentation, class-reweighting, oversampling, annotation-repair, or other training/data intervention. The geometry and confidence-threshold diagnostics are also descriptive and do not provide causal identification. No matched sampling, reweighting, standard-augmentation control, or controlled training/data intervention was completed. The revised Discussion and Limitations therefore state that the contribution of class imbalance, scale, visibility, annotation semantics, and training choices remains unresolved.
 
 **Changes in manuscript:** §§3.5, 3.6, 3.8, and 4.1; Tables 8–11; Supplementary Methods §§S7 and S13.  
-**Status:** Partially addressed; the requested controlled training/data intervention remains unfulfilled.  
-**Final page/line:** pp. 9–12, lines 255–343; pp. 19–24, lines 427–551; pp. 25–26, lines 595–642.
-
+**Status:** Partially addressed. One inference-time sensitivity comparison is available; the requested controlled training/data intervention remains unfulfilled.  
+**Final page/line:** Section-based anchors: §§3.5, 3.6, 3.8, and 4.1; Tables 8–11; Supplementary Methods §§S7 and S13. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 ### R2.6 — Near-zero recall and learning-failure interpretation
 
 **Original comment**
