@@ -1,0 +1,321 @@
+name: Reproduce Construction-PPE Stage 2 Audit Package
+
+on:
+  push:
+    branches:
+      - recovery/stage2-construction-ppe-2026-12
+    paths:
+      - .github/workflows/reproduce-construction-ppe-stage2.yml
+  workflow_dispatch:
+    inputs:
+      near_hash_distance:
+        description: dHash Hamming distance for near-duplicate candidates
+        required: true
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: construction-ppe-stage2-reproduction
+  cancel-in-progress: false
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install original Stage 2 audit dependencies
+        run: pip install -r cross_domain_reliability/stage2_data_audit/requirements.txt
+
+      - name: Download archive and verify historical SHA-256 before extraction
+        id: verify
+        shell: bash
+        env:
+          EXPECTED_SHA256: bef8dcb599aa4e9d9f5e602cb6fa7143d3c84d7f6a0ff40463d7f2a4c2632ccc
+          EXPECTED_SIZE: "178415813"
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          mkdir -p "${ROOT}/download"
+          ARCHIVE="${ROOT}/download/construction-ppe.zip"
+          URL="https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip"
+
+          curl --fail --location --retry 3 --retry-all-errors \
+            --connect-timeout 30 --max-time 600 \
+            --user-agent "Stage2-Reproduction/1.0" \
+            --output "${ARCHIVE}" "${URL}"
+
+          ACTUAL_SHA256="$(sha256sum "${ARCHIVE}" | awk '{print $1}')"
+          ACTUAL_SIZE="$(stat -c '%s' "${ARCHIVE}")"
+          SHA_MATCH=false
+          SIZE_MATCH=false
+          [[ "${ACTUAL_SHA256}" == "${EXPECTED_SHA256}" ]] && SHA_MATCH=true
+          [[ "${ACTUAL_SIZE}" == "${EXPECTED_SIZE}" ]] && SIZE_MATCH=true
+
+          python - "${ROOT}/archive_verification.json" "${URL}" "${EXPECTED_SHA256}" "${ACTUAL_SHA256}" "${EXPECTED_SIZE}" "${ACTUAL_SIZE}" "${SHA_MATCH}" "${SIZE_MATCH}" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          path, url, expected_sha, actual_sha, expected_size, actual_size, sha_ok, size_ok = sys.argv[1:]
+          result = {
+              "artifact_classification": "REPRODUCED — NOT ORIGINAL HISTORICAL ARTIFACT",
+              "dataset": "Construction-PPE",
+              "source_url": url,
+              "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
+              "historical_reference_run_id": 35471342526,
+              "historical_reference_job_id": 105972754557,
+              "historical_archive_sha256": expected_sha,
+              "downloaded_archive_sha256": actual_sha,
+              "historical_archive_size_bytes": int(expected_size),
+              "downloaded_archive_size_bytes": int(actual_size),
+              "sha256_match": sha_ok.lower() == "true",
+              "size_match": size_ok.lower() == "true",
+              "extraction_performed": False
+          }
+          result["archive_identity_verified"] = result["sha256_match"] and result["size_match"]
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(result, f, indent=2)
+          print(json.dumps(result, indent=2))
+          PY
+
+          echo "sha_match=${SHA_MATCH}" >> "$GITHUB_OUTPUT"
+          echo "size_match=${SIZE_MATCH}" >> "$GITHUB_OUTPUT"
+          echo "actual_sha256=${ACTUAL_SHA256}" >> "$GITHUB_OUTPUT"
+          echo "actual_size=${ACTUAL_SIZE}" >> "$GITHUB_OUTPUT"
+
+          if [[ "${SHA_MATCH}" != "true" || "${SIZE_MATCH}" != "true" ]]; then
+            echo "Historical archive identity check failed. ZIP retained for investigation; extraction and audit are blocked." >&2
+            exit 0
+          fi
+
+      - name: Extract only after exact historical identity verification
+        id: extract
+        if: steps.verify.outputs.sha_match == 'true' && steps.verify.outputs.size_match == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          ARCHIVE="${ROOT}/download/construction-ppe.zip"
+          DEST="${ROOT}/download/extracted"
+          mkdir -p "${DEST}"
+
+          python - "${ARCHIVE}" "${DEST}" <<'PY'
+          import sys, zipfile, stat
+          from pathlib import Path, PurePosixPath
+
+          archive, destination = map(Path, sys.argv[1:])
+          root = destination.resolve()
+          with zipfile.ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad is not None:
+                  raise RuntimeError(f"ZIP CRC validation failed at: {bad}")
+              for info in zf.infolist():
+                  member = PurePosixPath(info.filename)
+                  if member.is_absolute() or ".." in member.parts:
+                      raise RuntimeError(f"Unsafe ZIP member path: {info.filename}")
+                  mode = info.external_attr >> 16
+                  if stat.S_ISLNK(mode):
+                      raise RuntimeError(f"ZIP symlink member is not permitted: {info.filename}")
+                  target = (destination / Path(*member.parts)).resolve()
+                  if root not in target.parents and target != root:
+                      raise RuntimeError(f"ZIP member escapes extraction root: {info.filename}")
+              zf.extractall(destination)
+
+          candidates = [root] + [p for p in root.rglob("*") if p.is_dir()]
+          dataset_root = next((
+              p for p in candidates
+              if all((p / "images" / s).is_dir() for s in ("train", "val", "test"))
+              and all((p / "labels" / s).is_dir() for s in ("train", "val", "test"))
+          ), None)
+          if dataset_root is None:
+              raise RuntimeError("Could not locate images/{train,val,test} and labels/{train,val,test}.")
+          print(dataset_root)
+          (root.parent / "dataset_root.txt").write_text(str(dataset_root), encoding="utf-8")
+          PY
+
+          DATASET_ROOT="$(cat "${ROOT}/download/dataset_root.txt")"
+          python - "${ROOT}/download_metadata.json" "${ROOT}/download/construction-ppe.zip" "${DATASET_ROOT}" <<'PY'
+          import hashlib, json, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          meta_path, archive, dataset_root = sys.argv[1:]
+          h = hashlib.sha256()
+          with open(archive, "rb") as f:
+              for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                  h.update(chunk)
+          meta = {
+              "dataset": "Construction-PPE",
+              "source_url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/construction-ppe.zip",
+              "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
+              "archive_sha256": h.hexdigest(),
+              "archive_size_bytes": Path(archive).stat().st_size,
+              "dataset_root": str(Path(dataset_root).resolve()),
+              "artifact_classification": "REPRODUCED — NOT ORIGINAL HISTORICAL ARTIFACT",
+              "historical_sha256_match": True
+          }
+          Path(meta_path).write_text(json.dumps(meta, indent=2), encoding="utf-8")
+          print(json.dumps(meta, indent=2))
+          PY
+          echo "dataset_root=${DATASET_ROOT}" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch pinned official Construction-PPE YAML
+        id: yaml
+        if: steps.extract.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          curl --fail --location --retry 3 \
+            --output "${ROOT}/construction-ppe.yaml" \
+            "https://raw.githubusercontent.com/ultralytics/ultralytics/42044baf5eda3d52aa4bd7d8a098375d2c7fdad7/ultralytics/cfg/datasets/construction-ppe.yaml"
+          sha256sum "${ROOT}/construction-ppe.yaml" > "${ROOT}/official_yaml.sha256"
+
+      - name: Run original read-only core Stage 2 audit
+        id: audit
+        if: steps.extract.outcome == 'success'
+        shell: bash
+        run: |
+          set +e
+          python cross_domain_reliability/stage2_data_audit/stage2_dataset_audit.py \
+            --dataset-name "Construction-PPE" \
+            --root "${{ steps.extract.outputs.dataset_root }}" \
+            --data-yaml "${RUNNER_TEMP}/construction_ppe_stage2_reproduction/construction-ppe.yaml" \
+            --splits "train,val,test" \
+            --near-hash-distance "${{ inputs.near_hash_distance || '4' }}" \
+            --out "${RUNNER_TEMP}/construction_ppe_stage2_reproduction/audit"
+          CODE=$?
+          set -e
+          echo "exit_code=${CODE}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Detect explicit cross-split video source groups
+        id: source_groups
+        if: always() && steps.extract.outcome == 'success'
+        shell: bash
+        run: |
+          set +e
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          if [ -f "${ROOT}/audit/image_manifest.json" ]; then
+            python cross_domain_reliability/stage2_data_audit/detect_source_group_leakage.py \
+              --image-manifest "${ROOT}/audit/image_manifest.json" \
+              --out "${ROOT}/source_groups"
+            CODE=$?
+          else
+            CODE=1
+          fi
+          set -e
+          echo "exit_code=${CODE}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Build visual and manual review bundle
+        if: always() && steps.extract.outcome == 'success'
+        shell: bash
+        run: |
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          if [ -f "${ROOT}/audit/issues.json" ]; then
+            python cross_domain_reliability/stage2_data_audit/build_visual_review_bundle.py \
+              --dataset-root "${{ steps.extract.outputs.dataset_root }}" \
+              --issues "${ROOT}/audit/issues.json" \
+              --splits "train,val,test" \
+              --out "${ROOT}/visual_review"
+          fi
+
+      - name: Build near-identical box overlays
+        if: always() && steps.extract.outcome == 'success'
+        shell: bash
+        run: |
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          if [ -s "${ROOT}/visual_review/near_identical_boxes.csv" ]; then
+            python cross_domain_reliability/stage2_data_audit/build_near_box_overlays.py \
+              --dataset-root "${{ steps.extract.outputs.dataset_root }}" \
+              --near-box-csv "${ROOT}/visual_review/near_identical_boxes.csv" \
+              --data-yaml "${ROOT}/construction-ppe.yaml" \
+              --out "${ROOT}/near_box_review"
+          fi
+
+      - name: Write reproduction manifest and workflow summary
+        if: always()
+        shell: bash
+        env:
+          SHA_MATCH: ${{ steps.verify.outputs.sha_match }}
+          SIZE_MATCH: ${{ steps.verify.outputs.size_match }}
+          ACTUAL_SHA256: ${{ steps.verify.outputs.actual_sha256 }}
+          ACTUAL_SIZE: ${{ steps.verify.outputs.actual_size }}
+          CORE_CODE: ${{ steps.audit.outputs.exit_code }}
+          SOURCE_CODE: ${{ steps.source_groups.outputs.exit_code }}
+        run: |
+          ROOT="${RUNNER_TEMP}/construction_ppe_stage2_reproduction"
+          mkdir -p "${ROOT}"
+          python - "${ROOT}/reproduction_manifest.json" <<'PY'
+          import json, os, sys
+          from datetime import datetime, timezone
+          p = sys.argv[1]
+          data = {
+              "artifact_classification": "REPRODUCED — NOT ORIGINAL HISTORICAL ARTIFACT",
+              "historical_archive_sha256": "bef8dcb599aa4e9d9f5e602cb6fa7143d3c84d7f6a0ff40463d7f2a4c2632ccc",
+              "downloaded_archive_sha256": os.getenv("ACTUAL_SHA256") or None,
+              "historical_archive_size_bytes": 178415813,
+              "downloaded_archive_size_bytes": int(os.environ["ACTUAL_SIZE"]) if os.getenv("ACTUAL_SIZE") else None,
+              "sha256_match": os.getenv("SHA_MATCH") == "true",
+              "size_match": os.getenv("SIZE_MATCH") == "true",
+              "core_audit_exit_code": os.getenv("CORE_CODE") or None,
+              "source_group_exit_code": os.getenv("SOURCE_CODE") or None,
+              "created_at_utc": datetime.now(timezone.utc).isoformat(),
+              "source_workflow_run_id": os.getenv("GITHUB_RUN_ID"),
+              "source_commit": os.getenv("GITHUB_SHA")
+          }
+          data["archive_identity_verified"] = data["sha256_match"] and data["size_match"]
+          with open(p, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+          print(json.dumps(data, indent=2))
+          PY
+
+          {
+            echo "## Construction-PPE Stage 2 reproduction"
+            echo "- Classification: **REPRODUCED — NOT ORIGINAL HISTORICAL ARTIFACT**"
+            echo "- Historical archive SHA-256: bef8dcb599aa4e9d9f5e602cb6fa7143d3c84d7f6a0ff40463d7f2a4c2632ccc"
+            echo "- Downloaded archive SHA-256: ${ACTUAL_SHA256:-not available}"
+            echo "- SHA-256 match: ${SHA_MATCH:-false}"
+            echo "- Size match: ${SIZE_MATCH:-false}"
+            echo "- Core audit exit code: ${CORE_CODE:-not run}"
+            echo "- Source-group exit code: ${SOURCE_CODE:-not run}"
+            echo "- No model training was performed."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reproduction evidence package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-Construction-PPE-official-REPRODUCED-${{ github.run_id }}
+          path: ${{ runner.temp }}/construction_ppe_stage2_reproduction/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Enforce archive identity and audit gate
+        if: always()
+        shell: bash
+        env:
+          SHA_MATCH: ${{ steps.verify.outputs.sha_match }}
+          SIZE_MATCH: ${{ steps.verify.outputs.size_match }}
+          CORE_CODE: ${{ steps.audit.outputs.exit_code }}
+          SOURCE_CODE: ${{ steps.source_groups.outputs.exit_code }}
+        run: |
+          set -euo pipefail
+          if [[ "${SHA_MATCH}" != "true" || "${SIZE_MATCH}" != "true" ]]; then
+            echo "Archive identity mismatch: extraction/audit blocked." >&2
+            exit 2
+          fi
+          if [[ "${CORE_CODE}" != "0" || "${SOURCE_CODE}" != "0" ]]; then
+            echo "Stage 2 audit gate failed (core=${CORE_CODE:-missing}, source_group=${SOURCE_CODE:-missing})." >&2
+            exit 3
+          fi
