@@ -184,6 +184,14 @@ No manuscript, G07 final response, labels, splits, checkpoints, or metrics were 
 
 ---
 
+
+### Implementation and closure addendum — 14 December 2026
+
+The approved R1.2 and R2.3 response wording has now been inserted into the G07 point-by-point response on this branch. G06 now reports the executed unequal filtering rates (22.29% Y-PPE; 2.66% Construction-PPE), the negative-state support reductions, and the resulting limitation on cohort representativeness. The G06 Data and Code Availability statement and Supplementary Methods §S2.9 no longer claim that the original row-level exclusion manifests are currently available. The earlier Y-PPE Animal-only harmonized-empty exception is explicitly marked as superseded by the final all-empty exclusion implementation.
+
+**Closure decision:** R1.2 and R2.3 are closed as reviewer-response items within the evidence actually available and the limitations now disclosed. This is not a claim of complete annotation-policy equivalence, independent inter-rater validation, or recovery of the row-level exclusion manifests. The manifest-recovery task remains open as a separate provenance task. No labels, split membership, checkpoints, model outputs, or primary metrics were changed. Exact page/line anchors remain pending regeneration of the line-numbered G06 PDF after layout is finalized.
+
+This addendum supersedes the earlier provisional “do not close yet” disposition for the reviewer-response items, but not the outstanding row-level manifest-recovery limitation.
 ## R1.3 — Recent PPE literature and reviewer-suggested studies
 
 ### Original-source verification
