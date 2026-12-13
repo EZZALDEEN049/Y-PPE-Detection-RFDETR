@@ -2,9 +2,9 @@
 **Manuscript:** RINENG-D-26-23702  
 **Title:** Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring: A Multi-Seed Bidirectional Evaluation  
 **Target journal:** Results in Engineering  
-**Status:** page/line anchors inserted against the final line-numbered G06 v3 manuscript; author approval and unresolved experimental requests remain pending.
+**Status:** Working rebuttal aligned to the current G06 Markdown source; exact page/line anchors are pending final document regeneration, author approval, and resolution/acceptance of the explicitly unfulfilled experimental requests.
 
-**Page/line convention:** References below point to the final line-numbered 29-page manuscript (G06 v3 PDF/Word). Table and figure captions carry line numbers; table-cell contents are identified by table number and page.
+**Page/line convention:** The previously line-numbered G06 v3 Word/PDF predates the latest manuscript revisions. Section and table anchors below are authoritative for this working draft; exact page/line anchors will be refreshed only after the final editable Word file and rendered PDF are regenerated and checked.
 
 Dear Editor,
 
@@ -12,7 +12,7 @@ We thank the Editor and the reviewers for their detailed assessment. We have rev
 
 The revised manuscript remains a YOLO11m-only, bidirectional multi-seed case study. We have not completed an additional detector-architecture comparison, a standard-augmentation training control, or a controlled training/data intervention. We therefore identify these requests as experimentally unfulfilled rather than implying that diagnostic analyses are substitutes for the requested experiments. Similarly, we distinguish the author's original single-curator review from independent second-rater validation, and we do not claim full contextual label equivalence or source-disjoint test sets.
 
-The revised editable manuscript and its rendered PDF have been formatted and checked. The page/line references below correspond to the 29-page line-numbered G06 v3 manuscript. The response retains explicit scope limitations for the experiments that were not completed.
+The current working manuscript is the G06 Markdown source in the `revision/stage12` branch. The previous editable Word/PDF v3 has not yet been regenerated after the latest revisions to G06 and Supplementary Methods. Therefore, this response uses section/table anchors rather than asserting that the old page/line references remain valid.
 
 ---
 
@@ -32,7 +32,7 @@ The manuscript now distinguishes this evaluation question from prior work focuse
 
 **Changes in manuscript:** Introduction, contributions, and §1.1; Abstract and Conclusion.  
 **Status:** Addressed by revised framing.  
-**Final page/line:** pp. 1–3, lines 6–100; p. 27, lines 653–666.
+**Final page/line:** Section-based anchors: Abstract; Introduction contributions; §1.1; Conclusion. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 
 ### R1.2 — Dataset harmonization, annotation consistency, and filtering
 
@@ -77,7 +77,7 @@ We do not compare their reported performance numerically with the present result
 
 **Changes in manuscript:** §1.1 and References [30]–[31]; the related-work discussion also retains the construction-domain and domain-adaptation literature.  
 **Status:** Addressed in the working manuscript.  
-**Final page/line:** pp. 2–3, lines 52–100; p. 29, lines 760–762.
+**Final page/line:** Section-based anchors: §1.1 and References [30]–[31]. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 
 ### R1.4 — Interpretation of safety-critical false negatives and possible mechanisms
 
@@ -153,7 +153,7 @@ This is a scope limitation, not a substitute for the requested additional-archit
 
 **Changes in manuscript:** §§2.1, 3.7, 4.1, and Conclusion.  
 **Status:** Experimentally unfulfilled; scope and limitation disclosed.  
-**Final page/line:** p. 4, lines 102–119; pp. 7–8, lines 191–216; pp. 20–21, lines 480–500; pp. 25–27, lines 595–666.
+**Final page/line:** Section-based anchors: §§2.1, 3.7, and 4.1; Conclusion. Exact page/line anchors will be refreshed after regeneration of the final line-numbered G06 PDF.
 
 ### R2.3 — Dataset category mapping and labeling consistency
 
