@@ -68,3 +68,14 @@ Expected image removals are:
 ## Stage 5 gate
 
 Stage 5 full training remains **HOLD** until the corrected nine-class derivatives are rebuilt, audited, assigned new fingerprints, and those fingerprints replace the original Stage 4 identities in the Stage 5 experiment matrix/protocol.
+
+
+## Supersession record — final executed Stage 4.5 policy (14 December 2026)
+
+**Current implementation status: the preliminary animal-only exception above is superseded.** The earlier policy text is preserved as historical decision context, but it is not the rule used to create the final H9-v2 derivatives.
+
+The later final conservative freeze, documented in Stage4_5_conservative_adjudication_decision_2026-09-20.md, adopted one uniform annotation-only membership rule for both datasets and all three splits: exclude an image if it becomes empty after nine-class harmonization OR if it contains at least one critical unmatched source annotation under the frozen structural criterion (IoU ≥ 0.50 OR excluded-box containment ≥ 0.80). The final implementation did not retain the earlier Y-PPE Animal-only harmonized-empty exception.
+
+The final executed freeze is recorded under workflow run 35536050231, head SHA eb87aa14dab07d7546e713c2d5eb68ef583f2d5a, artifact ID 10612876023, and artifact digest sha256:24b5851f8eef044e17d6804272db2965fed9737098718ed229d0e5a57028786f. It excluded 510 Y-PPE images (359 train, 103 validation, 48 test) and 36 Construction-PPE images (31 train, 2 validation, 3 test), and the final freeze reported zero harmonized-empty images in both derivatives. The final dataset fingerprints are Y-PPE-h9-v2 82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8 and Construction-PPE-h9-v2 59469299ba67355dbcb0e725851f73d244a7ad6e93522d44601be3c8323d3c14.
+
+The final freeze is authoritative for the executed Stage 4.5 derivatives. The earlier Animal-only exception must not be used to reconstruct or describe the final v2 membership. The preliminary policy record does not document a separate empirical re-evaluation explaining the removal of that exception; this supersession note records the later executed rule without asserting an additional rationale that is not present in the evidence. The Stage 5 gate above records the historical gate state at the date of the preliminary policy and is not a statement of the current Stage 5 status.
