@@ -58,8 +58,8 @@ m=m.replace(" and must also be entered in the publisher's declaration-of-interes
 texts["Manuscript"]=m
 texts["Title_Page"]=re.sub(r"<!--[\s\S]*?-->","",texts["Title_Page"]).replace(", P.O. Box 6803","")
 cover=texts["Cover_Letter"]
-if "\\n---\\n" in cover:
-    cover,sep,tail=cover.partition("\\n---\\n")
+if "\n---\n" in cover:
+    cover,sep,tail=cover.partition("\n---\n")
     if tail.strip(): markers.append(tail.strip())
 texts["Cover_Letter"]=re.sub(r"^# Cover letter.*$","# Cover letter — Array",cover,count=1,flags=re.M)
 s1=texts["Supplement_S1"]
@@ -69,16 +69,16 @@ for ln in s1.splitlines():
 texts["Supplement_S1"]=s1
 # Preserve scientific result tables and equations; only the novelty-comparison table and bibliography are expanded.
 rows=lambda x:[l for l in x.splitlines() if l.startswith("|")]
-tables=lambda x:re.findall(r"(?m)(?:^\\|.*\\n)+",x)
-eq=lambda x:re.findall(r"^\\$\\$\\n[\\s\\S]*?\\n\\$\\$",x,re.M)
+tables=lambda x:re.findall(r"(?m)(?:^\|.*\n)+",x)
+eq=lambda x:re.findall(r"^\$\$\n[\s\S]*?\n\$\$",x,re.M)
 for k in ("Supplement_S1","Supplement_S2"):assert rows(texts[k])==rows(original[k])
 assert tables(m)[1:]==tables(original["Manuscript"])[1:]
 assert eq(m)==eq(original["Manuscript"]) and len(eq(m))==7
-old_refs=original["Manuscript"].split("## References\\n")[1].strip().split("\\n\\n")
+old_refs=original["Manuscript"].split("## References\n")[1].strip().split("\n\n")
 new_refs=m.split("## References\\n")[1].strip().split("\\n\\n")
 assert all(r in new_refs for r in old_refs)
 assert len(new_refs)==24,(len(new_refs),new_refs[-4:])
-assert m.split("\\n")[0]==original["Manuscript"].split("\\n")[0]
+assert m.split("\n")[0]==original["Manuscript"].split("\\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
 assert len(hi)==5 and max(map(len,hi))<=85
@@ -133,11 +133,11 @@ subprocess.run(["libreoffice","-env:UserInstallation=file:///tmp/v43_array_revie
 assert len(list(pdfs.glob("*.pdf")))==len(texts)
 for p in pdfs.glob("*.pdf"):
     with fitz.open(p) as doc:
-        t="\\n".join(pg.get_text() for pg in doc)
+        t="\n".join(pg.get_text() for pg in doc)
         assert len(doc)>0 and len(t)>80,p.name
         if p.stem=="Manuscript":
             for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","Zieni et al."):assert token in t,token
-            assert r"\\frac" not in t
+            assert r"\frac" not in t
             f4=[pg for pg in doc if "Figure 4. Proposed human-supervised PPE inspection workflow" in pg.get_text()]
             assert len(f4)==1 and len(f4[0].get_images(full=True))>=1,"Figure 4 and its caption must share a page"
             assert not any(x in t for x in ("[RELEASE GATE:","[FINAL CHECK REQUIRED:","[FINAL AUTHOR PROOF:"))
