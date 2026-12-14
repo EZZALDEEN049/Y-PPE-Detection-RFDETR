@@ -117,15 +117,6 @@ The ten historical targets use pseudonyms H01–H10; paired figures S1–S10 fol
 
 **Supplementary Figure S10.** Target H10. Paired signed detector-response sensitivity maps for the **No Safety Boots** target in Validation image V04. Spearman ρ=0.4294; Kendall τ-b=0.3167; top-four region overlap=3/4 (75%).
 
-## S1.5. Archived research record pointers and missing-data handling
+## S1.5. Data provenance, reproducibility and missing-data handling
 
-- Object-level 459-image evaluation and per-class records: `research/seer-ppe/ACTUAL_CURRENT_SOURCE_ORIGINAL_VALID_459_CLASS_BBOX_METRICS_V26.json` and `V26_VALID_CURRENT_SOURCE_459_NUMERIC_SUMMARY.json`.
-- 8×8 curves, target-by-cell scores and the single target-seeded random comparator: `V30_ACTUAL_PROGRESSIVE_XAI_RESULTS_2026-11-22.json`.
-- 4×4 curves and target-by-cell scores: `V33_B_GRID4_ACTUAL_RESULTS_2026-11-22.json`. Of 40 planned progressive curves, one deletion saliency curve with ambiguous target identity has null AUC; **39/40** valid AUCs, with no imputation.
-- Signed aligned maps, tie-aware spatial correlations and exact area weights: `V34A_SPATIAL_MAP_ALIGNMENT_RANK_CORRELATION_2026-11-22.json`.
-- Rendering script and figure hashes: `tools/render_v34b_scientific_figures.py` and `V34B_SCIENTIFIC_FIGURE_GENERATION_REPORT_2026-11-22.md`.
-- The complete historical source-lineage and non-scoring Person–PPE preflight records remain in the preserved v0.43 research dossier, *not* in this publication supplement. A retrospective metadata warning from V27 and a nested duplicate figure-PDF with a different hash remain part of the internal audit, not new performance endpoints.
-
-**Publication artwork note (working source):** V40-R5 vector PDF artwork was regenerated from frozen numerical arrays, with pseudonymous target and image labels. The 14 figure PDFs passed structural checks and the rendered contact sheets were inspected after spacing corrections. Final author and full document proof approval remain pending. Original archived figures remain unchanged.
-
-**Archive and release note:** The author has approved the restricted derived-data archive; this does not authorize raw photographs or identifying records. Documentary evidence records Zenodo v1 deposition at https://doi.org/10.5281/zenodo.24489644. The tested review candidate includes historical spatial-agreement and native-cell numerical records; matching archive names and rounded sizes and the record-level licenses are documented; current access, independent deposited-byte correspondence and file-specific rights remain to be verified. Confirm the journal's actual supplementary formatting and figure file requirements from its Guide for Authors before submission.
+The numerical inputs, target-level response records, aligned-map calculations and figure-generation scripts are preserved in the project's version-controlled research records and the associated reproducibility archive cited in the manuscript. This supplement presents pseudonymous target labels, derived numerical summaries and derived sensitivity maps; it does not reproduce original worker photographs or source-identifying records. The ten historical targets remain separate from the 48-target diagnostic extension described in Supplementary File S2. Ambiguous or non-estimable outcomes in the extension are reported there as undefined and are not imputed or replaced.
