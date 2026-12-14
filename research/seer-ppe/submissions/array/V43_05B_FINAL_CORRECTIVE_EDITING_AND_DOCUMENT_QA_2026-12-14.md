@@ -66,3 +66,7 @@ Additional automated checks:
 **Scientific results and source data: UNCHANGED.**
 **Array submission readiness: NOT YET CLOSED.**
 **Submission or publisher portal action: NOT PERFORMED.**
+
+
+## Post-review bibliography crosswalk
+A source-level author–year check was run after the final build: **24/24 bibliography entries have a matching author/year key in the manuscript body or comparison table**. The four new works are all cited: Moradi et al. (2024), Andres & Del Ser (2025), Khalid et al. (2026), and Zieni et al. (2027). This is a citation-key consistency check, not a full independent DOI-resolution or full-text literature audit.
