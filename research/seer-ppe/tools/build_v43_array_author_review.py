@@ -107,7 +107,7 @@ for name,md in texts.items():
         else:
             sec.left_margin=sec.right_margin=Inches(.7 if landscape else .85)
             sec.top_margin=sec.bottom_margin=Inches(.75)
-        hp=sec.header.paragraphs[0];hp.text="Array | V43-05A | AUTHOR REVIEW — NOT FOR SUBMISSION"
+        hp=sec.header.paragraphs[0];hp.text="Array | V43-05B | AUTHOR REVIEW — NOT FOR SUBMISSION"
         for run in hp.runs:run.font.size=Pt(9)
         sec.footer.paragraphs[0].clear()
     paragraphs=list(d.paragraphs)
@@ -183,7 +183,7 @@ for p in pdfs.glob("*.pdf"):
         sheet=Image.new("RGB",(cols*270,rows_n*370),(225,225,225))
         for idx,im in enumerate(thumbs):sheet.paste(im,((idx%cols)*270,(idx//cols)*370))
         sheet.save(internal/("CONTACT_"+p.stem+".jpg"),quality=88)
-write(internal/"READ_FIRST.md", """# V43-05A — Array author-review package
+write(internal/"READ_FIRST.md", """# V43-05B — Array author-review package
 Not approved for submission. Uses the frozen V43-02 scientific text, the two supplements, title metadata, and byte-identical R5 vector artwork. Word embeds raster previews of original PDFs; separate originals are supplied. Author–year references retained pending authoritative Array-specific requirements. No new model calls, retraining, raw photos, or Zenodo action.
 Editorial release markers are retained only in this internal checklist. The revised related-work section adds BODEM, D-CRISP, IntegraXAI and the recent detection-loss metric chapter; no direct comparator or new experiment is claimed. S1 no longer contains artwork-production, archive-release or journal-formatting instructions. The separate declarations are unsigned working copies, not publisher-generated forms. Figure/caption and one-page cover-letter layout are checked automatically; page-by-page visual inspection remains a separate gate.
 Open: applicable rights and ethics evidence (L1 narrative stays closed), exact transferred files and Array guide/portal, final author proof including AI-assisted work and conceptual Figure 4, final page-by-page visual inspection, then Zenodo verification last, followed by GO/NO-GO. Do not upload this package or internal files as final submission. 
@@ -197,5 +197,5 @@ with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as zz:
     for p in sorted(pkg.rglob("*")):
         if p.is_file():zz.write(p,p.relative_to(pkg))
 with zipfile.ZipFile(z) as zz:assert zz.testzip() is None;count=len(zz.namelist())
-write(out/"V43_05A_BUILD_RESULT.json",json.dumps({**report,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)},indent=2)+"\n")
-print("V43_05A_BUILD",json.dumps({"documents":stats,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)}))
+write(out/"V43_05B_BUILD_RESULT.json",json.dumps({**report,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)},indent=2)+"\n")
+print("V43_05B_BUILD",json.dumps({"documents":stats,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)}))
