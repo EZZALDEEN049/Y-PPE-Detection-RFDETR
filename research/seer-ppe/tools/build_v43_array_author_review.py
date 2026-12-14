@@ -29,7 +29,7 @@ pins={
 "Supplement_S1":(a/"ARRAY_SUPPLEMENT_V43_02_S1_WORKING_2026-12-10.md","cb6b0f88bf828607c71bb0111bb1fb2f56a6f4f3",True,2,10),
 "Supplement_S2":(a/"ARRAY_SUPPLEMENT_V43_02_S2_WORKING_2026-12-10.md","367c91d98af324a184730a94258f83f0d29be2cb",True,7,0),
 "Cover_Letter":(a/"ARRAY_COVER_LETTER_V43_02_WORKING_2026-12-10.md","337a929a5bb7ebfeeea32a4c324536372687bd93",False,0,0),
-"Highlights":(a/"ARRAY_HIGHLIGHTS_V43_02_WORKING_2026-12-10.md","df04c800613253706e95ab3f82404a6019620921",False,0,0),
+"Highlights":(a/"ARRAY_HIGHLIGHTS_V43_02_WORKING_2026-12-10.md","736a0c79665e07a3f2522c61d020337ac2b90b44",False,0,0),
 "Title_Page":(r/"RINENG_TITLE_PAGE_V40_WORKING_UNSIGNED_2026-11-24.md","a0ae77294eddbc673d648772ac7bf8c3ce271f1d",False,0,0)}
 for k,(p,h,*_) in pins.items():assert gitblob(p)==h,(k,gitblob(p),h)
 figpins={
@@ -96,7 +96,7 @@ for name,md in texts.items():
     path=pkg/(name+".docx")
     pypandoc.convert_text(text,"docx",format="markdown+tex_math_dollars",outputfile=str(path),extra_args=["--standalone","--reference-doc="+str(ref)])
     d=Document(path)
-    d.core_properties.title=name+" — V43-05A review candidate"
+    d.core_properties.title=name+" — V43-05B review candidate"
     d.core_properties.author="Ezzaldeen Al-Tayar"
     for sec in d.sections:
         sec.orientation=WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
@@ -120,6 +120,19 @@ for name,md in texts.items():
             p.paragraph_format.space_after=Pt(3)
             p.paragraph_format.line_spacing=1.0
             for run in p.runs:run.font.size=Pt(10)
+    if name=="Manuscript":
+        in_refs=False
+        for p in paragraphs:
+            if p.text.strip()=="References":
+                in_refs=True
+                continue
+            if in_refs:
+                p.paragraph_format.space_after=Pt(2)
+                p.paragraph_format.line_spacing=1.0
+                p.paragraph_format.left_indent=Inches(.22)
+                p.paragraph_format.first_line_indent=Inches(-.22)
+                p.paragraph_format.keep_together=True
+                for run in p.runs:run.font.size=Pt(9)
     for t in d.tables:
         for row in t.rows:
             for cell in row.cells:
@@ -176,10 +189,10 @@ Editorial release markers are retained only in this internal checklist. The revi
 Open: applicable rights and ethics evidence (L1 narrative stays closed), exact transferred files and Array guide/portal, final author proof including AI-assisted work and conceptual Figure 4, final page-by-page visual inspection, then Zenodo verification last, followed by GO/NO-GO. Do not upload this package or internal files as final submission. 
 ## Relocated internal markers
 """+ "\n\n".join(markers)+"\n")
-report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"existing_references_preserved":True,"new_references_added":4,"references":24,"display_equations":7,"manual_visual_review":"PENDING_CONTACT_SHEET_INSPECTION","highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
+report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"existing_references_preserved":True,"new_references_added":4,"references":24,"display_equations":7,"manual_visual_review":"PENDING_CONTACT_SHEET_INSPECTION","reference_layout":"9pt provisional with hanging indent; confirm final style against Array portal","highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
 write(internal/"QA_REPORT.json",json.dumps(report,indent=2)+"\n")
 write(pkg/"SHA256SUMS.txt","".join(f"{sha(p)}  {p.relative_to(pkg).as_posix()}\n" for p in sorted(pkg.rglob("*")) if p.is_file()))
-z=out/"ARRAY_V43_05A_AUTHOR_REVIEW.zip"
+z=out/"ARRAY_V43_05B_AUTHOR_REVIEW.zip"
 with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as zz:
     for p in sorted(pkg.rglob("*")):
         if p.is_file():zz.write(p,p.relative_to(pkg))
