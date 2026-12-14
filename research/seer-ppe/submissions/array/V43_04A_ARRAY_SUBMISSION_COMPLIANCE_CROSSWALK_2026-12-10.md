@@ -41,3 +41,7 @@ Access existing transferred entry under submissions sent back to author or incom
 
 ## Disposition
 V43-04A partial completion. Do not apply other journals' rules as Array rules. Preserve current reference list and research results, no changes to manuscript or experiments in this pass. Next obtain authoritative guide/portal evidence; final export work can proceed as review-only with provisional requirements. Related archive/rights checkpoint: V43_03B_ARCHIVE_RIGHTS_AND_PRIVACY_CHECKPOINT_2026-12-10.md.
+
+
+## V43-05B update — 2026-12-14
+V43-05B author-review documents have been generated and visually inspected. Main manuscript 19 pages, S1 13, S2 9, cover 1, title page 1, Highlights 1. Automated QA reports zero out-of-page text spans and unchanged result tables/equations. Four related methods added to the literature comparison; total bibliography 24. Author–year references and 9-point hanging indent remain provisional pending official Array guide/portal. Declarations are unsigned review worksheets. Exact transferred portal files, rights, author proof, applicable ethics evidence and final publisher forms remain open. Zenodo verification is deliberately last. See V43_05B_FINAL_CORRECTIVE_EDITING_AND_DOCUMENT_QA_2026-12-14.md.
