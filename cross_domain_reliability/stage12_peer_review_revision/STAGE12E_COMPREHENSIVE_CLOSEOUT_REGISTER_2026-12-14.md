@@ -195,3 +195,18 @@ Created `STAGE12E_G06_V04_STRUCTURAL_QA_2026-12-14.md` (commit `ca15f6ddc5998f22
 ## 14 December 2026 — targeted numerical QA of G06 Tables 8–10
 
 Created `STAGE12E_G06_V04_TABLE9_TABLE10_NUMERICAL_QA_2026-12-14.md` (commit `3cb6931c0892058f0de62611202392f97d968b7b`). The 12 class-specific TP/FP/FN rows in G06 Table 8 sum exactly to the four pooled TP/FP/FN rows in Supplementary Table S6. All five pooled Table 9 metrics (micro recall, micro FNR, precision, F1, FPPI) recompute from those counts/seed-image denominators to the reported five decimal places; macro recall/FNR also match the three-class arithmetic means. All six Table 10 two-sided 95% Clopper–Pearson interval envelopes were independently recalculated across the feasible q values and match the displayed three-decimal bounds. This is a targeted pass only; it does not replace the archived bootstrap or raw prediction-source audits.
+
+
+## 10. Integration outcome — 14 December 2026
+
+The author approved the manuscript-preparation declaration wording on 14 December 2026. The proposed R1.3 synthesis and AI disclosures were integrated into new v05 artifacts:
+- G06 editable DOCX: `RINENG-D-26-23702_G06_Editable_Manuscript_v05_2026-12-14.docx` (Drive ID `1xOEuEya_iRjTrHXUO7Oj0boWRiro364Q`).
+- Supplementary Methods: `RINENG-D-26-23702_G06_Supplementary_Methods_v05_2026-12-14.docx` (Drive ID `1AIUboSg6I2M9-Ko6VngtQsLfflvDmCDH`).
+- G07 response: `RINENG-D-26-23702_G07_Response_to_Reviewers_v05_2026-12-14.docx` (Drive ID `1Zr_AvMzMr1lS2ZM8x0KgiN7QtVpMbQXH`).
+- Line-numbered G06 PDF: `RINENG-D-26-23702_G06_Manuscript_v05_LineNumbered.pdf` (Drive ID `1iz3AXiTuoBVLguRaFGxJv-rLUAwpumr0`).
+
+The final line-numbered PDF has 28 A4 pages and continuous line numbering through line 793. G07 v05 now contains refreshed page/line anchors for all 13 reviewer items. See `STAGE12E_G07_V05_TO_G06_V05_LINE_ANCHOR_AUDIT_2026-12-14.md` (commit `722d120e2fb7056595562c4c34b59d714aba7d50`) for the complete crosswalk, source limitations, Drive links, and SHA-256 fingerprints.
+
+The exploratory AI-assisted image-screening tool/model/version/developer remain unidentified in the archived record. This was disclosed as a limitation; no tool identity was invented or conflated with ChatGPT manuscript-preparation use. The explicit completeness denominator 180/180 and distinct 325/416 target-membership denominator are now present in the manuscript and supplement.
+
+**Integration status:** G06 v05, Supplement v05, G07 v05, and line-numbered PDF are created, uploaded, and read back. This patch is no longer pending integration. The submission gate nevertheless remains HOLD because R2.2 additional architecture, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled, and the original row-level exclusion manifests remain unrecovered.
