@@ -25,7 +25,7 @@ def gitblob(p):
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def write(p,s):p.write_text(s,encoding="utf-8")
 pins={
-"Manuscript":(a/"ARRAY_MANUSCRIPT_V43_02_WORKING_2026-12-10.md","651d57c60949f721215087e040fdc8f3c046e1e9",False,6,4),
+"Manuscript":(a/"ARRAY_MANUSCRIPT_V43_06A_NUMERIC_STYLE_WORKING_2026-12-15.md","824fe8e5b3d95a48cc25550cccf5dc21635c6f31",False,6,4),
 "Supplement_S1":(a/"ARRAY_SUPPLEMENT_V43_02_S1_WORKING_2026-12-10.md","cb6b0f88bf828607c71bb0111bb1fb2f56a6f4f3",True,2,10),
 "Supplement_S2":(a/"ARRAY_SUPPLEMENT_V43_02_S2_WORKING_2026-12-10.md","367c91d98af324a184730a94258f83f0d29be2cb",True,7,0),
 "Cover_Letter":(a/"ARRAY_COVER_LETTER_V43_02_WORKING_2026-12-10.md","337a929a5bb7ebfeeea32a4c324536372687bd93",False,0,0),
@@ -78,6 +78,10 @@ old_refs=original["Manuscript"].split("## References\n")[1].strip().split("\n\n"
 new_refs=m.split("## References\n")[1].strip().split("\n\n")
 assert all(r in new_refs for r in old_refs)
 assert len(new_refs)==24,(len(new_refs),new_refs[-4:])
+assert [int(re.match(r"^\[(\d+)\]",x).group(1)) for x in new_refs]==list(range(1,25))
+body_part=m.split("## References\n")[0]
+assert not re.search(r"\b[A-Z][A-Za-z-]+(?:\s+(?:et al\.|and\s+[A-Z][A-Za-z-]+|&\s*[A-Z][A-Za-z-]+))?\s*\(\d{4}[a-z]?\)",body_part)
+for n in range(1,25):assert re.search(rf"\[{n}(?:[,–-]|\])",body_part),n
 assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
@@ -96,7 +100,7 @@ for name,md in texts.items():
     path=pkg/(name+".docx")
     pypandoc.convert_text(text,"docx",format="markdown+tex_math_dollars",outputfile=str(path),extra_args=["--standalone","--reference-doc="+str(ref)])
     d=Document(path)
-    d.core_properties.title=name+" — V43-05B review candidate"
+    d.core_properties.title=name+" — V43-06A review candidate"
     d.core_properties.author="Ezzaldeen Al-Tayar"
     for sec in d.sections:
         sec.orientation=WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
@@ -107,7 +111,7 @@ for name,md in texts.items():
         else:
             sec.left_margin=sec.right_margin=Inches(.7 if landscape else .85)
             sec.top_margin=sec.bottom_margin=Inches(.75)
-        hp=sec.header.paragraphs[0];hp.text="Array | V43-05B | AUTHOR REVIEW — NOT FOR SUBMISSION"
+        hp=sec.header.paragraphs[0];hp.text="Array | V43-06A | AUTHOR REVIEW — NOT FOR SUBMISSION"
         for run in hp.runs:run.font.size=Pt(9)
         sec.footer.paragraphs[0].clear()
     paragraphs=list(d.paragraphs)
@@ -149,7 +153,8 @@ for p in pdfs.glob("*.pdf"):
         t="\n".join(pg.get_text() for pg in doc)
         assert len(doc)>0 and len(t)>80,p.name
         if p.stem=="Manuscript":
-            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","Zieni et al."):assert token in t,token
+            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","Zieni et al.","[1]","[24]","Reference (number)"):assert token in t,token
+            assert "Al-Tayar et al., 2025a" not in t
             assert r"\frac" not in t
             f4=[pg for pg in doc if "Figure 4. Proposed human-supervised PPE inspection workflow" in pg.get_text()]
             assert len(f4)==1 and len(f4[0].get_images(full=True))>=1,"Figure 4 and its caption must share a page"
@@ -183,19 +188,19 @@ for p in pdfs.glob("*.pdf"):
         sheet=Image.new("RGB",(cols*270,rows_n*370),(225,225,225))
         for idx,im in enumerate(thumbs):sheet.paste(im,((idx%cols)*270,(idx//cols)*370))
         sheet.save(internal/("CONTACT_"+p.stem+".jpg"),quality=88)
-write(internal/"READ_FIRST.md", """# V43-05B — Array author-review package
-Not approved for submission. Uses the frozen V43-02 scientific text, the two supplements, title metadata, and byte-identical R5 vector artwork. Word embeds raster previews of original PDFs; separate originals are supplied. Author–year references retained pending authoritative Array-specific requirements. No new model calls, retraining, raw photos, or Zenodo action.
+write(internal/"READ_FIRST.md", """# V43-06A — Array author-review package
+Not approved for submission. Uses the frozen V43-02 scientific text, the two supplements, title metadata, and byte-identical R5 vector artwork. Word embeds raster previews of original PDFs; separate originals are supplied. Numbered citations and reference list are prepared in first-citation order based on current Array 2026 articles; exact Guide for Authors and portal confirmation remain pending. No new model calls, retraining, raw photos, or Zenodo action.
 Editorial release markers are retained only in this internal checklist. The revised related-work section adds BODEM, D-CRISP, IntegraXAI and the recent detection-loss metric chapter; no direct comparator or new experiment is claimed. S1 no longer contains artwork-production, archive-release or journal-formatting instructions. The separate declarations are unsigned working copies, not publisher-generated forms. Figure/caption and one-page cover-letter layout are checked automatically; page-by-page visual inspection remains a separate gate.
 Open: applicable rights and ethics evidence (L1 narrative stays closed), exact transferred files and Array guide/portal, final author proof including AI-assisted work and conceptual Figure 4, final page-by-page visual inspection, then Zenodo verification last, followed by GO/NO-GO. Do not upload this package or internal files as final submission. 
 ## Relocated internal markers
 """+ "\n\n".join(markers)+"\n")
-report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"existing_references_preserved":True,"new_references_added":4,"references":24,"display_equations":7,"manual_visual_review":"PENDING_CONTACT_SHEET_INSPECTION","reference_layout":"9pt provisional with hanging indent; confirm final style against Array portal","highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
+report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"existing_references_preserved":True,"new_references_added":4,"references":24,"display_equations":7,"manual_visual_review":"PENDING_CONTACT_SHEET_INSPECTION","reference_layout":"9pt provisional with hanging indent; confirm final style against Array portal","reference_style":"numbered first-citation order, supported by recent Array 2026 articles; official Guide/portal confirmation pending","highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
 write(internal/"QA_REPORT.json",json.dumps(report,indent=2)+"\n")
 write(pkg/"SHA256SUMS.txt","".join(f"{sha(p)}  {p.relative_to(pkg).as_posix()}\n" for p in sorted(pkg.rglob("*")) if p.is_file()))
-z=out/"ARRAY_V43_05B_AUTHOR_REVIEW.zip"
+z=out/"ARRAY_V43_06A_AUTHOR_REVIEW.zip"
 with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as zz:
     for p in sorted(pkg.rglob("*")):
         if p.is_file():zz.write(p,p.relative_to(pkg))
 with zipfile.ZipFile(z) as zz:assert zz.testzip() is None;count=len(zz.namelist())
-write(out/"V43_05B_BUILD_RESULT.json",json.dumps({**report,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)},indent=2)+"\n")
-print("V43_05B_BUILD",json.dumps({"documents":stats,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)}))
+write(out/"V43_06A_BUILD_RESULT.json",json.dumps({**report,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)},indent=2)+"\n")
+print("V43_06A_BUILD",json.dumps({"documents":stats,"zip_files":count,"zip_bytes":z.stat().st_size,"zip_sha256":sha(z)}))
