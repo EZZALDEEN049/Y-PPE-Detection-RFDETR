@@ -46,3 +46,19 @@ Do not upload until:
 3. editable Word and rendered PDF versions have been inspected;
 4. G05/G07 response wording and final line anchors match the actual manuscript;
 5. the final commit/release and all uploaded file versions are frozen and recorded.
+
+
+## 15 December 2026 — Stage 13 artifact status addendum (supersedes the dated file-state checklist above)
+
+The historical 11 December checklist above is retained as a dated record. Its file-state statements are superseded by the following readback-verified v06 state:
+- G06 editable manuscript v06: https://docs.google.com/document/d/14rbOGqR17SCtBhvTDqOhu81ToJObvQQ8/edit
+- G07 response v06: https://docs.google.com/document/d/1BKalbTsHhcrKaPY9lrkpSybZvCCJIc92/edit
+- Supplementary Methods v06: https://docs.google.com/document/d/1MxW_DzrZI6wMSSfAtdyMTe4P48ThoKFu/edit
+- G06 v06 line-numbered PDF (30 A4 pages; lines 1–909): https://drive.google.com/file/d/1yNJ0VT3g3_xrh8aNbAIbNyirwFlPNB0r/view
+- Corrected artifact folder: https://drive.google.com/drive/folders/1Ks5ASCaPqa2tI4fBWJ1qA2iaeBWRg82Y
+
+G06 v06 now contains six embedded figures, 11 editable tables, corrected LTR table presentation, corrected S1/S6 cross-reference, and first-use text callouts to Figures 1–6 and Tables 1–11. Supplementary Methods v06 is 13 rendered pages. G07 v06 has 13 recalculated final page/line anchors against the exact G06 v06 line-numbered PDF. The older v05 files remain preserved.
+
+General Elsevier file-preparation checks remain: editable Word source, single-column layout, editable consecutively numbered tables, separate figure source assets, separate response-to-reviewers file, and final page/line correspondence. The journal-specific Guide for Authors could not be accessed in this work session, so its current requirements and the live Editorial Manager file inventory remain to be checked directly. Do not interpret this addendum as journal acceptance or permission to submit.
+
+**Current gate: HOLD.** Author approval, live Editorial Manager verification, unresolved empirical limitations (R2.2/R2.5/R2.8), source archive/row-level manifest recovery, and image-governance permissions remain open.
