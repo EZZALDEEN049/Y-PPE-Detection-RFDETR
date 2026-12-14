@@ -1,8 +1,8 @@
-name: V43-05B Array author-review package (offline; no submission)
+name: V43-06A Array author-review package (offline; no submission)
 on:
   push:
     branches: [research/v30-progressive-xai-2026-11-22]
-    paths: [.github/workflows/seer-ppe-v43-array-review.yml, research/seer-ppe/tools/build_v43_array_author_review.py]
+    paths: [.github/workflows/seer-ppe-v43-array-review.yml, research/seer-ppe/tools/build_v43_array_author_review.py, research/seer-ppe/submissions/array/ARRAY_MANUSCRIPT_V43_06A_NUMERIC_STYLE_WORKING_2026-12-15.md]
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,19 +27,19 @@ jobs:
         run: python research/seer-ppe/tools/build_v43_array_author_review.py "$RUNNER_TEMP/v43_array"
       - uses: actions/upload-artifact@v4
         with:
-          name: ARRAY_V43_05B_AUTHOR_REVIEW
+          name: ARRAY_V43_06A_AUTHOR_REVIEW
           path: |
-            ${{ runner.temp }}/v43_array/ARRAY_V43_05B_AUTHOR_REVIEW.zip
-            ${{ runner.temp }}/v43_array/V43_05B_BUILD_RESULT.json
+            ${{ runner.temp }}/v43_array/ARRAY_V43_06A_AUTHOR_REVIEW.zip
+            ${{ runner.temp }}/v43_array/V43_06A_BUILD_RESULT.json
           retention-days: 30
           if-no-files-found: error
       - name: Preserve generated review candidate and evidence
         run: |
           set -euo pipefail
-          cp "$RUNNER_TEMP/v43_array/ARRAY_V43_05B_AUTHOR_REVIEW.zip" research/seer-ppe/exports/
-          cp "$RUNNER_TEMP/v43_array/V43_05B_BUILD_RESULT.json" research/seer-ppe/submissions/array/
+          cp "$RUNNER_TEMP/v43_array/ARRAY_V43_06A_AUTHOR_REVIEW.zip" research/seer-ppe/exports/
+          cp "$RUNNER_TEMP/v43_array/V43_06A_BUILD_RESULT.json" research/seer-ppe/submissions/array/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/seer-ppe/exports/ARRAY_V43_05B_AUTHOR_REVIEW.zip research/seer-ppe/submissions/array/V43_05B_BUILD_RESULT.json
-          git commit -m "V43-05B: archive automated Array author-review candidate (not submission-approved)"
+          git add research/seer-ppe/exports/ARRAY_V43_06A_AUTHOR_REVIEW.zip research/seer-ppe/submissions/array/V43_06A_BUILD_RESULT.json
+          git commit -m "V43-06A: archive automated Array author-review candidate (not submission-approved)"
           git push origin "HEAD:$GITHUB_REF_NAME"
