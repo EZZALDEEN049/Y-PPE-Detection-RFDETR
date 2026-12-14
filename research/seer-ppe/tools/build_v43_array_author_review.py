@@ -75,10 +75,10 @@ for k in ("Supplement_S1","Supplement_S2"):assert rows(texts[k])==rows(original[
 assert tables(m)[1:]==tables(original["Manuscript"])[1:]
 assert eq(m)==eq(original["Manuscript"]) and len(eq(m))==7
 old_refs=original["Manuscript"].split("## References\n")[1].strip().split("\n\n")
-new_refs=m.split("## References\\n")[1].strip().split("\\n\\n")
+new_refs=m.split("## References\n")[1].strip().split("\n\n")
 assert all(r in new_refs for r in old_refs)
 assert len(new_refs)==24,(len(new_refs),new_refs[-4:])
-assert m.split("\n")[0]==original["Manuscript"].split("\\n")[0]
+assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
 assert len(hi)==5 and max(map(len,hi))<=85
