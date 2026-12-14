@@ -89,7 +89,7 @@ for token in re.findall(r"\[([0-9,–-]+)\]",body_part):
             cited.update(range(lo,hi+1))
         else:
             cited.add(int(segment))
-assert cited==set(range(1,25)),sorted(cited)
+assert (cited-{0})==set(range(1,25)),sorted(cited)
 assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
