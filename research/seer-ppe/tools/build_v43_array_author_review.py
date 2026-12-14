@@ -161,7 +161,7 @@ for p in pdfs.glob("*.pdf"):
         t="\n".join(pg.get_text() for pg in doc)
         assert len(doc)>0 and len(t)>80,p.name
         if p.stem=="Manuscript":
-            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","Zieni et al.","[1]","[24]","Reference (number)"):assert token in t,token
+            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","[19]","[1]","[24]","Reference (number)"):assert token in t,token
             assert "Al-Tayar et al., 2025a" not in t
             assert r"\frac" not in t
             f4=[pg for pg in doc if "Figure 4. Proposed human-supervised PPE inspection workflow" in pg.get_text()]
