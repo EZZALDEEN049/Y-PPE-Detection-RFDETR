@@ -485,3 +485,33 @@ The final line-numbered PDF has 28 A4 pages and continuous line numbering throug
 The exploratory AI-assisted image-screening tool/model/version/developer remain unidentified in the archived record. This was disclosed as a limitation; no tool identity was invented or conflated with ChatGPT manuscript-preparation use. The explicit completeness denominator 180/180 and distinct 325/416 target-membership denominator are now present in the manuscript and supplement.
 
 **Integration status:** G06 v05, Supplement v05, G07 v05, and line-numbered PDF are created, uploaded, and read back. This patch is no longer pending integration. The submission gate nevertheless remains HOLD because R2.2 additional architecture, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled, and the original row-level exclusion manifests remain unrecovered.
+
+
+## 15 December 2026 — Stage 13 G06/G07/Supplement v06 formatting and anchor correction
+
+A separate working branch `revision/stage13` was created from `revision/stage12` at base commit `a6b21549db5393be10a62a4925851e6cd711f78f`. The original v05 Drive artifacts were not overwritten.
+
+### Corrected artifacts (Google Drive readback verified)
+- G06 editable v06: [DOCX](https://docs.google.com/document/d/14rbOGqR17SCtBhvTDqOhu81ToJObvQQ8/edit) — SHA-256 `762a1148392cd34187210c01fc14175a7f0a570fbdb534b4cb5bb1816cf45d35`.
+- G07 response v06: [DOCX](https://docs.google.com/document/d/1BKalbTsHhcrKaPY9lrkpSybZvCCJIc92/edit) — SHA-256 `11593e8dd5ba1075d652fdfa321db25b0a8683c76f6432768bfd86750d46f688` (hash from downloaded Drive readback).
+- Supplementary Methods v06: [DOCX](https://docs.google.com/document/d/1MxW_DzrZI6wMSSfAtdyMTe4P48ThoKFu/edit) — SHA-256 `53f1da8403519b4206cc6324dbe5e1debfe1d81ba2633622315ef26723b15d5b`.
+- G06 v06 line-numbered PDF: [PDF](https://drive.google.com/file/d/1yNJ0VT3g3_xrh8aNbAIbNyirwFlPNB0r/view) — SHA-256 `f7edcccc60bcb1b164eb3ffb01740e313af39f99350c4887520bc7df8192185e` (hash from downloaded Drive readback).
+- Drive working folder: https://drive.google.com/drive/folders/1Ks5ASCaPqa2tI4fBWJ1qA2iaeBWRg82Y
+
+### Verified changes and checks
+1. G06 v05 had right-to-left paragraph direction in 263/267 paragraphs and the right-to-left visual-order property enabled in all 11 tables. G06 v06 removes those RTL settings and restores left-to-right table display without reordering underlying cell data.
+2. Corrected the pooled seed-object/seed-image denominator reference from Supplementary Table S1 (ontology mapping) to Supplementary Table S6 (pooled denominators and TP/FP/FN counts).
+3. Added first-use in-text cross-references for Figures 1–6 and Tables 1–11.
+4. Table 11 column widths were constrained to the manuscript text width; table captions keep with following content; table rows cannot split; table header rows repeat across page breaks. Table 10 caption was moved with its table to page 24.
+5. Supplementary Methods S13.3/Table S7 layout was tightened. Rendered PDF reduced from 14 to 13 A4 pages; the formerly near-empty last page is no longer present.
+6. G06 v06 rendered to 30 A4 pages. The separately line-numbered PDF was generated from that exact rendered v06 PDF and read back; continuous text-baseline numbering is 1–909. A JSON line map was retained locally with the work artifacts.
+7. G07 v06 retains all 13 formal reviewer items and its 13 final page/line anchor entries were recalculated against G06 v06 (not v05). Drive readback of G07 v06 confirmed the updated anchor text.
+8. No labels, splits, model checkpoints, training runs, primary metrics, or experimental data were changed. No new training or inference was run.
+
+### Remaining gates — not closed by formatting
+- Author approval of the exact G06 v06, G07 v06, Supplementary Methods v06 and final response wording remains pending; the author-controlled scope-limited dispositions require explicit confirmation.
+- Journal-specific Guide for Authors could not be accessed by the current web retrieval session; the Editorial Manager file-type and declaration checklist must be verified in the live submission record before upload.
+- R2.2 additional architecture, the controlled training/data intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled.
+- Original row-level exclusion manifests remain unrecovered; source archive recovery and SHA-256 verification remain separate.
+- Ethics/image redistribution authorization and any institution-specific permissions must be confirmed by the author; no approval identifier is inferred.
+- No Editorial Manager upload or resubmission has been performed. Submission gate remains **HOLD**.
