@@ -48,3 +48,8 @@ The v04 manuscript has sections §§1.1–4.2, main-text Tables 1–11, six inli
 ## 5. Next action
 
 Integrate the R1.3 and AI-disclosure patches into a controlled G06 v05 working copy only after author confirmation of the manuscript-preparation declaration. Then reconcile the Supplementary Methods v04, render a new line-numbered G06 PDF, and re-anchor all 13 G07 responses. Until those steps are completed, G07 v04 is a working response, not a submission-locked rebuttal.
+
+
+## Supersession note — 14 December 2026
+
+This v04-to-v04 section crosswalk is retained as the historical audit of the initial mismatch. The mismatch has now been resolved at the v05 document level: G06 v05 contains the R1.3 and AI disclosure integrations, and G07 v05 has final page/line anchors for all 13 reviewer items against the 28-page line-numbered G06 v05 PDF. The current authoritative anchor record is `STAGE12E_G07_V05_TO_G06_V05_LINE_ANCHOR_AUDIT_2026-12-14.md` (commit `722d120e2fb7056595562c4c34b59d714aba7d50`).
