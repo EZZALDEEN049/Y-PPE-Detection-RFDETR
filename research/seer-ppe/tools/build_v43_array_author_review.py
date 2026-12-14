@@ -143,7 +143,8 @@ for p in pdfs.glob("*.pdf"):
             assert not any(x in t for x in ("[RELEASE GATE:","[FINAL CHECK REQUIRED:","[FINAL AUTHOR PROOF:"))
         if p.stem=="Cover_Letter":
             assert len(doc)==1,("Cover letter must be one page",len(doc))
-            assert "48 eligible target detections" in t and "45 produced estimable" in t
+            norm=" ".join(t.split())
+            assert "48 eligible target detections" in norm and "45 produced estimable" in norm
             assert "Internal release gate" not in t
         if p.stem=="Supplement_S1":
             assert not any(x in t for x in ("Publication artwork note","Archive and release note","nested duplicate figure-PDF","V27","final author and full document proof approval","Confirm the journal's actual supplementary"))
