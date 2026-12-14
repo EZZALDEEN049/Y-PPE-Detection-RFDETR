@@ -81,7 +81,15 @@ assert len(new_refs)==24,(len(new_refs),new_refs[-4:])
 assert [int(re.match(r"^\[(\d+)\]",x).group(1)) for x in new_refs]==list(range(1,25))
 body_part=m.split("## References\n")[0]
 assert not re.search(r"\b[A-Z][A-Za-z-]+(?:\s+(?:et al\.|and\s+[A-Z][A-Za-z-]+|&\s*[A-Z][A-Za-z-]+))?\s*\(\d{4}[a-z]?\)",body_part)
-for n in range(1,25):assert re.search(rf"\[{n}(?:[,–-]|\])",body_part),n
+cited=set()
+for token in re.findall(r"\[([0-9,–-]+)\]",body_part):
+    for segment in token.split(","):
+        if "–" in segment or "-" in segment:
+            lo,hi=map(int,re.split(r"[–-]",segment))
+            cited.update(range(lo,hi+1))
+        else:
+            cited.add(int(segment))
+assert cited==set(range(1,25)),sorted(cited)
 assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
