@@ -1,11 +1,11 @@
 {
   "status": "REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL",
-  "source_commit": "987671712243afb3a02c177b17085da0806f2f76",
+  "source_commit": "770e04e6820b8ff2efb97847f06aba01f2216b8d",
   "source_blobs": {
-    "Manuscript": "93eb1e7e2114ff855bf2770775facf09c56209ad",
-    "Supplement_S1": "8a3392cc201b89f79e7928f30fc4c1e17ef11a58",
+    "Manuscript": "651d57c60949f721215087e040fdc8f3c046e1e9",
+    "Supplement_S1": "cb6b0f88bf828607c71bb0111bb1fb2f56a6f4f3",
     "Supplement_S2": "367c91d98af324a184730a94258f83f0d29be2cb",
-    "Cover_Letter": "bc2c4ebc20b24a4fc881d3ba509b5b3315a95eb8",
+    "Cover_Letter": "337a929a5bb7ebfeeea32a4c324536372687bd93",
     "Highlights": "df04c800613253706e95ab3f82404a6019620921",
     "Title_Page": "a0ae77294eddbc673d648772ac7bf8c3ce271f1d"
   },
@@ -71,13 +71,13 @@
     "Manuscript": {
       "tables": 6,
       "embedded_figures": 4,
-      "pages": 18,
+      "pages": 20,
       "out_of_page_text_spans": 0
     },
     "Supplement_S1": {
       "tables": 2,
       "embedded_figures": 10,
-      "pages": 14,
+      "pages": 13,
       "out_of_page_text_spans": 0
     },
     "Supplement_S2": {
@@ -89,7 +89,7 @@
     "Cover_Letter": {
       "tables": 0,
       "embedded_figures": 0,
-      "pages": 2,
+      "pages": 1,
       "out_of_page_text_spans": 0
     },
     "Highlights": {
@@ -119,9 +119,11 @@
   },
   "tables_unchanged": true,
   "equations_unchanged": true,
-  "references_unchanged": true,
-  "references": 20,
+  "existing_references_preserved": true,
+  "new_references_added": 4,
+  "references": 24,
   "display_equations": 7,
+  "manual_visual_review": "PENDING_CONTACT_SHEET_INSPECTION",
   "highlights_lengths": [
     77,
     78,
@@ -131,7 +133,7 @@
   ],
   "new_model_calls": 0,
   "zenodo_deferred": true,
-  "zip_files": 33,
-  "zip_bytes": 12124150,
-  "zip_sha256": "06f72244a73244cc5d665e27e4deed9228d0a1d36dfd2005b9f8ce38c1521f58"
+  "zip_files": 41,
+  "zip_bytes": 12765732,
+  "zip_sha256": "fa5ae983de726230fcfbf89f4a5a6a5f844f3c45d0e76c255acdb6934defcb27"
 }
