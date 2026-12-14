@@ -88,3 +88,18 @@ This declaration is not a substitute for the separate Methods/limitations disclo
 > We have expanded §1.1 to provide a critical comparison of both suggested studies rather than adding citations alone. For Wang et al. [30], we report the Swin-Transformer results separately for surveillance and body-worn camera imagery and clarify that these camera-stream figures are not, by themselves, a controlled source-held-out generalization estimate. For Wang [31], we summarize the five-category AP50 results, the reported external-benchmark performance range, and the reported sensitivity to object scale, illumination, far-field views, and overlapping workers. We also clarify that the external benchmark evaluation was restricted to non-helmet and that the paper reports a random image-level 60/20/20 split rather than a site-grouped holdout. The revised discussion therefore positions these studies as complementary evidence on acquisition conditions and architecture, while avoiding numerical comparison with the present study because the datasets, category definitions, annotation policies, and evaluation protocols differ. In particular, we do not equate the non-shoes category with the present no_boots class.
 
 **Do not insert final page/line anchors here yet.** Refresh them only after the final G06 Word file is rendered to the line-numbered PDF and independently read back.
+
+
+## 10. Integration outcome — 14 December 2026
+
+The author approved the manuscript-preparation declaration wording on 14 December 2026. The proposed R1.3 synthesis and AI disclosures were integrated into new v05 artifacts:
+- G06 editable DOCX: `RINENG-D-26-23702_G06_Editable_Manuscript_v05_2026-12-14.docx` (Drive ID `1xOEuEya_iRjTrHXUO7Oj0boWRiro364Q`).
+- Supplementary Methods: `RINENG-D-26-23702_G06_Supplementary_Methods_v05_2026-12-14.docx` (Drive ID `1AIUboSg6I2M9-Ko6VngtQsLfflvDmCDH`).
+- G07 response: `RINENG-D-26-23702_G07_Response_to_Reviewers_v05_2026-12-14.docx` (Drive ID `1Zr_AvMzMr1lS2ZM8x0KgiN7QtVpMbQXH`).
+- Line-numbered G06 PDF: `RINENG-D-26-23702_G06_Manuscript_v05_LineNumbered.pdf` (Drive ID `1iz3AXiTuoBVLguRaFGxJv-rLUAwpumr0`).
+
+The final line-numbered PDF has 28 A4 pages and continuous line numbering through line 793. G07 v05 now contains refreshed page/line anchors for all 13 reviewer items. See `STAGE12E_G07_V05_TO_G06_V05_LINE_ANCHOR_AUDIT_2026-12-14.md` (commit `722d120e2fb7056595562c4c34b59d714aba7d50`) for the complete crosswalk, source limitations, Drive links, and SHA-256 fingerprints.
+
+The exploratory AI-assisted image-screening tool/model/version/developer remain unidentified in the archived record. This was disclosed as a limitation; no tool identity was invented or conflated with ChatGPT manuscript-preparation use. The explicit completeness denominator 180/180 and distinct 325/416 target-membership denominator are now present in the manuscript and supplement.
+
+**Integration status:** G06 v05, Supplement v05, G07 v05, and line-numbered PDF are created, uploaded, and read back. This patch is no longer pending integration. The submission gate nevertheless remains HOLD because R2.2 additional architecture, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled, and the original row-level exclusion manifests remain unrecovered.
