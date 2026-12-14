@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build Array V43 review-only package from pinned sources. No inference or submission."""
-import re, json, shutil, subprocess, sys, hashlib, zipfile
+import re, json, shutil, subprocess, sys, hashlib, zipfile, math
 from pathlib import Path
 import fitz, pypandoc
 from docx import Document
@@ -8,6 +8,7 @@ from docx.shared import Inches, Pt
 from docx.enum.section import WD_ORIENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from PIL import Image, ImageDraw
 
 root=Path(__file__).resolve().parents[1]
 a=root/"submissions/array"
@@ -24,10 +25,10 @@ def gitblob(p):
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def write(p,s):p.write_text(s,encoding="utf-8")
 pins={
-"Manuscript":(a/"ARRAY_MANUSCRIPT_V43_02_WORKING_2026-12-10.md","93eb1e7e2114ff855bf2770775facf09c56209ad",False,6,4),
-"Supplement_S1":(a/"ARRAY_SUPPLEMENT_V43_02_S1_WORKING_2026-12-10.md","8a3392cc201b89f79e7928f30fc4c1e17ef11a58",True,2,10),
+"Manuscript":(a/"ARRAY_MANUSCRIPT_V43_02_WORKING_2026-12-10.md","651d57c60949f721215087e040fdc8f3c046e1e9",False,6,4),
+"Supplement_S1":(a/"ARRAY_SUPPLEMENT_V43_02_S1_WORKING_2026-12-10.md","cb6b0f88bf828607c71bb0111bb1fb2f56a6f4f3",True,2,10),
 "Supplement_S2":(a/"ARRAY_SUPPLEMENT_V43_02_S2_WORKING_2026-12-10.md","367c91d98af324a184730a94258f83f0d29be2cb",True,7,0),
-"Cover_Letter":(a/"ARRAY_COVER_LETTER_V43_02_WORKING_2026-12-10.md","bc2c4ebc20b24a4fc881d3ba509b5b3315a95eb8",False,0,0),
+"Cover_Letter":(a/"ARRAY_COVER_LETTER_V43_02_WORKING_2026-12-10.md","337a929a5bb7ebfeeea32a4c324536372687bd93",False,0,0),
 "Highlights":(a/"ARRAY_HIGHLIGHTS_V43_02_WORKING_2026-12-10.md","df04c800613253706e95ab3f82404a6019620921",False,0,0),
 "Title_Page":(r/"RINENG_TITLE_PAGE_V40_WORKING_UNSIGNED_2026-11-24.md","a0ae77294eddbc673d648772ac7bf8c3ce271f1d",False,0,0)}
 for k,(p,h,*_) in pins.items():assert gitblob(p)==h,(k,gitblob(p),h)
@@ -57,23 +58,27 @@ m=m.replace(" and must also be entered in the publisher's declaration-of-interes
 texts["Manuscript"]=m
 texts["Title_Page"]=re.sub(r"<!--[\s\S]*?-->","",texts["Title_Page"]).replace(", P.O. Box 6803","")
 cover=texts["Cover_Letter"]
-cover,sep,tail=cover.partition("\n---\n")
-assert sep
-markers.append(tail.strip())
-texts["Cover_Letter"]=cover.replace("# Cover letter — V43 Array working draft (NOT FOR SUBMISSION YET)","# Cover letter — Array").replace("Dear Editor-in-Chief,","Dear Handling Editor,")
+if "\\n---\\n" in cover:
+    cover,sep,tail=cover.partition("\\n---\\n")
+    if tail.strip(): markers.append(tail.strip())
+texts["Cover_Letter"]=re.sub(r"^# Cover letter.*$","# Cover letter — Array",cover,count=1,flags=re.M)
 s1=texts["Supplement_S1"]
 for ln in s1.splitlines():
     if ln.startswith("**Status:**"):
         markers.append(ln);s1=s1.replace(ln+"\n","")
 texts["Supplement_S1"]=s1
-# Preserve all scientific tables and equations and bibliography byte-for-byte.
+# Preserve scientific result tables and equations; only the novelty-comparison table and bibliography are expanded.
 rows=lambda x:[l for l in x.splitlines() if l.startswith("|")]
-eq=lambda x:re.findall(r"^\$\$\n[\s\S]*?\n\$\$$",x,re.M)
-for k in ("Manuscript","Supplement_S1","Supplement_S2"):assert rows(texts[k])==rows(original[k])
+tables=lambda x:re.findall(r"(?m)(?:^\\|.*\\n)+",x)
+eq=lambda x:re.findall(r"^\\$\\$\\n[\\s\\S]*?\\n\\$\\$",x,re.M)
+for k in ("Supplement_S1","Supplement_S2"):assert rows(texts[k])==rows(original[k])
+assert tables(m)[1:]==tables(original["Manuscript"])[1:]
 assert eq(m)==eq(original["Manuscript"]) and len(eq(m))==7
-assert m.split("## References\n")[1]==original["Manuscript"].split("## References\n")[1]
-assert len(m.split("## References\n")[1].strip().split("\n\n"))==20
-assert m.split("\n")[0]==original["Manuscript"].split("\n")[0]
+old_refs=original["Manuscript"].split("## References\\n")[1].strip().split("\\n\\n")
+new_refs=m.split("## References\\n")[1].strip().split("\\n\\n")
+assert all(r in new_refs for r in old_refs)
+assert len(new_refs)==24,(len(new_refs),new_refs[-4:])
+assert m.split("\\n")[0]==original["Manuscript"].split("\\n")[0]
 assert "this manuscript has not been submitted to another journal" not in m
 hi=[l[2:] for l in texts["Highlights"].splitlines() if l.startswith("- ")]
 assert len(hi)==5 and max(map(len,hi))<=85
@@ -96,12 +101,25 @@ for name,md in texts.items():
     for sec in d.sections:
         sec.orientation=WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
         sec.page_width=Inches(11.69 if landscape else 8.27);sec.page_height=Inches(8.27 if landscape else 11.69)
-        sec.left_margin=sec.right_margin=Inches(.7 if landscape else .85)
-        sec.top_margin=sec.bottom_margin=Inches(.75)
+        if name=="Cover_Letter":
+            sec.left_margin=sec.right_margin=Inches(.72)
+            sec.top_margin=sec.bottom_margin=Inches(.62)
+        else:
+            sec.left_margin=sec.right_margin=Inches(.7 if landscape else .85)
+            sec.top_margin=sec.bottom_margin=Inches(.75)
         hp=sec.header.paragraphs[0];hp.text="Array | V43-05A | AUTHOR REVIEW — NOT FOR SUBMISSION"
         for run in hp.runs:run.font.size=Pt(9)
-        # Clear inherited footer text, then existing QA helper inserts page number.
         sec.footer.paragraphs[0].clear()
+    paragraphs=list(d.paragraphs)
+    for i,p in enumerate(paragraphs):
+        if p._p.xpath(".//a:blip"):
+            p.paragraph_format.keep_with_next=True
+            if i+1<len(paragraphs):
+                paragraphs[i+1].paragraph_format.keep_together=True
+        if name=="Cover_Letter":
+            p.paragraph_format.space_after=Pt(3)
+            p.paragraph_format.line_spacing=1.0
+            for run in p.runs:run.font.size=Pt(10)
     for t in d.tables:
         for row in t.rows:
             for cell in row.cells:
@@ -115,11 +133,20 @@ subprocess.run(["libreoffice","-env:UserInstallation=file:///tmp/v43_array_revie
 assert len(list(pdfs.glob("*.pdf")))==len(texts)
 for p in pdfs.glob("*.pdf"):
     with fitz.open(p) as doc:
-        t="\n".join(pg.get_text() for pg in doc)
+        t="\\n".join(pg.get_text() for pg in doc)
         assert len(doc)>0 and len(t)>80,p.name
         if p.stem=="Manuscript":
-            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644"):assert token in t,token
-            assert r"\frac" not in t
+            for token in ("0.8706","0.6490","0.5197","0.5459","0.6709","10.5281/zenodo.24489644","BODEM","D-CRISP","IntegraXAI","Zieni et al."):assert token in t,token
+            assert r"\\frac" not in t
+            f4=[pg for pg in doc if "Figure 4. Proposed human-supervised PPE inspection workflow" in pg.get_text()]
+            assert len(f4)==1 and len(f4[0].get_images(full=True))>=1,"Figure 4 and its caption must share a page"
+            assert not any(x in t for x in ("[RELEASE GATE:","[FINAL CHECK REQUIRED:","[FINAL AUTHOR PROOF:"))
+        if p.stem=="Cover_Letter":
+            assert len(doc)==1,("Cover letter must be one page",len(doc))
+            assert "48 eligible target detections" in t and "45 produced estimable" in t
+            assert "Internal release gate" not in t
+        if p.stem=="Supplement_S1":
+            assert not any(x in t for x in ("Publication artwork note","Archive and release note","nested duplicate figure-PDF","V27","final author and full document proof approval","Confirm the journal's actual supplementary"))
         o=0
         for pg in doc:
             pix=pg.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False)
@@ -129,13 +156,26 @@ for p in pdfs.glob("*.pdf"):
                     for sp in l["spans"]:
                         if sp["text"].strip() and not (fitz.Rect(sp["bbox"]) in pg.rect+(-2,-2,2,2)):o+=1
         stats[p.stem].update(pages=len(doc),out_of_page_text_spans=o)
+        thumbs=[]
+        for page_no,pg in enumerate(doc,1):
+            pix=pg.get_pixmap(dpi=72,alpha=False)
+            im=Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
+            im.thumbnail((250,340))
+            tile=Image.new("RGB",(270,370),"white")
+            tile.paste(im,((270-im.width)//2,20))
+            ImageDraw.Draw(tile).text((8,4),f"{p.stem} — p.{page_no}",fill="black")
+            thumbs.append(tile)
+        cols=3;rows_n=math.ceil(len(thumbs)/cols)
+        sheet=Image.new("RGB",(cols*270,rows_n*370),(225,225,225))
+        for idx,im in enumerate(thumbs):sheet.paste(im,((idx%cols)*270,(idx//cols)*370))
+        sheet.save(internal/("CONTACT_"+p.stem+".jpg"),quality=88)
 write(internal/"READ_FIRST.md", """# V43-05A — Array author-review package
 Not approved for submission. Uses the frozen V43-02 scientific text, the two supplements, title metadata, and byte-identical R5 vector artwork. Word embeds raster previews of original PDFs; separate originals are supplied. Author–year references retained pending authoritative Array-specific requirements. No new model calls, retraining, raw photos, or Zenodo action.
-Editorial bracket markers and internal cover-letter note were relocated to this review checklist. The manuscript retains substantive limitations and factual disclosures. Provisional P.O. Box omitted rather than guessed. The separate declarations are unsigned working copies, not publisher-generated forms.
+Editorial release markers are retained only in this internal checklist. The revised related-work section adds BODEM, D-CRISP, IntegraXAI and the recent detection-loss metric chapter; no direct comparator or new experiment is claimed. S1 no longer contains artwork-production, archive-release or journal-formatting instructions. The separate declarations are unsigned working copies, not publisher-generated forms. Figure/caption and one-page cover-letter layout are checked automatically; page-by-page visual inspection remains a separate gate.
 Open: applicable rights and ethics evidence (L1 narrative stays closed), exact transferred files and Array guide/portal, final author proof including AI-assisted work and conceptual Figure 4, final page-by-page visual inspection, then Zenodo verification last, followed by GO/NO-GO. Do not upload this package or internal files as final submission. 
 ## Relocated internal markers
 """+ "\n\n".join(markers)+"\n")
-report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"references_unchanged":True,"references":20,"display_equations":7,"highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
+report={"status":"REVIEW_ONLY_AUTOMATED_CHECKS_NOT_VISUAL_APPROVAL","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_blobs":{k:v[1] for k,v in pins.items()},"figures":{k:{"git_blob":v,"sha256":sha(art/(k+".pdf"))} for k,v in figpins.items()},"documents":stats,"tables_unchanged":True,"equations_unchanged":True,"existing_references_preserved":True,"new_references_added":4,"references":24,"display_equations":7,"manual_visual_review":"PENDING_CONTACT_SHEET_INSPECTION","highlights_lengths":list(map(len,hi)),"new_model_calls":0,"zenodo_deferred":True}
 write(internal/"QA_REPORT.json",json.dumps(report,indent=2)+"\n")
 write(pkg/"SHA256SUMS.txt","".join(f"{sha(p)}  {p.relative_to(pkg).as_posix()}\n" for p in sorted(pkg.rglob("*")) if p.is_file()))
 z=out/"ARRAY_V43_05A_AUTHOR_REVIEW.zip"
