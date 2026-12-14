@@ -501,3 +501,19 @@ The final line-numbered PDF has 28 A4 pages and continuous line numbering throug
 The exploratory AI-assisted image-screening tool/model/version/developer remain unidentified in the archived record. This was disclosed as a limitation; no tool identity was invented or conflated with ChatGPT manuscript-preparation use. The explicit completeness denominator 180/180 and distinct 325/416 target-membership denominator are now present in the manuscript and supplement.
 
 **Integration status:** G06 v05, Supplement v05, G07 v05, and line-numbered PDF are created, uploaded, and read back. This patch is no longer pending integration. The submission gate nevertheless remains HOLD because R2.2 additional architecture, the controlled intervention component of R2.5, and the standard-augmentation component of R2.8 remain experimentally unfulfilled, and the original row-level exclusion manifests remain unrecovered.
+
+
+## 15 December 2026 — Stage 13 superseding artifact-state addendum
+
+The 10–14 December historical entries above remain unchanged. Their file-state and line-anchor descriptions are superseded by `STAGE13_V06_FORMATTING_AND_CLOSEOUT_2026-12-15.md` on branch `revision/stage13`.
+
+Current readback-verified files:
+- G06 v06 DOCX: https://docs.google.com/document/d/14rbOGqR17SCtBhvTDqOhu81ToJObvQQ8/edit
+- G07 v06 DOCX: https://docs.google.com/document/d/1BKalbTsHhcrKaPY9lrkpSybZvCCJIc92/edit
+- Supplementary Methods v06 DOCX: https://docs.google.com/document/d/1MxW_DzrZI6wMSSfAtdyMTe4P48ThoKFu/edit
+- G06 v06 line-numbered PDF: https://drive.google.com/file/d/1yNJ0VT3g3_xrh8aNbAIbNyirwFlPNB0r/view
+- Working folder: https://drive.google.com/drive/folders/1Ks5ASCaPqa2tI4fBWJ1qA2iaeBWRg82Y
+
+G06 v06 corrects manuscript-wide RTL display, S1/S6 cross-reference, missing first-use figure/table callouts, and table pagination; Supplement v06 is 13 pages; the v06 line-numbered PDF is 30 pages with continuous line numbering through 909; G07 v06 contains 13 recalculated reviewer anchors against that exact PDF. No experiments or underlying data were changed, and v05 originals remain intact.
+
+**Current status remains HOLD.** Author approval of the exact v06 files and scope-limited responses is pending. R2.2, the controlled intervention component of R2.5, and standard-augmentation component of R2.8 remain experimentally unfulfilled. The original row-level exclusion manifests remain unrecovered. Journal-specific Guide for Authors/live Editorial Manager verification and author confirmation of image governance/redistribution permissions remain open. No submission or release/tag has been made.
