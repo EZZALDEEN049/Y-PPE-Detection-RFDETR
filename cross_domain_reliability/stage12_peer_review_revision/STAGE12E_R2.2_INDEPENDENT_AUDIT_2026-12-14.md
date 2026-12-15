@@ -42,3 +42,17 @@ The G07 response is appropriately classified as experimentally unfulfilled rathe
 - The existing interrupted RF-DETR S17 checkpoints remain provenance/recovery candidates, not completed comparative evidence. Do not run the old Stage 5 orchestrator because its RF-DETR path renames an incomplete run and starts a fresh run rather than resuming the RF-DETR checkpoint.
 - No G06 or G07 content change was required for this audit; current statements match the accessible evidence.
 - Next reviewer comment in sequence: R2.3 (dataset category mapping and labeling consistency), already closed within the evidence limits documented in the R1.2/R2.3 audit.
+
+---
+
+## 15 December 2026 — correction after fresh Drive readback
+
+The earlier statement in this audit that the canonical run's maximum logged epoch index was 49 is stale. A fresh readback found:
+
+- `resume_attempt_pre_20261209T212310Z.json`: `status=resume_starting`, `checkpoint_epoch=48`, `checkpoint_global_step=3822`, `saved_torch=2.11.0+cu130`, `current_torch=2.14.1+cu130`, `current_torchvision=0.29.1+cu130`, `test_evaluation_performed=false`.
+- The preserved pre-resume backup contains the earlier `metrics.csv` ending at epoch index 49.
+- The current canonical `train/metrics.csv` contains rows through epoch index 53, with validation metric rows through epoch index 52. This documents partial resumed progress beyond the prior audit's inspected snapshot.
+- The canonical folder listing still contains no `run_manifest_post.json` and no final `last_ema.pth`; no completed 100-epoch RF-DETR run or held-out RF-DETR evaluation artifact was found. The current `last.ckpt` is not a substitute for the required final EMA checkpoint and completed-run manifest.
+- The resume attempt used a different PyTorch runtime from the saved checkpoint metadata (2.14.1+cu130 versus 2.11.0+cu130). This runtime drift must be investigated before any further continuation or comparison.
+
+**Corrected audit decision:** R2.2 remains **EXPERIMENTALLY UNFULFILLED**. The evidence now shows a partial resume attempt through logged epoch index 53 (last validation at 52), not a completed second-architecture experiment. The prior maximum-epoch-49 detail is superseded. No held-out test evaluation is recorded by the pre-resume manifest, and no final test-evaluation artifact was found.
