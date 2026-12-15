@@ -515,3 +515,18 @@ A separate working branch `revision/stage13` was created from `revision/stage12`
 - Original row-level exclusion manifests remain unrecovered; source archive recovery and SHA-256 verification remain separate.
 - Ethics/image redistribution authorization and any institution-specific permissions must be confirmed by the author; no approval identifier is inferred.
 - No Editorial Manager upload or resubmission has been performed. Submission gate remains **HOLD**.
+
+
+---
+
+## 15 December 2026 — Stage 14 v07 author-declaration carry-forward and readiness status
+
+The corresponding author confirmed that unchanged declarations in the original submitted manuscript are carried forward into the peer-review revision: single-author identity/order and affiliation; no external funding; no known competing interests; the same CRediT roles; the original data/code availability statements (subject to link/artifact validation); and the existing ethics/image-governance wording. These are not new approval tasks solely because the manuscript is revised. Exact wording and limits are recorded in [Stage 14 v07 declaration carry-forward and readiness addendum](STAGE14_V07_AUTHOR_DECLARATION_CARRYFORWARD_AND_90P_READINESS_2026-12-15.md).
+
+**AI disclosure reconciliation:** preserve the broader baseline disclosure in the submitted manuscript (English/manuscript editing and organization, citation-consistency checks, Python analysis/figure code, plotting and explanatory-diagram planning) and include the author-confirmed fact that ChatGPT assisted in selecting, sorting and grouping image-review materials. The author personally performed visual inspection and all image-content/annotation judgments. Do not narrow the disclosure to image sorting alone; do not imply AI adjudication, AI-generated measurements, or independent second-rater review. The historical ChatGPT model/version was not retained and must not be invented.
+
+The ethics wording is carried forward but the baseline manuscript itself reports no formal ethics approval identifier. This does not establish an approval/waiver, consent, or redistribution permission. Ethics/rights evidence remains a separate open gate.
+
+**Author-requested readiness status: 90% (provisional project-management estimate, not a measured scientific or reviewer-closure percentage).** This does not close R2.2, R2.5, R2.8, R1.4/R2.6, R2.4 limitations, rights/ethics verification, journal-specific Guide for Authors/Editorial Manager checks, final Drive upload/readback, or approval of the exact final G06/G07/Supplementary artifacts. Unconditional resubmission remains **HOLD**.
+
+This entry supersedes earlier status language that treated unchanged funding/competing-interest/CRediT/AI declarations as fresh approvals or described the AI disclosure as limited only to image-review organization. It does not supersede any unresolved empirical, ethics/rights, editorial, or packaging gate.
