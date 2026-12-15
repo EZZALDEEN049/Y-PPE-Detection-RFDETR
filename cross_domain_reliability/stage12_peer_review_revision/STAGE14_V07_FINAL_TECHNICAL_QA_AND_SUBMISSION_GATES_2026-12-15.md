@@ -81,3 +81,16 @@ The current Elsevier Editorial Manager revision guidance was checked. It directs
 6. Only then freeze the exact package, create an immutable Git tag/release, and proceed with the author-controlled Editorial Manager revision.
 
 **No unconditional resubmission is authorized by this record.**
+
+
+---
+
+## 8. 15 December 2026 addendum — declaration carry-forward and readiness
+
+The corresponding author has confirmed that unchanged author, funding, competing-interest, CRediT, data/code and baseline AI declarations are carried forward from the original submitted manuscript; they are not reopened solely because this is a peer-review revision. See [Stage 14 v07 declaration carry-forward and readiness addendum](STAGE14_V07_AUTHOR_DECLARATION_CARRYFORWARD_AND_90P_READINESS_2026-12-15.md).
+
+**Important AI-disclosure correction:** the original submitted manuscript's AI disclosure is broader than image-review organization alone. It covers English-language/manuscript editing and organization, citation-consistency checks, drafting/refining Python analysis and figure-preparation code, plotting and explanatory-diagram planning. The author additionally confirmed that ChatGPT assisted in selecting, sorting and grouping image-review materials, while the author personally performed all visual inspection and annotation/image-content judgments. The revised disclosure must preserve the baseline scope and include this factual image-review detail; it must not imply AI adjudication or second-rater review. The historical model/version was not retained and must not be invented.
+
+The ethics wording is carried forward, but the absence of a formal approval identifier remains explicit; this does not prove an approval/waiver or image redistribution rights. Experimental gaps R2.2, R2.5 and R2.8, unresolved causal mechanisms R1.4/R2.6, sparse support R2.4, rights verification, journal-specific requirements, file upload/readback and approval of the exact final artifacts remain open.
+
+**Author-requested readiness label: 90% (provisional project-management estimate only).** It is not a measured percentage of reviewer-comment closure or experimental/legal/journal compliance. Unconditional resubmission remains on HOLD.
