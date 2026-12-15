@@ -1,97 +1,110 @@
 {
+  "project": "RINENG-D-26-23702",
+  "checkpoint": "Stage14 v07 working checkpoint",
   "date": "2026-12-15",
-  "note": "SHA-256 values for the local Stage14 v07 document files. These values do not establish upload to Drive or Editorial Manager.",
-  "documents": [
+  "status": "working_checkpoint_not_author_approved_not_submission_ready",
+  "note": "SHA-256 values were computed from the preserved local package. The seven manuscript/response/supplement files and all twelve figure-source files were uploaded to the Stage14 Google Drive folder; Drive metadata SHA-256 values were checked and matched the local package.",
+  "drive_folder": "https://drive.google.com/drive/folders/1te48_OQY8rG7pyxrB7SrWQ0Mwvznz2xF",
+  "files": [
     {
-      "name": "RINENG-D-26-23702_G06_Editable_Manuscript_v07_2026-12-15.docx",
+      "file": "RINENG-D-26-23702_G06_Editable_Manuscript_v07_2026-12-15.docx",
       "bytes": 1360898,
       "sha256": "08a671215c6f20f6fa30abe7c0a8e0b9ce70ba8b615158888a37d7a525ab3501"
     },
     {
-      "name": "RINENG-D-26-23702_G06_Editable_Manuscript_v07_2026-12-15.pdf",
-      "bytes": 1154337,
-      "sha256": "27633e5af1013e3f0aff73c5706a0af7abc8d53371fb0d38d4a33b7f51c24086"
+      "file": "RINENG-D-26-23702_G06_Editable_Manuscript_v07_2026-12-15.pdf",
+      "bytes": 1179447,
+      "sha256": "ce60ebb414d1c0d4def2befa61c75bd31e2a429560ecb7d2d83c5f1268627093"
     },
     {
-      "name": "RINENG-D-26-23702_G06_Manuscript_v07_LineNumbered_2026-12-15.pdf",
-      "bytes": 1278424,
-      "sha256": "bc6689eb34fc54f6a9203333bdc3a3982a272523319ccaca9466c81c8baa8031"
+      "file": "RINENG-D-26-23702_G06_Manuscript_v07_LineNumbered_2026-12-15.pdf",
+      "bytes": 1303524,
+      "sha256": "eff33f2a377fcbbde3d276756886ee3a2b91b0fede4264d101af932e4939c1c4"
     },
     {
-      "name": "RINENG-D-26-23702_G07_Response_to_Reviewers_v07_2026-12-15.docx",
-      "bytes": 20558,
-      "sha256": "c90d00c93984aeec9bd63f5dde938549e14aa9c8de1980061e7d5ead08c231c9"
-    },
-    {
-      "name": "RINENG-D-26-23702_G07_Response_to_Reviewers_v07_2026-12-15.pdf",
-      "bytes": 127639,
-      "sha256": "fbc0ecedd50e7acc930b64263f1141b8df1cdf9ccb2bbff8a802c0417f452ca0"
-    },
-    {
-      "name": "RINENG-D-26-23702_G06_Supplementary_Methods_v07_2026-12-15.docx",
+      "file": "RINENG-D-26-23702_G06_Supplementary_Methods_v07_2026-12-15.docx",
       "bytes": 591313,
       "sha256": "d8960c015a421a8700e2e8aa54c1d88baec721b06c5aee80af9ced64d832cf29"
     },
     {
-      "name": "RINENG-D-26-23702_G06_Supplementary_Methods_v07_2026-12-15.pdf",
-      "bytes": 357713,
-      "sha256": "89f2ac55879739a660a43e8bb04f0bbe4ade3b43db725908754f187168ae8cef"
-    }
-  ],
-  "figures": [
-    {
-      "name": "Fig1_experimental_workflow.png",
-      "sha256": "0efac17df0909e8ebbb2221105a458ab6b59ac8d237394f8c7436deddbf28614",
-      "dpi": 600
+      "file": "RINENG-D-26-23702_G06_Supplementary_Methods_v07_2026-12-15.pdf",
+      "bytes": 382821,
+      "sha256": "e71bdb3b105ebf1e3a27e14a7ca6e47d28de99bb363b348156643fd2cbc90719"
     },
     {
-      "name": "Fig1_experimental_workflow.pdf",
+      "file": "RINENG-D-26-23702_G07_Response_to_Reviewers_v07_2026-12-15.docx",
+      "bytes": 20558,
+      "sha256": "c90d00c93984aeec9bd63f5dde938549e14aa9c8de1980061e7d5ead08c231c9"
+    },
+    {
+      "file": "RINENG-D-26-23702_G07_Response_to_Reviewers_v07_2026-12-15.pdf",
+      "bytes": 152734,
+      "sha256": "3d791a94530f53adac6dd62e7d236e3d3f2768d5f57df9187aca99a4b8bd6043"
+    },
+    {
+      "file": "STAGE14_V07_WORKING_CHECKPOINT_README.md",
+      "bytes": 1596,
+      "sha256": "a3a66b435f0524c851527386e37a673524f06eb33b6fa999972740d029533a05"
+    },
+    {
+      "file": "figure_sources/Fig1_experimental_workflow.pdf",
+      "bytes": 17384,
       "sha256": "87840f931f9ae701b72e1d588df5c8d907cda458f8ca0a419909d9dfa51fd3f7"
     },
     {
-      "name": "Fig2_semantic_harmonization.png",
-      "sha256": "08a5f147947a30875a30f51392f81f8b183778fa0ceafd9ae417a1d7dc08ff27",
-      "dpi": 600
+      "file": "figure_sources/Fig1_experimental_workflow.png",
+      "bytes": 504305,
+      "sha256": "0efac17df0909e8ebbb2221105a458ab6b59ac8d237394f8c7436deddbf28614"
     },
     {
-      "name": "Fig2_semantic_harmonization.pdf",
+      "file": "figure_sources/Fig2_semantic_harmonization.pdf",
+      "bytes": 14558,
       "sha256": "c6201f00c3b166ae0cd2445a8b1116d65db6d8aa75e74fda10b69807ead31a35"
     },
     {
-      "name": "Fig3_cross_domain_map5095.png",
-      "sha256": "001784a7ebea3ae7cc9cbbed8a8fe0399ee2461960f93247d774b7fefe8fbe77",
-      "dpi": 600
+      "file": "figure_sources/Fig2_semantic_harmonization.png",
+      "bytes": 448274,
+      "sha256": "08a5f147947a30875a30f51392f81f8b183778fa0ceafd9ae417a1d7dc08ff27"
     },
     {
-      "name": "Fig3_cross_domain_map5095.pdf",
+      "file": "figure_sources/Fig3_cross_domain_map5095.pdf",
+      "bytes": 12764,
       "sha256": "3c424672a55a39f99129876225763650869e3a82cfe5fca9b275656522407854"
     },
     {
-      "name": "Fig4_seed_level_domain_gaps.png",
-      "sha256": "d79e6f24bd115fed0c6e3c4791c75882af53a82d72648c4991754bc87157b7f5",
-      "dpi": 600
+      "file": "figure_sources/Fig3_cross_domain_map5095.png",
+      "bytes": 237715,
+      "sha256": "001784a7ebea3ae7cc9cbbed8a8fe0399ee2461960f93247d774b7fefe8fbe77"
     },
     {
-      "name": "Fig4_seed_level_domain_gaps.pdf",
+      "file": "figure_sources/Fig4_seed_level_domain_gaps.pdf",
+      "bytes": 16472,
       "sha256": "74de3c4e577861ce66d0b2214c223abcb98ff77cded1e5d6f3214e27632d0870"
     },
     {
-      "name": "Fig5_ppe_negative_state_recall.png",
-      "sha256": "f2ca18e7fb38d1b649e06ecf52d469871796e9d01cbdc2c588e5f510a618150b",
-      "dpi": 600
+      "file": "figure_sources/Fig4_seed_level_domain_gaps.png",
+      "bytes": 348466,
+      "sha256": "d79e6f24bd115fed0c6e3c4791c75882af53a82d72648c4991754bc87157b7f5"
     },
     {
-      "name": "Fig5_ppe_negative_state_recall.pdf",
+      "file": "figure_sources/Fig5_ppe_negative_state_recall.pdf",
+      "bytes": 14960,
       "sha256": "3d480c4390d3074171684b2d02a22a5debc96fc58bccfe966d6157e33795d44b"
     },
     {
-      "name": "Fig6_consensus_false_negative_rate.png",
-      "sha256": "7a7febca13c334e81b3e24c3ae55e6b1ca8c24570d162403704a0937ecf6ccbf",
-      "dpi": 600
+      "file": "figure_sources/Fig5_ppe_negative_state_recall.png",
+      "bytes": 256268,
+      "sha256": "f2ca18e7fb38d1b649e06ecf52d469871796e9d01cbdc2c588e5f510a618150b"
     },
     {
-      "name": "Fig6_consensus_false_negative_rate.pdf",
+      "file": "figure_sources/Fig6_consensus_false_negative_rate.pdf",
+      "bytes": 14875,
       "sha256": "564cf36c2d7298edc0d69f7d75b9b97bd52f3de4fb7e18189b51798761f3440a"
+    },
+    {
+      "file": "figure_sources/Fig6_consensus_false_negative_rate.png",
+      "bytes": 264484,
+      "sha256": "7a7febca13c334e81b3e24c3ae55e6b1ca8c24570d162403704a0937ecf6ccbf"
     }
   ]
 }
