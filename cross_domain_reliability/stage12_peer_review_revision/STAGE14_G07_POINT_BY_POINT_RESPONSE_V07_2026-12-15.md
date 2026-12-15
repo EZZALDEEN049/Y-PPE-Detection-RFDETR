@@ -1,3 +1,5 @@
+> **Synchronization warning — 15 December 2026:** This GitHub Markdown copy is not synchronized with the canonical Drive v07 submission package. It currently states that G06 line numbering runs 1–810 and contains page/line anchors that differ from the actual Drive G06 line-numbered PDF and G07 PDF, which use lines 1–800. Do not use the anchors in this Markdown file for submission until it is reconciled. The Drive G07 DOCX/PDF are the current checkpoint artifacts.
+
 # Point-by-point response to the reviewers
 **Manuscript:** RINENG-D-26-23702  
 **Title:** Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring: A Multi-Seed Bidirectional Evaluation  
