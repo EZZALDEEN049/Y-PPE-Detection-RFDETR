@@ -94,3 +94,26 @@ The corresponding author has confirmed that unchanged author, funding, competing
 The ethics wording is carried forward, but the absence of a formal approval identifier remains explicit; this does not prove an approval/waiver or image redistribution rights. Experimental gaps R2.2, R2.5 and R2.8, unresolved causal mechanisms R1.4/R2.6, sparse support R2.4, rights verification, journal-specific requirements, file upload/readback and approval of the exact final artifacts remain open.
 
 **Author-requested readiness label: 90% (provisional project-management estimate only).** It is not a measured percentage of reviewer-comment closure or experimental/legal/journal compliance. Unconditional resubmission remains on HOLD.
+
+
+---
+
+## 9. 15 December 2026 crosswalk audit — corrections to earlier QA statements
+
+### 9.1 Drive checkpoint upload status
+
+The Stage 14 Drive folder was reopened. Its listing contains the seven G06/G07/Supplementary v07 DOCX/PDF artifacts and all twelve figure-source files. The checkpoint index and SHA-256 manifest state that the 19 document/figure artifacts were uploaded and that Drive metadata hashes matched the local package. This supersedes the earlier statement in §4 that these artifacts still required upload/readback. The live Editorial Manager revision record and its final file inventory remain unverified; no Editorial Manager upload or compiled submission approval is recorded.
+
+### 9.2 Line-number crosswalk discrepancy — must be resolved before final release
+
+The actual Drive G06 v07 line-numbered PDF ends at line **800**. The corresponding Drive G07 v07 PDF explicitly states continuous numbering 1–800 and uses anchors such as References [30]–[31], page 30, lines 796–800. However, the GitHub Markdown file `STAGE14_G07_POINT_BY_POINT_RESPONSE_V07_2026-12-15.md` states lines 1–810 and contains different page/line anchors (for example, References [30]–[31] at lines 806–810). It is not synchronized with the current Drive G06/G07 v07 package. Do not use that Markdown file as the final response source until it is reconciled to the 800-line PDF and checked against the actual DOCX/PDF package.
+
+### 9.3 R2.2 — newly observed partial RF-DETR resume; still unfulfilled
+
+A fresh Drive readback of the canonical `Y_RFDETR_s17` folder found a pre-resume record dated 9 December 2026 with status `resume_starting`, checkpoint epoch 48, global step 3822, saved PyTorch `2.11.0+cu130`, and current PyTorch `2.14.1+cu130`; the pre-resume record states `test_evaluation_performed=false`. The current `metrics.csv` contains rows through epoch index 53, with validation rows through epoch index 52. The earlier R2.2 audit statement that the maximum logged epoch index was 49 is therefore stale and is corrected by the R2.2 audit addendum. No `run_manifest_post.json`, final `last_ema.pth`, completed 100-epoch run, or held-out RF-DETR evaluation artifact was found in the canonical folder. This is partial resumed training with runtime drift, not a completed second-architecture comparison. R2.2 remains experimentally unfulfilled.
+
+### 9.4 AI disclosure provenance correction
+
+The original submitted G06 editable DOCX and PDF were reopened; neither contains a ChatGPT/generative-AI declaration. The G06 v07 declaration is newly added during revision, not inherited from the original submission. The author's confirmation that visual inspection and annotation judgments were performed personally, while ChatGPT assisted with selecting/sorting/grouping image-review materials, is retained. The current G06 v07 declaration also lists literature organization/synthesis, manuscript organization/drafting, language editing, and consistency checking. The earlier assertion that the original submission contained a broader Python/Matplotlib AI disclosure was incorrect and is superseded by the corrected declaration addendum. Do not add code/analysis/figure-generation use unless confirmed as actual use in this study.
+
+**Submission remains HOLD.** The reviewer crosswalk and all residuals are recorded in `STAGE14_V07_REVIEWER_COMMENT_TO_EVIDENCE_CROSSWALK_2026-12-15.md`.
