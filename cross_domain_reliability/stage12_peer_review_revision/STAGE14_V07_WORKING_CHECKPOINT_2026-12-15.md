@@ -31,11 +31,16 @@ All six figure sources are also copied into this Drive folder in both PNG and PD
 ## Open gates — must remain open until evidenced
 
 1. Author approval of G06, G07, and Supplementary Methods v07.
-2. Author confirmation of funding, competing interests, CRediT contributions, and AI-use declaration.
+2. Per author instruction, carry forward author identity/affiliation, funding, competing-interest, and CRediT declarations from the original manuscript. The AI declaration is newly added in G06 v07 (not inherited from the original submission); the author approved disclosure and confirmed that the author performed all visual inspection while ChatGPT assisted with selecting, sorting, and grouping image-review materials. The exact historical model/version was not retained.
 3. Documentary confirmation of ethics/data/image permissions and image-reuse rights.
 4. Recheck the current official Results in Engineering Guide for Authors.
 5. Inspect the live Editorial Manager revision record and its actual file-type requirements.
-6. Verify the complete upload set and final author approval before any resubmission.
+6. Stage 14 Drive upload/readback is recorded complete for seven G06/G07/Supplementary DOCX/PDF artifacts and twelve figure-source files. Verify the live Editorial Manager file list and compiled submission PDF before resubmission.
 7. Create a separate final release and a new final SHA-256 manifest only after all gates are closed.
+
+7. Reconcile the GitHub G07 Markdown copy: it currently states lines 1–810, whereas the canonical Drive G06 line-numbered PDF and G07 PDF use lines 1–800.
+8. Resolve remaining empirical reviewer items R2.2, R2.5, and R2.8 or retain explicit scope-limited dispositions with author approval.
+
+**Administrative readiness label: 90% (provisional project-management estimate, not reviewer closure).**
 
 **Do not resubmit from this checkpoint.** The due date recorded in the editor's decision email is 20 December 2026.
