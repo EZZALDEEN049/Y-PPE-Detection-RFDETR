@@ -97,3 +97,20 @@ Date: 2026-12-15. Scope: existing transferred manuscript RINENG-D-26-27147 to Ar
 ## Disposition
 V43-06A: transfer history and deadline confirmed; numbered-reference working copy prepared; declarations and metadata audited; critical ethics/rights and portal inventory gates remain open.
 **Submission status: NOT READY / NO-GO at present.**
+
+
+## 11. Official Array Guide received — 2026-12-15
+The author uploaded the official 20-page Array Guide for Authors PDF. The full manuscript crosswalk is recorded in V43_06C_OFFICIAL_ARRAY_GUIDE_FULL_CROSSWALK_2026-12-15.md. This supersedes the earlier status statement that the official guide was inaccessible.
+
+Confirmed from the official guide:
+- Array's scope explicitly includes AI/ML, Computer Vision, Industrial Engineering and Interdisciplinary Applications.
+- The manuscript is a Regular Research Paper, not a Technical Note.
+- Abstract maximum 250 words; 1–7 keywords; Highlights 3–5 bullets, maximum 85 characters each.
+- In-text references use square-bracket numbering in first-citation order; journal names must follow LTWA abbreviations.
+- Editable DOCX/LaTeX source, one-column Word layout, separate artwork, editable tables/equations, dataset/software citation and Elsevier declarations are required as described in the Guide.
+
+Current V43-06A numeric Markdown has 24 references and first-citation order [1]–[24], but its bibliography remains APA-like and the numbered-reference DOCX has not been rebuilt or visually approved. The V43-05B Word review package is the earlier author–year version and must not be submitted as the final numbered-reference version.
+
+Critical open issue confirmed by the Guide's human-studies policy (p. 9): the current manuscript does not report a formal ethics approval, exemption or non-applicability determination; it states that separate research-specific informed consent was not obtained and guardian permissions were unavailable where applicable. No approval or exemption is inferred. Participant consent, identifiable-image safeguards, minors and source-specific rights remain critical submission gates.
+
+See V43-06C for the full requirement-by-requirement crosswalk, exact statuses, corrections to earlier provisional advice and closure plan. No manuscript results, data or model were changed in this update.
