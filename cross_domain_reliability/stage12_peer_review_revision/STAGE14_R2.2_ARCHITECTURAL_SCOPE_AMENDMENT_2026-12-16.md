@@ -54,3 +54,44 @@ A priority for subsequent research is a controlled multi-architecture investigat
 ## Current status
 
 The amendment is recorded separately in Google Drive and GitHub. G06 manuscript DOCX/PDF and G07 response DOCX/PDF have not been modified by this amendment record. Submission remains on HOLD pending integration, rendering, line-anchor verification, and closure of the other submission gates.
+
+
+## Integration record — 16 December 2026
+
+R2.2 has now been integrated into separately versioned candidate files. The historical G06/G07 v07 files and their SHA-256 manifest were not overwritten.
+
+### Candidate artifacts in the Stage 14 Google Drive folder
+
+- G06 integrated manuscript DOCX: https://docs.google.com/document/d/1bQKzBr1IfseHGSOn8AUfqeqk5mFgmX9A/edit
+- G07 integrated response DOCX: https://docs.google.com/document/d/1qe4qCl9557g9r50i44ssxDdvZGYGEzGQ/edit
+- G07 response PDF: https://drive.google.com/file/d/1l955sf19qii9WhGDDiAlf9mNwE-CsYnp/view
+- Native Google Docs conversion of G06 candidate (used for a Drive-rendered PDF copy): https://docs.google.com/document/d/1Y0BdwmyF8doBgWsMXMjWtzMoAs-JkoVIHzrQ0UmpFsw/edit
+- Native Google Docs conversion of G07 candidate: https://docs.google.com/document/d/1FRkM4Ku7fObq2gqdmDPMcHJL6TlVwWdaTdKEkulR-to/edit
+
+### Manuscript integration
+
+- §2.1: inserted the Heading 3 subsection “Architectural Scope of the Experimental Design” and the approved YOLO11m-only scope paragraph.
+- §4.1: inserted the Heading 3 subsection “Architecture Dependence and External Validity”; retained the existing augmentation and intervention limitations after the new paragraph.
+- §4.2: inserted the controlled YOLO11m–RF-DETR Small future-comparison paragraph and removed the now-redundant generic “additional detector architectures” bullet.
+- The manuscript retained 11 tables and 6 inline figures in the editable DOCX candidate.
+
+### G07 response integration and anchor verification
+
+The replacement R2.2 response is integrated. The original reviewer comment is retained verbatim. The response explicitly states that the RF-DETR comparison remains experimentally unfulfilled and that architecture-independent degradation is not established.
+
+The line-numbered manuscript PDF was rendered locally as a 30-page candidate and its extracted text was checked. The verified anchors used in G07 are:
+
+- §2.1, p. 4, lines 121–128.
+- §4.1, p. 26, lines 638–644.
+- §4.2, p. 27, lines 693–700.
+
+The G07 response PDF was also rendered and checked; it contains the same updated R2.2 disposition and anchors. The line-numbered manuscript PDF is a local rendered candidate; the Drive-native conversion of G06 is not being represented as the line-numbered PDF.
+
+### Remaining status
+
+R2.2 text integration and anchor verification: complete for the candidate set.
+Scientific disposition: experimentally unfulfilled; disclosed with restricted claims.
+Author approval: pending.
+Other submission gates (ethics/data/image permissions, live Guide for Authors/Editorial Manager checks, final upload audit): remain open.
+Final release/tag and final SHA-256 manifest: not created.
+Submission status: HOLD — do not resubmit from this candidate without completing the remaining gates and author approval.
