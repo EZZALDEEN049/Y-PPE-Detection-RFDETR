@@ -66,3 +66,9 @@ Do not conflate the original Stage 11E2 2,000-replicate bootstrap with the later
 The expected original Colab/Drive location is `MyDrive/Stage11E2_MAP_Bootstrap`. The notebook also identifies `MyDrive/Stage5_Baselines` and three `Stage5_Frozen_h9_v2_Data_Bundle.zip.part_00/01/02` parts. The exact V11 archive name/hash and the original NPZ filenames above are the recovery fingerprints to use if the user supplies a Colab export, Drive folder link, or an alternate connected account location.
 
 **Status:** Repository/Drive/Gmail/Actions recovery search completed; private V11 and Stage 11E2 files not recovered in the currently accessible sources.
+
+## Superseding discovery • 17 December 2026
+
+The initial exact-name search did not find the Stage11E2 folder because it was discoverable only through broader Drive folder exploration. Subsequent folder inspection located `MyDrive/Stage11E2_MAP_Bootstrap` and its prediction-archive subfolder. All twelve original NPZ files, validation CSV, 2,000-replicate bootstrap output, summary CSV and status JSON were recovered. All twelve NPZ hashes matched the committed script. The three Stage5 frozen h9-v2 bundle parts were also located, reassembled, and matched the historical full-archive SHA-256.
+
+The exact S14/S15 pipeline has now been independently rerun successfully: both manifest hashes and all test-label hashes passed; the twelve original validator AP values were reproduced within 1e-10; 500 paired draws were regenerated; Tables S14/S15 were reproduced; and Matched_draws.csv was committed. The previous "not located" conclusion for these Stage11E2 outputs is superseded. The private `RINENG_Revision_v11.zip` remains unlocated and must not be confused with the successfully recovered Stage11E2 prediction/data inputs.
