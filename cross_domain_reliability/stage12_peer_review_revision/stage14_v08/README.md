@@ -1,10 +1,18 @@
 # Stage 14 revisions v08 and v09 • Resume here
 
-**17 December 2026 · Checkpoint 7 · Working copy for author review**
+**17 December 2026 · Checkpoint 8 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
-## Completed
+## Current checkpoint • v09
+
+Use the private working copies `RINENG_Revision_v09.zip` and `RINENG_Private_v09.zip`. Verify their file hashes with [Revision_v09.sha256](Revision_v09.sha256) and the extracted contents with the SHA256SUMS.txt inside each archive. Older v08 references below are historical. The code snapshot cited by v09 is `e6c05f3aa79cd8bc6e49f26ea058145a83ffb8bd`.
+
+The working manuscript has 21 pages with lines 1–722. Thirteen replies and 59 page and line references were checked against the numbered PDF. Table 10 and Tables S9–S13 match their CSVs. The six figures are plots or diagrams. No field photographs are embedded in the author revision. See [scope of use for source material](DATA_USE_NOTE.md) for the interpretation of earlier staging records.
+
+For the next review, confirm the image-use documentation and applicable institutional requirements, then align the data statement across the submission and manuscript. Recheck page and line references after any edits. There are still three experimental limitations described below. No submission or new release of source images was made as part of this checkpoint.
+
+## Previously completed
 
 - Checked the branch inventory and the 334 files in the input snapshot. Compared 13 additional distinct project file versions across branch tips.
 - Recomputed image-level failure counts from 235 unique object keys, size strata, leave-one-positive-image-out ranges and fixed-test-set contrasts. A second execution reproduced the four exported tables.
@@ -17,7 +25,7 @@ Run `python Additional_analyses.py INPUT OUTPUT` with the archived stage7_consen
 
 Run `python Make_figures.py Figure_data.json FIGURES` to regenerate six data figures. Calculations used Python 3.12, pandas 2.2.3, SciPy 1.17.0, NumPy 2.3.5 and Matplotlib 3.10.8. The separate Stage12E triage copy appends an empty last cell to 27 within-domain rows so all 36 records have 16 fields. The source is untouched.
 
-## Private document checkpoint
+## Earlier document checkpoint • v08
 
 The author copy is stored separately as `RINENG_Revision_v08.zip`. To resume, verify its SHA-256 in `Revision_v08.sha256` before extraction, then check `SHA256SUMS.txt` inside the archive. It contains five editable documents, five PDF renditions, six vector figures and six equivalent PNGs. Use the numbered manuscript in the archive as the reference for page and line numbers. The supplementary methods and data availability statement link to the code at `a6b96db809a3dded852dd8a4984cf0727ecb00c6`.
 
@@ -47,8 +55,8 @@ The [separate control protocol](STANDARD_CONTROL.md) and runner are ready for GP
 
 Original correspondence, nonpublic drafts and individual image records are kept outside this public repository. Resume from this file and the latest recorded private package, keeping the original frozen inputs unchanged.
 
-## Checkpoint 7 • 17 December 2026
+## Archived checkpoint 7 • 17 December 2026
 
 The later v09 response now uses two further analyses of the archived records. From this directory run `python analyses_v09/class_mix.py INPUT OUTPUT` with stage6_12cell_summary.csv, stage11d_best_12cell_summary.csv and stage7_class_instance_counts.csv in the input folder. Table S12 standardizes the three fixed-point negative-state recalls to the arithmetic mean of the two domain-specific vectors of class shares. The composition term is the observed gap minus the gap with these common weights. Table S13 pairs the two checkpoint-policy gaps by source and seed. Both tables were independently checked against archived per-class TP/FN counts and the two archived seed-gap summaries.
 
-These are descriptive sensitivity analyses. No new model was trained. The standard-augmentation protocol is retained for possible later research. It is not a completed arm of this study. Current task: finish the document and cross-reference checks on v09 and preserve the working revision without requesting a deadline change.
+These are descriptive sensitivity analyses. No new model was trained. The standard-augmentation protocol is retained for possible later research. It is not a completed arm of this study.
