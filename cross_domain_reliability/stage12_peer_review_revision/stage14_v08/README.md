@@ -95,3 +95,19 @@ A read-only recovery search was completed across the repository tree, all 442 cu
 The Stage11E2 notebook identifies the original expected Drive locations as `MyDrive/Stage11E2_MAP_Bootstrap` and `MyDrive/Stage5_Baselines`, with the three frozen bundle parts `Stage5_Frozen_h9_v2_Data_Bundle.zip.part_00/01/02`. The frozen h9-v2 dataset archive itself was already recovered and integrity-verified; do not repeat that completed work.
 
 No archive was fabricated or reconstructed from aggregate CSVs. No new inference, bootstrap, training, or dataset modification was performed. S14/S15 remain preserved but not independently reproduced in this recovery pass. V11 anchor closure remains V11-specific. V12 is not a final release.
+
+
+## V12 recovery and reproduced analysis checkpoint • 17 December 2026
+
+**Supersedes the earlier recovery-search statement that the Stage11E2 NPZ/validation files were not located.** They were subsequently found in the connected Drive folder `MyDrive/Stage11E2_MAP_Bootstrap`. All twelve NPZ SHA-256 values matched the fingerprints in `analyses_v12/size_matching.py`. The original validation CSV (12 rows, zero stored deltas), 2,000-replicate Stage11E2 bootstrap CSV, summary CSV, and status JSON were recovered. The three frozen h9-v2 archive parts were also recovered and reassembled; the combined archive SHA-256 matched the historical `dd8ce20f...` fingerprint.
+
+The exact S14/S15 pipeline was then run with the recovered twelve NPZ files, validation CSV and frozen dataset roots. All twelve original validator macro AP50:95 values were reconstructed within 1e-10; manifest and test-label hashes passed; the required 186/138 test image counts were met; 500 paired draws were regenerated using seed 20261217. **Independent S14/S15 reproduction is now CLOSED.** The reproduced outputs are committed here:
+- `analyses_v12/Table_S14.csv`
+- `analyses_v12/Table_S15.csv`
+- `analyses_v12/Matched_draws.csv`
+
+The mean matched-gap results reproduce the committed tables: Y-trained 0.16997 → 0.17676 → 0.12900 (paired change −0.04776; empirical 5th–95th percentile −0.07397 to −0.02046); Construction-trained 0.16968 → 0.16337 → 0.15330 (change −0.01007; range −0.02417 to 0.00415). These percentiles are not confidence intervals. The matched no_boots support is only four positive images (two small, two medium, no large); no causal size or training-policy effect is established.
+
+V12 working candidates were assembled from the latest accessible 16 Dec G06 R2.2 integrated candidate, with S14/S15 added to the manuscript and supplement, R1.4/R2.4/R2.5 updated, and all 13 response anchors recalculated against the rendered 32-page/863-line G06 candidate PDF. The candidate DOCX files and reproduced CSVs are in Drive folder [RINENG-D-26-23702_V12_Candidate_2026-12-17](https://drive.google.com/drive/folders/19DRqLfrzxAT4OYM4OzajM6PcQ_VAwAqR).
+
+The private `RINENG_Revision_v11.zip` still was not located; its expected SHA-256 remains `deab29a1fa17805ae45b76b45f053739109bfae0b94e181ba2701fa94022c96d`. Therefore the V12 working candidate is explicitly derived from the accessible 16 Dec R2.2 integrated candidate, not a verified extraction of the private V11 archive. Do not represent the V12 candidate as final author-approved or submission-ready. Ethics/image-rights documentary clearance, live journal/Editorial Manager checks, and exact author approval remain open.
