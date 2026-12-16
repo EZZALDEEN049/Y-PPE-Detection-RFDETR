@@ -1,6 +1,6 @@
 # Stage 14 revision v08 • Resume here
 
-**17 December 2026 · Checkpoint 5 · Working copy for author review**
+**17 December 2026 · Checkpoint 6 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
@@ -35,8 +35,14 @@ The three historical archive parts were reassembled privately. The reconstructed
 
 Run `python verify_linkage.py H9_V2_ROOT STAGE7_CONSENSUS_CSV NEW_OUTPUT` inside this repository. All 235 transfer-negative records matched the frozen test labels on direction, basename, class, zero-based box index, normalized area and size stratum. All consensus indicators agreed with the three stored seed flags (221 missed). Detection decisions were not regenerated. Aggregate results are in `dataset_preflight.json` and `linkage.json`. No image identifiers, images, weights or individual label records are stored here.
 
-## Next
+## Prospective training control • R2.8
 
-Prepare a separate standard-augmentation comparison using the existing frozen inputs, without altering the six original runs. Verify data and computing prerequisites before training. Review image permissions, ethics documentation and current journal submission fields before an author-approved release. Retain the explicit limits on the unfinished architecture comparison, controlled training-data intervention and standard-training control. No new training or field validation was performed.
+The [separate control protocol](STANDARD_CONTROL.md) and runner are ready for GPU validation. All eight offline checks passed. Training preflight verified both datasets and stopped at the computing prerequisites. No control run was launched. The plan in [control_plan.json](control_plan.json) covers six fits and twelve held-out cells. These are planned counts only.
+
+## Resume from checkpoint 6
+
+1. Start with the two private ZIP archives and their hashes above. No need to redo the document comparisons unless a file changes.
+2. The next experimental task is to confirm the matched runtime and original initialization on an authorized GPU, then validate the proposed training control. Use the status command to identify unstarted runs. Do not use an incomplete run as new evidence.
+3. Review the unresolved source-overlap limitations before interpreting any new experiment. Review image permissions, ethics documentation and current journal submission fields before an author-approved release. Retain the explicit limits on the unfinished architecture comparison, controlled training-data intervention and standard-training control. No new training or field validation was performed.
 
 Original correspondence, nonpublic drafts and individual image records are kept outside this public repository. Resume from this file and the latest recorded private package, keeping the original frozen inputs unchanged.

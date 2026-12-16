@@ -1,0 +1,98 @@
+{
+  "arm": "stage14_default_detection_augmentation",
+  "planned_only": true,
+  "training_started": false,
+  "framework_version": "8.4.156",
+  "fixed": {
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": 8,
+    "device": "0",
+    "workers": 2,
+    "deterministic": true,
+    "pretrained": true,
+    "amp": true,
+    "patience": 0,
+    "val": true,
+    "optimizer": "auto",
+    "name": "train",
+    "exist_ok": false,
+    "save": true,
+    "save_period": 10,
+    "plots": true,
+    "cache": false
+  },
+  "inherit_detection_defaults": [
+    "hsv_h",
+    "hsv_s",
+    "hsv_v",
+    "degrees",
+    "translate",
+    "scale",
+    "shear",
+    "perspective",
+    "flipud",
+    "fliplr",
+    "bgr",
+    "mosaic",
+    "mixup",
+    "cutmix",
+    "augmentations"
+  ],
+  "cells": [
+    {
+      "train": "Y",
+      "seed": 17,
+      "id": "Y_YOLO_s17",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "train": "Y",
+      "seed": 42,
+      "id": "Y_YOLO_s42",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "train": "Y",
+      "seed": 2026,
+      "id": "Y_YOLO_s2026",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "train": "C",
+      "seed": 17,
+      "id": "C_YOLO_s17",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "train": "C",
+      "seed": 42,
+      "id": "C_YOLO_s42",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "train": "C",
+      "seed": 2026,
+      "id": "C_YOLO_s2026",
+      "evaluate_later": [
+        "Y",
+        "C"
+      ]
+    }
+  ]
+}
