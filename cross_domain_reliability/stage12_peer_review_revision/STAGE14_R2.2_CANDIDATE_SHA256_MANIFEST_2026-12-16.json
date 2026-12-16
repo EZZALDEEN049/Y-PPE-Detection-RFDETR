@@ -1,0 +1,35 @@
+{
+  "project": "RINENG-D-26-23702",
+  "journal": "Results in Engineering",
+  "stage": "Stage 14",
+  "revision": "R2.2 integrated candidate",
+  "date": "2026-12-16",
+  "status": "candidate_only_not_final_release",
+  "note": "The original v07 checkpoint and its SHA-256 manifest remain unchanged. Hashes below refer to the local candidate files used for integration and rendering. The G07 response PDF stored in Drive is a separate Drive-exported PDF; its bytes are not the same as the locally rendered LibreOffice response PDF.",
+  "line_numbered_manuscript_pdf": {
+    "pages": 30,
+    "anchors": {
+      "section_2_1": "p. 4, lines 121-128",
+      "section_4_1": "p. 26, lines 638-644",
+      "section_4_2": "p. 27, lines 693-700"
+    }
+  },
+  "files": [
+    {
+      "file": "RINENG-D-26-23702_G06_Manuscript_R2.2_Integrated_Candidate_v2_2026-12-16.docx",
+      "sha256": "a118162acc982b7e513a7bd065a948920922b7a46ad8e55fd2b89bde8b6e6232"
+    },
+    {
+      "file": "RINENG-D-26-23702_G07_Response_R2.2_Integrated_Candidate_v2_2026-12-16.docx",
+      "sha256": "3ced99530676e5e4eac6545910f0bdc8bcf8d0e2a19409b5f23b2b26f2238cd3"
+    },
+    {
+      "file": "RINENG-D-26-23702_G06_Manuscript_R2.2_Integrated_Candidate_v2_2026-12-16.pdf",
+      "sha256": "ccab039dc9e8e2767a773c96e8c8716b9c5c82e2ca58b1dac1b3cd39516118ff"
+    },
+    {
+      "file": "RINENG-D-26-23702_G07_Response_R2.2_Integrated_Candidate_v2_2026-12-16.pdf",
+      "sha256": "ee9a7160c8538b989b3e3ca4be5acf78f51d40f9469e0fd5b3116e65a54faee6"
+    }
+  ]
+}
