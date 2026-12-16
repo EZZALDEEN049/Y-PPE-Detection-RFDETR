@@ -95,3 +95,7 @@ Author approval: pending.
 Other submission gates (ethics/data/image permissions, live Guide for Authors/Editorial Manager checks, final upload audit): remain open.
 Final release/tag and final SHA-256 manifest: not created.
 Submission status: HOLD — do not resubmit from this candidate without completing the remaining gates and author approval.
+
+
+Line-numbered G06 manuscript PDF is now also uploaded to the Stage 14 Drive folder:
+https://drive.google.com/file/d/1zgppPqMQa-JrinUGEr-RSsToUc6j68IK/view
