@@ -1,6 +1,6 @@
 # Stage 14 revision v08 • Resume here
 
-**16 December 2026 · Checkpoint 3 · Working copy for author review**
+**17 December 2026 · Checkpoint 4 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
@@ -23,8 +23,14 @@ The author copy is stored separately as `RINENG_Revision_v08.zip`. To resume, ve
 
 All 13 responses are present. All 55 ranges refer to the intended pages of the final 21-page manuscript. Its 727 line numbers are sequential. Table 10 and Supplementary Tables S9–S11 match their aggregate CSVs cell for cell.
 
+## Audit checkpoint
+
+Reverified the author package and all 22 internal files against their SHA-256 values on 17 December. The five-page private Arabic audit, revision comparison, additional calculation checks and a reusable review protocol are preserved in `RINENG_Audit_Evidence.zip`. Check the archive hash against `Audit_v08.sha256`. A private convenience PDF is also available. The archive copy is the reference for checksum verification.
+
+The working assessment keeps the seven scoped dispositions from the prior register. Three further items have added diagnostic evidence within the observed cohorts. No new sites, causal identification or evidence of independent human agreement was obtained. Three requested experimental comparisons are outstanding. Do not mark all requests as experimentally completed.
+
 ## Next
 
-Complete the private audit report and retain checksums for its evidence package. Retain the explicit limits on the unfinished architecture comparison, controlled training-data intervention and standard-training control. No new training or field validation was performed.
+Prepare a separate standard-augmentation comparison using the existing frozen inputs, without altering the six original runs. Verify data and computing prerequisites before training. Review image permissions, ethics documentation and current journal submission fields before an author-approved release. Retain the explicit limits on the unfinished architecture comparison, controlled training-data intervention and standard-training control. No new training or field validation was performed.
 
 Original correspondence, nonpublic drafts and individual image records are kept outside this public repository. Resume from this file and the latest recorded private package, keeping the original frozen inputs unchanged.
