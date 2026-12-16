@@ -1,0 +1,7 @@
+Train→Test,Class,Objects,Positive images (m),Complete failures (q),q/m,95% exact CI
+Y→C,no_helmet,37,23,17,0.739,0.516–0.898
+Y→C,no_gloves,51,22,18,0.818,0.597–0.948
+Y→C,no_boots,15,5,5,1.000,0.478–1.000
+C→Y,no_helmet,14,12,11,0.917,0.615–0.998
+C→Y,no_gloves,88,45,42,0.933,0.817–0.986
+C→Y,no_boots,30,15,15,1.000,0.782–1.000

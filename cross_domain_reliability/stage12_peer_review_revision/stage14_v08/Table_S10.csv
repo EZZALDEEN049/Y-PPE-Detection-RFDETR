@@ -1,0 +1,7 @@
+Train→Test,Class,Images,Consensus miss fraction,Mean detection fraction
+Y→C,no_helmet,23,0.8182–0.8611,0.0926–0.1313
+Y→C,no_gloves,22,0.9111–0.9388,0.0208–0.0444
+Y→C,no_boots,5,1.0000–1.0000,0.0000–0.0000
+C→Y,no_helmet,12,0.9091–1.0000,0.0000–0.0303
+C→Y,no_gloves,45,0.9639–0.9767,0.0078–0.0161
+C→Y,no_boots,15,1.0000–1.0000,0.0000–0.0000
