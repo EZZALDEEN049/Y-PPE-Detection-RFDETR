@@ -1,0 +1,54 @@
+{
+  "status": "PASS_FROZEN_LABEL_LINKAGE",
+  "matched_objects": 235,
+  "unmatched_objects": 0,
+  "area_abs_tolerance": 1e-12,
+  "groups": [
+    {
+      "direction": "C_to_Y",
+      "category": "no_boots",
+      "objects": 30,
+      "positive_images": 15,
+      "consensus_missed": 30
+    },
+    {
+      "direction": "C_to_Y",
+      "category": "no_gloves",
+      "objects": 88,
+      "positive_images": 45,
+      "consensus_missed": 85
+    },
+    {
+      "direction": "C_to_Y",
+      "category": "no_helmet",
+      "objects": 14,
+      "positive_images": 12,
+      "consensus_missed": 13
+    },
+    {
+      "direction": "Y_to_C",
+      "category": "no_boots",
+      "objects": 15,
+      "positive_images": 5,
+      "consensus_missed": 15
+    },
+    {
+      "direction": "Y_to_C",
+      "category": "no_gloves",
+      "objects": 51,
+      "positive_images": 22,
+      "consensus_missed": 47
+    },
+    {
+      "direction": "Y_to_C",
+      "category": "no_helmet",
+      "objects": 37,
+      "positive_images": 23,
+      "consensus_missed": 31
+    }
+  ],
+  "consensus_missed": 221,
+  "predictions_regenerated": false,
+  "training_started": false,
+  "human_annotation_validation_performed_here": false
+}

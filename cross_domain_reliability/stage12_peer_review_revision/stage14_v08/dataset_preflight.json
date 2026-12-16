@@ -1,0 +1,29 @@
+{
+  "status": "PASS_DATASET_INTEGRITY_ONLY",
+  "datasets": [
+    {
+      "dataset": "Y-PPE-h9-v2",
+      "manifest_sha256": "82c08766d5c5e50e93d41d21c4751fd686a3932ea6a8cb24ffd2838d9e30fba8",
+      "split_counts": {
+        "train": 1236,
+        "val": 356,
+        "test": 186
+      },
+      "instances": 9471,
+      "all_image_and_label_hashes_verified": true
+    },
+    {
+      "dataset": "Construction-PPE-h9-v2",
+      "manifest_sha256": "59469299ba67355dbcb0e725851f73d244a7ad6e93522d44601be3c8323d3c14",
+      "split_counts": {
+        "train": 1046,
+        "val": 132,
+        "test": 138
+      },
+      "instances": 9514,
+      "all_image_and_label_hashes_verified": true
+    }
+  ],
+  "weights_checked": false,
+  "training_started": false
+}

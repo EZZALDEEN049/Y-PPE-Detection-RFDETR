@@ -1,6 +1,6 @@
 # Stage 14 revision v08 • Resume here
 
-**17 December 2026 · Checkpoint 4 · Working copy for author review**
+**17 December 2026 · Checkpoint 5 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
@@ -28,6 +28,12 @@ All 13 responses are present. All 55 ranges refer to the intended pages of the f
 Reverified the author package and all 22 internal files against their SHA-256 values on 17 December. The five-page private Arabic audit, revision comparison, additional calculation checks and a reusable review protocol are preserved in `RINENG_Audit_Evidence.zip`. Check the archive hash against `Audit_v08.sha256`. A private convenience PDF is also available. The archive copy is the reference for checksum verification.
 
 The working assessment keeps the seven scoped dispositions from the prior register. Three further items have added diagnostic evidence within the observed cohorts. No new sites, causal identification or evidence of independent human agreement was obtained. Three requested experimental comparisons are outstanding. Do not mark all requests as experimentally completed.
+
+## Frozen-data verification • 17 December 2026
+
+The three historical archive parts were reassembled privately. The reconstructed archive SHA-256 matched `dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9`. All 6,193 archive entries passed the CRC check. The two frozen manifests, YAML, 3,094 images and their 3,094 matching label files passed the integrity checks. The 18,985 object annotations and all 54 dataset/split/class counts agree with the recorded totals. This confirms the retained datasets only. It does not recover the original exclusion manifests or establish annotation correctness.
+
+Run `python verify_linkage.py H9_V2_ROOT STAGE7_CONSENSUS_CSV NEW_OUTPUT` inside this repository. All 235 transfer-negative records matched the frozen test labels on direction, basename, class, zero-based box index, normalized area and size stratum. All consensus indicators agreed with the three stored seed flags (221 missed). Detection decisions were not regenerated. Aggregate results are in `dataset_preflight.json` and `linkage.json`. No image identifiers, images, weights or individual label records are stored here.
 
 ## Next
 
