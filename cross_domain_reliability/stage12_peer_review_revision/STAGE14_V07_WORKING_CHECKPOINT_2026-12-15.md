@@ -44,3 +44,14 @@ All six figure sources are also copied into this Drive folder in both PNG and PD
 **Administrative readiness label: 90% (provisional project-management estimate, not reviewer closure).**
 
 **Do not resubmit from this checkpoint.** The due date recorded in the editor's decision email is 20 December 2026.
+
+
+## Addendum — R2.2 architectural-scope amendment (16 December 2026)
+
+A separate amendment record was created in the Stage 14 Google Drive checkpoint folder:
+
+- [STAGE14_R2.2_ARCHITECTURAL_SCOPE_AMENDMENT_2026-12-16](https://docs.google.com/document/d/1djappe3Yj2qczwQ7yF2xpkW429tcXHY-dmlxu8pfubo/edit)
+
+The amendment records the proposed replacement response to Reviewer 2, Comment R2.2, and the proposed manuscript insertions for §2 (Materials and Methods), §4.1 (Limitations), and §4.2 (Future Work). It explicitly states that the RF-DETR Small comparison was not completed and that architecture-independent degradation is not established.
+
+**Important:** The original G06/G07 v07 files and their checksum manifest remain unchanged. The amendment is not yet integrated into the submission DOCX/PDF files. The next release must be separately versioned after integration, PDF regeneration, line-anchor verification, and author approval. Submission status remains HOLD.
