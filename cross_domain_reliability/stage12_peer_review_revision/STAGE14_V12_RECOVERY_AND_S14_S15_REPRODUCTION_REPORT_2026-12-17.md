@@ -141,3 +141,7 @@ was not located in the two connected Drive accounts, Gmail, the audited GitHub t
 - Create an immutable final release only after the remaining documentary/editorial gates and author approval.
 
 **Final disposition:** S14/S15 independent reproduction is CLOSED. Frozen archive integrity closure is retained. V12 manuscript/supplement/response candidates are assembled and line-anchored. The private V11 ZIP and documentary ethics/image-rights clearance remain unresolved; do not mark the overall submission package final or approved.
+
+## 7. Final candidate artifact hashes
+
+The final rendered candidate package (after the response revision-control note was updated to record the completed 13-anchor recheck) is fingerprinted in [STAGE14_V12_CANDIDATE_SHA256SUMS_2026-12-17.txt](STAGE14_V12_CANDIDATE_SHA256SUMS_2026-12-17.txt). The G07 response PDF in that manifest is the final rendered 12-page response candidate; the G06 manuscript PDF is 32 pages with 863 sequential line numbers, and Supplementary Methods V08 is 15 pages.
