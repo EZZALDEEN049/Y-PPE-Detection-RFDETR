@@ -1,0 +1,10 @@
+Class,Y pos.,C pos.,Absent,Small,Medium,Large,Pos. used
+person,91,130,8,0,5,85,90
+helmet,89,109,29,11,49,2,62
+gloves,48,75,63,7,18,1,26
+vest,57,110,28,0,14,41,55
+boots,40,72,66,10,16,0,26
+goggles,79,51,87,14,13,0,27
+no_helmet,12,23,115,1,4,0,5
+no_gloves,45,22,116,7,15,0,22
+no_boots,15,5,133,2,2,0,4

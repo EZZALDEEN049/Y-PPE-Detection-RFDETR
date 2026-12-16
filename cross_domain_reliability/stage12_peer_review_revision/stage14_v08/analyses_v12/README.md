@@ -1,0 +1,7 @@
+# Post hoc image selection sensitivity
+
+Use Python 3.12 and NumPy 2.3.5 with the original trusted private archive files. Run `python size_matching.py PRIVATE_ARCHIVE_DIR FROZEN_H9_V2_ROOT OUTPUT`. The first directory holds the twelve original Stage 11E2 NPZ files and stage11e2_archive_validation.csv. The second holds the two frozen h9-v2 directories. File hashes are checked before loading the original object arrays. Reconstructed full macro AP must match all twelve validator values within 1e-10. No fitting, threshold selection or target adaptation takes place.
+
+For each class, match the count of negative images and the number of positive images in the two test cohorts. The second condition also matches positive images by the largest normalized area of the class (cut points 0.01 and 0.10). Paired permutations preserve common negative images and identical positive sample sizes across conditions. Retain every box of the class within a selected image. Use the same image masks for all six models. Score AP using archived per-image match flags and the original full-set score ranking to resolve ties. Average over ten IoU thresholds and nine separate class cohorts. This is a matched macro summary, not a single new test set.
+
+Seed 20261217 controls the 500 draws. Percentiles describe variation under the paired selection scheme. They are not confidence limits. The procedure alters image composition and may change context, crowding and label quality. It cannot identify an isolated causal effect of object size or a change in training policy.
