@@ -1,10 +1,14 @@
 # Stage 14 revisions v08 and v09 • Resume here
 
-**17 December 2026 · Checkpoint 8 · Working copy for author review**
+**17 December 2026 · Checkpoint 9 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
-## Current checkpoint • v09
+## Current checkpoint • v10
+
+Use the privately held RINENG_Revision_v10.zip and check its digest in [Revision_v10.sha256](Revision_v10.sha256). The earlier private register remains separate. The revised source description and use statement appear on manuscript pages 4 and 19. Supplementary Methods §S10 documents file-level checks on the frozen analytical copies. File metadata alone cannot establish anonymity, permission or an ethics determination. Retain the [source use note](DATA_USE_NOTE.md). The same 59 response ranges were verified against the new 722-line manuscript. Experimental results and limitations are unchanged. No photographs, private records or manuscript files are added here.
+
+## Archived checkpoint • v09
 
 Use the private working copies `RINENG_Revision_v09.zip` and `RINENG_Private_v09.zip`. Verify their file hashes with [Revision_v09.sha256](Revision_v09.sha256) and the extracted contents with the SHA256SUMS.txt inside each archive. Older v08 references below are historical. The code snapshot cited by v09 is `e6c05f3aa79cd8bc6e49f26ea058145a83ffb8bd`.
 
