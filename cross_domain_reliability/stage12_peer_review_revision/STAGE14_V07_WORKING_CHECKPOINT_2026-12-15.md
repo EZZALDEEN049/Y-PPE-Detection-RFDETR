@@ -72,3 +72,6 @@ Verified line anchors against the regenerated 30-page line-numbered manuscript c
 - §4.2, p. 27, lines 693–700.
 
 The candidate DOCX retained 11 tables and 6 inline figures. G07 retains the original R2.2 reviewer comment and contains the replacement response and updated section/line anchors. R2.2 is textually integrated and its response anchors are verified, but the requested second-architecture experiment remains unfulfilled and is explicitly disclosed. Author approval and the other submission gates remain open. Status: HOLD; no final release or final checksum manifest has been created.
+
+
+Candidate checksum record: [STAGE14_R2.2_CANDIDATE_SHA256_MANIFEST_2026-12-16.json](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/blob/revision/stage14/cross_domain_reliability/stage12_peer_review_revision/STAGE14_R2.2_CANDIDATE_SHA256_MANIFEST_2026-12-16.json). This is a candidate integrity manifest only; it is not the final submission manifest and does not replace the preserved v07 manifest.
