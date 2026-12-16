@@ -72,3 +72,15 @@ The 16 Dec QA assessment additionally leaves the live journal-specific Guide for
 - Do not describe V12 as released, integrated, fully re-anchored, or submission-approved until its own artifacts and checks are present.
 
 **Current V12 status:** prior evidence retained; V11-specific closures acknowledged; V12 release gates remain explicitly scoped above.
+
+## Superseding recovery update • 17 December 2026
+
+The earlier table above was written before the Stage11E2 Drive folder and frozen bundle parts were discovered. It is superseded as follows:
+
+- **S14/S15 independent reproduction: CLOSED.** The twelve original NPZ archives, original 12-cell validation CSV, frozen dataset archive, and required labels/manifests were recovered. All twelve NPZ hashes and both manifest hashes matched the committed script; all test-label hashes passed; all twelve original macro AP50:95 values reconstructed within 1e-10; the 500 paired draws regenerated. The original S14/S15 CSV values were reproduced, and `Matched_draws.csv` is now committed.
+- **Frozen h9-v2 dataset integrity: remains CLOSED** from the earlier archive recovery. The same historical combined SHA-256 was reverified when reassembling the recovered three parts; no new dataset integrity audit was substituted for or required beyond the original closure.
+- **V12 integration: candidate completed.** S14/S15 methods and tables were added to G06 and Supplementary Methods V08 candidates; R1.4, R2.4 and R2.5 were updated without upgrading partial reviewer dispositions to complete causal experiments. All 13 response anchors were recalculated against the rendered 32-page/863-line V12 candidate PDF.
+- **V11 private ZIP: still not located.** The exact `RINENG_Revision_v11.zip` fingerprint was not found in the connected sources. Therefore the V12 candidate is explicitly derived from the accessible 16 Dec G06 R2.2 integrated candidate, not a verified extraction of V11.
+- **Ethics, image rights, live journal/Editorial Manager checks and exact author approval remain open.** No carried-forward declaration is treated as documentary clearance.
+
+See [STAGE14_V12_RECOVERY_AND_S14_S15_REPRODUCTION_REPORT_2026-12-17.md](STAGE14_V12_RECOVERY_AND_S14_S15_REPRODUCTION_REPORT_2026-12-17.md) for exact Drive file IDs, hashes, recovered data, reproduction outputs and candidate artifacts.
