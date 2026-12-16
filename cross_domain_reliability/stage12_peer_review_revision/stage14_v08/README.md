@@ -68,3 +68,21 @@ Original correspondence, nonpublic drafts and individual image records are kept 
 The later v09 response now uses two further analyses of the archived records. From this directory run `python analyses_v09/class_mix.py INPUT OUTPUT` with stage6_12cell_summary.csv, stage11d_best_12cell_summary.csv and stage7_class_instance_counts.csv in the input folder. Table S12 standardizes the three fixed-point negative-state recalls to the arithmetic mean of the two domain-specific vectors of class shares. The composition term is the observed gap minus the gap with these common weights. Table S13 pairs the two checkpoint-policy gaps by source and seed. Both tables were independently checked against archived per-class TP/FN counts and the two archived seed-gap summaries.
 
 These are descriptive sensitivity analyses. No new model was trained. The standard-augmentation protocol is retained for possible later research. It is not a completed arm of this study.
+
+
+## V12 reconciliation checkpoint • 17 December 2026
+
+The user's four previously reported blockers were reconciled against the full Stage 14 branch and connected Drive source records. See [STAGE14_V12_PRIOR_CLOSURE_RECONCILIATION_2026-12-17.md](../STAGE14_V12_PRIOR_CLOSURE_RECONCILIATION_2026-12-17.md).
+
+Preserve the following earlier work as closed and do not repeat it:
+- Frozen h9-v2 dataset archive recovery and integrity verification: reconstructed archive SHA-256 matched `dd8ce20f2650848133ce4323b00139684b0d4ac8b7db618e8df469244221cee9`; all 6,193 entries passed CRC; frozen manifests, YAML, 3,094 images, 3,094 labels, 18,985 annotations and 54 dataset/split/class counts passed the recorded checks.
+- V11 line-anchor verification: 60 response location ranges across all 13 comments were checked against the 21-page, 725-line V11 manuscript; the private V11 archive's 22 internal files were reverified against SHA-256.
+- Author-approved carry-forward of unchanged author, affiliation, funding, competing-interest, CRediT, data/code and baseline ethics wording.
+
+Do not transfer those closures to a different artifact:
+- The twelve Stage 11E2 NPZ archives, their validation CSV and `Matched_draws.csv` are not in the audited GitHub tree or the targeted Drive results. Dataset integrity verification is not independent reproduction of S14/S15.
+- The 16 December R2.2 G06 candidate is a separate 30-page, 829-line PDF. Its G07 candidate recalculates only the three R2.2 anchors; it is not covered by the V11 60-range check.
+- The available G06 candidate and Supplementary Methods v07 do not integrate S14/S15.
+- The source records explicitly do not document a formal ethics approval identifier or separate institutional authorization for public redistribution of the primary Y-PPE images. Live journal/Editorial Manager checks and approval of the exact final package also remain unrecorded.
+
+Accordingly, V12 is a reconciliation checkpoint, not a final manuscript release. Preserve the V11 closure evidence; complete only the V12-specific analysis reproduction/integration, line-anchor check, and documentary/editorial approval gates described in the reconciliation record. Do not redo frozen dataset integrity checks or reopen the seven scoped reviewer closures without the stated reopening conditions.
