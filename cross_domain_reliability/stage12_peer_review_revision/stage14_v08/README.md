@@ -86,3 +86,12 @@ Do not transfer those closures to a different artifact:
 - The source records explicitly do not document a formal ethics approval identifier or separate institutional authorization for public redistribution of the primary Y-PPE images. Live journal/Editorial Manager checks and approval of the exact final package also remain unrecorded.
 
 Accordingly, V12 is a reconciliation checkpoint, not a final manuscript release. Preserve the V11 closure evidence; complete only the V12-specific analysis reproduction/integration, line-anchor check, and documentary/editorial approval gates described in the reconciliation record. Do not redo frozen dataset integrity checks or reopen the seven scoped reviewer closures without the stated reopening conditions.
+
+
+## V11 / Stage11E2 recovery search • 17 December 2026
+
+A read-only recovery search was completed across the repository tree, all 442 currently retained GitHub Actions artifacts, both connected Google Drive accounts, the Stage14 v07 working/final/submission folders, and Gmail. The exact private V11 archive name/hash, twelve Stage11E2 NPZ files, validation CSV, bootstrap outputs, and S14/S15 Matched_draws.csv were not located. Full search scope and findings are recorded in [STAGE14_V12_RECOVERY_SEARCH_LOG_2026-12-17.md](../STAGE14_V12_RECOVERY_SEARCH_LOG_2026-12-17.md).
+
+The Stage11E2 notebook identifies the original expected Drive locations as `MyDrive/Stage11E2_MAP_Bootstrap` and `MyDrive/Stage5_Baselines`, with the three frozen bundle parts `Stage5_Frozen_h9_v2_Data_Bundle.zip.part_00/01/02`. The frozen h9-v2 dataset archive itself was already recovered and integrity-verified; do not repeat that completed work.
+
+No archive was fabricated or reconstructed from aggregate CSVs. No new inference, bootstrap, training, or dataset modification was performed. S14/S15 remain preserved but not independently reproduced in this recovery pass. V11 anchor closure remains V11-specific. V12 is not a final release.
