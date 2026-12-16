@@ -1,10 +1,14 @@
-# Stage 14 revisions v08 and v09 • Resume here
+# Stage 14 revisions v08–v11 • Resume here
 
-**17 December 2026 · Checkpoint 9 · Working copy for author review**
+**17 December 2026 · Checkpoint 10 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
-## Current checkpoint • v10
+## Current checkpoint • v11
+
+Verify the private archive RINENG_Revision_v11.zip against [Revision_v11.sha256](Revision_v11.sha256). The original thesis was consulted directly for collection methods, corpus size, research use and earlier platform availability. The manuscript cites the thesis at reference 32. The revised manuscript has 21 pages and 725 numbered lines. All 60 location ranges across 13 responses were checked. The experimental limitations remain unchanged. The [source use note](DATA_USE_NOTE.md) still applies. No thesis pages, signatures, images or private correspondence are included here.
+
+## Archived checkpoint • v10
 
 Use the privately held RINENG_Revision_v10.zip and check its digest in [Revision_v10.sha256](Revision_v10.sha256). The earlier private register remains separate. The revised source description and use statement appear on manuscript pages 4 and 19. Supplementary Methods §S10 documents file-level checks on the frozen analytical copies. File metadata alone cannot establish anonymity, permission or an ethics determination. Retain the [source use note](DATA_USE_NOTE.md). The same 59 response ranges were verified against the new 722-line manuscript. Experimental results and limitations are unchanged. No photographs, private records or manuscript files are added here.
 
