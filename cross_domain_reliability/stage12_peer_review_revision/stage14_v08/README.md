@@ -1,6 +1,6 @@
-# Stage 14 revision v08 • Resume here
+# Stage 14 revisions v08 and v09 • Resume here
 
-**17 December 2026 · Checkpoint 6 · Working copy for author review**
+**17 December 2026 · Checkpoint 7 · Working copy for author review**
 
 Branch `revision/stage14`. Audited input commit `8e199e1ab8f7f0ae9173f610615dbb81d4485eb2`. The earlier closure register and decision records are preserved. The material here records a later working revision and does not authorize submission.
 
@@ -39,10 +39,16 @@ Run `python verify_linkage.py H9_V2_ROOT STAGE7_CONSENSUS_CSV NEW_OUTPUT` inside
 
 The [separate control protocol](STANDARD_CONTROL.md) and runner are ready for GPU validation. All eight offline checks passed. Training preflight verified both datasets and stopped at the computing prerequisites. No control run was launched. The plan in [control_plan.json](control_plan.json) covers six fits and twelve held-out cells. These are planned counts only.
 
-## Resume from checkpoint 6
+## Archived checkpoint 6
 
 1. Start with the two private ZIP archives and their hashes above. No need to redo the document comparisons unless a file changes.
 2. The next experimental task is to confirm the matched runtime and original initialization on an authorized GPU, then validate the proposed training control. Use the status command to identify unstarted runs. Do not use an incomplete run as new evidence.
 3. Review the unresolved source-overlap limitations before interpreting any new experiment. Review image permissions, ethics documentation and current journal submission fields before an author-approved release. Retain the explicit limits on the unfinished architecture comparison, controlled training-data intervention and standard-training control. No new training or field validation was performed.
 
 Original correspondence, nonpublic drafts and individual image records are kept outside this public repository. Resume from this file and the latest recorded private package, keeping the original frozen inputs unchanged.
+
+## Checkpoint 7 • 17 December 2026
+
+The later v09 response now uses two further analyses of the archived records. From this directory run `python analyses_v09/class_mix.py INPUT OUTPUT` with stage6_12cell_summary.csv, stage11d_best_12cell_summary.csv and stage7_class_instance_counts.csv in the input folder. Table S12 standardizes the three fixed-point negative-state recalls to the arithmetic mean of the two domain-specific vectors of class shares. The composition term is the observed gap minus the gap with these common weights. Table S13 pairs the two checkpoint-policy gaps by source and seed. Both tables were independently checked against archived per-class TP/FN counts and the two archived seed-gap summaries.
+
+These are descriptive sensitivity analyses. No new model was trained. The standard-augmentation protocol is retained for possible later research. It is not a completed arm of this study. Current task: finish the document and cross-reference checks on v09 and preserve the working revision without requesting a deadline change.
