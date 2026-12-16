@@ -55,3 +55,20 @@ A separate amendment record was created in the Stage 14 Google Drive checkpoint 
 The amendment records the proposed replacement response to Reviewer 2, Comment R2.2, and the proposed manuscript insertions for §2 (Materials and Methods), §4.1 (Limitations), and §4.2 (Future Work). It explicitly states that the RF-DETR Small comparison was not completed and that architecture-independent degradation is not established.
 
 **Important:** The original G06/G07 v07 files and their checksum manifest remain unchanged. The amendment is not yet integrated into the submission DOCX/PDF files. The next release must be separately versioned after integration, PDF regeneration, line-anchor verification, and author approval. Submission status remains HOLD.
+
+
+## R2.2 integration update — 16 December 2026
+
+The R2.2 amendment is integrated into separately versioned candidate files in the Stage 14 Drive folder. The original v07 files and SHA-256 manifest remain unchanged.
+
+- G06 integrated manuscript DOCX: https://docs.google.com/document/d/1bQKzBr1IfseHGSOn8AUfqeqk5mFgmX9A/edit
+- G07 integrated response DOCX: https://docs.google.com/document/d/1qe4qCl9557g9r50i44ssxDdvZGYGEzGQ/edit
+- G07 response PDF: https://drive.google.com/file/d/1l955sf19qii9WhGDDiAlf9mNwE-CsYnp/view
+- Detailed R2.2 amendment and integration record: https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/blob/revision/stage14/cross_domain_reliability/stage12_peer_review_revision/STAGE14_R2.2_ARCHITECTURAL_SCOPE_AMENDMENT_2026-12-16.md
+
+Verified line anchors against the regenerated 30-page line-numbered manuscript candidate:
+- §2.1, p. 4, lines 121–128.
+- §4.1, p. 26, lines 638–644.
+- §4.2, p. 27, lines 693–700.
+
+The candidate DOCX retained 11 tables and 6 inline figures. G07 retains the original R2.2 reviewer comment and contains the replacement response and updated section/line anchors. R2.2 is textually integrated and its response anchors are verified, but the requested second-architecture experiment remains unfulfilled and is explicitly disclosed. Author approval and the other submission gates remain open. Status: HOLD; no final release or final checksum manifest has been created.
