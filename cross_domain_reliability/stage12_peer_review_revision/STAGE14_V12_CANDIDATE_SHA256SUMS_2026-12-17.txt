@@ -1,0 +1,13 @@
+# SHA-256 manifest — V12 candidate package
+# 17 December 2026 (UTC+3)
+# These are candidate artifacts, not a final author-approved submission release.
+
+a5dadba39ce16668dd2c8592ac1c62c3db1720fe43d6a73cd3a4d2627fa1be02  RINENG-D-26-23702_G06_Manuscript_V12_Candidate_2026-12-17.docx
+57cf1c9de0bf8ba53f62dad4e6a95742b9616d3806df72edb7a21d33a99dbbb4  RINENG-D-26-23702_G06_Manuscript_V12_Candidate_2026-12-17.pdf
+4b4b6a08d5f68737402dae7b1af918e9f3342bf5c6367d52051b5b5017389e7e  RINENG-D-26-23702_G06_Supplementary_Methods_V08_Candidate_2026-12-17.docx
+ec013a988552107d07ba5933a8dea021a163487e061090db99103628c8b2e260  RINENG-D-26-23702_G06_Supplementary_Methods_V08_Candidate_2026-12-17.pdf
+6d76689f5b1db7974cf69a3035d54c1eec6460f0783ede6cc68e965daecbcf76  RINENG-D-26-23702_G07_Response_V08_Candidate_2026-12-17.docx
+d1d9ef4924340f14c9bb0f1a500af854b4c4165ea65b0d766a078b2ba0b02a66  RINENG-D-26-23702_G07_Response_V08_Candidate_2026-12-17.pdf
+46d24b84714dfc0d348732934162f7fa76c9a814011e398bd2a2694d953aef84  Table_S14.csv
+5945ce73130abe90566e51392e3d3a9bd450ea396028330d14176f2460260d2d  Table_S15.csv
+bd4ddb8b377cc26d2ef6817da4c876754d842970fc5bb120fcc8680100486803  Matched_draws.csv
