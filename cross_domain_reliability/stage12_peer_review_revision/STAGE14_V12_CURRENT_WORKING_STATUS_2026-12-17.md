@@ -91,3 +91,18 @@ This is a clean staging set only. It does not yet assign Editorial Manager item 
 3. Final immutable release/tag and final submission checksum manifest — OPEN.
 4. Upload, item-type assignment, compiled Editorial Manager PDF inspection, and final approval — OPEN.
 5. Ethics/SFD follow-up is not an active task under the author's later scope decision; carry forward the manuscript declaration unchanged and do not reopen that matter.
+
+## Update — Zenodo V12 packages published (17 December 2026)
+
+The supplied five-page Zenodo PDF was inspected. It confirms that the V12 numerical package is published as **v4 [Dataset]**, DOI https://doi.org/10.5281/zenodo.25349411, and the V12 code-support package is published as **v3 [Software]**, DOI https://doi.org/10.5281/zenodo.25345636. Both versions belong to the same Zenodo version history and share the all-versions Concept DOI https://doi.org/10.5281/zenodo.23550611. They are not separate Zenodo records with independent Concept DOIs.
+
+### Manuscript DOI insertion map
+- Data Availability → https://doi.org/10.5281/zenodo.25349411
+- Code Availability → https://doi.org/10.5281/zenodo.25345636
+- All-versions DOI (only where citation to the latest record version is intended) → https://doi.org/10.5281/zenodo.23550611
+
+The uploaded PDF verifies publication metadata, resource types, creator display, licence display, and file names. It does not independently verify the public ZIP files' SHA-256 after publication. The package SHA-256 values in the pre-deposition audit remain recorded as staged-package digests pending a fresh public download/re-hash if binary identity is required.
+
+**Manuscript/response editing status:** DOI values are now recorded for insertion. The official V12 manuscript, reviewer response, and supplementary files have NOT been edited by this update. After DOI insertion, regenerate the affected PDFs and recompute the candidate/final SHA-256 manifest. Do not carry forward old checksums as if they describe edited files.
+
+**Zenodo status:** no further upload, version creation, or metadata edit is required for this DOI-recording task. Preserve the published v1–v4 history.
