@@ -90,3 +90,20 @@ A separate figure-comments/figure-review-notes file was not located in the audit
 6. Keep R2.2, R2.5, and R2.8 explicitly unfulfilled unless the corresponding experiments are actually completed and evaluated under defensible matched protocols.
 
 **No new training, inference, threshold tuning, checkpoint reselection, label/split modification, or primary-metric recomputation was performed in this audit.**
+
+## 7. Superseding update — recovered V12 candidate and current clean package (17 December 2026)
+The earlier Sections 1–6 above record the pre-recovery state and are retained as historical audit context. They are superseded where they state that S14/S15 could not be reproduced, that the V12 manuscript/supplement/response were not integrated, or that the V12 line anchors remained unchecked. The subsequent recovery and V12 assembly are documented in `STAGE14_V12_RECOVERY_AND_S14_S15_REPRODUCTION_REPORT_2026-12-17.md` and the PDF/anchor audit in `STAGE14_V12_V08_LINE_ANCHOR_AUDIT_2026-12-17.md`.
+
+Current verified position:
+- S14/S15 independent reproduction: CLOSED. Twelve original NPZ archives and validation inputs were recovered; twelve validator macro AP values were reconstructed within 1e-10; 500 paired draws, Tables S14/S15, and Matched_draws.csv were regenerated.
+- V12 manuscript integration: candidate completed. The V12 manuscript contains §3.6.1 and the reproduced S14/S15 aggregate results and limitations.
+- Supplement integration: candidate completed. Supplementary Methods V08.1 contains S14, Table S14, S15, and Table S15.
+- Response integration: V08.1 response contains all 13 formal comment identifiers and the updated S14/S15 discussion in R1.4/R2.4/R2.5 while preserving partial statuses.
+- Numeric anchor check: 50 page/line ranges were checked against the rendered 32-page/863-line V12 PDF; known page-span discrepancies were corrected in V08.1.
+- Semantic response crosswalk: completed for all 13 comments and committed as `STAGE14_V12_V08_1_SEMANTIC_RESPONSE_CROSSWALK_2026-12-17.md`; no material response-to-manuscript contradiction was identified within the declared scope.
+- Current clean V12 manuscript, V08.1 response, V08.1 supplement, six figure PNG/PDF assets, and reproduced S14/S15 outputs have provider SHA-256 values recorded in `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt`.
+- Figure source-PNG correspondence to embedded manuscript images remains PASS under the prior SSIM audit; separate PDF/PNG pixel-equivalence remains OPEN and is not inferred from checksums.
+- Author scope decision: the previously handled SFD/project-coordination matter is CLOSED BY PRIOR PROJECT DECISION and must not be reopened. Carry forward the original ethics/image-governance declaration unchanged; do not initiate new SFD contact or ethics follow-up. This does not invent approval or rights claims.
+- Journal-specific Guide for Authors content and account-specific Editorial Manager file inventory were not retrieved; no journal upload, compiled Editorial Manager PDF approval, or exact-package author approval is recorded.
+
+**Current disposition:** V12/V08.1 is a coherent, semantically cross-checked candidate with a current clean-file checksum manifest. It is not yet an author-approved or Editorial-Manager-approved final submission release. Preserve all prior completed work; do not revert to the pre-recovery blockers in Sections 1–6 without checking the superseding reports.
