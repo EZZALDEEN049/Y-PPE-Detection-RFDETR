@@ -13,9 +13,12 @@ Branch: revision/stage14
 
 ## Source and output artifacts
 - Source manuscript DOCX: https://docs.google.com/document/d/16BV8EiY6bTIYFjbO4TfO3XXgdzyTDSLp/edit
-- Rendered V12 manuscript PDF (32 pages; continuous line labels 1–863): generated and verified locally; it is not yet stored in Drive.
+- Rendered V12 manuscript PDF (32 pages; continuous line labels 1–863): https://drive.google.com/file/d/1I7-RqOcMtJlH6KNNBltzR6PfCiE0Ob4K/view
 - Original V08 response DOCX (preserved): https://docs.google.com/document/d/1SyaJ3edqdpFCBABrzIQWh_Y1E0IIuak4/edit
 - Corrected V08.1 response DOCX: https://docs.google.com/document/d/13FfqUa6a3-FEtdWXS0tAjkC5gAM3IauN/edit
+- Corrected V08.1 response PDF: https://drive.google.com/file/d/1bhQFMlgpzsC2TpNCFVC0LJSNswR3Z_iH/view
+- Corrected Supplementary Methods V08.1 DOCX: https://docs.google.com/document/d/1iYKl2zRslHJXDl33yJrIvWiOurj7Buku/edit
+- Corrected Supplementary Methods V08.1 PDF: https://drive.google.com/file/d/1JUmleRibWHDRQsrB8XCnkZSGp-wJGP0j/view
 
 ## Reproducibility and integrity
 The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffice Writer PDF export. The source DOCX file size matched Drive metadata (1,362,720 bytes).
@@ -23,6 +26,8 @@ The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffic
 - V12 PDF SHA-256: 0f39cbcab72e32a50b60745a965b7aa91ed9d4f5541e57901fa9c2f17e09dc92
 - V08.1 response DOCX SHA-256: 971845d7d96cc274861ca0aaeb766db9d03a868df184aabc585b2043025d29ba
 - V08.1 response PDF SHA-256: 91585acff38c4aaca609fec300ec65fe2e3e2b2f2bf4e638df7f654853142fec
+- V08.1 Supplementary Methods DOCX SHA-256: f50b328de7e566799f45559fdb60f3aabbf93f3fc8061576234b6539c2d1b7ef
+- V08.1 Supplementary Methods PDF SHA-256: 336e952b5887313e898c2ca3cd27182a253fc010a90d6a01e55f1aa6d146b189
 
 PDF properties:
 - V12 manuscript: 32 A4 pages, 1,167,231 bytes, line labels 1–863.
@@ -37,6 +42,9 @@ The V08 response's page/line references were checked against the actual V12 PDF 
 5. R2.7: Table 8 is on page 23; Table 9 continues onto page 24. The response now identifies the separate page locations.
 
 A machine-assisted check covered 50 numeric page/line ranges in the response. All remaining ranges map to the stated V12 PDF pages. The §3.1 line range is a special case because the unnumbered Table 2 body occupies page 14; its page is separately identified in V08.1. Section-heading checks passed for the cited manuscript sections, including §§2.1–2.9, §§3.1–3.8, §§4.1–4.2, §5, Data and Code Availability, and References [30]–[31].
+
+## Supplementary repository-branch correction
+The V08 Supplementary Methods source contained a stale `revision/stage12` branch reference in S10. A separately versioned V08.1 supplement was created with that single repository-reference correction to `revision/stage14`; the original V08 supplement remains unchanged. The V12 manuscript itself already points to `revision/stage14` and required no corresponding edit. The V08.1 supplement was rendered to a 15-page PDF and uploaded alongside the corrected DOCX.
 
 ## Limitations of this verification
 - This check verifies page/line location and section-heading presence; it is not a substitute for a final semantic review of every response sentence against the full manuscript and supplement.
