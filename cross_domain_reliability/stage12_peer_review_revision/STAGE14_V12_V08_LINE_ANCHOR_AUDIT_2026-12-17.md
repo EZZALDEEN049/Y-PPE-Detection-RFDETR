@@ -63,6 +63,9 @@ The V08.1 response front matter now identifies the actual V12 clean manuscript a
 ## Tracked-change and comment audit
 A namespace-aware DOCX XML audit of the V12 manuscript, V08.1 response, and V08.1 Supplementary Methods found zero actual `w:ins` insertions, zero `w:del` deletions, zero comment references, and no comments parts. An earlier raw substring count was a false positive because it also matched table-border elements such as `w:insideH`/`w:insideV`. Repackaged clean derivatives were created without changing visible text; their extracted PDF text is identical to the preceding renders. The V12 clean PDF remains 32 pages with line labels 1–863; the clean supplement PDF remains 15 pages.
 
+## Manuscript cross-reference and bibliography checks
+The V12 clean PDF contains captions for Tables 1–10 and Figures 1–6. The numbered reference list is sequential from 1 through 31; all detected in-text numeric citations resolve to listed references, with no missing or uncited reference numbers in this check.
+
 ## Figure-source correspondence
 The six PNGs embedded in the V12 DOCX were compared with the six Stage 14 figure-source PNGs after compositing transparency and resizing to a common comparison grid. Each embedded image matched one source figure with SSIM between 0.9971 and 0.9992: embedded image1→Fig4, image2→Fig6, image3→Fig1, image4→Fig2, image5→Fig3, image6→Fig5. Figure captions 1–6 and their in-text citations were found in the V12 PDF. The separate source PNG/PDF pairs remain in the Stage 14 figure folder.
 
