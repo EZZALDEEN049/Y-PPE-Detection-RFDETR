@@ -37,3 +37,37 @@ Read release.sha256 for both new ZIP digests. D means numerical data and S means
 - Matched analyses regenerated from 12 archives and the frozen manifests and labels match S14, S15 and the 1000 direction-draw rows byte for byte. A complete public retraining run requires separately authorized inputs and weights. The earlier row-level exclusion workflow artifact expired. No upstream substitution was made.
 
 The [Zenodo versioning instructions](https://help.zenodo.org/docs/deposit/manage-versions/) distinguish a new linked version from a separate record. A coordinated version containing both ZIPs is an option only after the owner resolves the creator, description and resource-type discrepancy. Two separate histories cannot be inferred from these version DOIs.
+
+
+## Post-deposition verification — 17 December 2026
+
+The two staged V12 ZIP packages were subsequently deposited in Zenodo and are visible in the uploaded five-page record PDF supplied for project verification. This supersedes the pre-deposition status statement above; it does not erase the historical audit findings or alter the original v1/v2 files.
+
+| Resource in this record history | Published version | Version DOI | File |
+|---|---:|---|---|
+| Software | v3 | https://doi.org/10.5281/zenodo.25345636 | PPE_ZENODO_CODE_SUPPORT_V12_2026-12-17.zip |
+| Dataset | v4 | https://doi.org/10.5281/zenodo.25349411 | PPE_ZENODO_NUMERICAL_DATA_V12_2026-12-17.zip |
+
+The record page shows one shared all-versions Concept DOI: https://doi.org/10.5281/zenodo.23550611. The v1–v4 sequence is a single Zenodo version history, not two independent record histories. Resource type varies by version (v3 Software; v4 Dataset). Do not describe these as separate Zenodo records or as separate Concept DOIs.
+
+The supplied PDF confirms:
+- v4 is published on 17 December 2026 and is classified as Dataset;
+- the numerical V12 ZIP is the file attached to v4;
+- the displayed creator is Al-Tayar, Ezzaldeen;
+- the displayed licence is Creative Commons Attribution 4.0 International;
+- the citation displayed by Zenodo is: Al-Tayar, E. (2026). *Cross-Domain Reliability of YOLO11m for Safety-Critical PPE Monitoring: Numerical Evaluation Results and Benchmark Metadata* [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25349411
+
+The previously recorded ZIP SHA-256 values remain the intended package digests, but the PDF's visible MD5 is not a substitute for independently downloading the public Zenodo files and recomputing SHA-256. The PDF verifies publication metadata and file names, not the binary contents' SHA-256 after publication.
+
+## Manuscript citation mapping
+
+Use the version-specific DOI in the corresponding manuscript statement:
+- Data Availability: https://doi.org/10.5281/zenodo.25349411
+- Code Availability: https://doi.org/10.5281/zenodo.25345636
+- Cite the all-versions DOI https://doi.org/10.5281/zenodo.23550611 only when a citation intended to resolve to the latest version of the whole Zenodo version history is appropriate.
+
+The DOI mapping is recorded for insertion into the official V12 manuscript and reviewer-response package. The manuscript DOCX/PDF and response DOCX/PDF have not been edited in this commit. Their existing candidate checksums must not be treated as current after any later DOI insertion; regenerate and verify them after editing.
+
+## Current Zenodo disposition
+
+Published and evidenced: Software v3 and Dataset v4 in the same Zenodo version history. No additional Zenodo upload, new version, or metadata edit is authorized or needed for recording these DOI values. Preserve v1–v4 and their historical metadata.
