@@ -13,12 +13,16 @@ Branch: revision/stage14
 
 ## Source and output artifacts
 - Source manuscript DOCX: https://docs.google.com/document/d/16BV8EiY6bTIYFjbO4TfO3XXgdzyTDSLp/edit
+- Repackaged V12 clean DOCX (same visible text; original preserved): https://docs.google.com/document/d/19TcvpjgwaTBjj0wG70WCZ665VyyuZfOZ/edit
+- Repackaged V12 clean PDF (same 32-page/863-line layout): https://drive.google.com/file/d/1guAW37vUojHiLTo3cR6BtsRxz4KbmUCm/view
 - Rendered V12 manuscript PDF (32 pages; continuous line labels 1–863): https://drive.google.com/file/d/1I7-RqOcMtJlH6KNNBltzR6PfCiE0Ob4K/view
 - Original V08 response DOCX (preserved): https://docs.google.com/document/d/1SyaJ3edqdpFCBABrzIQWh_Y1E0IIuak4/edit
 - Corrected V08.1 response DOCX: https://docs.google.com/document/d/13FfqUa6a3-FEtdWXS0tAjkC5gAM3IauN/edit
 - Corrected V08.1 response PDF: https://drive.google.com/file/d/1bhQFMlgpzsC2TpNCFVC0LJSNswR3Z_iH/view
 - Corrected Supplementary Methods V08.1 DOCX: https://docs.google.com/document/d/1iYKl2zRslHJXDl33yJrIvWiOurj7Buku/edit
 - Corrected Supplementary Methods V08.1 PDF: https://drive.google.com/file/d/1JUmleRibWHDRQsrB8XCnkZSGp-wJGP0j/view
+- Repackaged clean Supplementary Methods V08.1 DOCX: https://docs.google.com/document/d/1EwdoHYMdRCPjc5txScHrjhTi23M3yfck/edit
+- Repackaged clean Supplementary Methods V08.1 PDF: https://drive.google.com/file/d/1DBfkWEjrqiHNE7aNICCaFZjifR72Cx2I/view
 
 ## Reproducibility and integrity
 The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffice Writer PDF export. The source DOCX file size matched Drive metadata (1,362,720 bytes).
@@ -28,6 +32,10 @@ The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffic
 - V08.1 response PDF SHA-256: 91585acff38c4aaca609fec300ec65fe2e3e2b2f2bf4e638df7f654853142fec
 - V08.1 Supplementary Methods DOCX SHA-256: f50b328de7e566799f45559fdb60f3aabbf93f3fc8061576234b6539c2d1b7ef
 - V08.1 Supplementary Methods PDF SHA-256: 336e952b5887313e898c2ca3cd27182a253fc010a90d6a01e55f1aa6d146b189
+- Repackaged V12 clean DOCX SHA-256: 749a7ef6f630f30e52560293a19842f79a17cae47975deb6b92dbbf8abd8fa32
+- Repackaged V12 clean PDF SHA-256: a2d1d3f6ebcc9dacfe7502ea724759f54d2f5cef8484def8ba039c577da2b484
+- Repackaged Supplementary Methods clean DOCX SHA-256: 0947378f8e839fbb0e7c3173204a7718dc1b4798be0972f67f38def883b907fa
+- Repackaged Supplementary Methods clean PDF SHA-256: a035a552a50d332868ebac9dae76d0b8a78e442a76b047c0660b76e0ea2b31c4
 
 PDF properties:
 - V12 manuscript: 32 A4 pages, 1,167,231 bytes, line labels 1–863.
@@ -46,6 +54,12 @@ A machine-assisted check covered 50 numeric page/line ranges in the response. Al
 ## Supplementary repository-branch correction
 The V08 Supplementary Methods source contained a stale `revision/stage12` branch reference in S10. A separately versioned V08.1 supplement was created with that single repository-reference correction to `revision/stage14`; the original V08 supplement remains unchanged. The V12 manuscript itself already points to `revision/stage14` and required no corresponding edit. The V08.1 supplement was rendered to a 15-page PDF and uploaded alongside the corrected DOCX.
 
+## Tracked-change and comment audit
+A namespace-aware DOCX XML audit of the V12 manuscript, V08.1 response, and V08.1 Supplementary Methods found zero actual `w:ins` insertions, zero `w:del` deletions, zero comment references, and no comments parts. An earlier raw substring count was a false positive because it also matched table-border elements such as `w:insideH`/`w:insideV`. Repackaged clean derivatives were created without changing visible text; their extracted PDF text is identical to the preceding renders. The V12 clean PDF remains 32 pages with line labels 1–863; the clean supplement PDF remains 15 pages.
+
+## Figure-source correspondence
+The six PNGs embedded in the V12 DOCX were compared with the six Stage 14 figure-source PNGs after compositing transparency and resizing to a common comparison grid. Each embedded image matched one source figure with SSIM between 0.9971 and 0.9992: embedded image1→Fig4, image2→Fig6, image3→Fig1, image4→Fig2, image5→Fig3, image6→Fig5. Figure captions 1–6 and their in-text citations were found in the V12 PDF. The separate source PNG/PDF pairs remain in the Stage 14 figure folder.
+
 ## Limitations of this verification
 - This check verifies page/line location and section-heading presence; it is not a substitute for a final semantic review of every response sentence against the full manuscript and supplement.
 - The rendered PDF uses LibreOffice 25.2.3.2. If the journal's production or authoring environment regenerates the PDF with different pagination, all page references must be rechecked against that exact PDF.
@@ -55,8 +69,12 @@ The V08 Supplementary Methods source contained a stale `revision/stage12` branch
 ## Status
 - V12 DOCX source preserved: PASS.
 - V12 PDF generated and page/line map inspected: PASS.
+- V12 clean DOCX/PDF derivatives have identical extracted text and unchanged pagination: PASS.
 - V08.1 response DOCX/PDF created and saved separately: PASS.
 - V08.1 Supplementary Methods DOCX/PDF branch reference corrected and saved separately: PASS.
+- V08.1 Supplementary Methods clean DOCX/PDF derivatives have identical extracted text and unchanged pagination: PASS.
+- Namespace-aware tracked-change/comment audit: PASS (zero revisions/comments).
+- Six embedded figures matched to six preserved Stage 14 figure-source PNGs: PASS.
 - Original V08 preserved: PASS.
 - Final semantic response audit: OPEN.
 - Ethics and image-rights documentation: OPEN.
