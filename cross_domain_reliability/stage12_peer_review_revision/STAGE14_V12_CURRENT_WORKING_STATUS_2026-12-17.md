@@ -72,3 +72,7 @@ R2.2 remains experimentally unfulfilled: no protocol-matched RF-DETR Small compa
 - Elsevier file preparation guidance (last updated 9 Dec 2026): https://www.elsevier.support/publishing/answer/how-do-i-prepare-my-files-for-submission-in-editorial-manager
 
 **Overall status: CANDIDATE PACKAGE ASSEMBLED AND CONTENT-CROSS-CHECKED; NOT YET AUTHOR-APPROVED OR SUBMISSION-RELEASED.**
+## Drive staging folder assembled — 17 December 2026
+A separate clean staging folder was created under the V12 candidate folder: [V12 clean submission staging](https://drive.google.com/drive/folders/1tI2l0NGuGvNRTo3nIEWfPO7A-IxNQXlf). It contains exactly 18 copied files: the six clean manuscript/response/supplement DOCX/PDF files and the twelve figure PNG/PDF assets. All 18 copies were read back through Google Drive metadata; their SHA-256 values match the source values in `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt`. The copies did not alter the original source files. The three S14/S15 CSV outputs remain preserved in the broader V12 candidate folder and GitHub manifest, but are not included in this 18-file journal-upload staging folder.
+
+This is a clean staging set only. It does not yet assign Editorial Manager item types, replace previous revision files in the portal, establish PDF/PNG visual equivalence, or constitute author approval/final release.
