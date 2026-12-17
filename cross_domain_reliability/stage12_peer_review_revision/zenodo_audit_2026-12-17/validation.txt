@@ -1,0 +1,31 @@
+PASS 11 / 36 safety TP comparisons differ under the two matching rules
+PASS 6 masks x 12 cells x 9 classes
+PASS 325 assessed plus 91 unassessed class memberships
+PASS 54 support cells and 18985 instances
+PASS strict_near_duplicate_exclusion 12 cells verified
+PASS conservative_train_scene_exclusion 12 cells verified
+PASS Six 100-epoch runs
+PASS Table_S15.csv all rows checked at V08.1 precision
+PASS Table_S14.csv all rows checked at V08.1 precision
+PASS Paired resolution precision matches G06 Table 11 and S7
+PASS Paired resolution recall matches G06 Table 11 and S7
+PASS Paired resolution F1 matches G06 Table 11 and S7
+PASS G06 Table 10 envelope Y_to_C no_helmet
+PASS G06 Table 10 envelope Y_to_C no_gloves
+PASS G06 Table 10 envelope Y_to_C no_boots
+PASS G06 Table 10 envelope C_to_Y no_helmet
+PASS G06 Table 10 envelope C_to_Y no_gloves
+PASS G06 Table 10 envelope C_to_Y no_boots
+PASS Local V12 aggregate plot 1 reproduced byte for byte
+PASS Local V12 aggregate plot 2 reproduced byte for byte
+PASS Local V12 aggregate plot 3 reproduced byte for byte
+PASS Local V12 aggregate plot 4 reproduced byte for byte
+PASS Local V12 aggregate plot 5 reproduced byte for byte
+PASS Local V12 aggregate plot 6 reproduced byte for byte
+PASS 31 Python files compile, no duplicate payload hashes, CSV shapes, JSON, YAML, ZIP CRC and member read-back.
+PASS original ZIP CRCs, published MD5s and all 25 data and 14 software internal SHA-256 entries.
+PASS frozen h9-v2 data preflight for 3094 image and label pairs and both manifest digests, no weights checked.
+PASS public replay after extraction, Stage 6 summaries, Stage 7 AP, safety, bounds, 2000 saved mAP replicates, 100000 paired draws and six aggregate figures.
+PASS restricted replay after extraction, 12 trusted NPZ input hashes and validation matches, byte equality of both tables and matched draws.
+PASS private Drive upload and binary download round trip for both package SHA-256 values.
+LIMIT no fresh model training, inference, archived Stage 11E safety draw recreation or public end-to-end training replay claimed.
