@@ -1,0 +1,74 @@
+# Stage 14 — V12 current working status
+Date: 17 December 2026 (UTC+3)
+Manuscript: RINENG-D-26-23702
+Journal: Results in Engineering
+Branch: `revision/stage14`
+Current branch HEAD at checkpoint: `8f7dee40c177550284ea65af091c3e3a045f73a3`
+
+## Controlling objective
+Complete the reviewer revision and prepare a defensible resubmission package using the accumulated project evidence. Do not repeat work packages already closed. Do not reopen the previously handled SFD/project-coordination matter. Do not upgrade partial or unperformed experiments to complete.
+
+## Current candidate artifacts
+| Component | Current candidate | Drive file |
+|---|---|---|
+| Manuscript | G06 V12 clean DOCX/PDF, 32 pages, 863 line labels | [DOCX](https://docs.google.com/document/d/19TcvpjgwaTBjj0wG70WCZ665VyyuZfOZ/edit) · [PDF](https://drive.google.com/file/d/1guAW37vUojHiLTo3cR6BtsRxz4KbmUCm/view) |
+| Reviewer response | G07 V08.1 corrected DOCX/PDF, 12 pages | [DOCX](https://docs.google.com/document/d/13FfqUa6a3-FEtdWXS0tAjkC5gAM3IauN/edit) · [PDF](https://drive.google.com/file/d/1bhQFMlgpzsC2TpNCFVC0LJSNswR3Z_iH/view) |
+| Supplement | G06 Supplementary Methods V08.1 clean DOCX/PDF, 15 pages | [DOCX](https://docs.google.com/document/d/1EwdoHYMdRCPjc5txScHrjhTi23M3yfck/edit) · [PDF](https://drive.google.com/file/d/1DBfkWEjrqiHNE7aNICCaFZjifR72Cx2I/view) |
+| Candidate folder | V12 candidate artifacts | [Drive folder](https://drive.google.com/drive/folders/19DRqLfrzxAT4OYM4OzajM6PcQ_VAwAqR) |
+
+## Verified work — preserve; do not repeat
+- S14/S15: independent reproduction CLOSED. Twelve original NPZ archives and original validation inputs were recovered; all twelve validator macro AP50:95 values reconstructed within 1e-10; 500 paired draws regenerated; Tables S14/S15 and Matched_draws.csv reproduced.
+- Frozen h9-v2 archive integrity: CLOSED in the earlier audit; 6,193 archive entries passed CRC and dataset manifests, images, labels, annotations, and 54 dataset/split/class counts were verified. Do not rerun absent a concrete contradiction.
+- V12 manuscript integration: S14/S15 methods/results and limitations integrated into §3.6.1 and Discussion/Limitations.
+- Supplement integration: S14, Table S14, S15, and Table S15 present in V08.1.
+- Reviewer response: all 13 formal IDs R1.1–R1.5 and R2.1–R2.8 present.
+- Numeric anchors: 50 page/line ranges checked against the rendered V12 PDF; known page-span errors corrected in V08.1.
+- Semantic response crosswalk: all 13 comments compared with the actual V12 manuscript and V08.1 supplement; no material contradiction identified within the audit scope.
+- Clean candidate checksums: 21 files (six manuscript/response/supplement files, 12 figure PNG/PDF assets, and three S14/S15 outputs) recorded from Google Drive metadata in `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt`.
+- V12 manuscript structural QA: six embedded figures matched to source PNGs (SSIM 0.9971–0.9992); captions and callouts found; references sequential 1–31; no tracked insertions/deletions or comments in clean derivatives.
+
+## Reviewer dispositions — do not inflate
+| Disposition | Reviewer items |
+|---|---|
+| Closed within evidence limits | R1.1, R1.2, R1.3, R1.5, R2.1, R2.3, R2.7 |
+| Partial / experimentally unfulfilled | R1.4, R2.2, R2.4, R2.5, R2.6, R2.8 |
+
+R2.2 remains experimentally unfulfilled: no protocol-matched RF-DETR Small comparison. R2.5 lacks a controlled training/data intervention. R2.8 lacks a separate standard-augmentation training control. R1.4/R2.6 do not establish causal mechanisms. R2.4 retains sparse external support. These dispositions are explicit in both manuscript and response.
+
+## Author-controlled scope
+- The previously handled SFD/project-coordination matter is CLOSED BY PRIOR PROJECT DECISION and must not be reopened.
+- Carry forward the original ethics/image-governance declaration unchanged.
+- No new SFD contact, permission request, ethics application, or institutional follow-up is authorized for this revision.
+- Do not invent ethics approval, exemption, consent, permission, ownership, or license scope.
+- This scope decision does not retrospectively certify a new legal instrument.
+
+## Remaining release gates
+1. **Figure PDF/PNG visual equivalence:** hashes for both formats are recorded, but separate PDF-to-PNG visual equivalence is still OPEN. Do not infer it from checksums.
+2. **Journal-specific instructions:** official Results in Engineering journal page and Editorial Manager portal located, but the current Guide for Authors content and account-specific revision file inventory were not retrieved. Exact item types, required declarations/forms, and any tracked-changes requirement remain unverified.
+3. **Exact package approval:** author approval of this precise V12/V08.1 clean artifact set is not recorded.
+4. **Editorial Manager:** no revision upload, file designation, compiled PDF generation, or post-upload verification has been performed.
+5. **Final release:** no immutable final tag/release or final approved submission checksum manifest has been created. The existing clean manifest is explicitly a candidate integrity manifest.
+
+## Immediate next actions
+1. Finish the remaining non-destructive figure PDF/PNG comparison if the stored formats can be rendered/read side by side; otherwise record it as unresolved rather than asserting equivalence.
+2. Re-open the journal's current Guide for Authors from the journal homepage and, with the author controlling the login, inspect the live revision item-type list. Do not infer file types from generic Elsevier instructions.
+3. Once the exact item types are known, assemble the final upload inventory from the current clean files and required declarations only; do not include stale candidate duplicates.
+4. Obtain author approval of the exact clean manuscript, response, supplement, and figure set.
+5. Only after approval, freeze the final file inventory, create the immutable release/tag and final SHA-256 manifest, then complete the Editorial Manager revision and approve the compiled PDF.
+
+## Key project records
+- `STAGE14_V12_RECOVERY_AND_S14_S15_REPRODUCTION_REPORT_2026-12-17.md`
+- `STAGE14_V12_V08_LINE_ANCHOR_AUDIT_2026-12-17.md`
+- `STAGE14_V12_V08_1_SEMANTIC_RESPONSE_CROSSWALK_2026-12-17.md`
+- `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt`
+- `STAGE14_G06_FIGURE_COMMENT_AND_VISUAL_QA_REGISTER_2026-12-17.md`
+- `STAGE14_AUTHOR_SCOPE_DECISION_ETHICS_2026-12-17.md`
+- `STAGE14_PERMANENT_REVIEWER_CLOSURE_REGISTER_2026-12-16.md`
+
+## Official journal workflow references checked
+- Results in Engineering journal page: https://www.sciencedirectelsevier.com/journal/Results-in-Engineering
+- Results in Engineering Editorial Manager: https://editorialmanager.sciencedirectelsevier.com/submit-paper/Results-in-Engineering
+- Elsevier file upload/classification guidance (last updated 6 Dec 2026): https://www.elsevier.support/publishing/answer/how-do-i-upload-and-organize-my-submission-files-in-editorial-manager
+- Elsevier file preparation guidance (last updated 9 Dec 2026): https://www.elsevier.support/publishing/answer/how-do-i-prepare-my-files-for-submission-in-editorial-manager
+
+**Overall status: CANDIDATE PACKAGE ASSEMBLED AND CONTENT-CROSS-CHECKED; NOT YET AUTHOR-APPROVED OR SUBMISSION-RELEASED.**
