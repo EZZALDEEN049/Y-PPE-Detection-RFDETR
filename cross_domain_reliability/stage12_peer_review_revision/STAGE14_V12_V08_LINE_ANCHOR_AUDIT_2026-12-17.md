@@ -49,13 +49,14 @@ The V08 Supplementary Methods source contained a stale `revision/stage12` branch
 ## Limitations of this verification
 - This check verifies page/line location and section-heading presence; it is not a substitute for a final semantic review of every response sentence against the full manuscript and supplement.
 - The rendered PDF uses LibreOffice 25.2.3.2. If the journal's production or authoring environment regenerates the PDF with different pagination, all page references must be rechecked against that exact PDF.
-- The V08.1 PDF is a local rendered derivative; the corrected V08.1 DOCX is preserved in Drive. The final response PDF must be generated from the final approved response DOCX and included in the final submission package.
+- The V08.1 response DOCX/PDF and V08.1 Supplementary Methods DOCX/PDF are stored in the candidate Drive folder as interim derivatives. The final PDFs must be regenerated from the exact final approved DOCX files and included in the final submission package.
 - Ethics/data/image permissions, live Guide for Authors and Editorial Manager checks, author approval, and final package release remain open.
 
 ## Status
 - V12 DOCX source preserved: PASS.
 - V12 PDF generated and page/line map inspected: PASS.
-- V08.1 response DOCX created and saved separately: PASS.
+- V08.1 response DOCX/PDF created and saved separately: PASS.
+- V08.1 Supplementary Methods DOCX/PDF branch reference corrected and saved separately: PASS.
 - Original V08 preserved: PASS.
 - Final semantic response audit: OPEN.
 - Ethics and image-rights documentation: OPEN.
