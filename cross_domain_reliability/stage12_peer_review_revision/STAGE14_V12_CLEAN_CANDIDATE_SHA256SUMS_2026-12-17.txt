@@ -1,0 +1,33 @@
+# SHA-256 manifest — current clean V12 candidate package
+# Generated 17 December 2026 (UTC+3) from Google Drive file metadata SHA-256 values.
+# This manifest supersedes the earlier V12 candidate manifest for the clean derivatives listed here.
+# It is a candidate integrity manifest, not author approval, legal clearance, or a final immutable submission release.
+
+749a7ef6f630f30e52560293a19842f79a17cae47975deb6b92dbbf8abd8fa32  RINENG-D-26-23702_G06_Manuscript_V12_Candidate_Clean_2026-12-17.docx
+a2d1d3f6ebcc9dacfe7502ea724759f54d2f5cef8484def8ba039c577da2b484  RINENG-D-26-23702_G06_Manuscript_V12_Candidate_Clean_2026-12-17.pdf
+fdaf7b2baee3dbb478df16f71a593eeb8578fd0c4661c66a005dcb8ed9d6b8c9  RINENG-D-26-23702_G07_Response_V08_1_LineAnchorCorrected_2026-12-17.docx
+18d792c48eba27c5da644b6cdfe406bbb1eed98fb577527e6cb169f680a99b53  RINENG-D-26-23702_G07_Response_V08_1_LineAnchorCorrected_2026-12-17.pdf
+0947378f8e839fbb0e7c3173204a7718dc1b4798be0972f67f38def883b907fa  RINENG-D-26-23702_G06_Supplementary_Methods_V08_1_Clean_2026-12-17.docx
+a035a552a50d332868ebac9dae76d0b8a78e442a76b047c0660b76e0ea2b31c4  RINENG-D-26-23702_G06_Supplementary_Methods_V08_1_Clean_2026-12-17.pdf
+
+# Figure sources — PNG and PDF files retained separately; hashes do not assert pixel-level equivalence.
+0efac17df0909e8ebbb2221105a458ab6b59ac8d237394f8c7436deddbf28614  Fig1_experimental_workflow.png
+87840f931f9ae701b72e1d588df5c8d907cda458f8ca0a419909d9dfa51fd3f7  Fig1_experimental_workflow.pdf
+08a5f147947a30875a30f51392f81f8b183778fa0ceafd9ae417a1d7dc08ff27  Fig2_semantic_harmonization.png
+c6201f00c3b166ae0cd2445a8b1116d65db6d8aa75e74fda10b69807ead31a35  Fig2_semantic_harmonization.pdf
+001784a7ebea3ae7cc9cbbed8a8fe0399ee2461960f93247d774b7fefe8fbe77  Fig3_cross_domain_map5095.png
+3c424672a55a39f99129876225763650869e3a82cfe5fca9b275656522407854  Fig3_cross_domain_map5095.pdf
+d79e6f24bd115fed0c6e3c4791c75882af53a82d72648c4991754bc87157b7f5  Fig4_seed_level_domain_gaps.png
+74de3c4e577861ce66d0b2214c223abcb98ff77cded1e5d6f3214e27632d0870  Fig4_seed_level_domain_gaps.pdf
+f2ca18e7fb38d1b649e06ecf52d469871796e9d01cbdc2c588e5f510a618150b  Fig5_ppe_negative_state_recall.png
+3d480c4390d3074171684b2d02a22a5debc96fc58bccfe966d6157e33795d44b  Fig5_ppe_negative_state_recall.pdf
+7a7febca13c334e81b3e24c3ae55e6b1ca8c24570d162403704a0937ecf6ccbf  Fig6_consensus_false_negative_rate.png
+564cf36c2d7298edc0d69f7d75b9b97bd52f3de4fb7e18189b51798761f3440a  Fig6_consensus_false_negative_rate.pdf
+
+# Reproduced S14/S15 outputs — source hashes match the independently reproduced output report.
+46d24b84714dfc0d348732934162f7fa76c9a814011e398bd2a2694d953aef84  Table_S14_reproduced.csv
+5945ce73130abe90566e51392e3d3a9bd450ea396028330d14176f2460260d2d  Table_S15_reproduced.csv
+bd4ddb8b377cc26d2ef6817da4c876754d842970fc5bb120fcc8680100486803  Matched_draws_reproduced.csv
+
+# File inventory: 21 files (6 manuscript/response/supplement files, 12 figure assets, 3 reproduced analysis outputs).
+# Figure PDF/PNG pixel-equivalence and source-rights checks remain separate from byte-integrity verification.
