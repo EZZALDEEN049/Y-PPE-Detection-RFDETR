@@ -3,7 +3,7 @@ Date: 17 December 2026 (UTC+3)
 Manuscript: RINENG-D-26-23702
 Journal: Results in Engineering
 Branch: `revision/stage14`
-Current branch HEAD at checkpoint: `3adcc302cdb91974e2a4960b5ef60a2472cce516`
+Branch HEAD is the latest commit on `revision/stage14`; verify the live ref before resuming.
 
 ## Controlling objective
 Complete the reviewer revision and prepare a defensible resubmission package using the accumulated project evidence. Do not repeat work packages already closed. Do not reopen the previously handled SFD/project-coordination matter. Do not upgrade partial or unperformed experiments to complete.
