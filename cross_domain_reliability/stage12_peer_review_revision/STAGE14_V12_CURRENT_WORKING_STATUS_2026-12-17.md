@@ -3,7 +3,7 @@ Date: 17 December 2026 (UTC+3)
 Manuscript: RINENG-D-26-23702
 Journal: Results in Engineering
 Branch: `revision/stage14`
-Current branch HEAD at checkpoint: `8f7dee40c177550284ea65af091c3e3a045f73a3`
+Current branch HEAD at checkpoint: `3adcc302cdb91974e2a4960b5ef60a2472cce516`
 
 ## Controlling objective
 Complete the reviewer revision and prepare a defensible resubmission package using the accumulated project evidence. Do not repeat work packages already closed. Do not reopen the previously handled SFD/project-coordination matter. Do not upgrade partial or unperformed experiments to complete.
