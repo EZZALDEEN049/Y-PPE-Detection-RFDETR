@@ -79,3 +79,25 @@ Do not use the recommended wording until the author confirms that the descriptio
 - Supplementary open-access attribution/terms: OPEN pending image-level inventory.
 - Public redistribution of raw Y-PPE images: NOT CLAIMED.
 - No changes made to V12, V08, image files, dataset, annotations, or licenses.
+
+
+## 7. Author decision — overall gate remains OPEN (17 December 2026)
+
+The researcher explicitly states that, in their assessment, the image-rights and research-ethics gate has **not been closed**. This decision supersedes any wording in Section 3 that could be read as closing sub-gates for submission approval.
+
+**Controlling status: OPEN — NOT APPROVED FOR FINAL CLOSURE.**
+
+The thesis is retained as supporting documentary evidence of the researcher's reported procedures and ethical rationale. It is not accepted as a substitute for the remaining documentary and verification requirements. In particular, none of the following is to be marked complete for final submission clearance solely on the basis of the thesis narrative:
+- formal institutional ethics approval, exemption, or written determination;
+- documented authority/partner permission and scope of use for the primary field images;
+- image-level rights and attribution chain for primary and supplementary images;
+- confirmation of privacy/de-identification on the exact image derivatives intended for publication or release;
+- confirmation that the public dataset license covers the relevant underlying images and intended forms of redistribution.
+
+The previously listed safeguards (routine field documentation, metadata removal, non-punitive purpose, and university-guideline alignment) remain **supporting evidence only**. They may be described accurately in the manuscript, but they do not close this gate.
+
+No final ethics/rights declaration is authorized for submission until the researcher reviews the evidence inventory and explicitly approves the closure decision. No retrospective approval, consent, permission, ownership, or license scope may be inferred.
+
+**Operational instruction:** preserve all prior completed technical work; do not repeat it. Continue by recovering the historical documents and correspondence already supplied or reviewed in the project (including the Master's thesis supporting files, institutional/partner communications, permissions, and any ethics determinations). Search for existing evidence before requesting new documents. Keep each requirement OPEN until the corresponding primary evidence is located, checked for scope and date, and linked in the project evidence register.
+
+This amendment records the researcher's decision and controls over any earlier provisional classifications in this file.
