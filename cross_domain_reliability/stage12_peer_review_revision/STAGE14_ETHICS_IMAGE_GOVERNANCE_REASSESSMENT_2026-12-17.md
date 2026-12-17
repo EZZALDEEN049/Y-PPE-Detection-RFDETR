@@ -101,3 +101,10 @@ No final ethics/rights declaration is authorized for submission until the resear
 **Operational instruction:** preserve all prior completed technical work; do not repeat it. Continue by recovering the historical documents and correspondence already supplied or reviewed in the project (including the Master's thesis supporting files, institutional/partner communications, permissions, and any ethics determinations). Search for existing evidence before requesting new documents. Keep each requirement OPEN until the corresponding primary evidence is located, checked for scope and date, and linked in the project evidence register.
 
 This amendment records the researcher's decision and controls over any earlier provisional classifications in this file.
+
+## 8. Superseding author scope decision — 17 December 2026
+The corresponding author has clarified that the Social Fund / project-coordination matter was handled previously and must not be reopened during this peer-review revision. The original ethics/image-governance declaration from the submitted manuscript is to be carried forward unchanged. No new SFD contact, permission request, ethics application, or new documentary investigation is authorized or required for this revision.
+
+Accordingly, Section 7's provisional operational instruction to recover further historic evidence or initiate new institutional follow-up is superseded for the current revision. The author-approved scope decision is recorded in `STAGE14_AUTHOR_SCOPE_DECISION_ETHICS_2026-12-17.md` and controls this workflow.
+
+**Current revision disposition:** prior SFD/project-coordination matter CLOSED BY PRIOR PROJECT DECISION; carry-forward of the original ethics/image-governance declaration CLOSED; do not create new ethics or rights claims; do not reopen this topic unless the author explicitly directs otherwise. This is a scope/carry-forward decision and does not invent an approval number or retrospectively certify a new legal instrument.
