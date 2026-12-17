@@ -13,7 +13,7 @@ Branch: revision/stage14
 
 ## Source and output artifacts
 - Source manuscript DOCX: https://docs.google.com/document/d/16BV8EiY6bTIYFjbO4TfO3XXgdzyTDSLp/edit
-- Rendered V12 manuscript PDF (32 pages; continuous line labels 1–863): https://drive.google.com/file/d/1ExpgrEsSAxItfGNWMqiP9eEwlnhnVYWt/view
+- Rendered V12 manuscript PDF (32 pages; continuous line labels 1–863): generated and verified locally; it is not yet stored in Drive.
 - Original V08 response DOCX (preserved): https://docs.google.com/document/d/1SyaJ3edqdpFCBABrzIQWh_Y1E0IIuak4/edit
 - Corrected V08.1 response DOCX: https://docs.google.com/document/d/13FfqUa6a3-FEtdWXS0tAjkC5gAM3IauN/edit
 
