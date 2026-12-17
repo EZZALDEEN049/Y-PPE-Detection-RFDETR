@@ -28,8 +28,8 @@ Branch: revision/stage14
 The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffice Writer PDF export. The source DOCX file size matched Drive metadata (1,362,720 bytes).
 - V12 DOCX SHA-256: a5dadba39ce16668dd2c8592ac1c62c3db1720fe43d6a73cd3a4d2627fa1be02
 - V12 PDF SHA-256: 0f39cbcab72e32a50b60745a965b7aa91ed9d4f5541e57901fa9c2f17e09dc92
-- V08.1 response DOCX SHA-256: 971845d7d96cc274861ca0aaeb766db9d03a868df184aabc585b2043025d29ba
-- V08.1 response PDF SHA-256: 91585acff38c4aaca609fec300ec65fe2e3e2b2f2bf4e638df7f654853142fec
+- V08.1 response DOCX SHA-256 (after version-reference alignment): fdaf7b2baee3dbb478df16f71a593eeb8578fd0c4661c66a005dcb8ed9d6b8c9
+- V08.1 response PDF SHA-256 (after version-reference alignment): 18d792c48eba27c5da644b6cdfe406bbb1eed98fb577527e6cb169f680a99b53
 - V08.1 Supplementary Methods DOCX SHA-256: f50b328de7e566799f45559fdb60f3aabbf93f3fc8061576234b6539c2d1b7ef
 - V08.1 Supplementary Methods PDF SHA-256: 336e952b5887313e898c2ca3cd27182a253fc010a90d6a01e55f1aa6d146b189
 - Repackaged V12 clean DOCX SHA-256: 749a7ef6f630f30e52560293a19842f79a17cae47975deb6b92dbbf8abd8fa32
@@ -39,7 +39,7 @@ The V12 PDF was generated directly from the downloaded V12 DOCX using LibreOffic
 
 PDF properties:
 - V12 manuscript: 32 A4 pages, 1,167,231 bytes, line labels 1–863.
-- V08.1 response: 12 A4 pages, 138,214 bytes.
+- V08.1 response: 12 A4 pages, 163,415 bytes (final version-reference alignment).
 
 ## Anchor discrepancies found and corrected in V08.1
 The V08 response's page/line references were checked against the actual V12 PDF render. The following discrepancies were corrected in the separate V08.1 DOCX:
@@ -54,11 +54,20 @@ A machine-assisted check covered 50 numeric page/line ranges in the response. Al
 ## Supplementary repository-branch correction
 The V08 Supplementary Methods source contained a stale `revision/stage12` branch reference in S10. A separately versioned V08.1 supplement was created with that single repository-reference correction to `revision/stage14`; the original V08 supplement remains unchanged. The V12 manuscript itself already points to `revision/stage14` and required no corresponding edit. The V08.1 supplement was rendered to a 15-page PDF and uploaded alongside the corrected DOCX.
 
+## Response-version alignment
+The V08.1 response front matter now identifies the actual V12 clean manuscript and Supplementary Methods V08.1 candidate; its revision-control note identifies the response itself as V08.1. The updated response DOCX and PDF replaced the earlier V08.1 bytes in the same Drive file IDs. The response remains 12 pages; the manuscript line/page anchors are unchanged.
+
 ## Tracked-change and comment audit
 A namespace-aware DOCX XML audit of the V12 manuscript, V08.1 response, and V08.1 Supplementary Methods found zero actual `w:ins` insertions, zero `w:del` deletions, zero comment references, and no comments parts. An earlier raw substring count was a false positive because it also matched table-border elements such as `w:insideH`/`w:insideV`. Repackaged clean derivatives were created without changing visible text; their extracted PDF text is identical to the preceding renders. The V12 clean PDF remains 32 pages with line labels 1–863; the clean supplement PDF remains 15 pages.
 
 ## Figure-source correspondence
 The six PNGs embedded in the V12 DOCX were compared with the six Stage 14 figure-source PNGs after compositing transparency and resizing to a common comparison grid. Each embedded image matched one source figure with SSIM between 0.9971 and 0.9992: embedded image1→Fig4, image2→Fig6, image3→Fig1, image4→Fig2, image5→Fig3, image6→Fig5. Figure captions 1–6 and their in-text citations were found in the V12 PDF. The separate source PNG/PDF pairs remain in the Stage 14 figure folder.
+
+## Ethics and image-rights evidence search
+Drive searches covered SFD/project agreements, field-image publication permission, consent/release forms, Taiz University ethics approval or exemption, and Y-PPE authorization letters. The located manuscript/source-import and thesis materials provide narrative statements about professional field-monitoring context, coordination with SFD/CSO partners, removal of personal/geographic metadata, and alignment with Taiz University responsible-research guidance. They do not contain a separate signed image-publication/reuse authorization, a formal ethics approval/exemption identifier, or an identifiable consent/waiver record. The public Roboflow CC BY 4.0 declaration is retained as platform metadata only; it is not treated as independent proof of third-party redistribution authority for the primary field images. Ethics and image-rights gate remains OPEN.
+
+## Current journal-submission guidance check (17 December 2026)
+Official Elsevier Editorial Manager guidance confirms that revisions must follow the journal-specific Guide for Authors; journal-configured item types govern file classification; tracked-changes copies may be required depending on the journal configuration; and authors must build and inspect the compiled revision PDF and approve it before the revision is submitted. The current Results in Engineering Editorial Manager portal was located. The journal-specific Guide for Authors content and the account-specific revision file inventory were not retrieved in this check, so exact required item types and current form fields remain OPEN. Official guidance links: https://www.elsevier.support/publishing/answer/how-do-i-revise-my-submission-in-editorial-manager ; https://www.elsevier.support/publishing/answer/how-do-i-upload-and-organize-my-submission-files-in-editorial-manager ; https://www.elsevier.support/publishing/answer/how-do-i-prepare-my-files-for-submission-in-editorial-manager .
 
 ## Limitations of this verification
 - This check verifies page/line location and section-heading presence; it is not a substitute for a final semantic review of every response sentence against the full manuscript and supplement.
