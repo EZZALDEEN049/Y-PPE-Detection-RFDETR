@@ -41,6 +41,9 @@ PDF properties:
 - V12 manuscript: 32 A4 pages, 1,167,231 bytes, line labels 1–863.
 - V08.1 response: 12 A4 pages, 163,415 bytes (final version-reference alignment).
 
+## Reviewer-comment coverage and remaining partial items
+The response contains all 13 required comment identifiers (R1.1–R1.5 and R2.1–R2.8) and 13 corresponding final page/line entries. The page/line audit examined 50 numeric ranges. The six items that remain experimentally unfulfilled or only partially addressed are R1.4, R2.2, R2.4, R2.5, R2.6, and R2.8; they remain explicitly qualified in V08.1 and must not be reclassified as fully closed by this document-only audit.
+
 ## Anchor discrepancies found and corrected in V08.1
 The V08 response's page/line references were checked against the actual V12 PDF render. The following discrepancies were corrected in the separate V08.1 DOCX:
 1. R1.2 and R2.3: §2.2 lines 141–224 span pages 5–8, not pages 5–7.
