@@ -145,3 +145,27 @@ was not located in the two connected Drive accounts, Gmail, the audited GitHub t
 ## 7. Final candidate artifact hashes
 
 The final rendered candidate package (after the response revision-control note was updated to record the completed 13-anchor recheck) is fingerprinted in [STAGE14_V12_CANDIDATE_SHA256SUMS_2026-12-17.txt](STAGE14_V12_CANDIDATE_SHA256SUMS_2026-12-17.txt). The G07 response PDF in that manifest is the final rendered 12-page response candidate; the G06 manuscript PDF is 32 pages with 863 sequential line numbers, and Supplementary Methods V08 is 15 pages.
+
+## 8. Superseding closeout update — semantic crosswalk and clean candidate hashes (17 December 2026)
+Following the recovery and assembly recorded above, the V12 clean manuscript, V08.1 response, and V08.1 clean Supplementary Methods were read back from the connected Drive account and checked directly.
+
+### 8.1 Response-to-manuscript semantic crosswalk
+- All 13 formal reviewer identifiers (R1.1–R1.5 and R2.1–R2.8) are present in V08.1.
+- Each response item has a stated disposition, changes-in-manuscript description, and final page/line destination.
+- All cited manuscript sections, supplementary sections, main-text tables, and S14/S15 supplementary tables are present in the corresponding V12/V08.1 source files.
+- The response dispositions remain scientifically bounded: R1.4, R2.2, R2.4, R2.5, R2.6, and R2.8 remain partial or experimentally unfulfilled; no diagnostic analysis is represented as a completed controlled experiment.
+- No material response-to-manuscript contradiction was identified in the completed crosswalk. See `STAGE14_V12_V08_1_SEMANTIC_RESPONSE_CROSSWALK_2026-12-17.md`.
+
+### 8.2 Clean candidate SHA-256 verification
+Google Drive metadata was queried for the six clean manuscript/response/supplement files, all six figure PNG/PDF source pairs, and the three reproduced S14/S15 outputs. The returned SHA-256 values are recorded in `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt` (21 files). This replaces the earlier pre-clean candidate manifest for the clean derivatives listed in the new manifest. The values are provider-returned file-content checksums; they are not inferred from filenames or file sizes.
+
+### 8.3 Figure QA distinction
+The six embedded V12 images were previously matched to the six PNG sources by image similarity (SSIM 0.9971–0.9992). Current hashes are now recorded for both PNG and PDF counterparts. This does not establish visual pixel-equivalence between the separately stored PDF and PNG figure files; that specific check remains open.
+
+### 8.4 Journal and submission gate
+The official Results in Engineering journal homepage and its Editorial Manager portal were located. The journal-specific Guide for Authors content and the account-specific revision file inventory were not retrievable in this read-only check. Current Elsevier general guidance confirms that revision uploads must be classified using journal-configured item types, prior files should be reviewed/replaced as appropriate, required files and descriptions checked, and the compiled PDF reviewed before submission. These generic instructions do not establish the exact item types or mandatory forms for this specific revision. No Editorial Manager upload or compiled-PDF approval has been performed.
+
+### 8.5 Author scope and final status
+The author-approved scope record `STAGE14_AUTHOR_SCOPE_DECISION_ETHICS_2026-12-17.md` controls this revision: do not reopen the previously handled SFD/project-coordination matter; carry forward the original ethics/image-governance declaration unchanged; do not initiate new SFD contact or ethics follow-up; and do not invent approval or permission claims.
+
+**Updated status:** scientific content and 13-comment response crosswalk PASS within the declared evidence scope; S14/S15 reproduction CLOSED; 50-range numeric anchor audit PASS; clean candidate checksums recorded for 21 files; PDF/PNG visual equivalence OPEN; journal-specific/Editorial Manager file inventory OPEN; exact-package author approval OPEN; final immutable release NOT CREATED. The package remains a candidate, not a submission-approved release.
