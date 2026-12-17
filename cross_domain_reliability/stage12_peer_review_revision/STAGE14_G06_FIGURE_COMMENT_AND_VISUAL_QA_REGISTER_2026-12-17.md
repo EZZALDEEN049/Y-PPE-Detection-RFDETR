@@ -31,3 +31,24 @@ This register was created because no standalone figure-comments file was located
 3. Confirm each figure callout appears in the final manuscript and the numbering is sequential.
 4. Verify rights/permissions and whether any depicted person is identifiable; do not infer permission from a dataset-code license.
 5. Repeat the check on the final V12 export and include the figure assets in the final checksum manifest.
+
+## V12 clean-candidate checksum reconciliation — 17 December 2026
+The six PNG source assets and six PDF counterparts were re-read from the connected Stage 14 figure folder. Google Drive file metadata returned SHA-256 values for all twelve files. These exact hashes are recorded in `STAGE14_V12_CLEAN_CANDIDATE_SHA256SUMS_2026-12-17.txt` alongside the current clean V12 manuscript, V08.1 response, V08.1 supplement, and reproduced S14/S15 outputs.
+
+| Figure | PNG SHA-256 | PDF SHA-256 |
+|---|---|---|
+| Fig. 1 | `0efac17df0909e8ebbb2221105a458ab6b59ac8d237394f8c7436deddbf28614` | `87840f931f9ae701b72e1d588df5c8d907cda458f8ca0a419909d9dfa51fd3f7` |
+| Fig. 2 | `08a5f147947a30875a30f51392f81f8b183778fa0ceafd9ae417a1d7dc08ff27` | `c6201f00c3b166ae0cd2445a8b1116d65db6d8aa75e74fda10b69807ead31a35` |
+| Fig. 3 | `001784a7ebea3ae7cc9cbbed8a8fe0399ee2461960f93247d774b7fefe8fbe77` | `3c424672a55a39f99129876225763650869e3a82cfe5fca9b275656522407854` |
+| Fig. 4 | `d79e6f24bd115fed0c6e3c4791c75882af53a82d72648c4991754bc87157b7f5` | `74de3c4e577861ce66d0b2214c223abcb98ff77cded1e5d6f3214e27632d0870` |
+| Fig. 5 | `f2ca18e7fb38d1b649e06ecf52d469871796e9d01cbdc2c588e5f510a618150b` | `3d480c4390d3074171684b2d02a22a5debc96fc58bccfe966d6157e33795d44b` |
+| Fig. 6 | `7a7febca13c334e81b3e24c3ae55e6b1ca8c24570d162403704a0937ecf6ccbf` | `564cf36c2d7298edc0d69f7d75b9b97bd52f3de4fb7e18189b51798761f3440a` |
+
+**Interpretation:** byte-integrity fingerprints are now recorded for both formats. Matching SHA-256 values are not expected between PNG and PDF and do not prove visual equivalence. The previously recorded SSIM comparison relates the six PNGs embedded in the V12 DOCX to the PNG source assets (0.9971–0.9992); it does not establish pixel-level equivalence between each separate PDF counterpart and its PNG. That PDF/PNG visual-equivalence check remains OPEN and must not be marked PASS by inference.
+
+## Updated disposition
+- V12 embedded-image to source-PNG correspondence: PASS (per prior image comparison).
+- SHA-256 metadata for six PNGs and six PDF counterparts: PASS (recorded in current candidate manifest).
+- Separate PDF/PNG visual equivalence: OPEN.
+- Caption, numbering, and manuscript in-text callout presence: PASS per V12 PDF audit.
+- Figure rights/provenance and person-identifiability clearance: not reassessed here; no new rights claim is made.
