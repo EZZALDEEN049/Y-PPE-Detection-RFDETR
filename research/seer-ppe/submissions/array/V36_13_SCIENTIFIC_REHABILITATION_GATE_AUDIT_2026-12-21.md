@@ -2,7 +2,7 @@
 Date: 2026-12-21
 Working source: `submissions/array/ARRAY_MANUSCRIPT_V43_06A_NUMERIC_STYLE_WORKING_2026-12-15.md`
 Branch: `research/v30-progressive-xai-2026-11-22`
-Disposition: **PARTIAL — scientific evidence base audited; integration/author-proof gates remain open.**
+Disposition: **PARTIAL — archived numerical reproduction accepted as previously completed; manuscript integration/author-proof gates remain open.**
 Constraint: no new model inference, retraining, Test access, source-data edits, annotation edits, or changes to frozen experimental results.
 
 ## 1. Phase interpretation
@@ -69,10 +69,10 @@ The archived associations are modest/descriptive: confidence rho 0.3557, referen
 | Independent-site validation | NOT AVAILABLE | Must remain a limitation, not a phase task that triggers new experiments |
 
 ## 8. Decision and closeout requirements
-Phase 1.3 is **not yet closed** because V42-C1 contains a completed, potentially relevant secondary analysis that is not reconciled in the current manuscript, and the numbered phase definition is not present in the repository. The core primary evidence and bounded scientific framing are already in place.
+Phase 1.3 is **not yet closed** because V42-C1 contains a completed, potentially relevant secondary analysis that is not reconciled in the current manuscript, and the numbered phase definition is not present in the repository. The previously executed offline reproduction is accepted; it is not a pending task. The core primary evidence and bounded scientific framing are already in place.
 
 To close Phase 1.3 without repeating experiments:
-1. Run an offline-only independent reproduction of the V42-C1 residual summary from its archived raw result JSON and saved script; no model access.
+1. **ACCEPTED AS ALREADY COMPLETED — do not rerun.** V42-C1 records recovery of the complete raw JSON, audit of 5,120 region records, matching of 48 targets across 24 images, independent recalculation of rank correlations and magnitude differences, and validation of geometry/status handling. The saved result artifact and audit script are identified in V42-C1. No additional reproduction is required absent a concrete discrepancy.
 2. Decide whether to integrate that result as a clearly post-hoc exploratory secondary endpoint or to keep it out of the paper and record a reasoned exclusion.
 3. Decide whether V42-B covariates remain excluded or are included only as exploratory supplement; do not promote them to confirmatory hypotheses.
 4. Make a controlled manuscript/S2 edit only for the selected disposition; preserve the primary endpoint and all frozen numerical outputs.
