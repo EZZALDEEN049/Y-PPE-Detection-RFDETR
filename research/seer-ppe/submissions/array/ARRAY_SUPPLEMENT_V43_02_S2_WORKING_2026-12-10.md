@@ -220,3 +220,46 @@ Image counts overlap between categories; do not sum them as distinct images. The
 ## S2.12. Retrospective deletion-curve floor audit
 
 A subsequent offline audit of the archived V38-B response records recomputed all 264 stored AUC values for the 11 evaluable targets. Ten of the eleven targets lost the matched detection at the first sampled nonzero modification fraction in both sensitivity-ranked deletion sequences (8×8 and 4×4); all later operational scores were zero. With a baseline normalized score of one and trapezoidal integration, the discrete floor is half the first modified area fraction. This limits discrimination among early-loss rankings and is not evidence of independent attribution faithfulness. The original AUCs, denominators, curves and target selection remain unchanged. The separate post hoc selection analysis in the historical V42 audit remains exploratory and is not used as validation of a selection policy.
+
+
+## S2.13. Exploratory raw-score non-additivity residual analysis (V42-C1)
+
+This post hoc analysis uses the archived V38-B perturbation outputs; no new inference was run. For each aligned coarse 4×4 region c, the signed residual is:
+
+`E_c = Δ_coarse(c) − Σ[j=1..4] Δ_fine(child_j)`.
+
+The target-level mean absolute error (MAE) is the mean of |E_c| over the 16 aligned coarse regions. Δ denotes the signed raw detector-score drop under the corresponding single-region perturbation. The residual is on the **raw score scale**, not the area-normalized density scale.
+
+| Summary | Gray fill | Gaussian-blur fill |
+|:--|--:|--:|
+| Targets with estimable maps | 45 | 15 |
+| Aligned coarse regions | 720 | 240 |
+| Mean target MAE | 0.02378694 | 0.01635151 |
+| Regions with |E| ≥ 0.05 | 62 | 12 |
+| Opposite signs; both responses nonzero | 169/720 | 69/240 |
+| Opposite signs; both response magnitudes >0.01 | 20/176 | 7/53 |
+| All five responses MATCHED | 672 | 228 |
+| MAE among all-five-MATCHED regions only | 0.01422895 | 0.01207106 |
+| Spearman correlation: target rank agreement vs target MAE | −0.299588 | 0.035714 |
+
+The absolute residual threshold 0.05 is illustrative only and is not a validated decision criterion. Sign-disagreement summaries use their stated conditional denominators; they are not cell-level inferential tests. The all-five-MATCHED subset is conditional on successful matching and does not demonstrate absence of censoring or selection bias.
+
+### Paired gray/blur comparison
+
+The unpaired 45-gray and 15-blur summaries must not be interpreted as a direct operator contrast. The paired analysis contains 14 targets across eight images:
+
+| Paired endpoint | Gray fill | Blur fill |
+|:--|--:|--:|
+| Mean target MAE | 0.01833447 | 0.01550684 |
+| Targets with lower MAE under blur | — | 9/14 |
+| Mean paired difference (blur − gray) | — | −0.00282763 |
+| Equal-image mean difference (blur − gray) | — | −0.00504081 |
+| Image-block bootstrap interval for paired mean difference | — | [−0.01774268, 0.00618643] |
+
+The interval is a descriptive 5,000-resample image-block bootstrap (seed 426301) and includes zero. The paired rank-agreement means were 0.69425880 (gray) and 0.48109244 (blur), demonstrating that rank agreement and raw-score residual magnitude tell different descriptive stories. A lower absolute residual can arise mechanically from smaller response amplitudes; it does not establish that blur is better.
+
+### Interpretation and limitations
+
+The residual compares one coarse-region perturbation with the sum of four separate fine-cell singleton perturbations. It is a **joint-versus-singleton discrepancy conditional on the detector outputs, target matching, thresholds and fill protocol**. It is not a causal interaction decomposition, does not prove additivity or non-additivity of underlying visual features, and does not identify semantic feature interactions. No independent cell-level inference is made. All analyses are post hoc and exploratory; the prespecified primary endpoint remains target-matched cross-resolution rank agreement. The analysis does not change any original model outputs, target selection, labels or primary metrics.
+
+Source: V42-C1 executed audit, `V42_C1_NONADDITIVITY_AND_BENCHMARK_FEASIBILITY_2026-11-30.md`, and archived result JSON `V42_C_RESPONSE_RESIDUAL_RESULTS_2026-11-30.json` (blob `c3190fa6d4f729115fc043b108e6ada8e22a16b8`). The V42-C1 audit reports 5,120 archived region-perturbation records checked, 48 targets across 24 images, 45 gray-fill and 15 blur-fill estimable targets, 14 paired targets across eight images, and 960 aligned region pairs. No model calls were made for this analysis.
