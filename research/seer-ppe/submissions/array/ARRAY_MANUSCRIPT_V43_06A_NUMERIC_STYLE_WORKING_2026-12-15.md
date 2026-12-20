@@ -317,50 +317,50 @@ During the preparation of this work, OpenAI ChatGPT was used to support manuscri
 
 ## References
 
-[1] Al-Tayar, E., Saeed, M. A., & Saif, A. (2025a). AI-driven RF-DETR decision system for real-time PPE monitoring in Yemen's development projects. In *2025 International Conference on Decision Aid Sciences and Applications (DASA)* (pp. 204–208). IEEE. https://doi.org/10.1109/DASA68193.2025.11499131
+[1] E. Al-Tayar, M. A. Saeed, and A. Saif, “AI-driven RF-DETR decision system for real-time PPE monitoring in Yemen's development projects,” in *Proc. 2025 Int. Conf. Decision Aid Sci. Appl. (DASA)*, 2025, pp. 204–208, doi: 10.1109/DASA68193.2025.11499131.
 
-[2] Al-Tayar, E., Al-Azazi, S. A., & Saeed, M. A. (2025b). X-RF-DETR: A framework for explainable and trustworthy PPE decision support. In *2025 International Conference on Decision Aid Sciences and Applications (DASA)* (pp. 1048–1052). IEEE. https://doi.org/10.1109/DASA68193.2025.11498849
+[2] E. Al-Tayar, S. A. Al-Azazi, and M. A. Saeed, “X-RF-DETR: A framework for explainable and trustworthy PPE decision support,” in *Proc. 2025 Int. Conf. Decision Aid Sci. Appl. (DASA)*, 2025, pp. 1048–1052, doi: 10.1109/DASA68193.2025.11498849.
 
-[3] Al-Tayar, E., Al-Azazi, S. A., Ali, A., & Alawag, A. M. (2026a). BIM-integrated explainable vision for real-time PPE safety in Yemen's construction sector. In *2026 6th International Conference on Emerging Smart Technologies and Applications (eSmarTA)*. IEEE. https://doi.org/10.1109/ESMARTA70636.2026.11652079
+[3] E. Al-Tayar, S. A. Al-Azazi, A. Ali, and A. M. Alawag, “BIM-integrated explainable vision for real-time PPE safety in Yemen's construction sector,” in *Proc. 2026 6th Int. Conf. Emerging Smart Technol. Appl. (eSmarTA)*, 2026, doi: 10.1109/ESMARTA70636.2026.11652079. [Publisher record and final pagination pending primary IEEE verification.]
 
-[4] Al-Tayar, E., Al-Azazi, S. A., Saeed, M. A., Ali, A., & Hassan, A. (2026b). PPE detection in Yemeni construction sites: YOLOv11m vs. RF-DETRs. In *2026 6th International Conference on Emerging Smart Technologies and Applications (eSmarTA)*. IEEE. https://doi.org/10.1109/ESMARTA70636.2026.11652190
+[4] E. Al-Tayar, S. A. Al-Azazi, M. A. Saeed, A. Ali, and A. Hassan, “PPE detection in Yemeni construction sites: YOLOv11m vs. RF-DETRs,” in *Proc. 2026 6th Int. Conf. Emerging Smart Technol. Appl. (eSmarTA)*, 2026, doi: 10.1109/ESMARTA70636.2026.11652190. [Publisher record and final pagination pending primary IEEE verification.]
 
-[5] Robinson, I., Robicheaux, P., Popov, M., Ramanan, D., & Peri, N. (2026). RF-DETR: Neural architecture search for real-time detection transformers. In *International Conference on Learning Representations (ICLR)*. https://proceedings.iclr.cc/paper_files/paper/2026/hash/5bed8703db85ab27dc32f6a42f8fbdb6-Abstract-Conference.html
+[5] I. Robinson, P. Robicheaux, M. Popov, D. Ramanan, and N. Peri, “RF-DETR: Neural architecture search for real-time detection transformers,” in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2026. [Online]. Available: https://proceedings.iclr.cc/paper_files/paper/2026/hash/5bed8703db85ab27dc32f6a42f8fbdb6-Abstract-Conference.html
 
-[6] Paes, L. M., Wei, D., & Calmon, F. P. (2024). Selective explanations. *Advances in Neural Information Processing Systems, 37*, 55562–55590. https://doi.org/10.52202/079017-1765
+[6] L. M. Paes, D. Wei, and F. P. Calmon, “Selective explanations,” in *Adv. Neural Inf. Process. Syst.*, vol. 37, pp. 55562–55590, 2024, doi: 10.52202/079017-1765.
 
-[7] Bouguessa, A., Bekki, I., Daoud, M. A., & Mostefaoui, S. A. M. (2026). A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment. *Engineering Applications of Artificial Intelligence, 181*, Part 7, Article 115725. https://doi.org/10.1016/j.engappai.2026.115725
+[7] A. Bouguessa, I. Bekki, M. A. Daoud, and S. A. M. Mostefaoui, “A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment,” *Eng. Appl. Artif. Intell.*, vol. 181, pt. 7, Art. no. 115725, 2026, doi: 10.1016/j.engappai.2026.115725.
 
-[8] Yi, W., Xu, W., & Tan, Y. (2026). Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning. *Advanced Engineering Informatics, 74*, Article 104612. https://doi.org/10.1016/j.aei.2026.104612
+[8] W. Yi, W. Xu, and Y. Tan, “Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning,” *Adv. Eng. Inform.*, vol. 74, Art. no. 104612, 2026, doi: 10.1016/j.aei.2026.104612.
 
-[9] Vaghani, B. (2026). Construction safety AI that knows what it doesn't see: A Sentry–Judge hybrid for PPE absence detection. *Frontiers in Built Environment, 12*, Article 1976288. https://doi.org/10.3389/fbuil.2026.1976288
+[9] B. Vaghani, “Construction safety AI that knows what it doesn't see: A Sentry–Judge hybrid for PPE absence detection,” *Front. Built Environ.*, vol. 12, Art. no. 1976288, 2026, doi: 10.3389/fbuil.2026.1976288.
 
-[10] Di Renzo, M., Niro, F., Agnello, P., Petyx, M., Martinelli, F., Cesarelli, M., Santone, A., & Mercaldo, F. (2026). On vision transformer explainability for personal protective equipment detection: A qualitative and quantitative analysis. *Journal of Imaging, 12*(5), 195. https://doi.org/10.3390/jimaging12050195
+[10] M. Di Renzo, F. Niro, P. Agnello, M. Petyx, F. Martinelli, M. Cesarelli, A. Santone, and F. Mercaldo, “On vision transformer explainability for personal protective equipment detection: A qualitative and quantitative analysis,” *J. Imaging*, vol. 12, no. 5, Art. no. 195, 2026, doi: 10.3390/jimaging12050195.
 
-[11] Fong, R. C., & Vedaldi, A. (2017). Interpretable explanations of black boxes by meaningful perturbation. In *Proceedings of the IEEE International Conference on Computer Vision (ICCV)*. IEEE. https://doi.org/10.1109/ICCV.2017.371
+[11] R. C. Fong and A. Vedaldi, “Interpretable explanations of black boxes by meaningful perturbation,” in *Proc. IEEE Int. Conf. Comput. Vis. (ICCV)*, 2017, doi: 10.1109/ICCV.2017.371.
 
-[12] Petsiuk, V., Das, A., & Saenko, K. (2018). RISE: Randomized input sampling for explanation of black-box models. In *British Machine Vision Conference (BMVC)* (Paper 151). https://arxiv.org/abs/1806.07421
+[12] V. Petsiuk, A. Das, and K. Saenko, “RISE: Randomized input sampling for explanation of black-box models,” in *Proc. Brit. Mach. Vis. Conf. (BMVC)*, Paper 151, 2018. [Online]. Available: https://arxiv.org/abs/1806.07421
 
-[13] Adebayo, J., Gilmer, J., Muelly, M., Goodfellow, I., Hardt, M., & Kim, B. (2018). Sanity checks for saliency maps. *Advances in Neural Information Processing Systems, 31*, 9525–9536. https://proceedings.neurips.cc/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html
+[13] J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, S. Hardt, and B. Kim, “Sanity checks for saliency maps,” in *Adv. Neural Inf. Process. Syst.*, vol. 31, pp. 9525–9536, 2018. [Online]. Available: https://proceedings.neurips.cc/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html
 
-[14] Petsiuk, V., Jain, R., Manjunatha, V., Morariu, V. I., Mehra, A., Ordonez, V., & Saenko, K. (2021). Black-box explanation of object detectors via saliency maps. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 11443–11452). https://doi.org/10.1109/CVPR46437.2021.01128
+[14] V. Petsiuk, R. Jain, V. Manjunatha, V. I. Morariu, A. Mehra, V. Ordonez, and K. Saenko, “Black-box explanation of object detectors via saliency maps,” in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, 2021, pp. 11443–11452, doi: 10.1109/CVPR46437.2021.01128.
 
-[15] Andres, A., Martinez-Seras, A., Laña, I., & Del Ser, J. (2024). On the black-box explainability of object detection models for safe and trustworthy industrial applications. *Results in Engineering, 24*, Article 103498. https://doi.org/10.1016/j.rineng.2024.103498
+[15] A. Andres, A. Martinez-Seras, I. Laña, and J. Del Ser, “On the black-box explainability of object detection models for safe and trustworthy industrial applications,” *Results Eng.*, vol. 24, Art. no. 103498, 2024, doi: 10.1016/j.rineng.2024.103498.
 
-[16] Moradi, M., Yan, K., Colwell, D., Samwald, M., & Asgari, R. (2024). Model-agnostic explainable artificial intelligence for object detection in image data. *Engineering Applications of Artificial Intelligence, 137*(Part B), Article 109183. https://doi.org/10.1016/j.engappai.2024.109183
+[16] M. Moradi, K. Yan, D. Colwell, M. Samwald, and R. Asgari, “Model-agnostic explainable artificial intelligence for object detection in image data,” *Eng. Appl. Artif. Intell.*, vol. 137, pt. B, Art. no. 109183, 2024, doi: 10.1016/j.engappai.2024.109183.
 
-[17] Andres, A., & Del Ser, J. (2025). D-CRISP: Explaining object detectors by combining randomized and segment-based perturbations. In *ECAI 2025: 28th European Conference on Artificial Intelligence* (*Frontiers in Artificial Intelligence and Applications*, Vol. 413, pp. 217–224). IOS Press. https://doi.org/10.3233/FAIA250809
+[17] A. Andres and J. Del Ser, “D-CRISP: Explaining object detectors by combining randomized and segment-based perturbations,” in *ECAI 2025: 28th Eur. Conf. Artif. Intell.*, *Front. Artif. Intell. Appl.*, vol. 413, pp. 217–224, 2025, doi: 10.3233/FAIA250809.
 
-[18] Khalid, M. I., Mi, J.-X., Ali, G., Ali, T., Hijji, M., Ayaz, M., & Zia-ur-Rehman. (2026). Interpretable object detection via integrated heatmap, concept attribution, and Sobol sensitivity analysis. *Information Sciences, 738*, Article 123133. https://doi.org/10.1016/j.ins.2026.123133
+[18] M. I. Khalid, J.-X. Mi, G. Ali, T. Ali, M. Hijji, M. Ayaz, and Zia-ur-Rehman, “Interpretable object detection via integrated heatmap, concept attribution, and Sobol sensitivity analysis,” *Inf. Sci.*, vol. 738, Art. no. 123133, 2026, doi: 10.1016/j.ins.2026.123133.
 
-[19] Zieni, R., Picard, F., Belmerhnia, L., Spathoulas, G., Quadrini, W., & Giudici, P. (2027). Explainability metrics for object detection models. In S. Barbon Junior, P. Hitzler, A. C. Lorena, A. Binder, & L. Longo (Eds.), *Explainable Artificial Intelligence. xAI 2026* (*Communications in Computer and Information Science*, Vol. 3180, pp. 191–206). Springer. https://doi.org/10.1007/978-3-032-45476-8_10
+[19] R. Zieni, F. Picard, L. Belmerhnia, G. Spathoulas, W. Quadrini, and P. Giudici, “Explainability metrics for object detection models,” in *Explainable Artificial Intelligence. xAI 2026*, *Commun. Comput. Inf. Sci.*, vol. 3180, pp. 191–206, 2027, doi: 10.1007/978-3-032-45476-8_10.
 
-[20] Hooker, S., Erhan, D., Kindermans, P.-J., & Kim, B. (2019). A benchmark for interpretability methods in deep neural networks. *Advances in Neural Information Processing Systems, 32*, 9734–9745. https://proceedings.neurips.cc/paper/2019/hash/fe4b8556000d0f0cae99daa5c5c5a410-Abstract.html
+[20] S. Hooker, D. Erhan, P.-J. Kindermans, and B. Kim, “A benchmark for interpretability methods in deep neural networks,” in *Adv. Neural Inf. Process. Syst.*, vol. 32, pp. 9734–9745, 2019. [Online]. Available: https://proceedings.neurips.cc/paper/2019/hash/fe4b8556000d0f0cae99daa5c5c5a410-Abstract.html
 
-[21] Barlybayev, A., Milosz, M., Amangeldy, N., Li, G., Razakhova, B., Tazhibay, A., Nazyrova, A., & Lamasheva, Z. (2026). Systematic review of computer-vision technologies for personal protective equipment compliance monitoring. *Computers, 15*(6), 388. https://doi.org/10.3390/computers15060388
+[21] A. Barlybayev, M. Milosz, N. Amangeldy, G. Li, B. Razakhova, A. Tazhibay, A. Nazyrova, and Z. Lamasheva, “Systematic review of computer-vision technologies for personal protective equipment compliance monitoring,” *Computers*, vol. 15, no. 6, Art. no. 388, 2026, doi: 10.3390/computers15060388.
 
-[22] Spearman, C. (1904). The proof and measurement of association between two things. *The American Journal of Psychology, 15*(1), 72–101. https://doi.org/10.2307/1412159
+[22] C. Spearman, “The proof and measurement of association between two things,” *Am. J. Psychol.*, vol. 15, no. 1, pp. 72–101, 1904, doi: 10.2307/1412159.
 
-[23] Kendall, M. G. (1938). A new measure of rank correlation. *Biometrika, 30*(1–2), 81–93. https://doi.org/10.1093/biomet/30.1-2.81
+[23] M. G. Kendall, “A new measure of rank correlation,” *Biometrika*, vol. 30, nos. 1–2, pp. 81–93, 1938, doi: 10.1093/biomet/30.1-2.81.
 
-[24] Al-Tayar, E. (2026). *PPE Cross-Resolution Reproducibility Archive* (v1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24489644
+[24] E. Al-Tayar, *PPE Cross-Resolution Reproducibility Archive*, version 1, Zenodo, 2026, doi: 10.5281/zenodo.24489644. [dataset]
