@@ -1,0 +1,9 @@
+GitHub EZZALDEEN049/Y-PPE-Detection-RFDETR
+Branch research/v30-progressive-xai-2026-11-22
+Commit fb90e99fdd0f8ea8d08653baffff104bd2e96299
+Original Git blob IDs (before editorial edits)
+d5ecdf27df6aed2222715d2596c4dd799bcd64b1  Manuscript
+cb6b0f88bf828607c71bb0111bb1fb2f56a6f4f3  S1
+f58155e66b51d31e97626397eb8352120bf23b28  S2
+c3190fa6d4f729115fc043b108e6ada8e22a16b8  V42-C residual audit
+011c93537f4b6ff1cfaedbbd7ef192c45b033b7e  V43-06A artwork inventory

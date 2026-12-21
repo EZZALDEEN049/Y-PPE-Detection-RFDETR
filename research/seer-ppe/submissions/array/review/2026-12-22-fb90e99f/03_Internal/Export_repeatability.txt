@@ -1,0 +1,1 @@
+Independent second LibreOffice PDF export from the same DOCX in a fresh profile. All 20 pages matched pixel for pixel at 144 dpi in this environment. Microsoft Word rendering on another device was not tested.
