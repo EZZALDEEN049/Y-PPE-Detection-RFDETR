@@ -56,7 +56,7 @@ Disposition: **PARTIAL AUDIT — DO NOT FREEZE REFERENCES OR BUILD SUBMISSION FI
 - Visual page proof, PDF font checks, equation editability and final cross-reference inspection remain pending.
 
 ## 6. Decision
-- DOI-to-title identity: **18/19 DOI-bearing entries match in OpenAlex; ref. [24] has a DOI discrepancy**. (Refs [3] and [4] have secondary-index corroboration but remain publisher-unverified.)
+- DOI-to-title identity: **19/20 DOI-bearing entries match in OpenAlex; ref. [24] has a DOI discrepancy**. (Refs [3] and [4] have secondary-index corroboration but remain publisher-unverified.)
 - Full bibliographic metadata: **NOT FULLY VERIFIED**.
 - References frozen: **NO**.
 - DOCX/PDF/S1/S2 rebuild: **DEFERRED pending reference and document-toolchain closure**.
