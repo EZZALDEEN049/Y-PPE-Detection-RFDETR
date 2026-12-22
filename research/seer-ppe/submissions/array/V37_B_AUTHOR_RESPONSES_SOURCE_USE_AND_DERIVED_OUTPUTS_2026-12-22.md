@@ -181,3 +181,12 @@ Official sources:
 - Potential under-13 content applicability: **OPEN; requires clarification, not assumption**.
 
 No project setting was changed. No images were uploaded, downloaded, reprocessed, inferred, or deleted. No model training or inference was run.
+
+
+### Retention and processor documentation detail
+The publicly available Roboflow Privacy Policy (last updated 2025-06-01) states that data may be stored/processed outside the user's country; retention is for legitimate business or legal purposes and at minimum while the user remains in Active Use (including while data continues to be hosted); deletion from active and backup systems may be delayed. This is a general policy statement, not a project-specific retention schedule, deletion certificate, or confirmation of the dates/locations/subprocessors for this project.
+The current Terms §13 state that where data protection law requires additional terms for personal information processed on the customer's behalf to provide the service, Roboflow's data-processing terms are made available on request and form part of the Terms. No DPA, subprocessor schedule, or project-specific retention confirmation was available in the inspected project record.
+
+Official references:
+- Privacy policy: https://roboflow.com/privacy
+- Terms §13: https://roboflow.com/terms
