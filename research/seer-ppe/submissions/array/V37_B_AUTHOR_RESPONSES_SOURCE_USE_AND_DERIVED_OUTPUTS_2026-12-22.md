@@ -64,3 +64,17 @@ This paragraph communicates legitimate research purpose, limits disclosure, and 
 **Overall disposition: PARTIAL / NO-GO for unconditional submission until source-use rights and any applicable privacy/ethics requirements are adequately resolved.**
 
 No images, annotations, model outputs, metrics, or manuscript results were changed. No external party was contacted. No public archive was published.
+
+
+## 7. Roboflow upload clarification — Question 7
+Author response: **All original images were uploaded to Roboflow.**
+
+Evidence classification: author attestation recorded in the conversation on 2026-12-22. This establishes the reported upload scope, but does not establish which project visibility settings applied, the exact processing terms, retention/deletion status, training-use settings, processing locations, or whether all source owners authorized cloud processing.
+
+Gate update:
+- Upload of all original images to Roboflow: **RECORDED**.
+- Applicable Roboflow contractual terms / DPA for the relevant period: **OPEN**.
+- Retention, deletion, subprocessors and training-use controls: **OPEN**.
+- Source-owner authorization for cloud processing: **OPEN**.
+
+No claim is made that uploading the images was contractually or legally authorized merely because the upload occurred.
