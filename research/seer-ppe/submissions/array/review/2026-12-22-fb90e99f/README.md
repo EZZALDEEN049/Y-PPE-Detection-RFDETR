@@ -17,7 +17,7 @@ The 22 December V39 build regenerated the main manuscript and both supplements f
 
 - [Bibliographic closeout](../../V39_A_BIBLIOGRAPHIC_CLOSEOUT_2026-12-22.md)
 - [Rebuild result and QA summary](../../V39_ARRAY_REBUILD_RESULT_2026-12-22.json)
-- [Rebuilt author-review ZIP](../../../exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip)
+- [Rebuilt author-review ZIP](../../../../exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip)
 
 ## Review record
 
