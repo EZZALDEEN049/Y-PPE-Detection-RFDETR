@@ -131,3 +131,53 @@ Suggested dataset citation (format to be adapted to Array reference style):
 - Project-level CC BY 4.0 declaration: **VERIFIED AS DISPLAYED; underlying image-by-image chain of title remains qualified**.
 - Exact correspondence between the 2,288-image Clean17 derivative and the public 2,327-image project version: **REQUIRES version/manifest mapping**.
 - Permission for cloud processing and historical retention: **OPEN**.
+
+
+## 10. Roboflow project visibility and processing-terms audit — 2026-12-22
+### Direct project-state verification (read-only; no inference, upload, edit, or deletion)
+Connected Roboflow project lookup for softyyemen/altayyar-0oflt-lafos-qqauz returned:
+- public: true — the project is currently public.
+- Workspace: softyyemen.
+- Current project: 2,327 images; 17 classes.
+- Current v4: created 2026-12-08; 2,327 images; Train 1,625 / Valid 468 / Test 234; ready.
+- Historical v1: created 2025-09-11; 5,577 images; Train 4,875 / Valid 468 / Test 234.
+This confirms current public visibility and historical version metadata. It does not establish the precise visibility state on every earlier upload date or which users downloaded the public content.
+
+### Applicable public Roboflow documentation inspected
+The current Roboflow Terms of Service page states it was updated 2026-12-11. Relevant clauses:
+- §§4–5.1: uploaded images, annotations, labels, datasets and metadata are Content; the uploader retains ownership as between the parties, while granting Roboflow rights to host, store, copy, process, modify, display and transmit content as needed to provide/support the service.
+- §§5.3–5.5: public content may be publicly displayed/distributed/promoted; Roboflow's licenses are described as worldwide, transferable, sublicensable, perpetual and irrevocable, and making public content private or deleting it does not affect prior uses/licenses.
+- §6: Section 5.2 applies to public content regardless of the workspace data-use setting. For private content, the setting governs additional use for model/product improvement; the current terms state the default is on, and turning it off is prospective only.
+- §7: uploader represents that all necessary rights, licenses, consents and permissions exist, including privacy notices/consents for identifiable people. The current terms prohibit uploading information about children under 13.
+- Roboflow upload documentation (last updated 2026-12-12) says public projects are visible to anyone on Universe and Roboflow can use their content regardless of workspace data-use setting; it also says the uploader must have permission to upload and grant the relevant licenses.
+
+Official sources:
+- Terms: https://roboflow.com/terms (version dated 2026-12-11).
+- Upload / visibility / data-use documentation: https://docs.roboflow.com/datasets/create-and-upload/adding-data (updated 2026-12-12).
+- Privacy policy: https://roboflow.com/privacy (last updated 2025-06-01).
+
+### What is and is not established
+**Established**
+1. The project is currently public.
+2. Roboflow's current published terms distinguish public and private content; public content receives broader public-display and platform-use treatment.
+3. Under the current terms, changing public to private or deleting content does not reverse licenses/uses already granted.
+4. Roboflow's current documentation says public-project content can be used regardless of the workspace data-use toggle.
+5. The platform terms place responsibility on the uploader to have rights and permissions broad enough for the granted licenses.
+
+**Not established**
+1. The workspace's actual data-use toggle value at the historical upload dates or now. The connected read-only project API did not expose that setting; no setting change was made.
+2. The exact historical terms version accepted when each upload occurred, or whether a separate signed agreement governed the workspace.
+3. The actual retention/deletion schedule, backup expiry, storage regions, and complete subprocessor list applicable to this workspace and historical processing. The public privacy policy is not a project-specific DPA or retention confirmation.
+4. Whether Roboflow's broad platform license was validly granted for every photograph, especially third-party/organization-sourced images and images depicting people whose privacy rights may apply.
+5. Whether any Child annotation depicts a child under 13. The class count/annotation label is not proof of a unique person's age. However, because the current terms prohibit information about children under 13, this is a material question requiring Roboflow clarification and institutional/privacy assessment; do not infer a breach from the label alone.
+
+### Gate decision
+- Current project visibility: **VERIFIED PUBLIC**.
+- General platform processing terms: **DOCUMENTED from current public terms**.
+- Workspace data-use toggle: **UNVERIFIED**.
+- Historical contractual version / separate agreement: **UNVERIFIED**.
+- Retention, deletion, backup and subprocessors: **UNVERIFIED for this workspace and historical period**.
+- Permission chain for Roboflow's public/platform licenses: **OPEN**.
+- Potential under-13 content applicability: **OPEN; requires clarification, not assumption**.
+
+No project setting was changed. No images were uploaded, downloaded, reprocessed, inferred, or deleted. No model training or inference was run.
