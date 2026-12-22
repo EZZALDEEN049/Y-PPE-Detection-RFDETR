@@ -1,0 +1,148 @@
+name: V39 Array bibliography-aligned document rebuild (author review only)
+on:
+  push:
+    branches: [research/v30-progressive-xai-2026-11-22]
+    paths:
+      - .github/workflows/array-v39-review-rebuild.yml
+      - research/seer-ppe/submissions/array/V39_A_BIBLIOGRAPHIC_CLOSEOUT_2026-12-22.md
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/03_Internal/References_24.csv
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/main.md
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/s1.md
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/s2.md
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: array-v39-review-rebuild
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned document and PDF tooling
+        run: |
+          python -m pip install --disable-pip-version-check python-docx==1.2.0 PyMuPDF==1.26.6 lxml==6.1.1 pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc libreoffice-writer poppler-utils fonts-liberation >/dev/null
+      - name: Assemble the exact pinned source and artwork inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f
+          WORK="$RUNNER_TEMP/array_v39_build"
+          mkdir -p "$WORK"
+          cp "$SRC"/04_Build/* "$WORK"/
+          cp "$SRC"/02_Artwork/Figure_*.pdf "$WORK"/
+          cp research/seer-ppe/submissions/array/V42_C_RESPONSE_RESIDUAL_RESULTS_2026-11-30.json "$WORK/res.json"
+          cp research/seer-ppe/submissions/array/V43_06A_BUILD_RESULT.json "$WORK/old.json"
+          test "$(find "$WORK" -maxdepth 1 -name 'Figure_*.pdf' | wc -l)" -eq 14
+          cd "$WORK"
+          python build.py
+          for f in Manuscript.docx Supplementary_S1.docx Supplementary_S2.docx; do
+            libreoffice -env:UserInstallation=file://"$RUNNER_TEMP/lo_array_primary" --headless --convert-to pdf --outdir . "$f"
+          done
+          test -s Manuscript.pdf
+          test -s Supplementary_S1.pdf
+          test -s Supplementary_S2.pdf
+          python qa.py
+      - name: Independently re-export manuscript PDF and compare all pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/array_v39_build"
+          mkdir -p "$RUNNER_TEMP/array_v39_second"
+          libreoffice -env:UserInstallation=file://"$RUNNER_TEMP/lo_array_second" --headless --convert-to pdf --outdir "$RUNNER_TEMP/array_v39_second" "$WORK/Manuscript.docx"
+          pdfinfo "$WORK/Manuscript.pdf" | grep '^Pages:'
+          pdfinfo "$RUNNER_TEMP/array_v39_second/Manuscript.pdf" | grep '^Pages:'
+          mkdir -p "$RUNNER_TEMP/array_v39_png1" "$RUNNER_TEMP/array_v39_png2"
+          pdftoppm -r 144 -png "$WORK/Manuscript.pdf" "$RUNNER_TEMP/array_v39_png1/p" >/dev/null 2>&1
+          pdftoppm -r 144 -png "$RUNNER_TEMP/array_v39_second/Manuscript.pdf" "$RUNNER_TEMP/array_v39_png2/p" >/dev/null 2>&1
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          a=sorted(Path('$RUNNER_TEMP/array_v39_png1').glob('*.png'))
+          b=sorted(Path('$RUNNER_TEMP/array_v39_png2').glob('*.png'))
+          assert len(a)==len(b)==20,(len(a),len(b))
+          for x,y in zip(a,b):
+              im1=Image.open(x).convert('RGB');im2=Image.open(y).convert('RGB')
+              assert im1.size==im2.size and ImageChops.difference(im1,im2).getbbox() is None,(x.name,y.name)
+          print('INDEPENDENT_MANUSCRIPT_EXPORT_PIXEL_MATCH: 20/20 pages at 144 dpi')
+          PY
+      - name: Package rebuilt author-review outputs and update integrity records
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f
+          WORK="$RUNNER_TEMP/array_v39_build"
+          cp "$WORK/Manuscript.docx" "$SRC/01_Manuscript_and_supplements/Manuscript.docx"
+          cp "$WORK/Manuscript.pdf" "$SRC/01_Manuscript_and_supplements/Manuscript.pdf"
+          cp "$WORK/Supplementary_S1.docx" "$SRC/01_Manuscript_and_supplements/Supplementary_S1.docx"
+          cp "$WORK/Supplementary_S2.docx" "$SRC/01_Manuscript_and_supplements/Supplementary_S2.docx"
+          cp "$WORK/Supplementary_S1.pdf" "$SRC/03_Internal/Supplementary_S1.pdf"
+          cp "$WORK/Supplementary_S2.pdf" "$SRC/03_Internal/Supplementary_S2.pdf"
+          cp "$WORK/QA.json" "$SRC/03_Internal/QA.json"
+          cat > "$SRC/03_Internal/Export_repeatability.txt" <<'EOF'
+          Independent second LibreOffice PDF export from the rebuilt DOCX in a fresh user profile. All 20 manuscript pages matched pixel-for-pixel at 144 dpi in the GitHub Actions build environment. Supplement PDFs were exported from the same rebuilt DOCX sources and passed the document QA script. Microsoft Word rendering on another device was not tested.
+          EOF
+          (
+            cd "$SRC"
+            find . -type f ! -name 'README.md' ! -name 'README.txt' ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          )
+          mkdir -p research/seer-ppe/exports
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,json,fitz
+          src=Path('research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f')
+          out=Path('research/seer-ppe/exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip')
+          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+              for folder in ('01_Manuscript_and_supplements','02_Artwork'):
+                  for p in sorted((src/folder).rglob('*')):
+                      if p.is_file():z.write(p,p.relative_to(src))
+          with zipfile.ZipFile(out) as z: assert z.testzip() is None
+          def pdfpages(p):
+              with fitz.open(p) as d:return len(d)
+          result={
+            'status':'REBUILT_AUTHOR_REVIEW_ONLY_NOT_SUBMISSION_APPROVED',
+            'source_snapshot':'review/2026-12-22-fb90e99f',
+            'title':'Cross-Resolution Consistency of Target-Matched Perturbation Sensitivity Maps for Personal Protective Equipment Detection',
+            'main_pages':pdfpages(src/'01_Manuscript_and_supplements/Manuscript.pdf'),
+            's1_pages':pdfpages(src/'03_Internal/Supplementary_S1.pdf'),
+            's2_pages':pdfpages(src/'03_Internal/Supplementary_S2.pdf'),
+            'artwork_pdf_count':len(list((src/'02_Artwork').glob('*.pdf'))),
+            'references':24,
+            'new_model_calls':0,
+            'new_experiments':0,
+            'zenodo_reference':'10.5281/zenodo.24489644 (v1 retained)',
+            'submission_authorized':False,
+            'zip_bytes':out.stat().st_size,
+            'zip_sha256':hashlib.sha256(out.read_bytes()).hexdigest()
+          }
+          Path('research/seer-ppe/submissions/array/V39_ARRAY_REBUILD_RESULT_2026-12-22.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARRAY_V39_REBUILT_AUTHOR_REVIEW_NOT_FOR_SUBMISSION
+          path: |
+            research/seer-ppe/exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip
+            research/seer-ppe/submissions/array/V39_ARRAY_REBUILD_RESULT_2026-12-22.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Commit rebuilt files and QA evidence to the research branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/01_Manuscript_and_supplements
+          git add research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/03_Internal
+          git add research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/SHA256SUMS.txt
+          git add research/seer-ppe/submissions/array/V39_ARRAY_REBUILD_RESULT_2026-12-22.json
+          git add research/seer-ppe/exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip
+          git diff --cached --quiet && exit 0
+          git commit -m "V39: rebuild Array author-review Word and PDF package with independent QA"
+          git push origin "HEAD:$GITHUB_REF_NAME"
