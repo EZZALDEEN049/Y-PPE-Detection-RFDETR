@@ -98,3 +98,36 @@ Gate update:
 - Dataset citation in current manuscript: **AUTHOR-REPORTED; VERIFY exact reference/DOI/version**.
 - Research purpose and reuse for a distinct analysis: **RECORDED**.
 - Reuse rights and scope for all source images: **OPEN pending exact licence/provenance evidence**.
+
+
+## 9. Independent verification of the prior public dataset record (Roboflow)
+A live Roboflow project lookup was performed on 2026-12-22 for:
+- Project: `softyyemen/altayyar-0oflt-lafos-qqauz`
+- Public project title: **ALTAYYAR**
+- Public project URL: https://universe.roboflow.com/softyyemen/altayyar-0oflt-lafos-qqauz
+- Workspace: `softyyemen`
+- Project status: public
+- Current project image count: 2,327
+- Current versions reported by the connected Roboflow project record:
+  - v1: created 2025-09-11; 5,577 images
+  - v2: created 2025-09-11; 5,577 images
+  - v3: created 2026-09-19; 2,327 images
+  - v4: created 2026-12-08; 2,327 images
+- The public Universe page displays **CC BY 4.0** and supplies a dataset citation under the publisher name Roboflow, author/workspace SoftyYemen, title ALTAYYAR Dataset, year 2026, visited 2026-12-19.
+
+Suggested dataset citation (format to be adapted to Array reference style):
+> SoftyYemen. (2026). *ALTAYYAR Dataset* (Roboflow Universe, project version 4). Roboflow. https://universe.roboflow.com/softyyemen/altayyar-0oflt-lafos-qqauz (accessed 19 December 2026).
+
+### Interpretation and limitations
+- **Prior public availability is independently confirmed** for the Roboflow Universe project, with historical v1/v2 records dating to 2025 and later versions v3/v4.
+- The public page's CC BY 4.0 badge is evidence of the licence declared for the public Roboflow project as presented on the access date. It is not an independently inspected per-image licence for every embedded third-party photograph, nor proof that the uploader held all rights needed to sublicense every image.
+- The page's citation identifies the public dataset/project but does not establish the exact frozen data export used by this paper. The manuscript's Clean17 / 2,288-image analytical derivative must be distinguished from the 2,327-image public project and from the 5,577-image augmented v1/v2 exports.
+- The current public project listing and its displayed licence do not, by themselves, establish that Roboflow's cloud processing, retention, deletion, or subprocessors were authorized by every source owner at the time of upload.
+- The previous conference publication (Al-Tayar et al., 2025, DASA; DOI 10.1109/DASA68193.2025.11499131) reports creation of a localized dataset of over 2,000 annotated images. It is a prior research dissemination record, not a substitute for citing the exact Roboflow dataset release/version.
+
+### Gate update
+- Prior public dataset record: **CLOSED — public project and historical versions verified**.
+- Dataset citation: **IDENTIFIED — use the citation above, while clearly naming the version used in this paper**.
+- Project-level CC BY 4.0 declaration: **VERIFIED AS DISPLAYED; underlying image-by-image chain of title remains qualified**.
+- Exact correspondence between the 2,288-image Clean17 derivative and the public 2,327-image project version: **REQUIRES version/manifest mapping**.
+- Permission for cloud processing and historical retention: **OPEN**.
