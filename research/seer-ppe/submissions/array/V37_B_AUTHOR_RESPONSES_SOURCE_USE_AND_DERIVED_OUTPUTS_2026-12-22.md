@@ -1,0 +1,66 @@
+# V37-B — Author Responses on Source Use and Derived Outputs
+**Date:** 2026-12-22  
+**Manuscript:** *Cross-Resolution Consistency of Target-Matched Perturbation Sensitivity Maps for Personal Protective Equipment Detection*  
+**Target journal:** Array (Elsevier)  
+**Evidence type:** Author-provided responses in this conversation; not independently verified documentary permissions.  
+**Status:** AUTHOR ATTESTATION RECORDED — SOURCE-RIGHTS GATE PARTIAL / OPEN
+
+## 1. Author responses recorded verbatim in substance
+
+| Question | Author response | Evidentiary classification |
+|---|---|---|
+| Image capture | Most images were captured by the researcher; some came from external sources. | Author attestation |
+| Organizational permission | No specific documentary evidence is available. | Author attestation; no written instrument identified |
+| Permission for derived maps/results | Author states permission existed within general permission for research and publication. | Author-reported general permission; scope not independently evidenced |
+| Work/project authorization | Instructions or verbal approval existed. | Author attestation; no written agreement |
+| External-source licences | No copies are available. | Author attestation |
+| Public release of original images | Author agrees to keep original photographs out of public release and use derived plots/maps only. | Author release-scope decision |
+
+Additional author statement: all images and dataset records were used for practical research, data analysis, and scientific contribution aimed at addressing real-world problems.
+
+## 2. Academically suitable manuscript wording — proposed, not yet inserted
+The following wording is intentionally factual and bounded. It describes the research purpose and handling without suggesting that missing written permissions have been obtained:
+
+> **Research purpose and image use.** The image corpus was assembled from occupational-safety field contexts and external sources and was used in this study for computational research, quantitative analysis, and the development and evaluation of methods intended to support evidence-based approaches to workplace safety challenges. The present work analyses the existing dataset and reports aggregate experimental findings and derived visualisations; it does not require public redistribution of the underlying photographs. Original source images and direct source identifiers are therefore excluded from the manuscript and its public supplementary and data releases. The provenance and permitted-use conditions of individual source images remain subject to the applicable source-specific terms and permissions.
+
+This paragraph communicates legitimate research purpose, limits disclosure, and avoids claiming that the purpose itself creates a legal right or replaces source-specific authorization.
+
+## 3. What these answers support closing
+1. Record that most images were personally captured by the researcher, while some were obtained from external sources.
+2. Record the research purpose as practical occupational-safety research, computational analysis, and scientific contribution.
+3. Record the author's decision not to publicly redistribute original photographs.
+4. Limit the intended public paper package to aggregate results and derived figures, with no original source photographs or direct source identifiers.
+5. Preserve the distinction between the author's report of general verbal permission and independently inspected written permission.
+
+## 4. What remains unresolved
+1. No written source-owner/project permission was supplied for the images obtained from organizations or projects.
+2. The reported general permission to conduct research and publish findings has not been documented in a written instrument defining derivative maps, publication, or disclosure scope.
+3. No copies of third-party licences are available for the external-source images.
+4. The researcher's capture of most images does not, by itself, settle any employer, project, organization, participant-privacy, or third-party rights.
+5. The proposed paragraph does not cure any rights deficiency and must not be used to conceal it from the journal.
+6. Excluding raw photographs reduces public disclosure exposure but does not itself establish lawful use of the source images or eliminate all residual disclosure risks in derived outputs.
+
+## 5. Required handling
+- Use the proposed paragraph only as a research-purpose and release-scope description, alongside an accurate ethics/permissions declaration.
+- Do not state that all images were captured by the researcher.
+- Do not state that written organizational permission exists.
+- Do not state that all third-party images are licensed for publication.
+- Do not claim complete anonymization.
+- Keep original images, source URLs, direct identifiers, and person-level records out of public manuscript supplements and Zenodo.
+- Where a source-specific right cannot be established, exclude the affected source image and any dependent analysis/figure from the submission only after documenting and checking the scientific impact; do not silently alter the dataset or reported results.
+
+## 6. Gate update
+| Gate | Updated status |
+|---|---|
+| Research-purpose statement | **CLOSED AS AUTHOR-REPORTED FACT** |
+| Author decision not to release raw photographs | **CLOSED** |
+| Most images captured by researcher | **RECORDED; NOT A RIGHTS CLEARANCE** |
+| General verbal permission for research/publication | **RECORDED; SCOPE NOT DOCUMENTED** |
+| External image licences | **OPEN — COPIES UNAVAILABLE** |
+| Written project/organization rights | **OPEN — NOT PROVIDED** |
+| Publication of derived maps/results | **PARTIAL — AUTHOR REPORT ONLY** |
+| Final rights clearance | **OPEN** |
+
+**Overall disposition: PARTIAL / NO-GO for unconditional submission until source-use rights and any applicable privacy/ethics requirements are adequately resolved.**
+
+No images, annotations, model outputs, metrics, or manuscript results were changed. No external party was contacted. No public archive was published.
