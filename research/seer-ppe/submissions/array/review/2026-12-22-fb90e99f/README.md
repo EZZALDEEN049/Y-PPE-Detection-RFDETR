@@ -11,6 +11,14 @@ Ezzaldeen Al-Tayar
 | [Supplement S1](01_Manuscript_and_supplements/Supplementary_S1.docx) · [Proof](03_Internal/Supplementary_S1.pdf) | Eight pages with an index, historical targets and ten paired maps |
 | [Supplement S2](01_Manuscript_and_supplements/Supplementary_S2.docx) · [Proof](03_Internal/Supplementary_S2.pdf) | Seven pages including Section S2.13 and Tables S2.8–S2.9 |
 
+## V39 rebuilt author-review package
+
+The 22 December V39 build regenerated the main manuscript and both supplements from the pinned editable sources, re-exported the PDF proofs, passed the package QA and matched an independent second 20-page manuscript export pixel-for-pixel at 144 dpi. The package remains **author review only / not submission-authorized**.
+
+- [Bibliographic closeout](../../V39_A_BIBLIOGRAPHIC_CLOSEOUT_2026-12-22.md)
+- [Rebuild result and QA summary](../../V39_ARRAY_REBUILD_RESULT_2026-12-22.json)
+- [Rebuilt author-review ZIP](../../../exports/ARRAY_V39_REBUILT_AUTHOR_REVIEW_2026-12-22.zip)
+
 ## Review record
 
 - [Arabic review and outstanding checks](Review_AR.md) · [Evidence for references 1–24](03_Internal/References_24.csv) · [Document checks](03_Internal/QA.json)
