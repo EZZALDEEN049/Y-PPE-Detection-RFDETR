@@ -62,11 +62,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/array_v39_png1" "$RUNNER_TEMP/array_v39_png2"
           pdftoppm -r 144 -png "$WORK/Manuscript.pdf" "$RUNNER_TEMP/array_v39_png1/p" >/dev/null 2>&1
           pdftoppm -r 144 -png "$RUNNER_TEMP/array_v39_second/Manuscript.pdf" "$RUNNER_TEMP/array_v39_png2/p" >/dev/null 2>&1
-          python - <<'PY'
+          ARRAY_V39_PNG1="$RUNNER_TEMP/array_v39_png1" ARRAY_V39_PNG2="$RUNNER_TEMP/array_v39_png2" python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageChops
-          a=sorted(Path('$RUNNER_TEMP/array_v39_png1').glob('*.png'))
-          b=sorted(Path('$RUNNER_TEMP/array_v39_png2').glob('*.png'))
+          import os
+          a=sorted(Path(os.environ['ARRAY_V39_PNG1']).glob('*.png'))
+          b=sorted(Path(os.environ['ARRAY_V39_PNG2']).glob('*.png'))
           assert len(a)==len(b)==20,(len(a),len(b))
           for x,y in zip(a,b):
               im1=Image.open(x).convert('RGB');im2=Image.open(y).convert('RGB')
