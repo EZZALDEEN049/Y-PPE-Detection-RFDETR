@@ -1,0 +1,16 @@
+{
+  "status": "REBUILT_AUTHOR_REVIEW_ONLY_NOT_SUBMISSION_APPROVED",
+  "source_snapshot": "review/2026-12-22-fb90e99f",
+  "title": "Cross-Resolution Consistency of Target-Matched Perturbation Sensitivity Maps for Personal Protective Equipment Detection",
+  "main_pages": 20,
+  "s1_pages": 8,
+  "s2_pages": 7,
+  "artwork_pdf_count": 14,
+  "references": 24,
+  "new_model_calls": 0,
+  "new_experiments": 0,
+  "zenodo_reference": "10.5281/zenodo.24489644 (v1 retained)",
+  "submission_authorized": false,
+  "zip_bytes": 3777244,
+  "zip_sha256": "0dcc7d1d88f0b962abd04b5e070f19659964d215f2a1ef5e24812e333ec48b10"
+}
