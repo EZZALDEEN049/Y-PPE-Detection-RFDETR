@@ -6,6 +6,8 @@ on:
       - .github/workflows/array-v39-review-rebuild.yml
       - research/seer-ppe/submissions/array/V39_A_BIBLIOGRAPHIC_CLOSEOUT_2026-12-22.md
       - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/03_Internal/References_24.csv
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/Review_AR.md
+      - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/README.md
       - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/main.md
       - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/s1.md
       - research/seer-ppe/submissions/array/review/2026-12-22-fb90e99f/04_Build/s2.md
