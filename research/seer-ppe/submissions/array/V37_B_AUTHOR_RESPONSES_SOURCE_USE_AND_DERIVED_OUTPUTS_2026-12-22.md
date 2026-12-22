@@ -78,3 +78,23 @@ Gate update:
 - Source-owner authorization for cloud processing: **OPEN**.
 
 No claim is made that uploading the images was contractually or legally authorized merely because the upload occurred.
+
+
+## 8. Prior public dataset release — author clarification
+The author states that the dataset/database had already been published by the author before the present study and that the present manuscript cites that prior dataset release. The author further clarifies that all images and associated dataset records were used for practical research, data analysis, and scientific contribution directed toward addressing real-world problems.
+
+**Evidence classification:** author statement recorded 2026-12-22. The exact prior dataset publication record (full citation, DOI/URL, version, release date, licence and archived terms) has not yet been independently identified and matched to the exact dataset version used in this manuscript.
+
+### Manuscript wording — recommended
+> The present study reuses the previously released Y-PPE dataset [dataset citation] for a distinct computational investigation of cross-resolution consistency in target-matched perturbation sensitivity maps. The dataset is cited as the source of the underlying images and annotations. The analysis is directed toward practical occupational-safety research and the development of evidence-based methods for examining PPE detection behaviour. The present article reports aggregate results and derived analytical visualisations; the original photographs are not redistributed with this article or its supplementary materials.
+
+Replace **[dataset citation]** with the exact bibliographic record of the prior release. Do not leave the placeholder in a submitted manuscript.
+
+### Scope and limitations
+Prior publication of the dataset and citation of that release establish provenance and attribution only to the extent supported by the exact record. They do not, by themselves, prove that every image was lawfully included in the prior release, that all licences permit this new use, that cloud processing by Roboflow was authorized, or that all privacy/ethics obligations were satisfied. The dataset's actual licence and version-specific terms must be checked before claiming reuse permission.
+
+Gate update:
+- Prior dataset publication: **AUTHOR-REPORTED; EXACT RECORD TO BE MATCHED**.
+- Dataset citation in current manuscript: **AUTHOR-REPORTED; VERIFY exact reference/DOI/version**.
+- Research purpose and reuse for a distinct analysis: **RECORDED**.
+- Reuse rights and scope for all source images: **OPEN pending exact licence/provenance evidence**.
