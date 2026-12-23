@@ -25,7 +25,7 @@ A separate reconstruction was therefore produced from the downloaded V39 Actions
 - ZIP integrity test: PASS.
 - New inference/retraining/source-image review during reconstruction: NONE.
 
-**Reconstructed ZIP SHA-256:** `660019fad6bb1ee5ccd43f8129505b5518552d74149dec22c2a0337597ee536a`  
+**Reconstructed ZIP SHA-256:** `807844ad572cfb9600c35fa36ee35d296035e9774fa8887720e4fadffdd32311`  
 **Reconstructed ZIP size:** approximately 5.1 MB.
 
 The reconstructed archive is a separate local deliverable and is not claimed to be byte-identical to the original V40 ZIP. The binary archive was delivered to the author in the ChatGPT conversation; this Git commit records its provenance and QA, not the binary payload itself.
