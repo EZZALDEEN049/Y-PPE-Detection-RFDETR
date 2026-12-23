@@ -93,3 +93,29 @@ Consequently, the absence of new recruitment or new photography does not automat
 - Run `51335725208` (source commit `213cdca4d546743e41708b2639c7961212c4ce11`) was still `in_progress` at the last status check, with dependency installation running.
 - Run `51335968783` (source commit `1f976b29b02f659a5e53bc54173937b311597891`) was queued/pending at the last status check. It includes the Data curation CRediT correction.
 - The prior V39 ZIP must not be treated as the updated V40 package until a successful run has rebuilt the Word/PDF files, refreshed QA/checksums and committed the new archive. The separate highlights file is currently outside the V39 ZIP.
+
+
+## V40 final author-review package — locally built and verified (2026-12-23)
+
+A complete downloadable author-review ZIP was assembled from the successful V39 artifact `ARRAY_V39_REBUILT_AUTHOR_REVIEW_NOT_FOR_SUBMISSION` (run `50944650046`, artifact `17500071631`). The updated DOCX files were edited directly and all three PDFs were freshly exported in the build environment.
+
+### Package contents and checks
+- Main manuscript: DOCX + PDF, **20 pages**, 6 editable tables.
+- Supplementary S1: DOCX + PDF, **8 pages**, 3 editable tables.
+- Supplementary S2: DOCX + PDF, **7 pages**, 9 editable tables.
+- Separate artwork: **14 PDF files** (4 main + 10 supplementary).
+- Submission support: Highlights and author metadata/declarations checklist.
+- ZIP integrity test: passed.
+- Manifest and SHA-256 checksum list included.
+- Main/S1/S2 DOCX table counts verified as 6/3/9; output PDF page counts verified as 20/8/7.
+- Main manuscript affiliation updated with P.O. Box 6169; CRediT updated to include Data curation.
+- Existing AI-use statement retained verbatim; it still states that only part of the AI-assisted material was reviewed.
+- No experiments, inference, image edits, or numerical data changes were performed.
+
+### Local package checksum
+`ARRAY_V40_FINAL_AUTHOR_REVIEW_PACKAGE_2026-12-23.zip`
+SHA-256: `9bcc534059eea853bc797bcf7f4c02263809e2b2d121d9fa5b1692ace05eff09`
+Size: 5,216,327 bytes.
+
+### Important classification
+This is the **final author-review package**, not a submission-authorized package. The V39 QA claims for pixel-identical independent export are not transferred to the new V40 PDFs; the V40 files received structural, table-count, page-count, artwork-count, font-presence and ZIP-integrity checks. Microsoft Word rendering was not independently tested. AI-output author review, Array human-data policy applicability, the generated Elsevier declarations-tool document, and live portal attestations remain outstanding. Do not describe this package as ready for portal submission.
