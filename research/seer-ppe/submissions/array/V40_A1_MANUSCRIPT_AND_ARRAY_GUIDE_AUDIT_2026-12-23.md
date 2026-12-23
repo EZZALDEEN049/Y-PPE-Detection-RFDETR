@@ -86,3 +86,10 @@ A direct read of Elsevier's linked Human Research policy confirms:
 - Simply blurring a face or obscuring identity is not, by itself, sufficient where consent has not been obtained.
 
 Consequently, the absence of new recruitment or new photography does not automatically establish exemption. The V37 disclosure strategy remains closed as an editorial decision, but a competent institutional/journal determination is still needed to establish whether this retrospective dataset analysis falls within the human-data policy and what evidence/safeguards Array requires. The 31 Child-labelled annotations across 22 images are not verified individuals/ages, but they make the vulnerable-population clause relevant to the determination.
+
+
+### V39 rebuild workflow status after V40 source edits
+- The Array rebuild workflow was automatically triggered by the V40 title-page and CRediT source edits.
+- Run `51335725208` (source commit `213cdca4d546743e41708b2639c7961212c4ce11`) was still `in_progress` at the last status check, with dependency installation running.
+- Run `51335968783` (source commit `1f976b29b02f659a5e53bc54173937b311597891`) was queued/pending at the last status check. It includes the Data curation CRediT correction.
+- The prior V39 ZIP must not be treated as the updated V40 package until a successful run has rebuilt the Word/PDF files, refreshed QA/checksums and committed the new archive. The separate highlights file is currently outside the V39 ZIP.
