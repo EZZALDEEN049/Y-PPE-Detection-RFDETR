@@ -2,7 +2,7 @@
 
 **Ezzaldeen Al-Tayar**
 
-Faculty of Engineering and Information Technology, Taiz University, Taiz, Yemen
+Faculty of Engineering and Information Technology, Taiz University, P.O. Box 6169, Taiz, Republic of Yemen
 
 Corresponding author: azzaltayyar@gmail.com  ·  ORCID 0009-0003-9506-6669
 
