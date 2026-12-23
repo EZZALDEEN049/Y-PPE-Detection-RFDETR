@@ -1,0 +1,4 @@
+- Cross-grid rank agreement was quantified for 48 target detections.
+- 45 of 48 targets yielded estimable cross-resolution coefficients.
+- Mean Spearman correlation was 0.649 across estimable target pairs.
+- Changing gray fill to blur reduced mean paired rank agreement by 0.213.
