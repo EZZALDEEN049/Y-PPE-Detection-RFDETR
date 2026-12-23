@@ -82,3 +82,34 @@ The earlier audit must not be read as saying that the author had supplied no exp
 - The prior statement that V40-A2/A3 cannot be closed merely by inference remains valid; however, the reasons and evidence classification above supersede any broader implication that the author had never explained acquisition, capture, permission or study purpose.
 
 No image was reopened, no model or experiment was run, and no original data were changed during this correction.
+
+
+## Superseding decision based on the author's prior V37 closure conversations
+
+**This section supersedes the earlier interim disposition above wherever it labels V37 editorial/governance handling as still awaiting another round of author explanations or documents.** The author has now supplied the prior decision record showing that V37 was deliberately closed at the manuscript-scope and disclosure level before V38 bibliographic finalization.
+
+### Binding project decisions recovered from the supplied conversation record
+
+1. V37 was reset from repeated document requests to a bounded, defensible data-use and disclosure strategy.
+2. The manuscript distinguishes (i) dataset provenance, (ii) research use, and (iii) publication/redistribution rights.
+3. Author-captured images are described by provenance and the author's role at collection, without asserting blanket ownership.
+4. Images from projects/organizations are not represented as having written permissions where such documents are not available.
+5. External images are handled by reference to the source licence where ascertainable; unresolved external-source material is not redistributed and is subject to exclusion where necessary.
+6. The previously published Y-PPE dataset/version is cited as the source dataset. Original images and source-identifying Roboflow records are not redistributed in the submission supplements.
+7. Roboflow use is described according to the author's account of the project/data and the licence basis he relied upon; the manuscript must not make additional contractual guarantees about Roboflow processing or sublicensing that were not verified.
+8. Child-labelled annotations are not converted into verified ages or counts of distinct children.
+9. The study is described as retrospective analysis of an existing dataset. No ethics approval, waiver or exemption is invented.
+10. The later explicit decision was to close repetitive editorial handling of V37 and proceed to V38 bibliographic finalization, preserving the distinction that public availability is not itself proof of a photo-specific reuse licence.
+
+### Corrected V40 status
+
+- **V40-A2 — CLOSED for the agreed manuscript/disclosure and release-scope treatment under V37.** The approved treatment is provenance-based description, citation of the published dataset, no blanket ownership assertion, no redistribution of original images/source identifiers, source-licence attribution where ascertainable, and exclusion/non-use of unresolved external-source images where necessary. This status is not a legal certification that every third-party photograph has an independently verified licence, and it does not authorize raw-image redistribution.
+- **V40-A3 — CLOSED for the agreed manuscript disclosure treatment under V37.** The approved treatment is an accurate retrospective-study description, no invented approval/waiver/exemption, no inference of age/person counts from Child labels, and no release of identifiable raw images/source records. This status does not mean an institutional approval or exemption document exists; the manuscript must not claim one.
+- **Roboflow contractual terms:** do not reopen a generic request to the author. State only the actual platform use and the author's declared basis; do not assert an unverified right for Roboflow to sublicense or use content beyond the applicable terms.
+- **External-source image handling:** do not ask the author to repeat the previous explanation. Apply the established rule to the actual image set: only include external images where the relevant source-use basis is ascertainable; otherwise exclude the affected image and any dependent public figure/output. Do not require a new full-corpus re-review or per-image site identification, which the author explicitly rejected and which is not a variable in this image-level study.
+
+### Final workflow instruction
+
+V37 is **CLOSED** for the agreed author-provided governance/disclosure strategy. Do not reopen V37 or ask the author again for explanations already recorded. Continue the Array workflow from V39/V40 using this closure decision. Any later image-specific issue discovered in the actual submission files must be handled narrowly against the affected asset, not by reopening the entire dataset-governance discussion. Preserve the overall submission gate for unrelated remaining checks (author declarations, current Array portal requirements, Zenodo v2, final compiled PDF); do not cite V37 as a blanket reason for NO-GO.
+
+This correction records the author's prior decisions. It does not retroactively create third-party licences, institutional approvals, participant/guardian consent records, or contractual terms.
