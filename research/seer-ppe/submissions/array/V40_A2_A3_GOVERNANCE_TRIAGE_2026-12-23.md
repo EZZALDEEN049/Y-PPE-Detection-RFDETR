@@ -113,3 +113,42 @@ No image was reopened, no model or experiment was run, and no original data were
 V37 is **CLOSED** for the agreed author-provided governance/disclosure strategy. Do not reopen V37 or ask the author again for explanations already recorded. Continue the Array workflow from V39/V40 using this closure decision. Any later image-specific issue discovered in the actual submission files must be handled narrowly against the affected asset, not by reopening the entire dataset-governance discussion. Preserve the overall submission gate for unrelated remaining checks (author declarations, current Array portal requirements, Zenodo v2, final compiled PDF); do not cite V37 as a blanket reason for NO-GO.
 
 This correction records the author's prior decisions. It does not retroactively create third-party licences, institutional approvals, participant/guardian consent records, or contractual terms.
+
+
+## V40-A1 — Final manuscript and Array-guide audit (2026-12-23)
+
+### Pinned source inspected
+- Manuscript: `review/2026-12-22-fb90e99f/04_Build/main.md`
+- Manuscript source blob before this pass: `ccc58b2e4575d220941f04223e31d6a605305c46`
+- Abstract: 238 whitespace-delimited words; within Array's 250-word maximum.
+- Keywords: six entries; within the 1–7 range.
+- Article length/type: 20-page regular research article, not a technical note (technical notes are capped at 10 standard-format pages).
+- Single author and corresponding author are identified; ORCID and email are present.
+- Six editable tables and seven editable display equations are recorded in V39 QA.
+- Figure 4's caption already discloses that the conceptual vector schematic was prepared with ChatGPT (GPT-6.2) assistance.
+- Methods paragraph records ChatGPT assistance for code/plot-script drafting, identifies Python/NumPy/SciPy/Pillow/Matplotlib as the reproducibility stack, and states that executable scripts and archived values—not chatbot output—define numerical reproduction.
+
+### Objective correction applied
+The title page previously gave only city/country after the institutional affiliation. Array requires the full institutional postal address. The official Faculty of Engineering and Information Technology material hosted on Taiz University's domain identifies P.O. Box 6169. The title-page affiliation was therefore updated to:
+`Faculty of Engineering and Information Technology, Taiz University, P.O. Box 6169, Taiz, Republic of Yemen`.
+This is a bibliographic/contact-format correction only; it does not change author identity, affiliation, data or scientific content.
+
+### Array-specific submission assets
+A separate editable highlights text file was prepared with four bullets. Each bullet is within the journal's 85-character maximum:
+- Cross-grid rank agreement was quantified for 48 target detections. (66 characters)
+- 45 of 48 targets yielded estimable cross-resolution coefficients. (65 characters)
+- Mean Spearman correlation was 0.649 across estimable target pairs. (66 characters)
+- Changing gray fill to blur reduced mean paired rank agreement by 0.213. (71 characters)
+File: `research/seer-ppe/submissions/array/ARRAY_HIGHLIGHTS_V40_2026-12-23.txt`.
+Highlights are encouraged, not mandatory. A graphical abstract is also encouraged but is not yet prepared as a separate submission asset.
+
+### Items that remain author-dependent or portal-dependent
+1. **AI-use declaration:** current wording states that the author reviewed only part, not all, of the AI-assisted material. Array requires disclosure and author review/verification of AI outputs. Do not replace this statement with a claim of comprehensive review until the author has actually reviewed all AI-assisted text, code, figures and cited sources included in the submission. Once that review is completed, update the declaration to confirm review/editing and full author responsibility. The Methods disclosure and Figure 4 caption are already present; preserve them.
+2. **Competing-interests form:** Array requires completion of its declarations tool and upload of the generated Word declaration. The manuscript paragraph alone does not prove that the separate form exists.
+3. **Corresponding-author postal details:** P.O. Box 6169 is supported by the Faculty's official hosted material. Verify that this is the correct current correspondence address for the author before portal submission; do not invent a street address.
+4. **Human-data policy gate:** Array's current Guide for Authors states that studies involving humans or their data require appropriate institutional approval and informed consent, with an exemption explanation where applicable; identifiable images require explicit written consent, and additional safeguards may apply to vulnerable populations. The manuscript's V37-approved disclosure strategy remains preserved, but the journal's policy applicability cannot be waived by an internal project decision. This must be treated as a journal-compliance determination, not as reopening the V37 discussion. Do not claim approval, exemption, or consent that is not evidenced.
+5. **Separate submission assets:** verify final standalone figure files and both supplements are in the package, with captions, citations, legibility and resolution checked. V39 QA verifies 14 artwork hashes and document integrity, but does not by itself prove portal-ready file mapping or resolution compliance for each figure.
+6. **Portal-only declarations:** verify exclusive submission, publication approval, author list/order, corresponding author, funding, conflicts, data availability, and any required declarations in the live Array submission system. These cannot be completed or attested by repository editing.
+
+### Current decision
+V40-A1 objective manuscript checks are **partially complete**. Abstract length, keyword count, title-page postal-address formatting and highlights draft are addressed. The author AI-output review, separate conflict-of-interest form, human-data policy applicability, final asset inventory and live portal declarations remain open. Do not describe the manuscript as submission-ready until these are resolved. No new experiments, model calls, image edits, or changes to numerical results were made.
