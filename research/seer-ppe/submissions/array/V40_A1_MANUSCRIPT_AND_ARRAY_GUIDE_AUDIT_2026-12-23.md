@@ -72,3 +72,6 @@ V39 QA establishes hashes and document integrity, but not the final mapping of e
 - Array Guide for Authors: https://www.sciencedirect.com/journal/array/publish/guide-for-authors
 - Array title-page, abstract, keywords, highlights, figures, supplements, data and checklist instructions: see sections in the official Guide.
 - Taiz University Faculty material identifying P.O. Box 6169: https://taiz.edu.ye/control/uploads/EngFawzi/ConditionsForAdmissiontoMasters.pdf
+
+### CRediT correction
+Added **Data curation** to the sole author's CRediT roles. This is supported by the recorded author role in collecting, reviewing, selecting and preparing the Y-PPE corpus. The author must still approve the final CRediT statement as part of final manuscript sign-off.
