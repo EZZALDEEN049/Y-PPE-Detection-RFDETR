@@ -312,7 +312,7 @@ The unchanged 17-class PPE detector achieved micro-F1=0.8706 on 459 current-sour
 
 **Declaration of competing interests.** The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. The funding statement describes non-cash support through the Roboflow Research Plan.
 
-**Author contributions (CRediT).** Ezzaldeen Al-Tayar: Conceptualization, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Resources, Project administration, Writing – original draft, Writing – review & editing.
+**Author contributions (CRediT).** Ezzaldeen Al-Tayar: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Resources, Project administration, Writing – original draft, Writing – review & editing.
 
 **Data availability.** The original numerical archive, *PPE Cross-Resolution Reproducibility Archive* (v1), is available through Zenodo [24]. The original photographs and source-identifying records are excluded from public distribution. The supplementary files report the historical and extended cohorts separately. The post hoc residual analysis in Section S2.13 is documented in the project records and has not been verified against the contents of v1.
 
