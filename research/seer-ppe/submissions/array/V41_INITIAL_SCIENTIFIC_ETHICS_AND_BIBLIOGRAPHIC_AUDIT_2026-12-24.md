@@ -74,3 +74,7 @@ The manuscript states that the v1 Zenodo archive is the available numerical arch
 ## 6. Decision
 
 **NO-GO FOR SUBMISSION remains mandatory.** The two first-priority author/institutional gates are (1) formal institutional ethics determination plus source-specific consent/rights disposition, and (2) the author's complete review of all AI-assisted content. The archive/reproducibility mismatch is a third critical release gate. No manuscript edits, data changes, image changes, inference calls, retraining or portal actions were performed in this audit tranche.
+
+
+## Superseding clarification — V41-B (2026-12-24)
+This initial report is superseded where its ethics and Zenodo statements are incomplete. The V42-C2-L1 record closed the manuscript ethics-disclosure drafting task at the author's direction; this is not institutional approval/exemption. Array's current human-studies policy still makes applicability/editorial acceptance a critical open gate. The prior author decision not to send a new institutional request must be preserved unless Array or an authorized institution requires a formal determination. In addition, V37 documents a 44-file Zenodo v2 candidate with 43/43 checksums and offline reproduction of S2.12/S2.13, but explicitly records that no draft was created and public release remains on hold. The current manuscript cites v1 and requires reconciliation only after v2 publication is actually verified. See `V41B_ARRAY_POLICY_AND_ZENODO_RECONCILIATION_2026-12-24.md` for the authoritative updated assessment.
