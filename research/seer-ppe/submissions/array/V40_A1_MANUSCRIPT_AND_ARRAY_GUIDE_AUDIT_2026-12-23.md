@@ -75,3 +75,14 @@ V39 QA establishes hashes and document integrity, but not the final mapping of e
 
 ### CRediT correction
 Added **Data curation** to the sole author's CRediT roles. This is supported by the recorded author role in collecting, reviewing, selecting and preparing the Y-PPE corpus. The author must still approve the final CRediT statement as part of final manuscript sign-off.
+
+
+### Exact Array human-data policy implications confirmed
+A direct read of Elsevier's linked Human Research policy confirms:
+- Research involving human participants, living or deceased, **including their data**, is expected to comply with relevant law/institutional guidelines and appropriate institutional committee approval, with an ethics statement.
+- Informed consent is required for research involving human participants and their data; consent for publication is also addressed.
+- Vulnerable populations, including children, require appropriate safeguards and legal-representative consent where applicable.
+- For publication of identifiable images, explicit written consent is required. Fully anonymized non-identifiable images may not require formal publication consent, but the policy separately requires an appropriate human-research ethics/consent basis for the research itself.
+- Simply blurring a face or obscuring identity is not, by itself, sufficient where consent has not been obtained.
+
+Consequently, the absence of new recruitment or new photography does not automatically establish exemption. The V37 disclosure strategy remains closed as an editorial decision, but a competent institutional/journal determination is still needed to establish whether this retrospective dataset analysis falls within the human-data policy and what evidence/safeguards Array requires. The 31 Child-labelled annotations across 22 images are not verified individuals/ages, but they make the vulnerable-population clause relevant to the determination.
