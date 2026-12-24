@@ -20,7 +20,7 @@ This confirms file-level presence, one-page structure, and font embedding. It do
 
 ## 2. Main manuscript citation sequence
 
-The DOCX has 24 numbered reference entries [1]–[24]. Body citations use Array's numeric square-bracket system. The in-text range [7–9] and [1–4] are present; a naive parser that ignores en-dash ranges can falsely flag references 7–9 as uncited. The full 24-entry list remains sequential. The evidence ledger marks [1]–[23] checked against publisher/proceedings records and [24] deferred to Zenodo version verification.
+The DOCX has 24 numbered reference entries [1]–[24]. Body citations use Array's numeric square-bracket system. The in-text range [7–9] and [1–4] are present; a naive parser that ignores en-dash ranges can falsely flag references 7–9 as uncited. The full 24-entry list remains sequential. A range-aware parser expanded citation ranges and confirmed that all 24 listed references are cited in the manuscript body; no uncited bibliography entry was found. This is a presence/sequence check, not claim-level semantic validation. The evidence ledger marks [1]–[23] checked against publisher/proceedings records and [24] deferred to Zenodo version verification.
 
 A claim-by-claim review of whether every source supports the precise sentence citing it remains outstanding; metadata existence alone does not prove claim relevance.
 
