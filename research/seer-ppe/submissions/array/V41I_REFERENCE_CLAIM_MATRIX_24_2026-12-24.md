@@ -118,3 +118,64 @@ This follow-up inspected additional publisher full-text/abstract pages and proce
 - Finish exact page/section references for every claim in the introduction and related-work comparison table.
 
 **Disposition:** The reference-to-claim matrix is substantially strengthened with publisher-level evidence for [7]–[10], [15], [18], [19], [21]–[23]. V41-I remains **IN PROGRESS** because [1]–[4] full text and [24] Zenodo archive identity are unresolved. No manuscript, supplement, data, figures, or numerical result was edited in this follow-up.
+
+## 7. Final follow-up checks — IEEE papers, Zenodo DOI and Kendall tau-b
+
+### 7.1 IEEE [1]–[4]: accessible evidence versus full text
+
+A targeted search was repeated across IEEE Xplore, scholarly indexes, the project Google Drive account and the existing thesis PDF.
+
+- [1] IEEE Xplore search result confirms title, authors, DASA 2025, conference dates and abstract. The abstract reports an operational RF-DETR Small PPE decision-support system and a localized dataset of more than 2,000 annotated images. The thesis PDF in Drive independently lists this publication with pages 204–208 and the same DOI. No separate conference-paper PDF was located in the connected Drive search; IEEE's PDF endpoint was inaccessible to the current retrieval route. **Full-text reading remains not completed.**
+- [2] IEEE Xplore search result directly exposes the abstract and conference metadata. It characterizes X-RF-DETR as a conceptual detector-plus-XAI framework and describes a proposed validation plan using public PPE data and standard explanation metrics. The thesis PDF independently lists pages 1048–1052 and the same DOI. No separate paper PDF was found in Drive and IEEE's full-text PDF endpoint was inaccessible. **Abstract and metadata verified; full-text reading remains not completed.**
+- [3] The thesis PDF's publication list confirms title, author sequence, conference and accepted/in-press status as of the thesis record. IEEE primary metadata did not render through the retrieval route; secondary indexes report the DOI and a six-layer BIM-integrated framework. **Do not treat the six-layer detail as full-text verified. Full paper not obtained.**
+- [4] The thesis PDF's publication list confirms title, author sequence, conference and accepted/in-press status as of the thesis record. Secondary indexes report the DOI and a matched YOLOv11m/RF-DETR comparison. **Full paper not obtained; exact results and method details are not full-text verified.**
+- A Drive PDF titled “Final version.pdf” is the author's master's thesis, not the four IEEE conference papers. It supports the publication-list metadata and provides the original study context, but cannot substitute for the proceedings papers.
+- The thesis publication list gives the [4] author order as Al-Tayar, Al-Azazi, Saeed, Hassan, Ali, while the current manuscript reference lists Al-Tayar, Al-Azazi, Saeed, Ali, Hassan. This is a **metadata discrepancy requiring reconciliation against the IEEE record/PDF**; do not choose one order based on secondary snippets.
+- The IEEE record for [1] and [2] supports the manuscript's broad claims about prior system development and conceptual XAI framework. It does not establish that the present paper repeats their experiments, nor that prior outputs can be claimed as new contributions. The manuscript should retain its explicit prior-work boundary.
+
+### 7.2 Zenodo [24]: direct resolution and repository searches
+
+Checks performed:
+- DOI landing URL https://doi.org/10.5281/zenodo.24489644: retrieval route returned inaccessible/internal error.
+- Zenodo record URL https://zenodo.org/records/24489644: retrieval route returned inaccessible/internal error.
+- DataCite API URL https://api.datacite.org/dois/10.5281/zenodo.24489644: retrieval route returned inaccessible/internal error.
+- Exact DOI/title searches in web search returned no matching Zenodo record.
+- Exact DOI and archive-title searches in both connected Google Drive accounts returned no matching file/export.
+- GitHub repository search did not locate a DOI metadata export or a deposited-file manifest tied to this DOI.
+- These failures do **not** prove that the DOI is invalid or that the record does not exist. They do mean there is no independently retrieved authoritative record in the current evidence set.
+
+**Required evidence to close [24]:** a working Zenodo record URL or DataCite JSON export supplied from the account; record metadata (title, creators, publication date, version, resource type); version history; file list and sizes; per-file licenses; file checksums; and comparison against the exact v1 archive package cited in the manuscript. The candidate v2 archive must remain distinct from the published v1 record. Do not state that v1 includes S2.13 or that it matches the current candidate until verified.
+
+### 7.3 Kendall tau-b: definition and implementation source
+
+The current manuscript section 2.8 (V38-B protocol) states that Spearman rho and Kendall tau-b were calculated over sixteen registered regions per target, with average ranks for ties. It does not specify the software function, SciPy version, variant parameter, or explicit tie-correction formula in the extracted methods text.
+
+Authoritative methodological/software evidence now located:
+- SciPy scipy.stats.kendalltau documentation explicitly states that the default variant is b, defines tau-b in terms of concordant, discordant and one-variable-only tied pairs, and cites Kendall's 1945 paper on treatment of ties.
+- NIST Dataplot documentation explicitly defines tau-b and the tie-only-in-x and tie-only-in-y terms, and distinguishes tau-a from tau-b.
+- The SAS statistical procedures guide independently defines the tau-b tie correction.
+
+**Recommended citation action:** retain Kendall (1938) [23] for the foundational rank-correlation work and add Kendall (1945), “The treatment of ties in ranking problems,” Biometrika 33(3), 239–251, DOI 10.1093/biomet/33.3.239, together with the exact software documentation/version actually used. Do not claim SciPy's current default was used unless the archived script/environment confirms scipy.stats.kendalltau(..., variant='b'). Add the exact SciPy version from the archived environment lockfile or execution log; if absent, disclose that it was not retained rather than invent it.
+
+**Method location:** Methods §2.8, paragraph beginning “Tie-aware Spearman rho and Kendall tau-b…”, plus reproducibility/software environment statement. Insert formula/definition and software-version citation there, not in the general Introduction.
+
+### 7.4 Definite correction register — awaiting author review
+
+| ID | Location | Proposed correction | Evidence status |
+|---|---|---|---|
+| R20-PAGE | References [20] | Correct pages 9734–9745 to 9737–9748 | Definite, official proceedings record |
+| R4-AUTHORS | References [4] | Reconcile author order: thesis list and current manuscript differ | Open pending IEEE primary metadata |
+| TAUB-DEF | Methods §2.8 | Add tau-b tie-correction definition and Kendall (1945) | Source located; actual code/version still to verify |
+| TAUB-SW | Methods/software statement | Identify exact SciPy function/version and variant=b only if supported by archived code/log | Open |
+| ZENODO-DOI | Data availability / References [24] | Verify DOI, version, metadata, file inventory, licenses and checksums; correct DOI if author record shows a different identifier | Open / release-critical |
+| IEEE-FULLTEXT | Introduction and Table 1 claims [1]–[4] | Check detailed descriptions and exact metrics against proceedings PDFs; avoid claims supported only by abstracts/secondary indexing | Open |
+
+### 7.5 Gate decision
+
+- [1]–[2]: publisher abstract and metadata verified; full paper PDFs not obtained.
+- [3]–[4]: thesis publication-list metadata and secondary index data available; authoritative full proceedings records/PDFs not obtained; [4] author-order discrepancy open.
+- [24]: unresolved; no record/files/license/checksum verified.
+- Kendall tau-b: authoritative definition source located; actual computation implementation/version not yet independently confirmed from archived code.
+- Reference [20] pagination: correction confirmed, but not yet applied to manuscript.
+
+**V41-I remains IN PROGRESS.** No manuscript, supplement, numerical result, dataset, archive, or bibliography was modified. The reference matrix and audit register were updated only.
