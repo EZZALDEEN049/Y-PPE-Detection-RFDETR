@@ -1,0 +1,58 @@
+# V43-08 — Consolidated Array manuscript source set and closeout register
+Date: 2026-12-24
+Status: **CONSOLIDATED WORKING SOURCE — NOT FINAL_SUBMISSION_APPROVED**
+
+## 1. Consolidated source files
+
+1. Main manuscript: [ARRAY_MANUSCRIPT_V43_08_CONSOLIDATED_WORKING_2026-12-24.md](ARRAY_MANUSCRIPT_V43_08_CONSOLIDATED_WORKING_2026-12-24.md)
+2. Supplement S1: [ARRAY_SUPPLEMENT_V43_08_S1_CONSOLIDATED_2026-12-24.md](ARRAY_SUPPLEMENT_V43_08_S1_CONSOLIDATED_2026-12-24.md)
+3. Supplement S2: [ARRAY_SUPPLEMENT_V43_08_S2_CONSOLIDATED_2026-12-24.md](ARRAY_SUPPLEMENT_V43_08_S2_CONSOLIDATED_2026-12-24.md)
+4. Author metadata/declarations working sheet retained separately: [ARRAY_AUTHOR_METADATA_AND_DECLARATIONS_V40_2026-12-23.md](ARRAY_AUTHOR_METADATA_AND_DECLARATIONS_V40_2026-12-23.md)
+5. V41-I reference and calculation audit: [V41I_REFERENCE_CLAIM_MATRIX_24_2026-12-24.md](V41I_REFERENCE_CLAIM_MATRIX_24_2026-12-24.md)
+
+## 2. Integrated changes carried into V43-08
+
+- V41-I prior-work corrections: references [1]–[4] are described only at the level supported by publisher/indexed bibliographic records and abstracts. Detailed unsupported claims about the prior studies' datasets, metrics and protocols were removed. Full-text inspection is not claimed.
+- Kendall tau-b: local concordant/discordant/tie-count implementation retained; unit test and independent cross-check documented; Kendall (1945) added as reference [25] and the Methods citation updated. SciPy is not falsely named as the implementation used.
+- Zenodo: Data Availability and reference [24] now identify published version 2, DOI 10.5281/zenodo.25508469. Version 1 remains separately identified as DOI 10.5281/zenodo.24489644. The concept DOI is 10.5281/zenodo.24489643.
+- Archive integrity: uploaded v2 ZIP matched the Zenodo record capture's MD5 and displayed size; 43/43 internal SHA-256 entries matched; archived reproduction and diagnostic scripts completed successfully.
+- Author CRediT: Data curation was reconciled with the V40 author metadata worksheet.
+- S1 and S2 are carried forward without altering experimental values, denominators, target identities or interpretations.
+
+## 3. Preserved scientific results and boundaries
+
+No detector retraining, new inference, Test access, numerical-result editing, or changes to original research data were performed in this consolidation. Main and supplementary scientific results remain sourced from the previously audited V38-B/V34-A ledgers and archives. The historical ten-target cohort (S1) and separate 48-target extension (S2) remain distinct and are not pooled.
+
+## 4. Checks performed on V43-08 source set
+
+- Main manuscript has 25 numbered references; [25] is Kendall (1945), DOI 10.1093/biomet/33.3.239.
+- Main manuscript's Methods tau-b citation points to [25].
+- Data Availability and reference [24] point to Zenodo v2 DOI 10.5281/zenodo.25508469.
+- The v1 DOI is not silently substituted or conflated with v2.
+- The reference-scope limitation for [1]–[4] is explicitly disclosed.
+- S1 and S2 were copied as separate consolidated source files; no experimental content was regenerated or modified.
+
+## 5. Gates that remain open — do not label this package submission-ready
+
+1. **Human/ethics and institutional applicability:** the manuscript accurately states the absence of a documented formal approval/waiver and lack of separate research-specific consent/guardian evidence where applicable. A retrospective computational design does not itself establish exemption. Array's applicability determination and any required institutional determination remain unresolved.
+2. **Image/source rights and release scope:** source-by-source permissions and third-party rights for research use, cloud processing, derivative outputs and public release are not independently evidenced for every source. The archive excludes original photographs, but derivative publication rights still require final rights review.
+3. **Author final proof and AI review:** the manuscript still states that only part of AI-assisted material has been reviewed. The author must actually complete review of the entire final manuscript, citations, code-derived figures, tables and interpretations and confirm accountability. Do not convert this to full review before it happens.
+4. **Publisher declarations:** the Elsevier/Array-generated Declaration of Interests Word document and any required portal declarations have not been generated or verified.
+5. **Final render and artwork cross-check:** V43-08 is Markdown source. A new Word/PDF build, visual inspection of all seven equations, figure/caption mapping, table pagination, font embedding and S1/S2 artwork links have not been performed for this revision.
+6. **Portal transfer:** exact live Array portal inventory, current transferred-submission status, generated PDF approval and author approval have not been checked or executed.
+7. **Bibliographic scope:** [1]–[4] full texts were not inspected; detailed claims have been removed, which closes the current manuscript's claim-support gate. Do not reintroduce detailed claims without primary full-text verification.
+
+## 6. Release decision
+
+**V43-08 = CONSOLIDATED WORKING MANUSCRIPT + S1 + S2.**
+**V43-08 ≠ FINAL_SUBMISSION_APPROVED.**
+
+The reference-review gate V41-I is closed by scope correction; the Kendall tau-b implementation gate is closed; Zenodo v2 archive integrity/reproduction checks are passed. The separate ethics, rights, author-proof, publisher-form, final-render and live-portal gates remain open. No author signature or institutional approval is inferred.
+
+## 7. Next deterministic build sequence
+
+1. Resolve the ethics/institutional and source-rights release determinations using existing project evidence and any genuinely required institutional response.
+2. Obtain the author's completed full-content review and approval of the AI disclosure.
+3. Generate the current publisher-required declarations output.
+4. Build DOCX/PDF and S1/S2 final formats from these exact V43-08 sources; perform full visual and cross-document QA.
+5. Compare the rebuilt file inventory with the existing transferred Array portal record, then obtain author approval of the publisher-generated PDF.
