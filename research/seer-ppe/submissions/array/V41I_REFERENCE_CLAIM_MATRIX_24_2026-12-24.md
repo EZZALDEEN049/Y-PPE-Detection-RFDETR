@@ -179,3 +179,22 @@ Authoritative methodological/software evidence now located:
 - Reference [20] pagination: correction confirmed, but not yet applied to manuscript.
 
 **V41-I remains IN PROGRESS.** No manuscript, supplement, numerical result, dataset, archive, or bibliography was modified. The reference matrix and audit register were updated only.
+## 8. Author-supplied Zenodo v2 preview evidence (PDF received 2026-12-24)
+
+Inspected the four-page author-supplied PDF titled “PPE Cross-Resolution Reproducibility Archive _ Zenodo2.pdf”. The embedded Zenodo page images and extracted text show:
+- Record title: PPE Cross-Resolution Reproducibility Archive; creator: Ezzaldeen Al-Tayar; resource type Dataset; publisher Zenodo.
+- The preview displays “Published December 22, 2026 | Version v2”, but also explicitly states that this is a preview of a new record version that has not yet been published. Therefore, the PDF documents a **v2 preview**, not proof that v2 was publicly published at capture time.
+- The displayed version citation/DOI is 10.5281/zenodo.25508113. This is distinct from the manuscript's previously cited 10.5281/zenodo.24489644. The PDF does not identify the latter as v1 and does not provide a v1 version history or parent-record metadata.
+- The archive description declares 459 Validation-image evaluation results; 48 targets across 24 images; 5,120 perturbation-response records; rank agreement statistics including Kendall tau-b; 264 AUC results and 2,904 curve points; gray/blur comparisons; 4,984 successful requests; 14 figures; scripts, dependencies and SHA-256 checksums.
+- The preview says v2 adds retrospective deletion-curve floor audit S2.12 and exploratory raw-score non-additivity analysis S2.13. These are described as descriptive, not causal or additive attribution evidence.
+- Licensing scope on page 2: MIT applies to original Python analysis code; CC BY 4.0 applies only to eligible derived numerical data files. The text expressly excludes automatic licensing of third-party materials and says figures and accompanying prose are not separately licensed by this deposit.
+- The record description states that original photographs, raw bounding boxes, detector weights and direct source identifiers are excluded. It also cautions that excluding direct identifiers alone does not establish complete anonymization.
+- The record limits interpretation to conditional sensitivity-map consistency under the specified detector, target-selection and perturbation protocols; it disclaims causal explanation fidelity, independent-site generalization and worker-level safety compliance.
+
+### Effect on V41-I
+
+This author-supplied PDF is direct documentary evidence for the contents and stated licensing scope of the displayed **v2 preview** and for the DOI string 10.5281/zenodo.25508113. It does not independently verify the public status of the preview, the contents or checksums of downloadable files, the v1 DOI/version, the v1-to-v2 version relationship, or that the manuscript's existing DOI 10.5281/zenodo.24489644 resolves to the claimed v1 archive.
+
+**Required next verification:** obtain the live public record (or Zenodo/DataCite JSON export) after v2 publication, and the v1 record/version metadata. Compare the v1 and v2 file inventories, per-file checksums and licenses. Until then, do not replace the manuscript's v1 DOI with the v2 DOI, and do not describe v2 as a published public record solely from this preview PDF.
+
+**No manuscript, supplement, DOI citation, numerical result, archive file or bibliography was modified.** This section records only the newly supplied documentary evidence.
