@@ -56,3 +56,24 @@ The reference-review gate V41-I is closed by scope correction; the Kendall tau-b
 3. Generate the current publisher-required declarations output.
 4. Build DOCX/PDF and S1/S2 final formats from these exact V43-08 sources; perform full visual and cross-document QA.
 5. Compare the rebuilt file inventory with the existing transferred Array portal record, then obtain author approval of the publisher-generated PDF.
+
+## 8. Array-specific final editorial gate review — 2026-12-24
+
+The current official Array Guide for Authors was checked. The manuscript is in scope for computer vision / AI, and Array accepts regular research papers. The guide also requires editable DOC/DOCX (single column), 3–5 Highlights of no more than 85 characters each, declarations of competing interests through Elsevier's tool with the generated Word document uploaded, AI-use disclosure before References, and compliance with human-participant/image-consent requirements. See https://www.sciencedirect.com/journal/array/publish/guide-for-authors.
+
+### Corrections applied to V43-08 source
+- Corrected reference [20] proceedings pagination to 9737–9748.
+- Removed internal square-bracket release-gate/editorial labels from the Ethics and AI declaration paragraphs, replacing them with plain factual statements of what is and is not documented.
+- Preserved the statement that formal ethics approval/exemption, research-specific consent and guardian permission (where applicable) are not established in the reviewed record.
+- Preserved the requirement that the author independently reviews and approves the complete final manuscript and AI-assisted content; no claim of completed full author review was added.
+
+### Critical submission decision
+**NO-GO for final submission at this time.** Array's current human-studies instructions require appropriate institutional approval for studies involving humans and informed consent, and require explicit written consent for identifiable participant images; additional safeguards may apply to vulnerable populations. The project record states that photographs include people, contains 31 Child-labelled annotations across 22 images, does not contain documented research-specific consent or guardian permissions, and has no formal ethics approval/exemption identifier or institutional determination. The author-reported agreement to photography during routine field work and organizational permission for research use are distinct from research consent, guardian permission, ethics approval, and consent for publication of identifiable images. The current manuscript accurately discloses these limits, but a disclosure does not satisfy a requirement that may apply. The institutional applicability determination and source-specific permission scope must be resolved before submission; the assistant cannot create or infer them.
+
+### Additional submission blockers
+- The AI disclosure is factually transparent but does not establish that the author has completed the required full review of all AI-assisted material and approved the final version.
+- The Elsevier Declaration of Interests tool must be completed by the author; the resulting DOCX is not present in the consolidated source set.
+- Current V43-08 Markdown sources have not yet been rendered into a matching final DOCX/PDF/S1/S2 file set in this build. The older V40 Word/PDF outputs are not V43-08 and must not be relabelled as such.
+- Figure and derived-output publication rights must be assessed against source-specific permissions and the actual items to be released.
+
+**Final disposition:** V43-08 remains the consolidated scientific source. It is not a final submission package, and no FINAL_SUBMISSION_APPROVED status is assigned. The newly corrected reference pagination and editorial prose do not change scientific data or results.
