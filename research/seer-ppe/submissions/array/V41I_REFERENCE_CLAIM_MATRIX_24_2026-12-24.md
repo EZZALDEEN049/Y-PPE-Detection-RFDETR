@@ -236,3 +236,40 @@ ZIP SHA-256: `0dc9d2e5703bd47b4fe47e72b54c090633429418483cea16349c78be087f8863`.
 - Kendall tau-b definition: source found; exact computation software/version still to be tied to archived execution environment if stated in Methods.
 
 **No manuscript, supplement, numerical result, dataset content, or DOI citation was modified.** The ZIP was audited in place; no inference, hosted request, training, or Test access was performed.
+## 10. Author-supplied Zenodo published-record evidence — PDF inspected 2026-12-24
+
+Input: `PPE Cross-Resolution Reproducibility Archive _ Zenodo.pdf` (five-page capture of the Zenodo record). The record screenshot is materially stronger than the earlier v2 preview PDF and supersedes its provisional DOI interpretation.
+
+### Record identity and version lineage shown in the supplied PDF
+- Page 1 displays **Published December 22, 2026 | Version v2**, title “PPE Cross-Resolution Reproducibility Archive”, creator Al-Tayar, Ezzaldeen, resource type Dataset, and access label Open.
+- Page 3 explicitly lists two versions: **v2 — Dec 22, 2026 — DOI 10.5281/zenodo.25508469**; **v1 — Nov 24, 2026 — DOI 10.5281/zenodo.24489644**.
+- Page 3 explicitly states the all-versions DOI is **10.5281/zenodo.24489643**, which resolves to the latest version.
+- Page 4 repeats the v2 DOI 10.5281/zenodo.25508469 and provides the citation: Al-Tayar, E. (2026). PPE Cross-Resolution Reproducibility Archive [Dataset]. Zenodo.
+- Therefore the v1 DOI previously cited in the manuscript, 10.5281/zenodo.24489644, is now directly corroborated by the supplied version-history screenshot. The earlier concern that the DOI might be wrong is resolved at the documentary-evidence level.
+- The correct v2 DOI is **10.5281/zenodo.25508469**, not the provisional DOI 10.5281/zenodo.25508113 shown in the earlier preview PDF. Treat 25508113 as a stale/preview identifier and do not cite it.
+
+### Published file and metadata evidence
+- Page 2 lists `PPE_Cross_Resolution_v2.zip`, total size displayed as 778.5 kB, MD5 `192b56d3c3f439e77a58fe90e3d3898b`.
+- Page 2 displays archive-level license labels MIT and CC-BY-4.0 and repeats the record's restricted scope: MIT for original Python analysis code; CC BY 4.0 only for eligible derived numerical data; third-party materials are not automatically covered; figures and accompanying prose are not separately licensed by this deposit.
+- Page 5 shows the record's JSON export control and technical metadata created/modified Dec 22, 2026.
+- The supplied record capture is documentary evidence of a published, open v2 record and its displayed version history. It is not itself a live API response or a downloaded Zenodo JSON export.
+
+### Cross-check against the separately uploaded v2 ZIP
+- The separately uploaded `PPE_Cross_Resolution_v2.zip` was previously audited: 43/43 payload files matched the internal SHA256SUMS manifest, and the two offline reproduction/diagnostic scripts passed.
+- The new Zenodo PDF gives an external MD5 and displayed file size for the published ZIP. A direct byte-for-byte identity claim requires computing MD5 and exact byte size of the separately uploaded ZIP and comparing those values with the screenshot. The earlier SHA-256/internal-manifest checks do not by themselves establish identity with the Zenodo-hosted bytes.
+
+### V41-I status impact
+- v1 DOI identity: **DOCUMENTARILY VERIFIED** from the supplied version-history screenshot (page 3).
+- v2 DOI identity: **DOCUMENTARILY VERIFIED** as 10.5281/zenodo.25508469 (pages 3–4).
+- all-versions DOI: **DOCUMENTARILY VERIFIED** as 10.5281/zenodo.24489643 (page 3).
+- v2 published/open status: **DOCUMENTARILY VERIFIED** from page 1's published/open display, subject to the limitation that the evidence is a user-supplied capture rather than a live record/API retrieval.
+- exact equality of uploaded ZIP and Zenodo-hosted ZIP: **PENDING MD5 + byte-size comparison**.
+- DOI v2 discrepancy: previous provisional DOI 10.5281/zenodo.25508113 is superseded; use 10.5281/zenodo.25508469.
+
+### Required manuscript action — not yet applied
+- If the manuscript's Data Availability statement cites v1, retain **10.5281/zenodo.24489644** if v1 is the intended archived version.
+- If it cites the updated archive version, cite **10.5281/zenodo.25508469**.
+- If it intends to cite the record independent of version, cite **10.5281/zenodo.24489643** and state which version was used for the reported results.
+- Do not silently replace the v1 DOI with v2: select the citation based on the actual archived package underlying the manuscript and supplements.
+
+**No manuscript, supplement, bibliography, numerical result or archive was modified in this step. The supplied PDF was used as documentary evidence only.**
