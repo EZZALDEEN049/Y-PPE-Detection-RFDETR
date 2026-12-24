@@ -77,3 +77,44 @@ No entry means that the source independently validates the present study's resul
 
 ## 5. Decision
 V41-I remains IN PROGRESS pending: (a) full-text/page-level verification for [1]–[4], [7]–[10], [15], [18]–[19], [21]–[23] as needed; (b) final publisher metadata exports for [2]–[4] and [19]; and (c) live Zenodo v1 record/file/license/checksum verification. The matrix is a claim-mapping and triage artifact, not a declaration that all 24 references are fully verified.
+
+
+## 6. Follow-up source inspection — 2026-12-24
+
+This follow-up inspected additional publisher full-text/abstract pages and proceedings records. It does not close every full-text check.
+
+### Further verified source details and claim support
+
+- [1] IEEE Xplore metadata/abstract confirms the paper presents an RF-DETR Small PPE decision-support system, a localized Yemen dataset of over 2,000 annotated images, and reports high precision/recall. The IEEE page was not accessible for full-text inspection in this pass; exact numerical metrics and dataset details still require PDF inspection. Source: IEEE Xplore document 11499131.
+- [2] Secondary scholarly indexing gives the DOI, DASA 2025 pages 1048–1052 and a conceptual XAI framework with a proposed validation plan. The IEEE primary page/PDF was not accessible. Do not cite the summary as full-text verification.
+- [3] Secondary indexing confirms title, author list, eSmarTA 2026 and DOI. The claimed six-layer design-science framework appears in a secondary summary only; the IEEE primary paper was not retrieved. Full-text claim verification remains open.
+- [4] Secondary indexing confirms title, author list, eSmarTA 2026 and DOI; summary describes a matched YOLOv11m/RF-DETR comparison on Y-PPE. IEEE primary paper not retrieved. Full-text claim verification remains open.
+- [7] Elsevier ScienceDirect article preview gives authors, journal metadata, and abstract. It explicitly describes YOLO + RT-DETR with WBF, scene recognition and symbolic context reasoning; reports mAP@50 0.905 and 33 FPS. Direct support for this related-work description is confirmed from the publisher abstract. Avoid adding exact metrics to this manuscript unless needed.
+- [8] Elsevier ScienceDirect article preview gives authors and metadata; abstract explicitly describes YOLOv11+GhostConv+CBAM, multimodal visual relationship modelling, scene graphs, rule graphs and work-at-height compliance. It reports mAP@50 0.924 and Recall@100 0.89. Direct support for the broad description is confirmed from publisher abstract.
+- [9] Frontiers full-text page and PDF are accessible. It describes a Sentry–Judge pipeline using YOLOv11m and SAM 3, a confidence-based gate and mask-coverage verification, with reported FAR/DR/FPS. The manuscript's summary as a hybrid second-stage absence-detection approach is supported. Do not confuse this source's method with the present study's method or imply comparative evaluation.
+- [10] MDPI publisher full-text page is accessible and confirms title, authors, DOI and 2026 publication details. Its work is PPE-focused Vision Transformer explainability, not equivalent to target-matched perturbation explanations for object detectors. Cite as PPE-specific XAI context only.
+- [15] Elsevier full text/abstract confirms D-MFPP, D-Deletion, single-stage detectors, industrial/robotic settings, and analysis of mask count, model size and image resolution. The manuscript's broad summary is supported. The paper reports that D-Deletion is useful when multiple same-class elements appear and D-MFPP can be an alternative to D-RISE under fewer masks.
+- [18] Elsevier publisher page/abstract confirms IntegraXAI integrates instance-specific heatmaps, NMF concept discovery and Sobol sensitivity; evaluates DETR, YOLOv5 and Faster R-CNN on COCO; and compares against Grad-CAM++, D-RISE, ODAM/CRAFT variants. Broad summary is supported. Do not imply this paper evaluates the current cross-resolution estimand.
+- [19] Springer full chapter page confirms authors, chapter title, CCIS vol. 3180, pages 191–206, online publication 18 November 2026, and a detection-loss explanation score jointly accounting for classification confidence and localization. The existing manuscript citation is bibliographically correct in listing 2027 as the edited-volume year, while the online-first date is 2026. It is a relevant object-detection XAI metric paper; not a direct benchmark of the present cross-resolution method.
+- [21] MDPI full-text page confirms the 44-page systematic review, bibliographic data and review structure. The full text includes sections on dataset quality, generalization, real-time deployment, interpretability, explainability and ethical/privacy issues. It supports broad field-level synthesis; any detailed statement about a specific limitation should cite the relevant section/table, not the review generically.
+- [22] JSTOR record confirms Spearman (1904), title, journal, volume 15 issue 1, pages 72–101, DOI 10.2307/1412159. It is the historical foundation for rank association, but the specific tie-handling convention in this implementation should be documented separately.
+- [23] Oxford Academic issue record confirms Kendall (1938), Biometrika 30(1–2), pages 81–93, DOI 10.1093/biomet/30.1-2.81. It supports the original rank-correlation measure. If the manuscript specifically says tau-b and uses tie correction, cite a modern authoritative definition or software documentation for tau-b rather than relying solely on this original paper.
+- [24] Direct Zenodo record and DOI resolution attempts did not return an accessible landing page in this pass. The exact DOI string therefore remains unverified. This is a hard stop for claims that v1 public deposit and its files/licenses/checksums were verified. Do not infer nonexistence from the failed lookup.
+
+### Corrections and manuscript locations
+
+1. **Definite bibliography correction:** Reference [20], bibliography entry, change pages 9734–9745 to 9737–9748. NeurIPS official indexing lists 9737–9748.
+2. **Method citation qualification:** Methods §2.6, where Kendall tau-b is defined/used, add a source that explicitly defines tau-b and its tie correction; [23] alone is insufficient evidence for the implementation convention.
+3. **Related-work qualification:** Introduction paragraph 4 and Table 1: describe [6], [11], [12], and [20] as general or classification-origin background, not detector-specific evidence. References [14]–[19] are more directly detection-specific.
+4. **Prior-work caveat:** Introduction paragraph 2/Table 1: [1]–[4] establish the reported prior-work sequence only to the degree of available abstracts/metadata; do not use them to claim full-text validation until IEEE PDFs are inspected.
+5. **Data availability:** Data availability statement: keep Zenodo v1 record as author-cited but not independently verified; explicitly do not assert verified public files, license scope, or checksum correspondence. Resolve DOI and inspect record/file inventory before claiming reproducibility archive validation.
+6. **Claim specificity:** Introduction §3: use [7]–[10], [15], [18], [19], [21] only for their supported subject/method context. Do not imply the current study implements CA4PPE, scene graphs, Sentry–Judge, ViT explanations, D-MFPP/D-CRISP/IntegraXAI, or the Springer detection-loss metric.
+
+### Remaining blockers for closure
+
+- Obtain and inspect the IEEE PDFs for [1]–[4], including first pages and relevant method/result pages.
+- Obtain a resolvable Zenodo v1 record or author-supplied export/snapshot and verify DOI, metadata, files, license, checksums, and version history.
+- Confirm the exact software implementation and tie convention for Kendall tau-b; add a suitable modern source if required.
+- Finish exact page/section references for every claim in the introduction and related-work comparison table.
+
+**Disposition:** The reference-to-claim matrix is substantially strengthened with publisher-level evidence for [7]–[10], [15], [18], [19], [21]–[23]. V41-I remains **IN PROGRESS** because [1]–[4] full text and [24] Zenodo archive identity are unresolved. No manuscript, supplement, data, figures, or numerical result was edited in this follow-up.
