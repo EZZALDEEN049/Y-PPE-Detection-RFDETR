@@ -323,7 +323,7 @@ Supplementary File S1 preserves the **historical** ten-target signed-sensitivity
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
-During the preparation of this work, OpenAI ChatGPT was used to support manuscript organization, language drafting and editing, literature-reference checks, research-code drafting and data-derived figure scripting based on the author's experimental archives, and drafting the conceptual vector workflow schematic (Figure 4; GPT-6.2). Generated draft text, code and visualizations were subject to reproducible numerical and document-quality checks, but those checks do not replace the author's independent scientific judgment. No primary research photos were created or edited with generative-image tools for this manuscript. The author has authorized disclosure of the actual AI-assisted activities described here and in the Methods. The author reports having reviewed part, but not all, of the AI-assisted material. **[FINAL AUTHOR PROOF: complete the remaining human review/edit and confirm responsibility for the final submitted article.]**
+During the preparation of this work, OpenAI ChatGPT was used to support manuscript organization, language drafting and editing, literature-reference checks, research-code drafting and data-derived figure scripting based on the author's experimental archives, and drafting the conceptual vector workflow schematic (Figure 4; GPT-6.2). Generated draft text, code and visualizations were subject to reproducible numerical and document-quality checks, but those checks do not replace the author's independent scientific judgment. No primary research photos were created or edited with generative-image tools for this manuscript. The author has authorized disclosure of the actual AI-assisted activities described here and in the Methods. The author reports having reviewed part, but not all, of the AI-assisted material. The author remains responsible for independently reviewing and approving the complete final manuscript and all AI-assisted material before submission; this declaration does not substitute for that approval.
 
 ## References
 
@@ -365,7 +365,7 @@ During the preparation of this work, OpenAI ChatGPT was used to support manuscri
 
 [19] R. Zieni, F. Picard, L. Belmerhnia, G. Spathoulas, W. Quadrini, and P. Giudici, “Explainability metrics for object detection models,” in *Explainable Artificial Intelligence. xAI 2026*, *Commun. Comput. Inf. Sci.*, vol. 3180, pp. 191–206, 2027, doi: 10.1007/978-3-032-45476-8_10.
 
-[20] S. Hooker, D. Erhan, P.-J. Kindermans, and B. Kim, “A benchmark for interpretability methods in deep neural networks,” in *Adv. Neural Inf. Process. Syst.*, vol. 32, pp. 9734–9745, 2019. [Online]. Available: https://proceedings.neurips.cc/paper/2019/hash/fe4b8556000d0f0cae99daa5c5c5a410-Abstract.html
+[20] S. Hooker, D. Erhan, P.-J. Kindermans, and B. Kim, “A benchmark for interpretability methods in deep neural networks,” in *Adv. Neural Inf. Process. Syst.*, vol. 32, pp. 9737–9748, 2019. [Online]. Available: https://proceedings.neurips.cc/paper/2019/hash/fe4b8556000d0f0cae99daa5c5c5a410-Abstract.html
 
 [21] A. Barlybayev, M. Milosz, N. Amangeldy, G. Li, B. Razakhova, A. Tazhibay, A. Nazyrova, and Z. Lamasheva, “Systematic review of computer-vision technologies for personal protective equipment compliance monitoring,” *Computers*, vol. 15, no. 6, Art. no. 388, 2026, doi: 10.3390/computers15060388.
 
