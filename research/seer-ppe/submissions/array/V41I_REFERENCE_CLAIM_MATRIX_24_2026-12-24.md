@@ -273,3 +273,14 @@ Input: `PPE Cross-Resolution Reproducibility Archive _ Zenodo.pdf` (five-page ca
 - Do not silently replace the v1 DOI with v2: select the citation based on the actual archived package underlying the manuscript and supplements.
 
 **No manuscript, supplement, bibliography, numerical result or archive was modified in this step. The supplied PDF was used as documentary evidence only.**
+### 10.1 Exact hosted-file identity check completed
+
+Computed MD5 and byte size for the separately uploaded `PPE_Cross_Resolution_v2.zip` and compared them with the Zenodo record screenshot on page 2:
+- Local uploaded ZIP size: **778,538 bytes** (778.538 kB decimal; displayed by Zenodo as 778.5 kB).
+- Local uploaded ZIP MD5: **192b56d3c3f439e77a58fe90e3d3898b**.
+- Zenodo screenshot MD5: **192b56d3c3f439e77a58fe90e3d3898b**.
+- Zenodo screenshot size: **778.5 kB**.
+
+**Result: exact MD5 match and displayed size match.** This establishes that the separately uploaded ZIP is byte-identical to the file represented by the supplied Zenodo v2 record screenshot, to the strength of the MD5 digest and size evidence. Combined with the prior 43/43 SHA-256 internal manifest verification and successful reproduction scripts, the v2 archive-file identity and integrity checks are now PASS.
+
+Remaining limitation: the evidence is the user's captured Zenodo record page, not an independent live Zenodo API retrieval. The captured record nevertheless explicitly shows the record as Published/Open and gives version DOI, v1 DOI and concept DOI.
