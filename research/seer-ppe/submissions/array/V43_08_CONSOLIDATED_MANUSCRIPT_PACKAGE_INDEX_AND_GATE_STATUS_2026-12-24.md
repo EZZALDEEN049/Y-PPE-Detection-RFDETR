@@ -77,3 +77,13 @@ The current official Array Guide for Authors was checked. The manuscript is in s
 - Figure and derived-output publication rights must be assessed against source-specific permissions and the actual items to be released.
 
 **Final disposition:** V43-08 remains the consolidated scientific source. It is not a final submission package, and no FINAL_SUBMISSION_APPROVED status is assigned. The newly corrected reference pagination and editorial prose do not change scientific data or results.
+
+## 10. V43-09 — Array human-data policy determination (2026-12-24)
+
+A live read of the official Array Guide (section "Studies in humans", lines 349–367) establishes that Array requires appropriate institutional approval for studies involving humans and their data; informed consent and publication consent are addressed separately; identifiable images require explicit written consent; and any exemption/non-review position must be explained with the basis and safeguards. Elsevier's human-research policy additionally addresses vulnerable populations and legal representatives.
+
+The present project is retrospective and involves no new recruitment, photography or intervention, but it analyzes an image corpus depicting people. The existing record documents capture-time agreement as author-reported, organizational permission as author-reported, no separate research-specific consent, no formal ethics approval/exemption determination, 31 Child-labelled annotation instances across 22 images (not verified ages or unique children), and guardian permission unavailable where applicable. Metadata removal is not proof of full anonymity. Excluding raw images from public release reduces dissemination risk but does not itself settle the ethics-review/consent requirements for the underlying secondary use.
+
+**V43-09 conclusion: NO-GO for submission pending written determination by the competent institutional ethics/research-governance body and final exclusion/clearance of any person-identifiable or unresolved-rights visual material.** V41-E's prior author instruction not to initiate an institutional request is triggered by the live Array rule explicitly requiring appropriate institutional approval and an exemption rationale where applicable. This reopens only the narrow institutional applicability determination; it does not reopen the already adopted historical ethics narrative or ask the author to repeat prior answers. No approval or exemption is invented. The existing V42-C2-L1 request draft may be adapted for this specific publisher-policy trigger; no request was sent in this audit.
+
+Detailed determination: `V43_09_ARRAY_HUMAN_DATA_POLICY_APPLICABILITY_DETERMINATION_2026-12-24.md`.
