@@ -96,7 +96,7 @@ The archived 8×8 accounting records 1,068 model calls: eight original baselines
 
 The exact ten targets and eight source-image identities were reused for a 4×4 analysis without resampling targets or repeating original baselines. This follow-up used 496 hosted detector calls (eight new blur endpoints, 128 cell calls, 360 intermediate curve calls). It generated 40 curves (saliency and seeded-random order, each in deletion and insertion directions); 39 AUCs were valid. A target's 4×4 saliency-deletion curve was invalidated by an ambiguous match at the second deletion point, and its AUC was left **null**, not imputed.
 
-Each 4×4 region was matched by exact pixel coordinates to the corresponding four 8×8 subregions. Signed score drop was divided by its cell's original-image pixel-area fraction. The four fine values were pooled as an area-weighted mean and compared with the directly occluded coarse region's normalized value. Over the sixteen aligned regions per target, Spearman ρ [22] (average ranks for ties), Kendall τ-b [23] (tie-aware) and overlap of the four top-ranked regions were computed. Ties in the top-four ranking were resolved in row-major order; negative sensitivities remained in the comparisons. Spatial coefficients are descriptive summaries on dependent cells and targets; no cell-level independence test was performed.
+Each 4×4 region was matched by exact pixel coordinates to the corresponding four 8×8 subregions. Signed score drop was divided by its cell's original-image pixel-area fraction. The four fine values were pooled as an area-weighted mean and compared with the directly occluded coarse region's normalized value. Over the sixteen aligned regions per target, Spearman ρ [22] (average ranks for ties), Kendall τ-b [25] (tie-aware) and overlap of the four top-ranked regions were computed. Ties in the top-four ranking were resolved in row-major order; negative sensitivities remained in the comparisons. Spatial coefficients are descriptive summaries on dependent cells and targets; no cell-level independence test was performed.
 
 ### 2.7. Auditing, compute accounting and reporting
 
@@ -374,3 +374,5 @@ During the preparation of this work, OpenAI ChatGPT was used to support manuscri
 [23] M. G. Kendall, “A new measure of rank correlation,” *Biometrika*, vol. 30, nos. 1–2, pp. 81–93, 1938, doi: 10.1093/biomet/30.1-2.81.
 
 [24] E. Al-Tayar, *PPE Cross-Resolution Reproducibility Archive*, version 1, Zenodo, 2026, doi: 10.5281/zenodo.24489644. [dataset]
+
+[25] M. G. Kendall, “The treatment of ties in ranking problems,” *Biometrika*, vol. 33, no. 3, pp. 239–251, 1945, doi: 10.1093/biomet/33.3.239.
