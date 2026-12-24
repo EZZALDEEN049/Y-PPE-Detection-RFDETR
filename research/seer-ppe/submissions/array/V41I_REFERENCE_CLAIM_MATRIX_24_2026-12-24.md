@@ -198,3 +198,41 @@ This author-supplied PDF is direct documentary evidence for the contents and sta
 **Required next verification:** obtain the live public record (or Zenodo/DataCite JSON export) after v2 publication, and the v1 record/version metadata. Compare the v1 and v2 file inventories, per-file checksums and licenses. Until then, do not replace the manuscript's v1 DOI with the v2 DOI, and do not describe v2 as a published public record solely from this preview PDF.
 
 **No manuscript, supplement, DOI citation, numerical result, archive file or bibliography was modified.** This section records only the newly supplied documentary evidence.
+## 9. Direct audit of author-uploaded v2 ZIP — 2026-12-24
+
+Input: `PPE_Cross_Resolution_v2.zip` (user-uploaded).
+ZIP SHA-256: `0dc9d2e5703bd47b4fe47e72b54c090633429418483cea16349c78be087f8863`.
+
+### Integrity and structure
+- ZIP opens successfully; 44 entries total, comprising 43 payload files plus `SHA256SUMS.txt`.
+- The manifest contains 43 file entries. All 43 payload files were independently SHA-256 hashed and matched the manifest; no missing, unlisted or mismatched payload files were found.
+- Archive includes 14 vector PDF figures, Figure_4.svg, analysis scripts, data dictionaries, licenses, dependencies, CSV/JSON/JSONL numerical records.
+- CSV row counts include: validation_metrics 459; target_manifest 48; perturbation_scores 5,120; spatial_agreement 48; auc_results 264; curve_points 2,904; residual_regions 960; residual_targets 64; operator_comparison 16.
+
+### Reproduction checks actually executed
+- `python -B analysis/reproduce.py`: exit code 0; emitted status PASS. Recomputed TP=3297, FP=806, FN=174; precision 0.8035583719; recall 0.9498703544; micro-F1 0.8706099815; target mean rho 0.6489788815; image mean rho 0.6507583876; bootstrap interval 0.5949574146–0.7043504902; gray mean 0.6942587985; blur mean 0.4810924370; 264 AUC results; 4,984 successful calls.
+- `python -B analysis/check_diagnostics.py`: exit code 0; historical checks passed (99 computed AUCs, one undefined); S2.12 passed; S2.13 passed with 960 regional records and all four summary groups verified. Paired image bootstrap reproduced as −0.0028276258 with descriptive interval −0.0177426755 to 0.0061864309.
+- The Python process emitted an environment startup traceback to stderr from an unrelated spreadsheet warmup hook, but both requested scripts completed with exit code 0 and the expected PASS messages on stdout. This environment warning did not originate in the archive scripts.
+
+### Licensing and scope read from archive files
+- `LICENSE.md` and `README.md` consistently specify MIT for original analysis code and CC BY 4.0 for eligible derived numerical records only; figures/prose are not separately licensed; no rights are granted to source photos, third-party assets, detector weights, hosted services or identifying records.
+- The archive states that raw photographs, source crosswalks, boxes, credentials, raw detector payloads and model weights are excluded. It cautions that pseudonymization does not guarantee anonymity and that Child labels do not establish age or work status.
+- `requirements.txt` describes the offline figure-recreation environment, not the historical hosted inference environment.
+
+### Effect on Zenodo verification
+- The uploaded ZIP is internally consistent and independently reproducible for its archived checks. It is strong evidence for the technical contents of the v2 candidate.
+- The ZIP does not contain an authoritative Zenodo record metadata export or a signed/publication receipt, and it does not establish that the v2 preview was publicly published.
+- The uploaded PDF preview states v2 DOI `10.5281/zenodo.25508113`; the previously cited v1 DOI `10.5281/zenodo.24489644` remains unverified. The archive itself does not establish the v1 DOI or version lineage.
+- Therefore the v2 technical-package audit is **PASS**, while public Zenodo publication/version metadata and v1 identity remain **OPEN**.
+
+### Gate status update
+- v2 archive integrity: **PASS (43/43 SHA-256 entries)**.
+- v2 numerical reproduction: **PASS**.
+- S2.12/S2.13 diagnostic reproduction: **PASS**.
+- Component license statements inside archive: **consistent with preview description; rights ownership/third-party clearance not independently proven**.
+- Zenodo v2 public publication status: **OPEN — preview PDF explicitly said unpublished at capture time**.
+- Zenodo v1 DOI and version relationship: **OPEN**.
+- IEEE [1]–[4] full-text checks: **OPEN**.
+- Kendall tau-b definition: source found; exact computation software/version still to be tied to archived execution environment if stated in Methods.
+
+**No manuscript, supplement, numerical result, dataset content, or DOI citation was modified.** The ZIP was audited in place; no inference, hosted request, training, or Test access was performed.
