@@ -284,3 +284,39 @@ Computed MD5 and byte size for the separately uploaded `PPE_Cross_Resolution_v2.
 **Result: exact MD5 match and displayed size match.** This establishes that the separately uploaded ZIP is byte-identical to the file represented by the supplied Zenodo v2 record screenshot, to the strength of the MD5 digest and size evidence. Combined with the prior 43/43 SHA-256 internal manifest verification and successful reproduction scripts, the v2 archive-file identity and integrity checks are now PASS.
 
 Remaining limitation: the evidence is the user's captured Zenodo record page, not an independent live Zenodo API retrieval. The captured record nevertheless explicitly shows the record as Published/Open and gives version DOI, v1 DOI and concept DOI.
+## 11. Kendall tau-b implementation audit — 2026-12-24
+
+### Source-code finding
+- Inspected `research/seer-ppe/tools/analyze_v34a_spatial_map_alignment.py` at the audited branch. The script defines a local `kendall_tau_b(x, y)` function; it does not call `scipy.stats.kendalltau`.
+- The implementation explicitly counts concordant pairs (C), discordant pairs (D), ties only in x (T_x), and ties only in y (T_y), skips pairs tied in both, and returns `(C-D) / sqrt((C+D+T_x)(C+D+T_y))`. This is the standard Kendall tau-b coefficient.
+- Inspected `research/seer-ppe/tests/test_v34a_spatial_map_alignment.py`. It includes a tie-handling unit test with expected tau-b = 0.5.
+- Inspected `research/seer-ppe/requirements-min.txt`: NumPy >=1.24 and SciPy >=1.10 are broad package requirements for the project, not evidence that SciPy's tau implementation was used for this statistic.
+- Inspected the v2 archive scripts and `requirements.txt`: archive reproduction/figure scripts do not import or invoke SciPy for Kendall tau-b. The archive stores precomputed tau values; its reproduction scripts verify stored summaries and regenerate figures rather than recalculating tau from raw paired rankings.
+
+### Independent numerical cross-check
+- Reimplemented the exact repository function in an isolated check and compared it with `scipy.stats.kendalltau(..., variant='b')` on seven cases: tied in x/y, concordant, discordant, mixed ties, and constant-rank degeneracy.
+- All defined coefficients agreed to floating-point precision: 0.5, -1.0, 1.0, -0.875 and 1.0. In the two constant-vector cases, both methods returned an undefined result (repository `None`; SciPy `NaN`).
+- This verifies the mathematical implementation against SciPy's reference behavior on the tested cases. It is not a full proof over all possible inputs, but the implementation and test are transparent and auditable.
+
+### Methodological disposition
+- The earlier action “identify the exact SciPy version actually used” is **not applicable** to the V34-A tau-b calculation because the project implementation is custom Python, not SciPy.
+- Do not add a SciPy version claim to the manuscript unless a separate analysis path is found that actually calls SciPy for tau-b.
+- Retain Kendall (1938) as the foundational rank-correlation citation and add Kendall (1945), “The treatment of ties in ranking problems,” Biometrika 33(3), 239–251, DOI 10.1093/biomet/33.3.239, for the tie-adjusted tau-b definition. The current SciPy documentation is useful as an independent methodological cross-check, not as the software actually used.
+- Recommended Methods §2.8 wording should state that tau-b was calculated using the explicit concordant/discordant/tie-count formula implemented in `analyze_v34a_spatial_map_alignment.py`; it should not name SciPy as the computational engine.
+
+### Kendall gate status
+**PASS — formula, source implementation and unit-test evidence verified; no SciPy runtime version needs to be asserted for this calculation.**
+
+## 12. IEEE [1]–[4] final retrieval status
+
+Repeated searches were made for the exact DOI/title records and IEEE PDF endpoints. Search-index results confirm [1] publisher metadata and abstract; [2] metadata/abstract and a secondary record with pages 1048–1052; [3] and [4] metadata are corroborated by secondary indexing and the thesis publication list. The IEEE stampPDF endpoints could not be retrieved through the current web/connector route. The connected Drive searches did not return the four individual proceedings PDFs; the available “Final version.pdf” is the author's thesis, not those conference papers.
+
+Consequently, [1]–[4] full-text verification remains **OPEN**. Abstracts and secondary metadata must not be represented as full-text review. Exact detailed claims and results should remain qualified until the proceedings PDFs are inspected.
+
+### Specific metadata checks to perform when PDFs are available
+- [1]: first-page author/title/DOI/pages; dataset size and exact model results on the relevant methods/results pages.
+- [2]: first-page metadata; conceptual versus implemented status; exact description of the proposed validation plan.
+- [3]: first-page metadata and author sequence; confirm six-layer architecture and BIM/AHP-TOPSIS details from the paper itself.
+- [4]: first-page author sequence (current manuscript differs from thesis publication list); confirm detector variants, matched split/protocol and reported metrics.
+
+**V41-I remains IN PROGRESS solely on the full-text review of IEEE references [1]–[4] and any resulting claim/bibliographic corrections. Kendall tau-b implementation gate is closed. No manuscript, supplements, results or bibliography were modified.**
