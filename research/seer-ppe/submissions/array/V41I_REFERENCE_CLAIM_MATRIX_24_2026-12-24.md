@@ -320,3 +320,34 @@ Consequently, [1]–[4] full-text verification remains **OPEN**. Abstracts and s
 - [4]: first-page author sequence (current manuscript differs from thesis publication list); confirm detector variants, matched split/protocol and reported metrics.
 
 **V41-I remains IN PROGRESS solely on the full-text review of IEEE references [1]–[4] and any resulting claim/bibliographic corrections. Kendall tau-b implementation gate is closed. No manuscript, supplements, results or bibliography were modified.**
+
+## 13. V41-I closure decision — prior-publication evidence scope correction (2026-12-24)
+
+### Decision
+**V41-I reference-review gate: CLOSED WITH CLAIM-SCOPE CORRECTION.** The absence of the four complete conference PDFs is no longer treated as a manuscript-blocking gap because the manuscript has been revised so that no detailed method, numerical result, dataset protocol, or performance claim from [1]–[4] is used as evidentiary support.
+
+### Evidence hierarchy and what is actually established
+- [1] IEEE Xplore publisher record and abstract retrieved. It establishes the publication title, authors, conference, DOI and abstract-level description of an RF-DETR-based PPE decision-support system using a localized dataset of over two thousand annotated images. It does not establish the exact corpus inventory, historical split metrics, or detailed experimental protocol used in earlier drafts.
+- [2] DOI/title/author/conference/page metadata and an indexed abstract retrieved from a secondary bibliographic index. The abstract describes X-RF-DETR as a conceptual explainable/trustworthy PPE decision-support framework and describes a proposed validation plan. It does not support the earlier draft's assertion that [2] reported a completed 300-image comparison or supplied the present archived 8×8/4×4 measurements. Those unsupported attributions have been removed.
+- [3] DOI/title/author/conference metadata corroborated by an indexed bibliographic record. The manuscript now characterizes it only at title/topic level as BIM-integrated explainable PPE vision; it makes no detailed claim about its architecture, layers, metrics, or results.
+- [4] DOI/title/author/conference metadata corroborated by an indexed bibliographic record. The manuscript now characterizes it only at title/topic level as a YOLOv11m/RF-DETR comparison; it makes no detailed claim about its dataset splits, matched protocol, metrics, or outcomes.
+- Full-text inspection of [1]–[4] was not performed. This is stated in the manuscript's related-work comparison basis and prior-dissemination disclosure; no abstract or secondary metadata is represented as full-text review.
+
+### Corrective manuscript actions applied
+Created ARRAY_MANUSCRIPT_V43_07_REFERENCE_SCOPE_CORRECTED_2026-12-24.md as a new working revision; prior V43-06A source remains unchanged.
+1. Replaced detailed claims about [1]–[4] with cautious descriptions supported by available bibliographic records and indexed abstracts.
+2. Corrected [2]: it is described as a conceptual framework with a proposed validation plan, not as a completed empirical 300-image study or source of the present cross-resolution results.
+3. Removed unsupported historical claims attributed to [1]/[4], including exact confidence and validation/test F1 values, from the comparison paragraph. The manuscript now points to its own archived manifests for the present corpus inventory and current analysis inputs.
+4. Reframed Table 1 as a conservative title/abstract-level scope comparison and explicitly states that it is neither a full-text review nor a dataset-level overlap audit.
+5. Retained [1]–[4] for transparent prior-dissemination disclosure, but no scientific result in the present paper depends on inaccessible full-text details from those records.
+6. Added Kendall (1945), DOI 10.1093/biomet/33.3.239, as the primary tie-treatment citation for tau-b; Methods now cites it for the tie-aware coefficient. The local tau-b implementation gate remains PASS and does not claim SciPy as the computational engine.
+
+### Remaining limits — explicitly non-blocking for this reference gate
+- The four conference full texts have not been inspected; consequently, detailed comparisons, exact prior-study metrics and fine-grained overlap statements are intentionally absent.
+- The author must still certify the accuracy of prior-publication disclosures, resource reuse rights, image provenance and any text/figure reuse. Bibliographic metadata cannot establish permissions or authorship.
+- This closure does not close the separate image-rights, ethics/release, final author-review, or final package-build gates recorded elsewhere in the project.
+
+### Validation rule
+The [1]–[4] reference gate may be reopened only if a new manuscript revision reintroduces a detailed claim that depends on information unavailable from the verified bibliographic records/abstracts, or if primary bibliographic metadata is contradicted by publisher records. Otherwise, further attempts to obtain the PDFs are not required to support the revised manuscript's limited claims.
+
+**Final V41-I status: CLOSED.** Kendall tau-b implementation: PASS. IEEE [1]–[4]: bibliographic identity and abstract/title-level scope documented; full-text claims deliberately excluded. Manuscript revision created and original numerical results, data, and prior source files left unchanged.
