@@ -60,3 +60,12 @@ The existing Roboflow RF-DETR Small model has **17 original categories**. The ch
 - The local working manuscript is not uploaded to the public repository. Its filename/metadata/title-page version mismatch must be reconciled before freezing.
 
 The public manuscript state is: **methods substantially drafted; exploratory image-level feasibility evidence recorded; worker-level risk-control evidence pending**. Full draft, confidential materials and unpublished detailed wording are intentionally omitted from this public repository.
+
+
+## 2026-12-28 author-publication audit and related-work boundary
+- Added the initial [author publication audit](AUTHOR_PUBLICATION_AUDIT_2026-12-28.md), [publication register](AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv), and [author-overlap matrix](AUTHOR_OVERLAP_MATRIX_2026-12-28.md).
+- Core author self-citations should be limited to the directly relevant RF-DETR decision system, X-RF-DETR, YOLOv11m-vs-RF-DETR comparison, BIM-integrated explainable PPE work, and the ScienceDirect cross-domain YOLO11m paper. Cite adjacent BIM/digital-twin/risk works only where a specific contextual claim requires them.
+- The new cross-domain article's ScienceDirect screenshot shows DOI 10.1016/j.rineng.2026.114954, *Results in Engineering*, Volume 33, Article 114954, issue date March 2027. The full author panel and online-first date, and independent DOI/Crossref metadata, remain to be verified; treat the reference as provisional until then.
+- Explicitly exclude claims of novelty for PPE detection with RF-DETR, detector–XAI integration, YOLOv11m/RF-DETR comparison on Y-PPE, BIM-XAI PPE integration, multi-seed PPE evaluation and cross-domain PPE evaluation. SRAC-PPE must demonstrate a distinct worker-level risk-calibration contribution.
+- Do not infer journal quartile from venue name. Conference papers are not Q-ranked journals; Results in Engineering quartile requires year/category-specific Scopus/SJR/JCR verification.
+- Bibliographic audit does not close data, annotation, calibration, independent-test or baseline gates. The manuscript remains not submission-ready.
