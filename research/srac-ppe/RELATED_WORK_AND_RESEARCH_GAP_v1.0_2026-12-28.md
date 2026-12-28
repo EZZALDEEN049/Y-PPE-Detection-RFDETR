@@ -1,0 +1,211 @@
+# SRAC-PPE — Related Work, Research Gap, and Contribution Boundary
+**Version:** 1.0  
+**Evidence cut-off:** 28 December 2026  
+**Project:** Shift-aware Risk-Adaptive Calibration for PPE Monitoring (SRAC-PPE)  
+**Status:** Targeted literature synthesis and manuscript-section draft; **not a completed systematic review, not a preregistration, and not evidence of empirical superiority**.
+
+---
+
+## 1. Executive research judgement
+
+The current literature does **not** support positioning SRAC-PPE as the first worker-level PPE monitor, the first uncertainty-aware PPE decision system, the first calibrated PPE classifier, the first selective-review PPE pipeline, or the first cross-site construction detector.
+
+Several close 2026 studies now cover those components directly:
+
+- TCSS-Net reports worker-level PPE safety-state inference, anatomical PPE evidence, environmental counterfactual regularization, visibility/degradation/epistemic uncertainty, calibration metrics, and manual review in underground construction.
+- Sentry–Judge reports worker-level PPE-absence decisions, uncertainty-triggered verification with SAM 3, worker–PPE association, false-alarm reduction, and real-time throughput.
+- Akhazhanov et al. report video-recording-disjoint PPE person-crop classification, three independent training runs, temperature scaling, ECE, and operational-condition analysis.
+- Seong et al. report cross-site construction object-detection generalization across 11 sites and five unseen test sites; Wang et al. report PPE non-compliance detection with additional external evaluation on two unseen construction sites.
+- CA4PPE and Yi et al. already model context-dependent requirements, visual relationships, and regulation-aligned compliance reasoning.
+
+The defensible SRAC-PPE position is therefore much narrower:
+
+> **A target-domain, worker-level risk-certification and feasibility study for a fixed PPE detector, testing whether false-clearance and uncontained-violation risks can be bounded with finite, acquisition-group-independent violation labels under explicitly defined source-to-target shift, while accounting for missed workers and policy/ground-truth separation.**
+
+This is a candidate contribution, not a demonstrated result. The paper must compare established risk-control methods and strong calibrated/selective baselines. If adequate independent target-domain labels cannot be obtained, the manuscript must report the statistical infeasibility and remain a feasibility/audit study; it must not claim a validated safety guarantee.
+
+## 2. Manuscript-ready Related Work (English draft)
+
+### 2.1. PPE detection and the limits of detector-centric evaluation
+
+Computer-vision-based PPE monitoring has progressed from conventional object detectors toward multi-stage recognition, transformer-based perception, and context-aware safety assessment. Recent systematic evidence syntheses show that YOLO-family detectors dominate the published PPE literature, while transformer-based methods remain less represented. They also identify recurring threats to external validity, including small or proprietary datasets, limited cross-dataset evaluation, class imbalance, incomplete reporting of precision and recall, and a shortage of field-deployment evidence [1]. Consequently, high mAP values on a single benchmark should not be interpreted as evidence that a system can safely clear an individual worker under operational conditions.
+
+Recent detector-oriented work has improved the recognition of small or distant non-compliance cues. Wang et al. developed a multi-scale YOLOv10-based detector for five PPE non-compliance categories and additionally evaluated it on imagery from two previously unseen construction sites [2]. In a broader construction-object-detection setting, Seong et al. proposed Cross-Hard Negative Mining and evaluated generalization across 11 sites, including five unseen test sites, with evidence transferred across YOLO, Faster R-CNN, and DETR families [3]. These studies establish that cross-site detection and external-site evaluation are already active research directions. They also show why SRAC-PPE must not claim novelty merely from evaluating a detector on another dataset or from reporting site-separated mAP.
+
+Detector-level robustness is nevertheless distinct from the reliability of a downstream safety decision. A detector may localize PPE objects accurately while failing to identify the worker to whom an item belongs, failing to account for workers it did not detect, or assigning a CLEAR decision despite insufficient evidence. Accordingly, detection metrics remain necessary diagnostic measures, but they are not substitutes for worker-level decision-risk estimands.
+
+### 2.2. Worker-level compliance, association, and task context
+
+PPE compliance is not equivalent to the independent detection of a worker and one or more PPE objects. The system must establish whether the relevant item is worn by the particular worker, whether the corresponding body region is observable, and whether the item is required for that worker's task or location. Context-aware reasoning is already represented in recent literature. CA4PPE combines object detection, scene recognition, and symbolic context-dependent safety rules [4], while Yi et al. use visual relationships and regulation-aligned scene graphs to assess PPE connection requirements in work-at-height scenarios [5]. Thus, scene context, rule-based reasoning, and worker–PPE relations cannot be presented as novel SRAC-PPE components by themselves.
+
+Two 2026 studies create particularly close overlap with worker-level decision support. Vaghani's Sentry–Judge system uses a YOLOv11m screening stage and uncertainty-triggered SAM 3 verification for ambiguous PPE-absence cases. It reports worker-level false-alarm and detection-rate outcomes and analyses alternative worker–PPE association rules [6]. Its published limitations include a gating score derived from worker-detection confidence, empirically selected thresholds, and the need for a calibrated multi-term uncertainty score and transfer evaluation. Zhang's TCSS-Net goes further by constructing anatomical worker topology, modelling visibility and PPE evidence, applying environmental-invariance and PPE-sensitivity counterfactual constraints, and producing worker-level safety decisions with visibility, degradation, and epistemic uncertainty plus manual review [7]. It reports worker-level macro-F1, alarm recall, false-alarm rate, ECE, Brier score, NLL, and review rate.
+
+These papers invalidate broad claims that worker-level PPE assessment, uncertainty-aware review, anatomical association, or environment-aware safety reasoning are unprecedented. They do not, however, make all downstream risk questions equivalent. In particular, empirical false-alarm rates and calibration scores are not the same estimand as the probability of incorrectly clearing a true violation, and neither automatically provides a finite-sample upper confidence bound on that conditional risk.
+
+### 2.3. Calibration, reproducibility, and operational robustness
+
+Confidence calibration is important because a decision threshold based on an uncalibrated score does not have a stable probabilistic interpretation. Huseljic et al. systematically evaluated uncertainty calibration in pretrained object detectors, including behaviour under distributional changes and the treatment of missing object predictions [8]. Therefore, neither detector calibration under shift nor accounting for missed detections can be claimed as a new statistical concept in SRAC-PPE.
+
+Within PPE monitoring, Akhazhanov et al. evaluated a two-stage person-detection and multi-label PPE-classification pipeline using 1,807 construction-site images and 7,580 person crops. Their protocol separated video recordings across partitions, trained the same classifier in three independent runs, selected attribute-specific validation thresholds, and assessed temperature scaling, ECE, camera-to-worker distance, worker density, and camera-acquisition conditions [9]. Importantly, their quantitative classifier evaluation did not include the upstream person-detector errors, missed workers, or end-to-end worker-level decision risk. This distinction leaves room for a carefully designed end-to-end risk evaluation, but it rules out claiming that repeated training, temperature scaling, or operational-stratum analysis is itself new in PPE research.
+
+Calibration metrics such as ECE, Brier score, and NLL characterize aspects of probabilistic reliability; they do not, by themselves, guarantee that a prespecified conditional safety risk is below a user-defined tolerance. A system can have a modest average calibration error and still exhibit an unacceptable false-clearance rate in a rare but safety-critical subgroup. SRAC-PPE must therefore report calibration diagnostics as supporting evidence and treat explicit risk control as a separate inferential task.
+
+### 2.4. Finite-sample risk control and distribution shift
+
+Finite-sample risk control is an established area of statistical learning. Conformal Risk Control extends conformal prediction to bounded monotone losses and includes extensions for multiple risks and distribution shift [10]. The Learn-Then-Test framework formulates risk calibration as multiple testing and provides finite-sample guarantees for selecting predictive algorithms without retraining the underlying model [11]. More recently, Almeida et al. developed high-probability risk control under covariate shift by weighting calibration losses with importance weights; their evaluation includes synthetic fraud detection and image classification, not PPE compliance [12].
+
+These methods establish that Bonferroni correction, exact binomial confidence limits, conformal risk control, and weighted risk calibration are not new SRAC-PPE theory. The relevant methodological question is how to define and validate the safety-specific loss, sampling unit, target population, and calibration/test relationship. A conventional one-sided Clopper–Pearson bound applied to independent target-domain violation units can provide a conservative finite-sample bound under the corresponding binomial/exchangeability assumptions. It does **not** automatically guarantee risk under arbitrary source-to-target or calibration-to-test distribution shift. If calibration and test units are drawn from different target distributions, the standard bound is not justified without additional assumptions or a shift-aware method.
+
+The distinction is critical. SRAC-PPE can study a frozen source-trained detector on a shifted target domain and calibrate its decision threshold using a separate target-domain calibration sample. A target-domain risk bound is then defensible only for a target test population exchangeable with that calibration population at the prespecified independent sampling unit. A claim about a further unseen site, or about a target distribution that differs from the calibration sample, requires an explicit shift model and a justified method such as weighted risk control, together with support-overlap and density-ratio assumptions. Merely calling an external dataset “OOD” does not establish a distribution-shift guarantee.
+
+### 2.5. Author's prior work and separation of contributions
+
+The author's previous publications establish substantial parts of the SRAC-PPE research lineage. The 2025 RF-DETR decision-system paper reports the earlier PPE detector and decision-support programme [13]. X-RF-DETR already combines PPE detection with explainability and trustworthy decision-support concepts [14]. The 2026 YOLOv11m-versus-RF-DETRs paper reports an earlier detector comparison on the Y-PPE programme [15], while the BIM-integrated explainable-vision paper establishes a prior BIM/XAI safety-integration direction [16]. The author's publisher-screenshot record for a bidirectional multi-seed YOLO11m cross-domain paper is also a potential direct overlap; its complete byline, online-first date, and DOI metadata remain provisional in the publication audit and must be verified before it is cited as a formally published item [17].
+
+Accordingly, SRAC-PPE must not present RF-DETR PPE detection, the Y-PPE dataset, detector/XAI integration, the YOLOv11m–RF-DETR comparison, BIM/XAI integration, multi-seed evaluation, or cross-domain PPE evaluation as newly invented contributions. These works should be cited to document provenance and prevent duplicate publication of earlier findings. The new paper must identify exactly which data, model outputs, analyses, and experiments are newly produced for SRAC-PPE.
+
+## 3. Research gap and precise positioning
+
+### 3.1. What is already addressed
+
+The targeted review identifies established prior work in:
+1. PPE object detection and explicit non-compliance detection.
+2. Cross-dataset and cross-site construction object detection.
+3. Person-centred PPE classification, repeated training, and probability calibration.
+4. Worker-level PPE safety decisions, uncertainty modelling, and manual review.
+5. Anatomical worker–PPE association and regulation/context-aware reasoning.
+6. General finite-sample risk control, including extensions for covariate shift.
+
+These areas are not valid novelty claims for SRAC-PPE in isolation.
+
+### 3.2. The narrower unresolved question
+
+Within the targeted search conducted for this revision, the closest PPE systems predominantly report empirical classification/detection metrics, worker-level false-alarm or alarm-recall measures, calibration diagnostics, and validation-selected decision thresholds. The review did not identify a directly equivalent PPE study that jointly operationalizes and empirically tests all of the following:
+
+- a **conditional false-clearance risk** for workers who are independently adjudicated as violating a PPE requirement;
+- an **uncontained-violation risk** that additionally counts ground-truth workers missed by the detector and erroneous runtime NOT_REQUIRED decisions;
+- explicit separation between prospectively available runtime policy information and retrospective ground-truth labels;
+- risk-threshold selection using a finite, independently sampled target-domain violation calibration set, with simultaneous uncertainty control over the prespecified threshold/risk family;
+- a declared **NO FEASIBLE THRESHOLD / abstain** outcome when the available violation-label budget cannot support the requested risk tolerance; and
+- a held-out evaluation whose acquisition groups are independent of score fitting and risk calibration, with a clearly stated target-domain exchangeability or shift assumption.
+
+This is a **provisional application-and-evaluation gap**, not a claim that the underlying statistical tools are new. It remains subject to broader database searching and direct inspection of additional closely related studies. The novelty claim should be retained only if the completed experiments implement every relevant element and demonstrate a substantive result or a useful, reproducible feasibility boundary.
+
+### 3.3. Proposed contribution statement (conditional)
+
+> This study evaluates a fixed, previously trained PPE detector through a worker-level selective decision layer that separates runtime PPE-policy information from retrospective ground truth and explicitly accounts for undetected workers. Using independently sampled target-domain violation units, it assesses whether prespecified false-clearance and uncontained-violation risk tolerances can be supported with finite-sample confidence under a stated calibration-to-test sampling assumption. It further characterizes the relationship between target-label budget, attainable risk bounds, CLEAR coverage, and human-review burden, comparing the proposed operating policy with calibrated and selective baselines. The study does not propose a new detector architecture or a new general-purpose conformal-risk theorem.
+
+This wording must be weakened if the study uses only image-level labels, non-independent frames, historical model scores, or a target calibration sample that is not exchangeable with the test population.
+
+## 4. Risk estimands that must remain distinct
+
+Let Y_i=1 indicate an independently adjudicated worker-level PPE violation in a context where the relevant PPE is required. Let D_i(t) be the decision at CLEAR threshold t.
+
+- **False-clearance risk (FC):**
+  R_FC(t) = P(D_i(t)=CLEAR | Y_i=1, PPE required).
+- **Uncontained-violation risk (UC):**
+  R_UC(t) = P(D_i(t) in {CLEAR, UNDETECTED, erroneous NOT_REQUIRED} | Y_i=1, PPE required).
+- **Accepted-CLEAR violation proportion (AC):**
+  R_AC(t) = P(Y_i=1 | D_i(t)=CLEAR).
+
+An upper bound on R_FC does not bound R_AC. The latter requires a representative all-worker target-test sample and complete worker inventory; a violation-enriched or case-control sample cannot estimate it without appropriate sampling weights and a justified design.
+
+The runtime policy input (REQUIRED / NOT_REQUIRED / UNKNOWN and its prospective source) must be distinct from the offline ground-truth requirement label. An UNKNOWN or conflicting runtime policy must not produce CLEAR. The evaluator may use retrospective truth to score the decision, but the deployed policy must never read that truth.
+
+## 5. Statistical feasibility and the meaning of domain shift
+
+The current candidate protocol considers two risk families (FC and UC), nine prespecified CLEAR thresholds, and family-wise delta=0.05. The committed exact-binomial planning script gives the following minimum independent violation counts for the FC target alpha_FC=0.05:
+
+- 115 independent violation units if zero FC errors are observed;
+- 159 independent violation units if one FC error is observed.
+
+These are planning calculations, not measured performance, and they assume independent adjudicated violation units and the stated multiplicity correction. Multiple workers or frames from the same camera/video/acquisition group must not be counted as independent trials. The sampling unit and any cluster-aware alternative must be prespecified.
+
+The existing harmonized Y-PPE nine-class archive contains only 14 no_helmet object annotations in 12 test images according to the current project audit. These are not independently adjudicated worker-level violations and cannot support the proposed risk guarantee. The 48-image public cross-dataset probe is image-level exploratory evidence, not worker-level target risk calibration. Thus the existing evidence does not meet the sample or label requirements for a confirmatory SRAC-PPE risk claim.
+
+The paper must distinguish:
+- **Source-to-target shift:** the frozen detector is evaluated on a target domain that differs from its training data.
+- **Target calibration-to-test exchangeability:** the independent target calibration and target test units are sampled from the same target population. This is a separate assumption.
+- **Cross-site generalization:** testing on sites not represented in model development or target calibration. This requires independently verified site provenance and cannot be inferred from random image splits or a single external dataset.
+
+If target calibration and test are exchangeable within a defined target site/population, the paper may make a target-population-specific claim. It must not generalize that claim to arbitrary unseen sites. If calibration-to-test covariate shift is present, standard binomial bounds are insufficient; a shift-aware procedure and its assumptions must be explicitly justified.
+
+## 6. Experimental requirements implied by the literature
+
+1. **Freeze the detector and data lineage.** Preserve the original RF-DETR Small 17-class model identity. Do not conflate it with the separate harmonized nine-class Y-PPE archive or with historical YOLO11m results.
+2. **Audit source overlap.** Document training-source provenance, exact/near duplicates, camera/session/video groups, and permission to use target data.
+3. **Construct complete worker-level reference data.** Annotate every worker, including workers missed by the detector; independently record visibility, PPE wearing state, applicable task/site requirement, and indeterminate cases.
+4. **Separate runtime policy from evaluation truth.** Runtime policy must come from a prospective rule source. Offline labels must not leak into deployment decisions.
+5. **Use group-disjoint partitions.** Separate score fitting, target risk calibration, and final test by acquisition group; use site-disjoint partitions if claiming unseen-site generalization.
+6. **Compare strong baselines.** Include a fixed detector threshold, a properly fitted/calibrated worker score, selective-review baselines at matched review budgets, and an established risk-control baseline (e.g., LTT/CRC). If using covariate-shift weighting, state and test the density-ratio/support assumptions.
+7. **Report both safety and utility.** Report FC and UC counts/bounds, CLEAR coverage, REVIEW rate, detector-missed worker frequency, policy disagreement, per-site results, calibration diagnostics, and the sampling unit. Report AC only if the test sample is representative.
+8. **Prespecify infeasibility.** If no threshold satisfies the risk constraints, disable automatic CLEAR and report NO FEASIBLE THRESHOLD. Do not relax the risk tolerance after observing test outcomes.
+
+## 7. Claim-to-evidence rules
+
+| Proposed claim | Current status | Evidence required before use |
+|---|---|---|
+| “The system is worker-level.” | Not yet established for SRAC-PPE. | Complete worker inventory and worker–PPE matching, including missed workers. |
+| “The system is calibrated.” | Not established by the 48-image probe. | Proper worker-level calibration evaluation on a disjoint calibration/test design; report more than ECE alone. |
+| “The system controls false-clearance risk.” | Not established. | Prespecified finite-sample bound on independent adjudicated target-domain violation units. |
+| “The system is robust to domain shift.” | Not established. | Verified source/target provenance, target-site evaluation, and an explicit calibration/test shift assumption. |
+| “The system generalizes to unseen sites.” | Not established. | Site-disjoint external test with source overlap audit; target calibration must not leak from the held-out site. |
+| “The method works with limited labels.” | A research question only. | Empirical risk-bound/coverage/review curves over prespecified target-label budgets. |
+| “The method is novel.” | Provisional. | Completed systematic or structured search, nearest-work comparison, and distinct new experimental evidence. |
+
+## 8. Current evidence and readiness decision
+
+**Current state:** literature and protocol work can proceed; confirmatory worker-level risk evaluation cannot yet be claimed.
+
+- The frozen hosted model has been exercised on 48 public external images, but outcomes are image-level and do not provide worker-level risk labels.
+- The current Y-PPE test annotation support (14 no_helmet objects in 12 images) is too small and not the required adjudicated worker-level violation sample.
+- The target-source overlap and independent acquisition-group provenance remain unresolved.
+- The worker-level policy/ground-truth separation exists as a research protocol and prototype patch, but the full data and inference pipeline has not been validated end-to-end on independent target-site data.
+- No SRAC-PPE false-clearance bound, uncontained-risk bound, representative accepted-CLEAR risk, or matched-baseline result has been produced.
+
+**Decision:** accept this Related Work and Research Gap as a versioned draft for further author review, but retain the empirical and publication-readiness gates as OPEN. Do not describe SRAC-PPE as submission-ready.
+
+---
+
+## 9. References
+
+[1] A. Barlybayev, M. Milosz, N. Amangeldy, G. Li, B. Razakhova, A. Tazhibay, A. Nazyrova, and Z. Lamasheva, “Systematic Review of Computer-Vision Technologies for Personal Protective Equipment Compliance Monitoring,” *Computers*, vol. 15, no. 6, Art. 388, 2026, doi: 10.3390/computers15060388.
+
+[2] S. Wang et al., “YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites,” *Scientific Reports*, vol. 16, Art. 24591, 2026, doi: 10.1038/s41598-026-53052-y.
+
+[3] J. Seong, H.-S. Kim, and H.-J. Jung, “Improving cross-site generalization in construction object detection via hard negative mining,” *Automation in Construction*, vol. 182, Art. 106761, 2026, doi: 10.1016/j.autcon.2026.106761.
+
+[4] A. Bouguessa, I. Bekki, M. A. Daoud, and S. A. M. Mostefaoui, “A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment,” *Engineering Applications of Artificial Intelligence*, vol. 181, Part 7, Art. 115725, 2026, doi: 10.1016/j.engappai.2026.115725.
+
+[5] W. Yi, W. Xu, and Y. Tan, “Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning,” *Advanced Engineering Informatics*, vol. 74, Part A, Art. 104612, 2026, doi: 10.1016/j.aei.2026.104612.
+
+[6] B. Vaghani, “Construction safety AI that knows what it doesn’t see: a Sentry–Judge hybrid for PPE absence detection,” *Frontiers in Built Environment*, vol. 12, Art. 1976288, 2026, doi: 10.3389/fbuil.2026.1976288.
+
+[7] Z. Zhang, “Visual detection of workers’ personal protective equipment for underground construction safety management,” *Frontiers in Earth Science*, vol. 14, Art. 1878141, 2026, doi: 10.3389/feart.2026.1878141.
+
+[8] D. Huseljic, M. Herde, P. Hahn, M. Müjde, and B. Sick, “Systematic Evaluation of Uncertainty Calibration in Pretrained Object Detectors,” *International Journal of Computer Vision*, vol. 133, pp. 1033–1047, 2025, doi: 10.1007/s11263-024-02219-z.
+
+[9] S. Akhazhanov, A. Sarsembayeva, O. Bibalayev, A. Omarov, M. Bekov, D. Mikhailov, and Z. Zhamaladinova, “Multi-Label PPE Classification from Construction-Site Person Crops: Calibration, Reproducibility, and Operational Robustness,” *Buildings*, vol. 16, no. 17, Art. 3536, 2026, doi: 10.3390/buildings16173536.
+
+[10] A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, and T. Schuster, “Conformal Risk Control,” in *International Conference on Learning Representations (ICLR)*, 2024.
+
+[11] A. N. Angelopoulos, S. Bates, E. J. Candès, M. I. Jordan, and L. Lei, “Learn-then-Test: Calibrating Predictive Algorithms to Achieve Risk Control,” *The Annals of Applied Statistics*, vol. 19, no. 2, 2025, doi: 10.1214/24-AOAS1998.
+
+[12] D. C. Almeida, J. Bravo, J. Bono, P. Bizarro, and M. A. T. Figueiredo, “High Probability Risk Control Under Covariate Shift,” *Proceedings of Machine Learning Research*, vol. 266, pp. 133–152, 2025.
+
+[13] E. Al-Tayar, M. A. Saeed, and A. Saif, “AI-Driven RF-DETR Decision System for Real-Time PPE Monitoring in Yemen’s Development Projects,” in *2025 International Conference on Decision Aid Sciences and Applications (DASA)*, IEEE, 2025, pp. 204–208, doi: 10.1109/DASA68193.2025.11499131.
+
+[14] E. Al-Tayar, S. A. Al-Azazi, and M. A. Saeed, “X-RF-DETR: A Framework for Explainable and Trustworthy PPE Decision Support,” in *2025 International Conference on Decision Aid Sciences and Applications (DASA)*, IEEE, 2025, pp. 1048–1052, doi: 10.1109/DASA68193.2025.11498849.
+
+[15] E. Al-Tayar et al., “PPE Detection in Yemeni Construction Sites: YOLOv11m vs. RF-DETRs,” in *2026 6th International Conference on Emerging Smart Technologies and Applications (eSmarTA)*, IEEE, 2026, doi: 10.1109/ESMARTA70636.2026.11652190.
+
+[16] E. Al-Tayar et al., “BIM-Integrated Explainable Vision for Real-Time PPE Safety in Yemen’s Construction Sector,” in *2026 6th International Conference on Emerging Smart Technologies and Applications (eSmarTA)*, IEEE, 2026, doi: 10.1109/ESMARTA70636.2026.11652079.
+
+[17] E. N. G. O. Al-Tayar, “Cross-domain reliability of YOLO11m for safety-critical PPE monitoring: A multi-seed bidirectional evaluation,” *Results in Engineering*, vol. 33, Art. 114954, issue date March 2027, doi: 10.1016/j.rineng.2026.114954. **Provisional author-publication record:** the author-supplied publisher screenshot is recorded in the publication audit; verify the complete author byline, online-first date, and DOI metadata before using this as a formally published item. Because the issue date is after the current evidence cut-off, do not describe the March 2027 issue as already published as of 28 December 2026.
+
+### Bibliographic and scope notes
+- The literature search above is targeted and source-led, not a PRISMA review or exhaustive Scopus/Web of Science search. It cannot establish worldwide priority.
+- Publisher claims and metrics are attributed to the original studies; they have not been independently reproduced here.
+- Reference [2] and [3] support prior PPE/cross-site detection work, not worker-level risk guarantees.
+- Reference [7] is a close worker-level uncertainty/review competitor; reference [6] is a close selective verification competitor.
+- Reference [17] is provisional and must not be inserted into the final bibliography until its publication status is resolved.
