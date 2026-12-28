@@ -110,3 +110,11 @@ See [the full public-safe progress report](PROGRESS_UPDATE_2026-11-15.md) and [a
 - Revised candidate gap: PPE-specific finite-sample certification/feasibility of conditional false-clearance and uncontained-violation risks, with missed-worker and erroneous NOT_REQUIRED accounting, runtime-policy/GT separation, independent target-domain violation sampling, and an explicit NO FEASIBLE THRESHOLD outcome. This is not a new general-purpose risk-control theorem.
 - Added protocol clarification: standard CP/Bonferroni bounds require the independent sampling model and target calibration/test exchangeability. They do not guarantee arbitrary unseen-site risk. Weighted LTT/risk control is an established comparator if covariate-shift assumptions can be justified.
 - No new worker-level annotations, target-site inference, risk calibration, or SRAC-PPE empirical result was generated. Existing evidence gates remain OPEN; project is NOT submission-ready.
+
+ 
+## 2026-12-28 — master execution roadmap and checkpoint CP-02
+- Added [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md), the canonical numbered execution sequence from Stage 00 to Stage 13, with deliverables, dependencies and evidence-based exit criteria.
+- Added [CHECKPOINT_CP-02_2026-12-28.md](CHECKPOINT_CP-02_2026-12-28.md), a frozen snapshot of the project state before the next stage.
+- Created [GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) to track stages and blockers.
+- Current stage position: Stage 00 governance verified; Stage 01 provenance audit partial; Stage 02 Related Work/Research Gap draft complete but final verification pending; Stage 03 protocol freeze and preregistration is next; Stages 04–05 remain blocked by independent target data and worker-level adjudication.
+- This planning update does not create empirical evidence or close any validation gate. Lifecycle remains **EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY**.
