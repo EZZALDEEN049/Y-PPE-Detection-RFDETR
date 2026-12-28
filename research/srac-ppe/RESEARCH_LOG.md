@@ -70,3 +70,15 @@ Append-only dated record. Each entry must distinguish actual verification, inher
 
 ## Next entry
 Record the next independently verified milestone, its reproducible command or provider experiment reference, dataset identity, date, and what remains unverified. Do not update the status simply because time has passed.
+
+
+## 2026-12-28 — Author publication and citation audit
+
+- Completed an initial author-publication audit using the main research repository, project-held bibliographic records, IEEE Xplore, institutional/library indexes and the author-supplied ScienceDirect screenshot.
+- Identified eight author-associated conference/journal outputs in 2025–2027 public/project records, plus the 2026 master's thesis as a separate academic output. Seven publication DOI records have accessible publisher/institution/index corroboration; the Results in Engineering item is screenshot-confirmed but DOI-resolver/Crossref metadata, full author panel and online-first year remain pending.
+- Created [AUTHOR_PUBLICATION_AUDIT_2026-12-28.md](AUTHOR_PUBLICATION_AUDIT_2026-12-28.md), [AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv](AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv), and [AUTHOR_OVERLAP_MATRIX_2026-12-28.md](AUTHOR_OVERLAP_MATRIX_2026-12-28.md).
+- Core self-citations for SRAC-PPE are the RF-DETR decision system, X-RF-DETR, YOLOv11m vs RF-DETRs, BIM-integrated explainable PPE, and the YOLO11m cross-domain reliability paper. Other coauthored BIM/risk papers are contextual only; the post-conflict recovery MCDM paper is low relevance and should normally be omitted.
+- Explicit novelty exclusions are now recorded: RF-DETR PPE detection, detector/XAI integration, YOLO/RF-DETR comparison on Y-PPE, BIM-XAI PPE integration, cross-domain PPE evaluation and multi-seed PPE evaluation cannot be claimed as first/new based on this programme.
+- No journal quartile is assigned to conference proceedings. Results in Engineering quartile must be checked against the selected database, subject category and year; no Q1 assertion is made here.
+- This is a targeted author-profile/repository audit, not an exhaustive ORCID/Scopus/WoS census. Final author bylines and P08 publication year require verification against publisher PDFs/metadata.
+- No unpublished manuscript, model weights, images, credentials or private data were uploaded.
