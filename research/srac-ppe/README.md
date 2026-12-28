@@ -61,3 +61,10 @@ The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The 
 The review is targeted, not systematic. It identifies close direct competitors in worker-level uncertainty-aware PPE decisions and selective verification. No new SRAC-PPE empirical risk results were produced by this review.
 
 - [Literature screening log](LITERATURE_SCREENING_LOG_2026-12-28.md) — dated queries, source ledger, evidence-access limitations, and reproducibility requirements for a future systematic/structured search.
+
+ 
+## Master execution control — CP-02
+- [Master roadmap, Stages 00–13](ROADMAP_MASTER_2026-12-28.md) — sequential gated plan from current state to final submission readiness.
+- [Saved checkpoint CP-02](CHECKPOINT_CP-02_2026-12-28.md) — dated snapshot of completed work, current blockers and next action.
+- [Master GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) — stage tracker and blocker list.
+**Current position:** CP-02; Stage 03 is next. Lifecycle remains **NOT SUBMISSION-READY**.
