@@ -81,3 +81,11 @@ The public manuscript state is: **methods substantially drafted; exploratory ima
 - Current evidence remains insufficient: 14 no_helmet object annotations in 12 Y-PPE test images are not adjudicated worker-level violations; the 48-image external probe is image-level only. No new SRAC-PPE worker-level risk results were generated.
 - Vaghani's original Frontiers page now links to a correction notice (DOI 10.3389/fbuil.2026.2099389; accepted 18 December 2026). The accessible correction page did not expose the corrected text; recheck the final corrected version before citing exact metrics.
 - Related Work is a targeted literature synthesis, not a systematic review. SRAC-PPE remains NOT submission-ready; independent target data, worker-level ground truth, source overlap, risk calibration, final test, and matched baselines remain OPEN.
+
+ 
+## 2026-12-28 — checkpoint CP-02 and gated submission roadmap
+- Current state frozen in [CHECKPOINT_CP-02_2026-12-28.md](CHECKPOINT_CP-02_2026-12-28.md).
+- The execution sequence and stage exit criteria are defined in [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md), Stages 00–13.
+- [GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) is the central issue tracker.
+- Stage 03 is the next active stage: freeze research questions, risk estimands, independent sampling unit, target-population/shift assumptions, threshold grid, multiplicity and preregistered analysis plan.
+- No manuscript readiness status has been upgraded. Independent target data, worker-level ground truth, risk calibration, baselines and final test remain open.
