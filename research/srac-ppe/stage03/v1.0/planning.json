@@ -1,0 +1,232 @@
+{
+  "scope": "Planning only. Fixed policy and hypothetical rates. No field observations.",
+  "tails": {
+    "C": 0.002777777777777778,
+    "T": 0.025
+  },
+  "minima_by_observed_errors": {
+    "0": {
+      "C": [
+        115,
+        37
+      ],
+      "T": [
+        72,
+        23
+      ]
+    },
+    "1": {
+      "C": [
+        159,
+        51
+      ],
+      "T": [
+        110,
+        35
+      ]
+    },
+    "2": {
+      "C": [
+        196,
+        63
+      ],
+      "T": [
+        142,
+        46
+      ]
+    },
+    "3": {
+      "C": [
+        231,
+        74
+      ],
+      "T": [
+        173,
+        56
+      ]
+    },
+    "5": {
+      "C": [
+        296,
+        95
+      ],
+      "T": [
+        230,
+        75
+      ]
+    },
+    "10": {
+      "C": [
+        443,
+        144
+      ],
+      "T": [
+        364,
+        119
+      ]
+    }
+  },
+  "fixed_policy_examples": [
+    {
+      "split": "C",
+      "n": 115,
+      "fc_max": 0,
+      "uc_max": 7,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.16197962
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.026407
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.00460717
+        }
+      ]
+    },
+    {
+      "split": "C",
+      "n": 159,
+      "fc_max": 1,
+      "uc_max": 11,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.30489863
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.04658008
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.00629003
+        }
+      ]
+    },
+    {
+      "split": "C",
+      "n": 300,
+      "fc_max": 5,
+      "uc_max": 28,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.841546
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.24387284
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.0298346
+        }
+      ]
+    },
+    {
+      "split": "C",
+      "n": 400,
+      "fc_max": 8,
+      "uc_max": 40,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.95510077
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.39077285
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.04749803
+        }
+      ]
+    },
+    {
+      "split": "T",
+      "n": 200,
+      "fc_max": 3,
+      "uc_max": 19,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.77938928
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.27017155
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.05700326
+        }
+      ]
+    },
+    {
+      "split": "T",
+      "n": 250,
+      "fc_max": 5,
+      "uc_max": 26,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.92849111
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.45627926
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.1122638
+        }
+      ]
+    },
+    {
+      "split": "T",
+      "n": 300,
+      "fc_max": 7,
+      "uc_max": 32,
+      "joint_pass": [
+        {
+          "true_fc": 0.01,
+          "true_uc": 0.075,
+          "probability": 0.97187522
+        },
+        {
+          "true_fc": 0.02,
+          "true_uc": 0.1,
+          "probability": 0.57049556
+        },
+        {
+          "true_fc": 0.03,
+          "true_uc": 0.12,
+          "probability": 0.14881446
+        }
+      ]
+    }
+  ]
+}
