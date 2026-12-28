@@ -1,6 +1,6 @@
 # Manuscript development and evidence checklist
 
-**As-of:** 2026-11-15. This document is a public **outline/status**, not the full unpublished manuscript.
+**As-of:** 2026-12-28. This document is a public **outline/status**, not the full unpublished manuscript.
 
 ## Proposed title
 *Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data*
