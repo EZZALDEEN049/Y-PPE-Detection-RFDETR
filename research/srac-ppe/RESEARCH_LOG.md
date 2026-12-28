@@ -82,3 +82,15 @@ Record the next independently verified milestone, its reproducible command or pr
 - No journal quartile is assigned to conference proceedings. Results in Engineering quartile must be checked against the selected database, subject category and year; no Q1 assertion is made here.
 - This is a targeted author-profile/repository audit, not an exhaustive ORCID/Scopus/WoS census. Final author bylines and P08 publication year require verification against publisher PDFs/metadata.
 - No unpublished manuscript, model weights, images, credentials or private data were uploaded.
+
+
+## 2026-12-28 — critical Related Work and Research Gap revision
+
+- Completed a targeted publisher-led literature update through 28 December 2026 and created [RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md](RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md), a manuscript-ready English draft plus a qualified research-gap statement.
+- Created [CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv](CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv) to map each proposed claim to closest prior evidence, prohibited wording, required experiments, and current status.
+- The most consequential new competitors are Vaghani (2026) Sentry–Judge and Zhang (2026) TCSS-Net. They already cover worker-level PPE decisions, uncertainty/review, and related contextual/visibility reasoning. Akhazhanov et al. (2026) cover video-group splits, repeated runs, temperature scaling, and operational-stratum analysis; Seong et al. (2026) and Wang et al. (2026) cover cross-site construction/PPE detection.
+- The revised gap is restricted to PPE-specific finite-sample certification and feasibility analysis of conditional false-clearance and uncontained-violation risks, explicitly including missed workers and erroneous NOT_REQUIRED decisions, with runtime-policy/ground-truth separation and independent target-domain violation sampling. This is an application/evaluation hypothesis, not a new general-purpose risk-control theorem.
+- Added an explicit statistical warning: Clopper–Pearson/Bonferroni bounds require the stated independent-unit model and target calibration/test exchangeability. They do not automatically guarantee risk under arbitrary unseen-site or calibration-to-test shift. Weighted LTT/risk control is an established comparator, not a novelty claim.
+- Current evidence remains insufficient: 14 no_helmet object annotations in 12 Y-PPE test images are not adjudicated worker-level violations; the 48-image external probe is image-level only. No new SRAC-PPE worker-level risk results were generated.
+- Vaghani's original Frontiers page now links to a correction notice (DOI 10.3389/fbuil.2026.2099389; accepted 18 December 2026). The accessible correction page did not expose the corrected text; recheck the final corrected version before citing exact metrics.
+- Related Work is a targeted literature synthesis, not a systematic review. SRAC-PPE remains NOT submission-ready; independent target data, worker-level ground truth, source overlap, risk calibration, final test, and matched baselines remain OPEN.
