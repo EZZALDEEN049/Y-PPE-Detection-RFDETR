@@ -305,3 +305,5 @@ The next active work is **Stage 03**, not a new round of model training.
 This roadmap is a controlled execution sequence. A stage is not advanced because time has passed or prose has been drafted. It advances only when its deliverables and exit criteria are verified. If data or sample feasibility fails, revise the scope and claims rather than weakening risk tolerances after seeing results.
 
 **Current lifecycle at CP-02: EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY.**
+
+**Master tracker:** [GitHub Issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20)
