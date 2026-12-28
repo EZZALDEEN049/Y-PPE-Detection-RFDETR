@@ -1,6 +1,6 @@
 # SRAC-PPE | Research progress hub
 
-**Updated:** 2026-11-15  
+**Updated:** 2026-12-28  
 **Status:** exploratory cross-dataset image-level inference completed / independent worker-level risk evaluation pending  
 **Repository visibility:** PUBLIC — publishable research status only
 
@@ -42,3 +42,11 @@ The paper is a **draft**, not an accepted/published article. Scientific novelty,
 This public folder intentionally contains a status snapshot **rather than the full unpublished manuscript or field imagery**. No credentials, private datasets, detailed unpublished manuscript tables, image-level identities, or model weights are mirrored here.
 
 > Research synchronization means explicit verified updates to these files, not automatic streaming of ChatGPT conversation data. See [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md).
+
+
+## Author publications and citation audit (28 December 2026)
+- [Author publication audit](AUTHOR_PUBLICATION_AUDIT_2026-12-28.md) — initial public/project-record audit of 2025–2027 author-associated outputs, source strength and unresolved metadata.
+- [Publication register CSV](AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv) — machine-readable bibliographic inventory.
+- [Author overlap matrix](AUTHOR_OVERLAP_MATRIX_2026-12-28.md) — prior contributions that must be acknowledged and excluded from SRAC-PPE novelty claims.
+
+The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The ScienceDirect Results in Engineering record is evidenced by the author's supplied screenshot; DOI resolver/Crossref and publication-year checks remain pending. No quartile or Q1 claim is made.
