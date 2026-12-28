@@ -52,3 +52,10 @@ This public folder intentionally contains a status snapshot **rather than the fu
 The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The ScienceDirect Results in Engineering record is evidenced by the author's supplied screenshot; DOI resolver/Crossref and publication-year checks remain pending. No quartile or Q1 claim is made.
 
 - [Copy-ready IEEE and APA references](AUTHOR_PUBLICATION_REFERENCES_2026-12-28.md) — formatted citation drafts with explicit provisional metadata flags.
+
+
+## Related Work and Research Gap — 28 December 2026
+- [Related Work and Research Gap v1.0](RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md) — critical 2024–2026 literature synthesis, manuscript-ready English section, narrowed gap, risk estimands, shift assumptions, and empirical requirements.
+- [Claim-to-evidence matrix](CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv) — claim-by-claim overlap, prohibited novelty claims, required evidence, and status.
+
+The review is targeted, not systematic. It identifies close direct competitors in worker-level uncertainty-aware PPE decisions and selective verification. No new SRAC-PPE empirical risk results were produced by this review.
