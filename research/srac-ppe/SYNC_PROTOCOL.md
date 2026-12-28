@@ -35,3 +35,11 @@ Keep manuscript content and controlled datasets in authorized restricted storage
 A numerical result must state: source dataset/version, training split provenance, independent data/scene groups, detector/checkpoint version, thresholds, label ontology and PPE requirement, sample size (particularly true violations), calibration/test separation, seeds if applicable, confidence procedure, and code/commit/run identity.
 
 **Active scheduled check:** On 2026-10-29, the researcher-requested daily ChatGPT automation `مزامنة تقدم SRAC-PPE` was created and enabled (automation ID `6ae292cd4b0c81919eaad46af1b6faa1`). It checks for *new verified project evidence* and attempts GitHub updates only when there is a substantive change. It is not instant event streaming, and a scheduled run's ability to read future project context/perform writes must still be checked from its actual run logs. No progress means no new commit.
+
+ 
+## Master roadmap and numbered checkpoints
+- Canonical execution sequence: [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md).
+- Current frozen state: [CHECKPOINT_CP-02_2026-12-28.md](CHECKPOINT_CP-02_2026-12-28.md).
+- Master stage tracker: [GitHub issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20).
+- Use sequential checkpoint identifiers CP-03, CP-04, etc. only after a material, verified change in research state. A checkpoint is a snapshot, not proof that a research stage has passed.
+- Stage status changes require evidence for the roadmap exit criteria. Update the roadmap, PROJECT.md, MANUSCRIPT_PROGRESS.md and append RESEARCH_LOG.md; reread the committed files and record the resulting commit SHA.
