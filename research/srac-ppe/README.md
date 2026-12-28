@@ -50,3 +50,5 @@ This public folder intentionally contains a status snapshot **rather than the fu
 - [Author overlap matrix](AUTHOR_OVERLAP_MATRIX_2026-12-28.md) — prior contributions that must be acknowledged and excluded from SRAC-PPE novelty claims.
 
 The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The ScienceDirect Results in Engineering record is evidenced by the author's supplied screenshot; DOI resolver/Crossref and publication-year checks remain pending. No quartile or Q1 claim is made.
+
+- [Copy-ready IEEE and APA references](AUTHOR_PUBLICATION_REFERENCES_2026-12-28.md) — formatted citation drafts with explicit provisional metadata flags.
