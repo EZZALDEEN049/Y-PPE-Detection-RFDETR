@@ -92,3 +92,19 @@ RQ4: Which frozen components matter? Requires ablation on actual model predictio
 
 ## H. Blocked but not preventing other work
 Public hosted image-level inference is now available, but independent worker-level evaluation remains absent; detector training-source overlap is unverified; worker-level PPE-required labels and cross-site provenance remain incomplete. Continue literature/ontology/mathematical/reproducibility work without treating the public image-level probe as completed risk validation.
+
+
+## Protocol addendum v0.3 — risk-control assumptions under domain shift (28 December 2026)
+
+**Status:** methodological clarification only; protocol remains DRAFT and NOT preregistered.
+
+1. The existing exact one-sided Clopper–Pearson bounds with Bonferroni adjustment over two risk families and nine thresholds are valid only under the corresponding independent Bernoulli sampling model. For target-population inference, the target risk-calibration units and future target evaluation units must be exchangeable at the prespecified independent sampling unit.
+2. Source-to-target shift and calibration-to-test shift are distinct. A fixed source-trained detector can be evaluated and calibrated on a target-domain calibration sample, but the resulting risk statement is limited to a target test population exchangeable with that calibration population. It is not a distribution-free guarantee for arbitrary unseen sites.
+3. If the target calibration and target test distributions differ, the standard Clopper–Pearson/Bonferroni procedure must not be described as shift-robust. A shift-aware method (e.g., importance-weighted Learn-Then-Test / risk control) may be evaluated only after specifying the covariate-shift assumption, support-overlap condition, density-ratio estimation procedure, weight stability/uncertainty treatment, and corresponding finite-sample guarantee. The method of Almeida et al. (PMLR 266, 2025) is a relevant comparator; it is not a PPE-specific result.
+4. Repeated frames, repeated workers, and multiple violations from one camera/video/acquisition cluster are not independent trials. Retain one prespecified independent violation unit per cluster or develop and justify a cluster-valid risk bound before using multiple observations per cluster.
+5. Keep source score-fitting, target risk-calibration, and final test acquisition groups disjoint. If claiming unseen-site generalization, do not use images from the held-out site for target calibration; instead report that the site is outside the calibrated target population or use a justified multi-site/shift-aware design.
+6. Add established LTT/Conformal Risk Control and, where assumptions are defensible, weighted LTT to the statistical comparator set. Bonferroni and Clopper–Pearson remain established inferential tools, not methodological novelty.
+7. Preserve the current sample-feasibility warning: with two risks, nine fixed thresholds, family-wise delta=0.05, and FC target 0.05, the committed calculator requires 115 independent violation units for zero observed FC errors and 159 for one observed FC error. These are planning values, not empirical validation.
+8. If the required target sample or exchangeability conditions are not met, report the risk as not certifiable / not estimable and disable automatic CLEAR under the candidate policy. Do not claim a risk guarantee.
+
+Relevant references: Angelopoulos et al. (ICLR 2024), Angelopoulos et al. (Annals of Applied Statistics 2025, DOI 10.1214/24-AOAS1998), and Almeida et al. (PMLR 266, 2025).
