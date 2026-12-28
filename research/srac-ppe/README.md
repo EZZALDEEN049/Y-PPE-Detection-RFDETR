@@ -59,3 +59,5 @@ The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The 
 - [Claim-to-evidence matrix](CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv) — claim-by-claim overlap, prohibited novelty claims, required evidence, and status.
 
 The review is targeted, not systematic. It identifies close direct competitors in worker-level uncertainty-aware PPE decisions and selective verification. No new SRAC-PPE empirical risk results were produced by this review.
+
+- [Literature screening log](LITERATURE_SCREENING_LOG_2026-12-28.md) — dated queries, source ledger, evidence-access limitations, and reproducibility requirements for a future systematic/structured search.
