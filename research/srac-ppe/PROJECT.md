@@ -1,6 +1,6 @@
 # SRAC-PPE — Canonical project status
 
-**Last checked:** 2026-11-15 (Asia/Aden)  
+**Last checked:** 2026-12-28 (Asia/Aden)  
 **Lifecycle:** experimental validation preparation; **NOT submission-ready**  
 **Research owner:** Ezzaldeen Nabil Ghaleb Obadi Al-Tayar, Taiz University  
 **Research title:** *Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data*.
@@ -93,3 +93,12 @@ See [the full public-safe progress report](PROGRESS_UPDATE_2026-11-15.md) and [a
 - Expert adjudication of helmet requirement and ambiguous/occluded workers.
 
 **Update policy:** change this file only when a new step is actually verified; include date, source, method, and limitations. See [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md). The 15 November public-safe evidence snapshot is [here](PROGRESS_UPDATE_2026-11-15.md).
+
+
+## 2026-12-28 update — author publication audit
+- Initial author-publication audit completed; see [audit report](AUTHOR_PUBLICATION_AUDIT_2026-12-28.md), [CSV register](AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv), and [SRAC overlap matrix](AUTHOR_OVERLAP_MATRIX_2026-12-28.md).
+- Eight author-associated conference/journal outputs identified in accessible 2025–2027 records; the 2026 master's thesis is listed separately. Seven DOI records have accessible publisher/institution/index corroboration; the Results in Engineering record is confirmed from the author's ScienceDirect screenshot, while DOI resolver/Crossref, complete byline and online-first year remain to be checked.
+- Core prior-work citations: RF-DETR decision system (2025), X-RF-DETR (2025), YOLOv11m vs RF-DETRs (2026), BIM-integrated explainable PPE (2026), and cross-domain YOLO11m reliability (issue dated March 2027). BIM/digital-twin risk papers are contextual, not PPE algorithm evidence.
+- SRAC-PPE's novelty boundary has been narrowed: no first-claim for PPE detection, RF-DETR/YOLO comparison on Y-PPE, detector-XAI integration, BIM-XAI PPE integration, multi-seed PPE evaluation, or cross-domain PPE evaluation.
+- Conference proceedings have no journal quartile. No Results in Engineering Q1 status is asserted; verify Scopus/SJR/JCR by year and category before target-journal claims.
+- Existing empirical gates remain open: independent source/site provenance, worker-level ground truth, source overlap, real risk calibration, final independent test and matched baselines. This bibliographic audit does not change empirical readiness.
