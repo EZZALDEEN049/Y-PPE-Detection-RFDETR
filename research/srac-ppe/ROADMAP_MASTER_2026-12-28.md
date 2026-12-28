@@ -1,7 +1,7 @@
 # SRAC-PPE Master Execution Roadmap — from current checkpoint to submission readiness
 
 **Roadmap ID:** SRAC-PPE-RM-01  
-**Current checkpoint:** CP-02 — Related Work / Research Gap draft recorded  
+**Current checkpoint:** [CP-03](CHECKPOINT_CP-03_2026-12-28.md) — single-site design and analysis plan registered  
 **Roadmap date:** 28 December 2026  
 **Repository:** `EZZALDEEN049/Y-PPE-Detection-RFDETR`  
 **Canonical project status:** [PROJECT.md](PROJECT.md)  
@@ -15,7 +15,11 @@ Bring the manuscript *Trustworthy and Risk-Aware Vision Transformers for PPE Com
 
 “Submission-ready” means the complete manuscript and submission package have passed every gate in Stage 13. It does not mean acceptance by a journal, nor does it permit unsupported claims of Q1 status or scientific novelty.
 
-## 2. Current checkpoint — CP-02
+## 2. Current checkpoint — CP-03
+
+The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) and [record and checks](stage03/v1.0/) are frozen in commit [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d). Stage 03 is VERIFIED for the timestamped design. Assess one-site feasibility before acquisition. Stages 01 and 02 remain open. Stage 04 is blocked on permission, provenance, independence and sample support. The historical status labels below refer to CP-02.
+
+### Historical checkpoint — CP-02
 
 **Checkpoint title:** Literature and novelty boundary recorded; empirical validation remains open.  
 **Checkpoint date:** 28 December 2026.  
@@ -108,13 +112,13 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** no priority claim is broader than the search supports; every citation is verified; closest work is directly compared; novelty is narrow, falsifiable and distinct from prior author publications.
 
 ### Stage 03 — Research question, estimands, hypotheses and preregistered protocol
-**Status at CP-02: DRAFT / NOT PREREGISTERED — NEXT STAGE**
+**Status at CP-03: VERIFIED / COMPLETE for design registration via GitHub.** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) is prospective. Its statistical checks do not count as field testing. The earlier CP-02 status was DRAFT.
 
 **Tasks**
 1. Freeze the primary research question and contribution statement based on Stage 02.
 2. Freeze operational definitions for worker, violation, PPE-required context, visibility, association, CLEAR, ALERT, REVIEW, UNDETECTED and erroneous NOT_REQUIRED.
 3. Freeze distinct estimands:
-   - False-clearance risk: (P(mathrm{CLEAR}midmathrm{true required PPE violation})).
+   - False-clearance risk is the probability of CLEAR conditional on a true required-helmet violation.
    - Uncontained-violation risk: probability that a true required-PPE violation is CLEAR, UNDETECTED or routed by an erroneous NOT_REQUIRED decision, under the exact protocol definition.
    - Accepted-CLEAR violation proportion only when a representative complete all-worker test sample supports it.
 4. Define primary/secondary outcomes, risk tolerances, family-wise error control, threshold grid, label-budget grid and multiplicity correction before inspecting final-test labels.
@@ -289,7 +293,13 @@ The paper may be labelled **READY FOR SUBMISSION** only when every item below is
 
 ---
 
-## 5. Immediate next actions after CP-02
+## 5. Immediate actions after CP-03
+
+1. Complete Stage 01 provenance and software migration and Stage 02 publisher and database checks.
+2. Establish a permissioned single-site frame and assess independent group capacity. If it cannot support the fixed plan, record infeasibility or prospectively register a revised scope before testing.
+3. Keep Stage 05 annotation, calibration, comparative evaluation and access to T gated on the required evidence. No score fitting or detector training occurred at this checkpoint.
+
+### Historical actions after CP-02
 
 The next active work is **Stage 03**, not a new round of model training.
 

@@ -1,5 +1,7 @@
 # SRAC-PPE experimental protocol — preregistration candidate v0.2
 
+> **Historical draft.** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) supersedes this document for prospective work. See [CP-03](CHECKPOINT_CP-03_2026-12-28.md). Keep these earlier decisions for provenance.
+
 **Authored:** 2026-10-29. **Status:** DRAFT, NOT FROZEN; no target-site model results yet.  
 **Primary detector:** pre-existing, frozen Roboflow `softyyemen/altayyar-0oflt-lafos-qqauz/2` (RF-DETR Small; 17 original classes).  
 **Primary endpoint:** whether an automated **CLEAR** incorrectly clears a **true worker who must wear a helmet but is not wearing one**.

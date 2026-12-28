@@ -18,7 +18,7 @@ The paper is a **draft**, not an accepted/published article. Scientific novelty,
 - [MANUSCRIPT_PROGRESS.md](MANUSCRIPT_PROGRESS.md) — current paper sections and submission-readiness gaps.
 - [RESEARCH_LOG.md](RESEARCH_LOG.md) — dated, evidence-qualified progress journal.
 - [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md) — rules for future GitHub updates and safe publication.
-- [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) — prospective, not-yet-frozen experimental protocol.
+- [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) — historical draft, superseded by [v1.0](stage03/v1.0/PROTOCOL.md).
 - [ANNOTATION_CODEBOOK.md](ANNOTATION_CODEBOOK.md) — worker/helmet mandate and independent ground-truth adjudication codebook.
 - [DATA_AUDIT_2026-10-29.md](DATA_AUDIT_2026-10-29.md) — verified image/annotation integrity summary and limitations.
 - [SCENE_LEAKAGE_AUDIT_2026-10-29.md](SCENE_LEAKAGE_AUDIT_2026-10-29.md) — additional pHash + visually confirmed split-overlap audit.
@@ -63,8 +63,11 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - [Literature screening log](LITERATURE_SCREENING_LOG_2026-12-28.md) — dated queries, source ledger, evidence-access limitations, and reproducibility requirements for a future systematic/structured search.
 
  
-## Master execution control — CP-02
+## Master execution control — CP-03
 - [Master roadmap, Stages 00–13](ROADMAP_MASTER_2026-12-28.md) — sequential gated plan from current state to final submission readiness.
 - [Saved checkpoint CP-02](CHECKPOINT_CP-02_2026-12-28.md) — dated snapshot of completed work, current blockers and next action.
 - [Master GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) — stage tracker and blocker list.
-**Current position:** CP-02; Stage 03 is next. Lifecycle remains **NOT SUBMISSION-READY**.
+- [CP-03](CHECKPOINT_CP-03_2026-12-28.md) — single-site research design frozen.
+- [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) and [record and checks](stage03/v1.0/).
+
+**Current position.** Stage 03 is complete for the time-stamped repository plan. Stage 01–02 checks remain open. Stage 04 awaits a viable permissioned site. Lifecycle remains **NOT SUBMISSION-READY**.

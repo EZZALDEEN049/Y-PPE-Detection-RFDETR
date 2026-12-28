@@ -102,3 +102,11 @@ Record the next independently verified milestone, its reproducible command or pr
 - Opened [master tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) for stage tracking.
 - Current next action: Stage 03 — freeze the research question, estimands, hypotheses, independent sampling unit, distribution-shift assumptions, threshold family, baseline set and preregistered analysis plan.
 - The roadmap/checkpoint are planning and state-preservation artefacts; no new target data, worker labels, empirical risk result or manuscript validation was generated. The project remains NOT submission-ready.
+
+
+## 2026-12-28 — CP-03 single-site protocol registered
+
+- Preserved CP-02. Registered the one-site research protocol, hypotheses, analysis and split plan, data dictionary, change history, configuration, synthetic tests and file digests in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d) at 01:51:32 UTC. See [CP-03](CHECKPOINT_CP-03_2026-12-28.md) and the [registered protocol v1.0](stage03/v1.0/PROTOCOL.md).
+- Confirmed 23 local checks, all 24 conditional minima against the earlier calculator and agreement of 1,404 beta and binomial boundary decisions. Reread all 11 registration files against source content. The 115/159 counts describe specific calibration error scenarios only. The new design uses fixed 400/300 positive quotas and 500 separate score-fit groups.
+- The design distinguishes missed workers from erroneous exemptions. The prior software archive is unchanged. No external registry entry, ethics approval, site enrollment, independent worker labels, model evaluation, human adjudication, fitted thresholds or results are claimed.
+- Stage 03 design freeze verified by the repository route. Stages 01–02 remain open. Stage 04 feasibility and provenance are the immediate data blockers. Keep automatic clearance disabled in the absence of the required evidence. **NOT submission-ready.**

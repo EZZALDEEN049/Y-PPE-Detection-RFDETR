@@ -1,5 +1,7 @@
 # SRAC-PPE — Canonical project status
 
+**Current [CP-03](CHECKPOINT_CP-03_2026-12-28.md), 28 December 2026.** Stage 03 is verified for the [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) under the roadmap’s GitHub route. The statistical design is fixed for one site. No site has been approved or tested in this record. Stage 01 and 02 checks and Stage 04 feasibility are next. Historical entries below retain their original dates and scope.
+
 **Last checked:** 2026-12-28 (Asia/Aden)  
 **Lifecycle:** experimental validation preparation; **NOT submission-ready**  
 **Research owner:** Ezzaldeen Nabil Ghaleb Obadi Al-Tayar, Taiz University  
@@ -69,6 +71,9 @@ See [the full public-safe progress report](PROGRESS_UPDATE_2026-11-15.md) and [a
 - **Risk targets in the draft are illustrative research parameters**, not validated legal safety thresholds.
 
 ## 4. Current critical path
+
+Apply the [single-site protocol](stage03/v1.0/PROTOCOL.md) and its [sampling rules](stage03/v1.0/DATA_DICTIONARY.md). Confirm that an authorized, time-bounded site frame can yield 500 fit groups and the two independent quotas of 400 and 300 positive index workers. Do not count repeat scenes as fresh trials. Stop if support or provenance is inadequate.
+
 1. **Freeze the genuine target evaluation population:** identify independent construction-site/camera/acquisition groups and permission to use field images.
 2. **Freeze inference provenance and audit source overlap:** preserve the authorized hosted-inference path for the frozen 17-class RF-DETR, verify detector training-source overlap against the external test images, and never publish secret API tokens.
 3. **Create worker-level ground truth:** complete worker inventory (including people not detected), helmet present/worn status, visual observability, person–helmet association and whether a helmet is required.
@@ -118,3 +123,8 @@ See [the full public-safe progress report](PROGRESS_UPDATE_2026-11-15.md) and [a
 - Created [GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) to track stages and blockers.
 - Current stage position: Stage 00 governance verified; Stage 01 provenance audit partial; Stage 02 Related Work/Research Gap draft complete but final verification pending; Stage 03 protocol freeze and preregistration is next; Stages 04–05 remain blocked by independent target data and worker-level adjudication.
 - This planning update does not create empirical evidence or close any validation gate. Lifecycle remains **EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY**.
+
+
+## 2026-12-28 update — [CP-03](CHECKPOINT_CP-03_2026-12-28.md) and Stage 03 registration
+
+Protocol, data dictionary, split plan, change history, reference code and reproducibility checks are available in the [record and checks](stage03/v1.0/). Registration commit [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d). The 23 local tests cover statistical and synthetic cases only. They do not close the canonical software, target data or external verification gates. The one-site design supersedes any prior broader inference language. The study remains **NOT submission-ready**.

@@ -1,5 +1,7 @@
 # Manuscript development and evidence checklist
 
+**Current [CP-03](CHECKPOINT_CP-03_2026-12-28.md).** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) limits inference to one authorized site. The broader working title and earlier cross-site questions below are historical. Use the RQ1–RQ4 in the registration for the next draft. Title and prose reconciliation belongs to Stage 10.
+
 **As-of:** 2026-12-28. This document is a public **outline/status**, not the full unpublished manuscript.
 
 ## Proposed title
@@ -23,7 +25,7 @@
 | Conclusion | Prospective draft | No empirical superiority claims before results |
 | Reproducibility / declarations | Partial | Code, exact model/dataset versions, checkpoints, ethics and permissions |
 
-## Research questions
+## Earlier research questions, superseded at CP-03
 - RQ1: What happens to detection, decision calibration, and false-clearance risk under cross-dataset and independently verified cross-site shift?
 - RQ2: At matched human-review budgets, does the proposed selective policy reduce false clearance compared with strong baselines?
 - RQ3: What target-site violation-label budget supports prespecified risk thresholds, and when is the statistically justified action to abstain?
@@ -89,3 +91,8 @@ The public manuscript state is: **methods substantially drafted; exploratory ima
 - [GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) is the central issue tracker.
 - Stage 03 is the next active stage: freeze research questions, risk estimands, independent sampling unit, target-population/shift assumptions, threshold grid, multiplicity and preregistered analysis plan.
 - No manuscript readiness status has been upgraded. Independent target data, worker-level ground truth, risk calibration, baselines and final test remain open.
+
+
+## 2026-12-28 — Stage 03 design freeze
+
+Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d). Report FC and UC among confirmed index violations. Estimate AC only from representative, fully resolved cleared index workers. Separate the 400-positive calibration analysis from the locked 300-positive test. The primary matched comparator is selective review. The registration contains no new field measurements. Keep Results, Abstract and Conclusion open. Do not infer cross-site robustness, deployment safety or comparative superiority from this checkpoint.
