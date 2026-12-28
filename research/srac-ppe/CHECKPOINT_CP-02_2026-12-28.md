@@ -79,3 +79,5 @@ The first deliverable should be a frozen protocol/analysis-plan draft that resol
 At CP-02, no independent worker-level SRAC-PPE risk result has been produced. The project lifecycle remains:
 
 **EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY.**
+
+**Master tracker:** [GitHub Issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20)
