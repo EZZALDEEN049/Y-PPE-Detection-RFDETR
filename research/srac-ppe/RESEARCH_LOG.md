@@ -94,3 +94,11 @@ Record the next independently verified milestone, its reproducible command or pr
 - Current evidence remains insufficient: 14 no_helmet object annotations in 12 Y-PPE test images are not adjudicated worker-level violations; the 48-image external probe is image-level only. No new SRAC-PPE worker-level risk results were generated.
 - Vaghani's original Frontiers page now links to a correction notice (DOI 10.3389/fbuil.2026.2099389; accepted 18 December 2026). The accessible correction page did not expose the corrected text; recheck the final corrected version before citing exact metrics.
 - Related Work is a targeted literature synthesis, not a systematic review. SRAC-PPE remains NOT submission-ready; independent target data, worker-level ground truth, source overlap, risk calibration, final test, and matched baselines remain OPEN.
+
+ 
+## 2026-12-28 — CP-02 checkpoint and execution roadmap saved
+- Created [CHECKPOINT_CP-02_2026-12-28.md](CHECKPOINT_CP-02_2026-12-28.md) to preserve the exact research position reached after the Related Work/Research Gap v1.0 work.
+- Created [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md), a numbered, gated sequence of Stages 00–13 ending only when the complete submission package passes the final readiness checklist.
+- Opened [master tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) for stage tracking.
+- Current next action: Stage 03 — freeze the research question, estimands, hypotheses, independent sampling unit, distribution-shift assumptions, threshold family, baseline set and preregistered analysis plan.
+- The roadmap/checkpoint are planning and state-preservation artefacts; no new target data, worker labels, empirical risk result or manuscript validation was generated. The project remains NOT submission-ready.
