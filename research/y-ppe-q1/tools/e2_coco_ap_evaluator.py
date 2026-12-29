@@ -3,6 +3,7 @@
 import copy, json, math
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
+import numpy as np
 
 NAMES=("Animal","Child","Face Masks","Gloves","Goggles","Hard Hat","No Face Mask","No Gloves","No Hard Hat","No Safety Attire","No Safety Boots","No Safety Vest","Pants","Persons","Safety Boots","Safety Vests","Soft Hat")
 COCO_IDS=tuple(range(1,18))
@@ -54,7 +55,7 @@ def evaluate(gt, detections, image_ids=None):
     ev=COCOeval(coco,dt,"bbox")
     ev.params.imgIds=ids
     ev.params.catIds=list(COCO_IDS)
-    ev.params.iouThrs=[x/100 for x in range(50,100,5)]
+    ev.params.iouThrs=np.array([x/100 for x in range(50,100,5)],dtype=float)
     ev.params.maxDets=[1,10,100]
     ev.params.useCats=1
     ev.evaluate();ev.accumulate();ev.summarize()
