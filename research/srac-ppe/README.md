@@ -81,3 +81,10 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - Stage 03 protocol v1.0 is already registered (CP-03). Stage 04 remains BLOCKED; no site permission, ethics determination, independent acquisition frame or quota-feasibility evidence is recorded. Do not upload worker imagery or restricted documents to this public repository.
 
 - [Roboflow live provenance cross-check — 30 December 2026](stage01/2026-12-30/ROBOFLOW_LIVE_PROVENANCE_CROSSCHECK.md) — confirms the frozen v2 model record while distinguishing current project versions 3/4 from the registered v2 detector.
+
+
+## Cross-repository closure audit — CP-05 (30 December 2026)
+
+- [CP-05 audit](AUDIT_CP-05_2026-12-30.md) reconciles verified GitHub work, stage closure, remaining tasks, title/scope risks and the Google Drive identity mismatch.
+- Stage 00 and Stage 03 are closed for their defined outputs only. Stage 01, 02, 06 and 10 remain partial; Stage 04 and 05 are blocked; Stage 07–09 and 11–12 are planned; Stage 13 is not started.
+- The connected Drive search surfaced a separate SEER-PPE manuscript, not an SRAC-PPE manuscript. It must not be merged or relabelled. No Drive file was edited.
