@@ -1,7 +1,9 @@
 # SRAC-PPE Master Execution Roadmap — from current checkpoint to submission readiness
 
+**Latest audit:** [CP-05 cross-repository closure audit, 30 December 2026](AUDIT_CP-05_2026-12-30.md). Use CP-05 for current stage states; CP-04 remains an immutable historical checkpoint.
+
 **Roadmap ID:** SRAC-PPE-RM-01  
-**Current checkpoint:** [CP-04](CHECKPOINT_CP-04_2026-12-29.md) — historical provenance checked and decision software tested  
+**Current checkpoint:** [CP-05 audit](AUDIT_CP-05_2026-12-30.md), following immutable CP-04 — cross-repository closure audit and remaining execution queue  
 **Roadmap date:** 28 December 2026  
 **Repository:** `EZZALDEEN049/Y-PPE-Detection-RFDETR`  
 **Canonical project status:** [PROJECT.md](PROJECT.md)  
@@ -346,3 +348,8 @@ This roadmap is a controlled execution sequence. A stage is not advanced because
 - Stage 04 checklist and intake schema are now recorded; Stage 04 remains blocked pending site permission, institutional ethics determination, a complete acquisition frame, independence/source-overlap audit and registered-quota feasibility evidence.
 - A live Roboflow metadata cross-check confirms the exact registered RF-DETR Small v2 model remains finished. Newer dataset versions 3/4 exist but are not substituted. Numeric class IDs and raw prediction response mapping remain unverified.
 - No new inference, training, annotation, calibration or confirmatory evaluation occurred. No empirical claim is advanced. Current status remains NOT SUBMISSION-READY.
+
+
+## 2026-12-30 — CP-05 cross-repository closure audit
+
+See [AUDIT_CP-05_2026-12-30.md](AUDIT_CP-05_2026-12-30.md) for the evidence-backed closure matrix. Stage 00 and Stage 03 are closed for their defined deliverables only. Stage 01/02/06/10 remain partial; Stage 04/05 are blocked; Stage 07–09 and 11–12 are planned; Stage 13 is not started. Drive search identified a separate SEER-PPE manuscript, not the SRAC-PPE full manuscript; no Drive file was modified. The registered protocol remains frozen. Title/scope reconciliation is required because the working title implies domain shift more broadly than the one-site registered design can establish. Project remains NOT SUBMISSION-READY.
