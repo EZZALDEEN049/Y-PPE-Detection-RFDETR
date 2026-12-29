@@ -31,7 +31,7 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 - Proposed common class-name mapping covers all 17 classes. Native detector-head index mapping and pinned-runtime compatibility have not been verified.
 - The synthetic data/matching contract suite passed 25/25 checks. This is software-fixture evidence, not a test of actual V4.4 loaders or model inference.
 - A shared COCO bbox AP evaluator using pycocotools 2.0.10 passed 14/14 synthetic acceptance checks in GitHub Actions run 52633947357 (29 December 2026), artifact 18190968598. This verifies defined synthetic cases only. No real V4.4 predictions were evaluated. Crowd/ignore annotations are explicitly rejected pending a documented policy; their presence in the real data has not been resolved by this test.
-- Real V4.4 Train/Validation conversion through native YOLO/RF-DETR loaders, deterministic coordinate round-trips, native class-index mapping, full prediction confidence/post-processing compatibility, and actual-data evaluator integration remain open.
+- Real V4.4 Train/Validation conversion through native YOLO/RF-DETR loaders, deterministic coordinate round-trips, native class-index mapping, full prediction confidence/post-processing compatibility, and actual-data evaluator integration remain open. COCO image IDs are unique within each split but are reused across separate split JSONs; evaluation must remain split-wise or IDs must be namespaced before any combined-split evaluator input.
 - The tested GitHub Actions environment was CPU-only. No GPU allocation, CUDA runtime, training environment lock, or numerical GPU-hour budget has been verified.
 - **E2 status: NOT PASSED / HOLD.**
 
