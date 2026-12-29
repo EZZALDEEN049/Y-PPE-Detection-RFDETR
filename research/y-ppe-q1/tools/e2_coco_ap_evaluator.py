@@ -39,6 +39,8 @@ def evaluate(gt, detections, image_ids=None):
         if not math.isfinite(float(d["score"])) or not 0<=d["score"]<=1: raise ValueError("invalid detection score")
     g=copy.deepcopy(gt)
     g["images"]=[x for x in g["images"] if x["id"] in set(ids)]
+    g.setdefault("info",{"description":"Y-PPE synthetic COCO AP evaluation"})
+    g.setdefault("licenses",[])
     g["annotations"]=[a for a in g["annotations"] if a["image_id"] in set(ids)]
     coco=COCO()
     coco.dataset=g
