@@ -101,3 +101,8 @@ The article's own primary manual results report 3–4 false approvals among 155�
 The revised Related Work file includes a dimension-by-dimension comparison with SRAC's conditional FC/UC denominators, missed-worker and erroneous-exemption treatment, fixed threshold family, exact binomial/Bonferroni procedure and distinct assumptions. The conclusion is deliberately non-hierarchical: this is a difference in estimand and inferential construction, not proof that SRAC is superior or novel. SRAC's binomial coverage depends on independent violation-level units and calibration/test exchangeability.
 
 The main-article methods comparison is now recorded; Supplementary S1–S4 remains uninspected because the publisher download endpoint could not be retrieved. Stage 02 remains PARTIAL.
+
+
+## 10. Supplementary-material retrieval re-attempt — 29 December 2026
+
+The live publisher article page was re-inspected. It confirms a listed ZIP-Document of 10,679 KB and the version-notes page records upload on 15 November 2026. The visible supplementary anchor does not expose a direct download URL in the accessible page representation; the /s1 route and a candidate static MDPI-res endpoint could not be opened. No ZIP was downloaded, and S1–S4 remain uninspected. The updated screening log records this exact limitation. Closure requires the actual publisher download through a browser or a user-provided ZIP; S4 paired image-cluster intervals are the priority.
