@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/y-ppe-e2-coco-ap-tests.yml'
+      - 'research/y-ppe-q1/tools/e2_coco_ap_evaluator.py'
 permissions:
   contents: read
 jobs:
