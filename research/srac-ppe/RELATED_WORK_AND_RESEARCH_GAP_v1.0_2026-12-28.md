@@ -212,3 +212,40 @@ If target calibration and test are exchangeable within a defined target site/pop
 
 
 [18] B. Vaghani, “Correction: Construction safety AI that knows what it doesn’t see: a Sentry–Judge hybrid for PPE absence detection,” *Frontiers in Built Environment*, correction notice, doi: 10.3389/fbuil.2026.2099389. The publisher record shows acceptance on 18 December 2026; the accessible correction page did not expose the corrected text at this audit cut-off.
+
+
+## 2026-12-29 — Critical competitor update: Feng et al. (2026)
+
+A new primary-publisher result was identified and the full article page was inspected:
+
+Feng, M., Wang, G., & Chen, Y. (2026). *Auditable Worker-Centered PPE Compliance for Industrial Vision: Ownership-Margin Calibration and Safety-Constrained Selective Decision-Making*. Applied Sciences, 16(22), 11324. https://doi.org/10.3390/app162211324. Published 15 November 2026.
+
+### Direct overlap (material novelty collision)
+
+This paper already demonstrates:
+- end-to-end worker-level PPE compliance decisions, rather than object mAP alone;
+- explicit one-owner PPE-to-worker association and ownership ambiguity/margins;
+- independently annotated worker state and ownership, two annotators plus adjudicator;
+- missed-worker accounting and detection coverage;
+- selective manual review at a fixed 20% detected-worker quota;
+- a frozen correctness ranker and calibration of worker decision reliability;
+- safety-constrained selective decision thresholds and held-out risk/coverage;
+- external Construction-PPE evaluation and explicit limits on cross-site transfer.
+
+The study reports source-primary end-to-end compliant F1 and worker-detection coverage across YOLO11n/YOLO26n seeds, relation-assignment audits, matched-review comparisons, and a substantial source-to-external detection gap. These claims are attributed to the publisher article and are not independently reproduced here.
+
+### Consequence for SRAC-PPE positioning
+
+The former broad contribution wording—worker-level PPE decisions, ownership-aware evidence, missed-worker accounting, calibration, selective review, or safety-constrained approval—is no longer a defensible novelty claim by itself. The Related Work section must explicitly compare Feng et al. alongside Sentry–Judge and TCSS-Net.
+
+A potentially distinguishable question remains: whether the registered *conditional* false-clearance risk and *uncontained-violation* risk can be simultaneously certified with prespecified finite-sample upper bounds for a single authorized site, using independent acquisition-component sampling and an explicit offline/runtime policy separation, while including erroneous NOT_REQUIRED routing and missed index workers. However, this is only a narrower candidate contribution. Feng et al. already use a safety-constrained selective decision and a held-out image-cluster-robust upper bound, so SRAC-PPE must compare the exact risk estimands, sampling unit, multiplicity control, threshold-selection rule, assumptions and failure conditions. Do not claim that prior work lacks risk bounds or safety constraints.
+
+### Mandatory Stage 02 actions
+
+1. Add Feng et al. to the claim–evidence matrix and competitor comparison table.
+2. Inspect its full methods, supplementary material, risk-bound construction and definitions of unsafe approval/automatic error. Identify any mathematical or empirical overlap with SRAC-PPE's FC/UC definitions.
+3. Compare its group-level sampling and upper-bound procedure with the registered independent violation-level Clopper–Pearson/Bonferroni procedure. Do not presume one is stronger; compare assumptions and estimands.
+4. Re-evaluate whether SRAC-PPE offers a substantive methodological contribution beyond a different detector/site/label frame. If not, narrow it to a replication/transportability/feasibility study or stop a novelty claim.
+5. Update title and abstract only after this comparison and before journal selection.
+
+**Status impact:** Stage 02 remains DRAFT/PARTIAL; novelty boundary is reopened for this specific collision. No manuscript claim of priority or superiority is authorized.
