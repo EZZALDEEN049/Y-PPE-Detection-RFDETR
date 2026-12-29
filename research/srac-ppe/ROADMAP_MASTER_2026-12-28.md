@@ -73,7 +73,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 ## 4. Numbered execution stages
 
 ### Stage 00 — Project governance, versioning and research integrity
-**Status at CP-02: VERIFIED / ongoing maintenance**
+**Status at CP-04: VERIFIED / ongoing maintenance**
 
 **Tasks**
 1. Maintain this roadmap as the single execution sequence.
@@ -139,7 +139,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Planning caution:** the current two-risk/nine-threshold/family-wise (delta=0.05) calculator requires 115 independent violation units for zero observed FC errors or 159 for one observed FC error at an FC target of 0.05. These are conditional planning counts, not a universal sample-size guarantee, not image counts, and not empirical results.
 
 ### Stage 04 — Target-domain data acquisition and provenance
-**Status at CP-02: BLOCKED**
+**Status at CP-04: BLOCKED — no verified authorized site, ethics determination, complete acquisition frame or source-overlap clearance.** See [Stage 04 access and feasibility gate](stage04/README.md) and [intake schema](stage04/INTAKE_SCHEMA.csv).
 
 **Tasks**
 1. Obtain a permissioned, safety-relevant target-domain dataset with site, camera, session, video and acquisition-group metadata.
@@ -184,7 +184,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** reproducible end-to-end predictions and worker-level decisions are generated without policy/GT leakage; all failure routes are logged.
 
 ### Stage 07 — Calibration, selective policies and competitive baselines
-**Status at CP-02: PLANNED**
+**Status at CP-04: PLANNED**
 
 **Tasks**
 1. Implement fixed detector-confidence and fixed-threshold baselines.
@@ -230,7 +230,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** results are statistically coherent, robust claims are bounded by sample support, and negative/null findings are reported.
 
 ### Stage 10 — Full manuscript integration
-**Status at CP-02: PARTIAL — sections and working drafts exist**
+**Status at CP-04: PARTIAL — sections and working drafts exist**
 
 **Tasks**
 1. Integrate final Introduction, Related Work, Research Gap, Contributions, Methodology, Experimental Setup, Results, Discussion, Limitations and Conclusion.
@@ -274,7 +274,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every current author guideline and submission requirement is met; quartile/indexing claims are documented and accurately dated.
 
 ### Stage 13 — Final submission-readiness gate
-**Status at CP-02: NOT STARTED**
+**Status at CP-04: NOT STARTED**
 
 The paper may be labelled **READY FOR SUBMISSION** only when every item below is checked and evidenced:
 
@@ -299,9 +299,11 @@ The paper may be labelled **READY FOR SUBMISSION** only when every item below is
 
 ## 5. Immediate actions after CP-04
 
-1. Retain the registered design and historical exclusions. Obtain the documented site, acquisition and independence evidence specified in [CP-04](CHECKPOINT_CP-04_2026-12-29.md).
-2. Verify the outstanding class map and provenance, implement and test the missing detector and score interfaces, and complete primary-source and indexed searches.
-3. Keep inference and test release gated. A change to the design requires prospective versioning.
+1. Stage 03 is already VERIFIED for its prospective design registration; do not repeat it or silently edit v1.0.
+2. Stage 04 is the next critical-path gate. Use the [site access and feasibility gate](stage04/README.md) and [intake schema](stage04/INTAKE_SCHEMA.csv). Obtain written site permission and institutional ethics determination, then freeze the authorized capture frame and source inventory before any outcome-based sampling.
+3. In parallel, continue Stage 01: authenticate the numeric class map and training-time source inventory, finish the model/API provenance record, and migrate the tested decision module into the canonical detector-to-worker pipeline.
+4. Continue Stage 02: retrieve the final formatted Sentry–Judge correction when published, verify P08 publisher/Crossref metadata, and run the documented Scopus/WoS queries only where authenticated access is available. Do not label a targeted web search as a database search.
+5. Do not start score fitting, target calibration, final-test inference or field claims until the site, provenance, independence and privacy gates pass. Keep automatic CLEAR disabled.
 
 ### Historical actions after CP-03
 
@@ -324,6 +326,16 @@ The next active work is **Stage 03**, not a new round of model training.
 
 This roadmap is a controlled execution sequence. A stage is not advanced because time has passed or prose has been drafted. It advances only when its deliverables and exit criteria are verified. If data or sample feasibility fails, revise the scope and claims rather than weakening risk tolerances after seeing results.
 
-**Current lifecycle at CP-02: EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY.**
+**Current lifecycle at CP-04: EXPERIMENTAL VALIDATION PREPARATION — NOT SUBMISSION-READY.**
 
 **Master tracker:** [GitHub Issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20)
+
+
+## 2026-12-30 — Stage 04 preparation (no site evidence yet)
+
+- Confirmed from CP-04 and the current main-branch records that Stage 03 protocol v1.0 is already registered and frozen. No need to repeat or revise it for this step.
+- Created [Stage 04 site access and feasibility gate](stage04/README.md) and [privacy-aware intake schema](stage04/INTAKE_SCHEMA.csv). These are planning artifacts only; they do not establish permission, ethics approval, site access, independence or quota feasibility.
+- Stage 04 remains BLOCKED pending a permissioned single-site capture frame, institutional ethics determination, prospective policy source, acquisition-component map, overlap audit and feasibility evidence for the registered F/C/T quotas.
+- The registered design requires 500 score-fit groups, 400 calibration violations and 300 independent test violations under its fixed CCCCTTT allocation. At a hypothetical 10% independent index-violation yield, the registered calculation gives 8,095 components for a 90% joint quota probability; this is not an observed yield or a guaranteed sample requirement.
+- Next action requiring researcher/site cooperation: identify whether an authorized candidate site and controlled access to original recording/session metadata and task/zone helmet rules can be obtained. Do not upload identifiable footage or permission/ethics documents to public GitHub.
+- No new worker labels, inference, score fitting, calibration, confirmatory results or manuscript performance claims were produced. Project remains NOT SUBMISSION-READY.
