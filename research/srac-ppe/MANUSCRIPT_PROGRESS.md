@@ -137,3 +137,11 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - Added [STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md](STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md) with six Scopus query families and six Web of Science query families covering PPE vision/compliance, worker-level association, uncertainty/review, calibration/risk, domain shift, transferable selective-risk methods and author-publication identity.
 - Specified inclusion/exclusion, two-reviewer screening/adjudication, extraction of risk denominators and sampling units, duplicate/correction handling, export hashes and PRISMA-style counts.
 - The search plan includes 2027-assigned records only where the actual online-first date is on or before 29 December 2026. No authenticated database query has yet been executed; there are no record counts or PRISMA flow results. Stage 02 remains PARTIAL until Scopus/WoS exports and the remaining correction/supplement evidence are available.
+
+
+## 2026-12-29 — author-publication metadata re-check
+
+- Rechecked the eight listed 2025–2027 publication records against accessible IEEE Xplore, KFUPM, university-library, J-GLOBAL and proceedings-index records.
+- P02 has an IEEE Xplore record and independent J-GLOBAL byline/page corroboration; P03 has full author order and publication metadata in the KFUPM institutional record; P06/P07 have IEEE Xplore records and J-GLOBAL byline corroboration.
+- P01 remains dependent on a secondary proceedings index in this pass. P04/P05 have independent secondary library/index corroboration but still need the final IEEE PDFs for primary-source byline/pagination confirmation. P08 remains provisional: its publisher screenshot is not a substitute for independently retrieved DOI/Crossref/ScienceDirect metadata, online-first date and full author panel.
+- The audit remains non-exhaustive until reconciled with ORCID, IEEE Author Profile and authenticated Scopus/WoS author records. Conference proceedings are not journal articles and receive no journal quartile designation.
