@@ -53,7 +53,8 @@ TITLE-ABS-KEY(
   ("personal protective equipment" OR PPE OR helmet* OR hardhat*)
   AND
   ("worker-level" OR "person-centric" OR "person centered" OR "person-centred"
-   OR "human-object" OR "worker-object" OR association OR ownership
+   OR "human-object" OR "worker-object" OR association OR ownership OR "wearing relation"
+   OR "scene graph" OR ontology OR "task-specific" OR "context-aware" OR "rule-based"
    OR uncertainty OR visibility OR occlusion OR "manual review" OR abstention
    OR "selective prediction" OR "selective classification")
 )
@@ -124,8 +125,9 @@ TS=(
   ("personal protective equipment" OR PPE OR helmet* OR hardhat*)
   AND
   ("worker-level" OR "person-centric" OR "person-centred" OR "human-object"
-   OR association OR ownership OR uncertainty OR visibility OR occlusion
-   OR "manual review" OR abstention OR "selective prediction" OR "selective classification")
+   OR association OR ownership OR "wearing relation" OR "scene graph" OR ontology
+   OR "task-specific" OR "context-aware" OR "rule-based" OR uncertainty OR visibility
+   OR occlusion OR "manual review" OR abstention OR "selective prediction" OR "selective classification")
 )
 ```
 
