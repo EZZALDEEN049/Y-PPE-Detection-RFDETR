@@ -169,3 +169,8 @@ GitHub Actions run 52528049768 completed SUCCESS on branch head 38959fa8d03a61f5
 ## 2026-12-29 — integrated Related Work synthesis
 
 Added three manuscript-style synthesis paragraphs to the Related Work draft, integrating the new 2026 competitors into (i) context-aware and relation-aware PPE compliance, (ii) domain adaptation/detection robustness/edge deployment, and (iii) selective risk and the remaining dual conditional FC/UC question. The text explicitly avoids novelty claims for scene graphs, task-aware PPE rules, domain adaptation, multi-site sensing, multi-category detection, edge deployment and fixed-sequence risk control. It preserves the distinction between the candidate PPE-specific estimand and a new statistical theorem.
+
+
+## 2026-12-29 — CI after Related Work integration
+
+GitHub Actions run 52528523701 completed SUCCESS on commit 68936f80d8c312e15c030d8c15326dafbd1900bf. All eight workflow stages passed, including the Stage 03 digest check and Stage 03, Stage 01 and source-group tests. This run verifies the software suite and repository integrity checks, not the scientific validity or performance of the new literature synthesis.
