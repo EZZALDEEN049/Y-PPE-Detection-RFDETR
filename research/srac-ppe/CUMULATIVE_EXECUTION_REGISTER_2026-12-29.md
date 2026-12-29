@@ -77,3 +77,16 @@ Append a dated record after each material verified milestone. Record exact branc
 On 29 December 2026, full publisher text for Feng, Wang and Chen (2026), *Auditable Worker-Centered PPE Compliance for Industrial Vision: Ownership-Margin Calibration and Safety-Constrained Selective Decision-Making*, Applied Sciences 16(22), 11324, DOI 10.3390/app162211324, was inspected. It already covers worker-level PPE decisions, one-owner PPE association, ownership margins, independent annotators/adjudicator, missed-worker accounting, selective review at a 20% detected-worker quota, calibrated correctness ranking, safety-constrained decisions and an external evaluation. The previous novelty boundary is therefore narrowed and reopened for direct comparison.
 
 The working Related Work file was updated on this branch with this collision and mandatory follow-up analysis. Stage 02 remains PARTIAL until the supplementary material, exact risk estimands, cluster-level upper-bound construction and overlap with SRAC-PPE's registered FC/UC procedure are compared. Do not claim that prior PPE work lacks worker-level risk control, ownership-aware association or safety-constrained review.
+
+
+## 8. Stage 02 execution update — 29 December 2026
+
+The full updated MDPI publisher HTML for Feng et al. was reviewed, including methods, results, discussion, tables and publisher version notes. The publisher notes show the article HTML/PDF/XML updated on 23 November 2026 and the supplementary file uploaded on 15 November 2026. The publisher page lists a 10,679 KB ZIP and directs paired image-cluster intervals to Supplementary S4; however, its direct download anchor was not exposed by the accessible page and attempts to retrieve the archive were unsuccessful. The supplement is explicitly NOT reviewed.
+
+The following project artifacts were updated on this branch:
+- `CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv`: C03, C05 and C08 now explicitly include Feng et al.; broad novelty claims for worker-level decision-making, missed-worker accounting, ownership and selective review are disallowed.
+- `LITERATURE_SCREENING_LOG_2026-12-28.md`: records the full-main-article review, exact denominator distinction, inference limitations and unresolved supplementary ZIP.
+
+**Interpretation:** the SRAC conditional FC/UC estimands and exact finite-family binomial bounds remain a candidate distinction, not a demonstrated novel method or superiority claim. The article's false-compliance fraction among automatic decisions is not the same denominator as SRAC's conditional risk among true violations. A valid SRAC contribution still depends on actual independent violation-level sampling, calibration/test exchangeability, policy-source provenance and complete worker inventory. If those conditions cannot be implemented, reposition the work as a target-site evaluation/replication study or withdraw the novelty claim.
+
+**Next Stage 02 gate:** retrieve and inspect Supplementary S1–S4; compare the actual cluster-robust bound formula and paired intervals with the registered SRAC procedure; then complete the authenticated database search. No protocol change or CP-05 is authorized.
