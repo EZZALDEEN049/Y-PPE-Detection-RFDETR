@@ -33,7 +33,7 @@ A task with partial evidence is continued from its first unmet criterion. A plan
 |---|---|---|
 | 00 Governance | VERIFIED / ongoing | Maintain immutable evidence, privacy and checkpoint rules. |
 | 01 Provenance | PARTIAL | Numeric class mapping; model/inference artifact provenance; complete author census and P08 metadata; future site source overlap; canonical software package integration. |
-| 02 Related Work | DRAFT / PARTIAL | Targeted publisher review now includes Akhazhanov 2026, TCSS-Net 2026, Akhtamov 2026, Zhang et al. 2025 and CIC 2026; B5/CIC relation documented. Still obtain final Sentry–Judge correction text, Feng S1–S4 supplement, authenticated Scopus/WoS exports and complete screening before freezing novelty. |
+| 02 Related Work | DRAFT / PARTIAL | Targeted publisher review includes 2025–2026 competitors and CIC; B5/CIC relation documented. Reproducible Scopus/WoS query and screening protocol is now committed. Still obtain authenticated database exports, final Sentry–Judge correction text and Feng S1–S4 supplement; complete screening before freezing novelty. |
 | 03 Protocol | VERIFIED for registered design | Keep v1.0 unchanged; prospective amendment only if justified before confirmatory test access. |
 | 04 Independent target data | BLOCKED | Permissioned site, ethics determination/exemption, target frame, source inventory, overlap screen, independent component map and quota feasibility. |
 | 05 Worker ground truth | BLOCKED | Complete worker inventory; blinded independent annotation; task/zone PPE mandate evidence; wearing/visibility/association labels; adjudication and missed-worker accounting. |
@@ -171,3 +171,10 @@ PR #21 remains draft and unmerged. CP-04 remains the current checkpoint. No CP-0
 After the CIC/B5 mapping and manuscript-progress updates, PR #21 advanced to commit dba62d7a742eadc131087e5202e3905ef8977dc1. GitHub Actions run 52526651121 completed **SUCCESS**. All steps passed: pinned dependency installation, Stage 03 v1.0 SHA256SUMS verification, Stage 03 statistical/protocol tests, Stage 01 provenance-bridge tests and source-group independence regressions.
 
 The branch remains a draft evidence-audit PR. The run confirms the code/test suite on this branch head; it does not verify the new prose, authenticate systematic database coverage, retrieve unavailable supplements, validate real images or close any empirical gate. Current PR #21 remains open, draft and unmerged; CP-04 remains current. No CP-05 or submission-ready status.
+
+
+## 16. Stage 02 search protocol prepared — 29 December 2026
+
+Added STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md with separate high-recall Scopus and Web of Science Core Collection searches for PPE computer vision, worker-level association, uncertainty/review, calibration/risk, domain shift and transferable finite-sample risk control, plus author-identity searches. The protocol defines inclusion/exclusion, screening/extraction fields, exact risk-estimand coding and the required query/export audit trail. The search range intentionally captures records assigned to 2027 issues if their online-first publication date is on or before 29 December 2026.
+
+This is a reproducible search plan only. No authenticated Scopus/WoS query has been executed, no record counts are available, and no PRISMA flow may be reported. Stage 02 remains PARTIAL pending the original database exports and full-text/supplement screening.
