@@ -178,3 +178,8 @@ The branch remains a draft evidence-audit PR. The run confirms the code/test sui
 Added STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md with separate high-recall Scopus and Web of Science Core Collection searches for PPE computer vision, worker-level association, uncertainty/review, calibration/risk, domain shift and transferable finite-sample risk control, plus author-identity searches. The protocol defines inclusion/exclusion, screening/extraction fields, exact risk-estimand coding and the required query/export audit trail. The search range intentionally captures records assigned to 2027 issues if their online-first publication date is on or before 29 December 2026.
 
 This is a reproducible search plan only. No authenticated Scopus/WoS query has been executed, no record counts are available, and no PRISMA flow may be reported. Stage 02 remains PARTIAL pending the original database exports and full-text/supplement screening.
+
+
+## 17. Author-publication audit update — 29 December 2026
+
+Added a second public metadata pass to AUTHOR_PUBLICATION_AUDIT_2026-12-28.md and refined verification labels in AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv. P02 is corroborated by IEEE Xplore plus J-GLOBAL; P03 by the KFUPM institutional record; P06/P07 by IEEE Xplore plus J-GLOBAL; P04/P05 by secondary library/proceedings indexes pending direct IEEE PDF verification; P01 by a secondary proceedings index pending direct IEEE verification; P08 remains publisher-screenshot-only pending DOI resolver/Crossref/ScienceDirect online-first date and complete byline. This is not an exhaustive author census. ORCID, IEEE Author Profile and authenticated Scopus/WoS exports remain outstanding.
