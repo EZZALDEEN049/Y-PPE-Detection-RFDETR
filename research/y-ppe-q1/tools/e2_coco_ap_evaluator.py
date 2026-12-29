@@ -89,7 +89,7 @@ def selftest():
         except (ValueError,KeyError,TypeError): checks.append(name);return
         raise AssertionError(name+" should fail")
     perfect=run(gt,dt)
-    ok("perfect detections yield AP/AP50/AP75=1",perfect["AP"]==1 and perfect["AP50"]==1 and perfect["AP75"]==1)
+    ok("perfect detections yield AP/AP50/AP75=1",all(abs(perfect[k]-1.0)<1e-12 for k in ("AP","AP50","AP75")))
     ok("negative image retained in denominator",perfect["image_count"]==2)
     ok("all 17 category IDs evaluated",perfect["category_ids"]==list(range(1,18)))
     empty=run(gt,[])
