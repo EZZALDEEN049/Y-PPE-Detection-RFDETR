@@ -121,3 +121,12 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - The manuscript must not claim novelty for generic finite-sample selective-risk control, exact CP threshold screening, or no-feasible-threshold abstention. SRAC's remaining candidate distinction is its PPE-specific dual conditional FC/UC estimands, explicit missed/erroneous-exemption outcomes, and validated component/worker sampling and runtime-policy separation. This is not a new theorem and remains conditional on empirical validity.
 - Added the inferential limitation: a finite one-site component frame sampled without replacement is not automatically an iid superpopulation sample. The calibration/test exchangeability and binomial assumptions must be justified, or claims must be qualified.
 - Stage 02 remains a targeted publisher review, not a systematic Scopus/WoS search. Supplementary S1–S4 for Feng et al. and the final Sentry–Judge correction text remain open.
+
+
+## 2026-12-29 — CIC comparator mapping and latest CI verification
+
+- Verified Dong, Hao & Shinnou (2026) directly against the publisher record: Stats 9(5), 109, DOI 10.3390/stats9050109, published 2 October 2026. The publisher describes fixed-sequence certification of acceptance-conditioned risk using one-sided Hoeffding or exact Clopper–Pearson bounds under iid calibration and deployment samples.
+- Mapped this method to the already registered Stage 03 B5 comparator. B5 is a prespecified fixed-sequence test of the joint FC/UC union null across the threshold grid; B4 remains the Bonferroni simultaneous two-risk procedure and B6 the FC-only expected-loss comparator. The fixed-sequence principle is established and is not an SRAC novelty claim. Stage 03 v1.0 remains unchanged.
+- Verified the PR-triggered GitHub Actions run 52525578740 on branch head 6828fa3a67c21a0361be2ef94d4b5236f13c55c8: pinned dependency installation, Stage 03 SHA256SUMS, Stage 03 tests, Stage 01 bridge tests and source-group regression tests all completed SUCCESS.
+- This closes the CI execution check for the current PR head only. It does not close detector integration, numeric class-ID mapping, worker association, target-site provenance/permissions, independent worker labels, calibration, locked test, matched baselines or field performance.
+- Current research lifecycle remains CP-04 / PARTIAL; PR #21 remains draft and unmerged; no CP-05 and no submission-ready status.
