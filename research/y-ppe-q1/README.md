@@ -8,6 +8,7 @@
 ## Start here
 
 - [Latest status checkpoint — 30 December 2026](STATUS_CHECKPOINT_2026-12-30.md)
+- [Full GitHub evidence audit — 30 December 2026](GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
 - [Historical progress checkpoint — 22 November 2026](PROGRESS_CHECKPOINT_2026-11-22.md)
 - [Decision register Q1–Q15](DECISION_REGISTER_Q1_Q15.md)
 - [Roboflow and SEER-PPE evidence audit](ROBOFLOW_SEER_EVIDENCE_AUDIT_2026-11-22.md)
@@ -30,9 +31,9 @@
 
 ## Latest saved session
 
-The 30 December 2026 checkpoint records the latest Y-PPE state. V4.4 has 2,193 images and 15,375 annotations and remains conditional on independent human E1-L1 review. The E2 synthetic data/matching contract passed 25/25 tests; the shared COCO bbox AP evaluator passed 14/14 synthetic checks in GitHub Actions run 52633947357. These are software-fixture results only. Actual V4.4 native-loader integration, model-head compatibility, GPU qualification, training, paired predictions, and new empirical results remain incomplete. E2 and E3 are on hold; publication remains NO-GO.
+The 30 December 2026 checkpoint and GitHub audit record the latest Y-PPE state. V4.4 has 2,193 images and 15,375 annotations and remains conditional on independent human E1-L1 review. The V4.4 builder uses the unaugmented reference export from the YOLO project version 2 as its single source-of-truth input; the V4.4 workflow retains JSON metadata only, not the raw dataset ZIP. The E2 synthetic data/matching contract passed 25/25 tests; the shared COCO bbox AP evaluator passed 14/14 synthetic checks in GitHub Actions run 52633947357. These are software-fixture results only. Actual V4.4 native-loader integration, model-head compatibility, GPU qualification, training, paired predictions, and new empirical results remain incomplete. E2 and E3 are on hold; publication remains NO-GO.
 
-The manuscript v0.2 revision log records an approximately 6,355-word DOCX delivered as a conversation attachment, but the binary is not committed to this repository and was not located in the current Google Drive search. The methods-only scaffold is not a substitute for the full manuscript. See the dated checkpoint for the complete remaining-work sequence and author metadata.
+The manuscript v0.2 revision log records an approximately 6,355-word DOCX delivered as a conversation attachment, but the binary is not committed to this repository and was not located in the current Google Drive search. The methods-only scaffold is not a substitute for the full manuscript. The v0.1 scaffold title names RF-DETR only, while the v0.2 revision log says the title/subtitle was revised to name both RF-DETR Small and YOLOv11m; the exact current title must be checked against the actual v0.2 DOCX before submission. See the dated checkpoint and full GitHub audit for the complete remaining-work sequence.
 
 
 ## Scope separation
