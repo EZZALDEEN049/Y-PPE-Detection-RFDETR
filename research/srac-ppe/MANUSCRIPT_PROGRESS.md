@@ -115,3 +115,10 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 ## 2026-12-30 — model provenance cross-check
 
 A live metadata read of the connected Roboflow project confirmed the registered version-2 RF-DETR Small model remains available and its training status is finished. Current project versions 3 and 4 exist but were not substituted into the registered protocol. The 17 class names include the three operational names required by the protocol; numeric class IDs and exact prediction-response mapping remain unverified. Platform metrics are historical model metadata, not new SRAC-PPE results. No training, inference, weight download or project mutation occurred. Details: [ROBOFLOW_LIVE_PROVENANCE_CROSSCHECK.md](stage01/2026-12-30/ROBOFLOW_LIVE_PROVENANCE_CROSSCHECK.md).
+
+
+## 2026-12-30 — CP-05 manuscript source reconciliation
+
+A cross-repository audit confirmed that this public GitHub folder contains a manuscript outline/status record, not the full unpublished SRAC-PPE manuscript. The connected Drive search did not identify a canonical SRAC-PPE manuscript. It did identify SEER-PPE manuscript/protocol files; those belong to a separate study focused on XAI fidelity and measured energy and are explicitly excluded from SRAC-PPE. No Drive file was edited. A canonical SRAC-PPE source document must be identified before the manuscript can be reconciled or frozen.
+
+The current working title's phrase “Under Domain Shift” is broader than the registered single-site v1.0 protocol. Stage 10 must narrow title/claims to the one-site population or use a prospective, separately registered multi-site design. Results, abstract and conclusion remain open pending real worker-level calibration/test results.
