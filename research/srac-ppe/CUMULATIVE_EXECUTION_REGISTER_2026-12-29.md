@@ -146,3 +146,21 @@ The PR-triggered run was queued at last inspection; do not infer its conclusion 
 Added Dong, Hao & Shinnou (2026), *Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control*, Stats 9(5), 109, DOI 10.3390/stats9050109, to the screening log and claim-evidence matrix. The full publisher statistical methodology was inspected. CIC uses a pre-specified ordered threshold sequence, one-sided Hoeffding or exact Clopper–Pearson bounds, and stops at the first uncertified candidate; under iid calibration/deployment samples it claims finite-sample high-probability selective-risk control without monotonic risk. Its application is LLM QA, but the statistical concept is directly relevant.
 
 Consequently, SRAC must not claim novelty for generic finite-sample selective-risk control, CP threshold certification, or no-threshold abstention. Its candidate contribution is restricted to the PPE-specific dual conditional FC/UC estimands, their joint two-risk decision rule, and empirically validated acquisition/worker sampling and runtime-policy separation. The statistical method itself is established. CIC's iid assumptions reinforce the unresolved need to justify SRAC's superpopulation/exchangeability interpretation rather than treating finite-frame sampling without replacement as automatically iid.
+
+
+## 14. CIC comparator mapping and latest branch CI — 29 December 2026
+
+The publisher record for Dong, Hao and Shinnou (2026), Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control, Stats 9(5), 109, DOI 10.3390/stats9050109, was checked directly. It specifies fixed-sequence certification of acceptance-conditioned risk using one-sided Hoeffding or exact Clopper–Pearson bounds under iid calibration/deployment samples.
+
+The immutable Stage 03 v1.0 protocol already includes B5: a fixed-sequence test of the joint FC/UC union null, using the maximum of the two exact lower-tail binomial probabilities at each threshold and stopping at the first failure. The method boundary is:
+- B4: Bonferroni simultaneous upper limits for two risks across the full threshold family;
+- B5: fixed-sequence testing for the joint two-risk null;
+- B6: FC-only expected-loss comparator.
+
+CIC establishes that fixed-sequence selective-risk certification is not novel in general. B5 is a prespecified comparator, not an SRAC contribution. Do not amend the registered protocol post hoc. Report native operating points and assumptions; do not presume uniform superiority.
+
+### Current pull-request CI
+
+PR-triggered GitHub Actions run 52525578740, commit 6828fa3a67c21a0361be2ef94d4b5236f13c55c8, completed SUCCESS. The pinned dependency installation, Stage 03 SHA256SUMS verification, Stage 03 tests, Stage 01 bridge tests and source-group independence regressions all passed. This closes the CI execution check for that branch head only; it does not validate detector/worker integration, target data, field labels, calibration or confirmatory performance.
+
+PR #21 remains draft and unmerged. CP-04 remains the current checkpoint. No CP-05 or submission-ready claim is authorized.
