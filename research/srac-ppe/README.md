@@ -1,11 +1,13 @@
 # SRAC-PPE | Research progress hub
 
-**Updated:** 2026-12-29  
-**Status:** exploratory cross-dataset image-level inference completed / independent worker-level risk evaluation pending  
+**Updated:** 2026-12-30  
+**Status:** private protocol-stage manuscript v0.1 created / independent worker-level risk evaluation pending  
 **Repository visibility:** PUBLIC — publishable research status only
 
 ## Research paper
-**Title:** Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data
+**Current working title:** Worker-Level Risk Calibration for Selective Safety-Helmet Decisions with a Frozen RF-DETR Small Detector: A Single-Site Evaluation Protocol
+
+**Historical title:** Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data (superseded for the registered single-site scope).
 
 **Working method:** Shift-aware Risk-Adaptive Calibration for PPE Monitoring (SRAC-PPE).
 
@@ -16,6 +18,7 @@ The paper is a **draft**, not an accepted/published article. Scientific novelty,
 - [PROGRESS_UPDATE_2026-11-15.md](PROGRESS_UPDATE_2026-11-15.md) — public-safe record of the 48-image cross-dataset inference probe, failure review, estimands and remaining gates.
 - [EXTERNAL_IMAGE_LEVEL_PROBE_SUMMARY_2026-11-15.csv](EXTERNAL_IMAGE_LEVEL_PROBE_SUMMARY_2026-11-15.csv) — aggregate, image-level counts by analysis cutoff; no image IDs.
 - [MANUSCRIPT_PROGRESS.md](MANUSCRIPT_PROGRESS.md) — current paper sections and submission-readiness gaps.
+- [DRIVE_SYNC_ADDENDUM_2026-12-30.md](DRIVE_SYNC_ADDENDUM_2026-12-30.md) — public-safe record of the private Drive manuscript v0.1 synchronization; private URL and file IDs are withheld.
 - [RESEARCH_LOG.md](RESEARCH_LOG.md) — dated, evidence-qualified progress journal.
 - [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md) — rules for future GitHub updates and safe publication.
 - [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) — historical draft, superseded by [v1.0](stage03/v1.0/PROTOCOL.md).
@@ -88,3 +91,8 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - [CP-05 audit](AUDIT_CP-05_2026-12-30.md) reconciles verified GitHub work, stage closure, remaining tasks, title/scope risks and the Google Drive identity mismatch.
 - Stage 00 and Stage 03 are closed for their defined outputs only. Stage 01, 02, 06 and 10 remain partial; Stage 04 and 05 are blocked; Stage 07–09 and 11–12 are planned; Stage 13 is not started.
 - The connected Drive search surfaced a separate SEER-PPE manuscript, not an SRAC-PPE manuscript. It must not be merged or relabelled. No Drive file was edited.
+
+
+## Private manuscript synchronization — 30 December 2026
+
+A private Drive working master v0.1 and a private synchronization register were created after CP-05. The full manuscript remains restricted and is not committed to this public repository. This storage and integration event does not alter experimental readiness: Stages 04–05 remain blocked, Stages 01, 02, 06 and 10 remain partial, and the project is **NOT SUBMISSION-READY**. See [the synchronization addendum](DRIVE_SYNC_ADDENDUM_2026-12-30.md).
