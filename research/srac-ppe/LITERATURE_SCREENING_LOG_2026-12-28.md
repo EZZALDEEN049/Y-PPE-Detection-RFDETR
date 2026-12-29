@@ -122,3 +122,54 @@ The full publisher Methods and threshold-selection sections were inspected. CIC 
 This is a direct methodological comparator to SRAC's post-hoc selective threshold certification. The registered SRAC protocol uses a fixed finite grid of nine thresholds, separate FC and UC endpoints, Bonferroni allocation across the two risks and nine candidate thresholds, and a calibration/test separation. CIC uses a fixed-sequence procedure and a single acceptance-conditioned error target in its principal formulation. The two approaches differ in multiplicity handling, risk dimension, outcome construction and application, but SRAC cannot claim the generic idea of finite-sample selective risk certification, Clopper–Pearson threshold screening, or no-feasible-threshold abstention as new. The SRAC contribution, if any, is the PPE-specific dual conditional FC/UC risk construction and its validated acquisition/worker sampling and runtime-policy separation—not a new statistical theorem.
 
 The article's iid calibration/deployment assumption also reinforces the need to justify SRAC's component-level superpopulation/exchangeability interpretation. A fixed finite site frame sampled without replacement does not automatically satisfy the same iid model. The comparison is methodological and does not establish that the registered SRAC Bonferroni construction is stronger or weaker than CIC's fixed-sequence method.
+
+
+## 29 December 2026 — expanded primary-publisher competitor screening
+
+### Domain-adaptive non-PPE detection on construction sites
+
+Wang, S. (2026). *Domain-adaptive Faster R-CNN for non-PPE identification on construction sites from body-worn and general images*. Scientific Reports, 16, 4793. https://doi.org/10.1038/s41598-026-35148-7.
+
+The full PMC/publisher-indexed article was inspected. It uses a general-context source dataset and a fully labelled construction-site target dataset, with image-level and instance-level adversarial domain classifiers attached to Faster R-CNN. The reported best ResNet-152 configuration reaches 86.84% mAP on construction-site test imagery at approximately 33 FPS. Importantly, the target domain is fully labelled and contributes to training; this is not an unsupervised target-domain setting. It is direct prior work on domain-adaptive non-PPE detection and limited target-site imagery, but it does not report the SRAC conditional worker-level FC/UC certification.
+
+### Task-specific PPE rules and ontology-based closed-loop monitoring
+
+Liang, Y., Cai, R., Li, J., Yi, W., Xue, H., & Tan, Y. (2026). *Gaze-guided activity recognition for task-specific personal protective equipment compliance monitoring in hot work: An ontology-computer vision approach*. Advanced Engineering Informatics, 70, 104211. https://doi.org/10.1016/j.aei.2025.104211.
+
+The ScienceDirect publisher record and available full-text snippets were inspected. The method uses gaze-target/activity recognition to infer hot-work task context, dynamically selects task-specific PPE rules, assesses PPE wearing relations using spatial/geometric features, and connects detection to ontology reasoning, voice alerts, rectification tracking and reports. Field validation is reported. Thus task-dependent PPE requirements, worker activity context, visual wearing relations and closed-loop safety response are established prior art. The article does not report SRAC's joint finite-sample conditional FC/UC risk bounds.
+
+### Regulation-aligned scene graphs for work-at-height PPE
+
+Yi, W., Xu, W., & Tan, Y. (2026). *Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning*. Advanced Engineering Informatics, 74, Part A, 104612. https://doi.org/10.1016/j.aei.2026.104612.
+
+The full ScienceDirect article page was inspected. It combines an improved YOLOv11 detector (GhostConv and CBAM), multi-feature visual relationship inference, scene graphs and rule graphs derived from safety regulations. It reports mAP@0.5 of 0.924 and Recall@100 of 0.89 and produces visual overlays/structured outputs for missing required links. This directly overlaps regulation-aligned PPE reasoning, person–equipment relations and explainable compliance discrepancies; it is specific to work-at-height/fall-protection relations and does not establish dual conditional finite-sample risk certification.
+
+### Context-aware PPE perception and symbolic reasoning
+
+Bouguessa, A., Bekki, I., Daoud, M. A., & Mostefaoui, S. A. M. (2026). *A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment*. Engineering Applications of Artificial Intelligence, 181, Part 7, 115725. https://doi.org/10.1016/j.engappai.2026.115725.
+
+The publisher page was inspected. CA4PPE combines YOLO and RT-DETR with Weighted Boxes Fusion, scene recognition and symbolic context-dependent PPE rules; the publisher reports mAP@50 of 0.905 at 33 FPS and context-driven reduction of false safety violations. It also introduces a harmonized PPE dataset. Therefore scene-aware policy reasoning and a fused YOLO/RT-DETR PPE perception stack are not new SRAC elements. The publisher-reported metrics are not directly comparable to SRAC's worker-conditioned risk estimands.
+
+### Multi-site harness-use compliance, not just object presence
+
+Yao, G., Liu, L., Yang, Y., & Cai, X. (2026). *A vision-based sensing framework for PPE detection and safety harness compliance recognition in high-formwork construction environments using YOLO-ILB*. Sensors, 26(13), 4147. https://doi.org/10.3390/s26134147.
+
+The full MDPI article and PubMed metadata were inspected. It reports drone-based collection across 17 real construction sites, 2,700 annotated images and a YOLO11n-derived detector for helmets, harnesses and hooks. A geometry-based algorithm assesses three safety-harness anchoring states and reports 90.82% accuracy on 305 field instances. Multi-worker hook-to-worker association is explicitly addressed. This establishes multi-site field PPE sensing and task-specific equipment-use compliance beyond binary presence detection, although its target is harness anchoring rather than helmet FC/UC risk certification.
+
+### Multi-category PPE non-compliance detection
+
+Wang, S., Kim, H., Yeo, J., & Kim, J. (2026). *YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites*. Scientific Reports, 16, 24591. https://doi.org/10.1038/s41598-026-53052-y.
+
+The Nature publisher record, PubMed metadata and Crossmark record were checked. The study uses 4,060 images with five non-compliance categories, a YOLOv10 adaptation with ODConv, EMA-BiFPN, four-scale prediction and MPDIoU, and a controlled 243-configuration hyperparameter search. It reports 92.49 mAP@50, 70.04 mAP@50:95 and 57.28 FPS. Its robustness analysis notes greater sensitivity to dataset partitioning than to initialization and identifies far-field views and worker overlap as major failure modes. This reinforces that detector architecture and multi-category non-compliance detection are established, not the SRAC novelty boundary.
+
+### Helmet-wearing dataset and edge deployment
+
+Liao, L., Chen, L., Zhang, B., Liu, X., Yan, W., & Yu, Y. (2026). *Dataset and approach for helmet-wearing detection with edge devices at construction sites*. Concurrency and Computation: Practice and Experience, 38(7), e70692. https://doi.org/10.1002/cpe.70692.
+
+The Wiley publisher record was inspected. HWD2024 contains 5,416 samples across nine classes; YOLO-RPA addresses helmet-wearing state, color imbalance and edge inference. The paper reports mAP@0.50 of 93.5% and mAP@0.50:0.95 of 73.2%, with edge-device speed tests. This is relevant dataset/detector prior art, but it does not establish the SRAC conditional safety-risk inference.
+
+### Consequence for the SRAC contribution boundary
+
+The additional 2026 evidence further rules out generic novelty claims for: domain-adaptive non-PPE detection; multi-category PPE violation detection; gaze/task-specific PPE rules; ontology-based closed-loop compliance; regulation-aligned scene graphs; worker–PPE visual relations; multi-site field sensing; and safety-harness usage compliance. The only remaining SRAC candidate is still the narrow joint conditional FC/UC risk question and its prespecified inference under valid component-level sampling. This is not a demonstrated literature gap: the denominator, sampling unit, loss construction and confidence procedure must be compared against each close study, and the Scopus/WoS searches remain unexecuted.
+
+**Search scope:** targeted primary-publisher review. This is not a systematic database search.
