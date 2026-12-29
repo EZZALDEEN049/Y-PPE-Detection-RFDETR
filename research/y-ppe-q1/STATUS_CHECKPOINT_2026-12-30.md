@@ -1,0 +1,64 @@
+# Y-PPE Q1 manuscript status checkpoint — 30 December 2026
+
+## Executive status
+**Publication decision: NO-GO.** The research design and bounded L1 dataset work are substantially advanced. V4.4 has passed the documented technical checks for the ratified L1 scope, subject to an independent human review that has not been signed. E2 is partially prepared; its synthetic tests pass, but real-data adapter validation, native model compatibility, common evaluator validation on actual predictions, and GPU/resource qualification remain incomplete. E3 has not started. No new comparative performance results exist.
+
+## Manuscript artifacts and review
+- The project record identifies the initial Word draft v0.1 as approximately 5,081 words, delivered as a conversation attachment.
+- The manuscript revision log records v0.2 as approximately 6,355 words and seven tables, with a revised subtitle naming both RF-DETR Small and YOLOv11m. The DOCX was delivered as a conversation attachment and was not committed as a binary to this public repository.
+- The current repository contains a methods-only manuscript scaffold v0.1. It explicitly leaves Results empty and is not a submission-ready manuscript.
+- The v0.1 internal peer review decision was **MAJOR REVISION — NOT READY FOR SUBMISSION**. The v0.2 revision log records revisions but does not constitute a new independent review of the v0.2 binary.
+- In the current status check, targeted Google Drive searches did not locate a Y-PPE v0.1/v0.2 manuscript DOCX. The earlier conversation attachment may still exist in that conversation, but the binary could not be retrieved in this session. Do not claim that the full editable DOCX is currently archived in GitHub or Drive.
+- The prior README estimate of 49% is based on a 22 November checkpoint and is stale. No new weighted completion percentage is asserted here.
+
+## Author metadata supplied
+Ezzaldeen Al-Tayar; Faculty of Engineering and Information Technology, Taiz University, Taiz, Yemen; azzaltayyar@gmail.com. These details have not yet been inserted into a currently retrievable Y-PPE manuscript binary.
+
+## E1 — data and provenance
+- V4.4 contains 2,193 images and 15,375 annotations across 17 used classes: Train 1,514 images / 10,958 annotations; Validation 445 / 3,286; Test 234 / 1,131.
+- The V4.4 build and audit evidence report matching artifacts across two independent CI jobs, valid archive CRCs, 2,193 unique image IDs, unique byte and RGB hashes, 42 additional quarantined images and 741 annotations, unchanged retained rows, and unchanged Test membership.
+- The risk disposition is limited to the ratified L1 scope. It does not prove acquisition/session/site independence or semantic validity of every annotation. 173 ordinary candidate source-pair rows still retain both sides; they are not authenticated source links or confirmed leakage.
+- Internal technical re-check recommends acceptance for a finite-cohort descriptive L1 study. The ratified protocol explicitly requires an independent scientific review. The reviewer decision record remains blank: no reviewer identity, signed decision, date, or authenticated approval is present.
+- **E1 status: technical candidate PASS; formal E1-L1 release HOLD pending independent human review.**
+
+## E2 — model eligibility and experimental control
+- Intended models: YOLO11m and RF-DETR Small. Historical Y-PPE-tuned checkpoints are not eligible as initialization for the new primary comparison because historical training exports show Train/Test overlap and non-identical training realizations.
+- Generic COCO-pretrained initialization candidates were downloaded and SHA-256 hashed in an ephemeral GitHub Actions runner, but not deserialized or loaded. RF-DETR's MD5 matched the published checksum in the Roboflow source code; YOLO11m's digest was computed locally without an independently verified publisher checksum. The downloaded files were ephemeral and must be re-fetched and re-hashed before any authorized training.
+- Proposed common class-name mapping covers all 17 classes. Native detector-head index mapping and pinned-runtime compatibility have not been verified.
+- The synthetic data/matching contract suite passed 25/25 checks. This is software-fixture evidence, not a test of actual V4.4 loaders or model inference.
+- A shared COCO bbox AP evaluator using pycocotools 2.0.10 passed 14/14 synthetic acceptance checks in GitHub Actions run 52633947357 (29 December 2026), artifact 18190968598. This verifies defined synthetic cases only. No real V4.4 predictions were evaluated. Crowd/ignore annotations are explicitly rejected pending a documented policy; their presence in the real data has not been resolved by this test.
+- Real V4.4 Train/Validation conversion through native YOLO/RF-DETR loaders, deterministic coordinate round-trips, native class-index mapping, full prediction confidence/post-processing compatibility, and actual-data evaluator integration remain open.
+- The tested GitHub Actions environment was CPU-only. No GPU allocation, CUDA runtime, training environment lock, or numerical GPU-hour budget has been verified.
+- **E2 status: NOT PASSED / HOLD.**
+
+## E3 and downstream analyses
+- No new training or inference has been run.
+- No paired YOLO11m/RF-DETR predictions on a common admissible roster exist.
+- No new validation-selected thresholds, FNR/FPPI comparison, mAP comparison, paired uncertainty estimates, or test results exist.
+- The three final seeds 11, 29, and 47 per model remain a planned protocol, not completed experiments.
+- E4/Q14 subgroup robustness, E5 resource profiling, and E6 sensitivity analyses have not been executed for the new controlled study.
+
+## Remaining work, in strict order
+1. Obtain an actual independent human review of the V4.4 L1 evidence packet; record reviewer identity/role, conflict declaration, inspected evidence, decision, rationale, date, and authenticated approval. Do not self-sign this record.
+2. After E1 release, test actual V4.4 Train/Validation exports with native YOLO and RF-DETR data loaders. Verify image roster, all 17 class indices, box conventions, transforms, annotation counts, empty-image handling, and deterministic round-trip geometry. Keep Test inaccessible to tuning.
+3. Complete and freeze the common COCO AP/FNR/FPPI evaluator policy, including crowd/ignore treatment, score filtering, NMS/post-processing, maximum detections, deterministic ordering, class-exact one-to-one matching, and denominators. Run real-data structural checks before any model inference.
+4. Verify generic initialization files again by SHA-256; pin exact framework/model/library versions; verify architecture/head compatibility and document pretraining provenance limitations and licenses.
+5. Secure and test an authorized GPU environment. Define a finite, documented resource ceiling, common accelerator conditions where feasible, actual GPU-hour accounting, batch/accumulation/precision settings, and stopping/selection rules. Equal epochs alone do not establish equal compute.
+6. Freeze the E2 protocol and obtain an explicit E2 pass before any pilot or training. No training is authorized now.
+7. Only after E2 passes, run the prespecified feasibility/HPO stages and then three final independent fits per model with seeds 11, 29, 47. Preserve all run logs and failures; do not select or drop seeds based on outcome.
+8. Generate paired predictions on the same eligible image roster; select thresholds on Validation only; then conduct the locked Test evaluation and paired descriptive uncertainty analysis.
+9. Revise the manuscript using actual admissible results, update the external literature search and novelty assessment, verify all references/DOIs, finalize ethics/data-rights and reproducibility statements, insert the author information, and obtain a fresh internal review before selecting a target journal and submission format.
+
+## Primary project records
+- V4.4 audit and L1 protocol: `research/y-ppe-q1/E1_V44_L1_EXECUTED_AUDIT_2026-12-07.json`, `E1_COMMON_CLEAN_DATASET_PROTOCOL_v1.2_L1.md`.
+- Independent review packet and E2 gate: `E1_L1_INDEPENDENT_REVIEW_PACKET_AND_E2_GATE_2026-12-07.md`.
+- E2 synthetic contract and weight fingerprints: `E2_CPU_PREFLIGHT_EXECUTED_2026-12-07.json`.
+- COCO AP evaluator: `tools/e2_coco_ap_evaluator.py`; CI workflow `.github/workflows/y-ppe-e2-coco-ap-tests.yml`; successful synthetic run 52633947357, artifact 18190968598.
+- Manuscript review and revision: `MANUSCRIPT_PEER_REVIEW_v0.1_2026-11-22.md`, `MANUSCRIPT_REVISION_LOG_v0.2_2026-11-22.md`, `source_documents/JOURNAL_MANUSCRIPT_SCAFFOLD_v0.1.md`.
+
+## Final status
+**Research design:** substantially prepared.  
+**Dataset:** V4.4 technical L1 candidate complete; independent review pending.  
+**Model eligibility/control:** partially prepared; E2 not passed.  
+**New experiments/results:** none.  
+**Submission readiness:** NO-GO.
