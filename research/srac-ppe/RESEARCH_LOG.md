@@ -126,3 +126,7 @@ Record the next independently verified milestone, its reproducible command or pr
 - Reaffirmed registered sampling burden: 500 score-fit groups, 400 C violations, 300 T violations; hypothetical 10% index-violation yield gives 8,095 eligible components for 90% joint quota attainment under the registered yield model.
 - No target images or worker identities were collected or uploaded. No inference, score fit, calibration or confirmatory test was run.
 - Outstanding user/site dependency: identify a candidate site, confirm permission/ethics pathway and provide non-identifying metadata about available independent recording components.
+
+## 2026-12-30 — live model provenance read
+
+Read the connected Roboflow project, version 2 and exact frozen model record. Confirmed RF-DETR Small v2 remains finished; project versions 3 and 4 are newer and were not adopted. Source inventory (2,327) and augmentation-expanded v2 export (5,577) are distinct counts. The tool returned 17 class names but not numeric IDs. No inference, training, weight download or project mutation was performed. Added a provenance note; Stage 01 remains partial.
