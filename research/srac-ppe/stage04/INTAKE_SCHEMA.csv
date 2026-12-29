@@ -1,0 +1,37 @@
+field,description,required,public_repository_allowed,notes
+site_code_pseudonymous,Non-identifying site code,yes,yes,Do not use employer or project name unless authorized
+site_type,General worksite category,yes,yes,No exact address or sensitive layout
+permission_status,Written authorization status,yes,yes,Use pending/approved/denied; store documents privately
+permission_record_ref,Restricted document reference,yes,yes,Reference only; never upload signed document
+ethics_status,Institutional ethics determination,yes,yes,Approval/exemption/pending/not-required-determined-by-institution
+ethics_record_ref,Restricted institutional record reference,yes,yes,No personal correspondence or signatures
+authorized_capture_period,Approved start/end dates,yes,no,Keep exact dates in restricted store; publish only approved aggregate
+authorized_shifts,Approved shifts,yes,no,Potentially identifying operational metadata
+authorized_zones,Approved zones,yes,no,Store restricted; do not expose site layout
+camera_roster_id,Pseudonymous camera IDs,yes,no,No public camera coordinates or placement map
+source_video_id,Pseudonymous source video ID,yes,no,Stable ID only in restricted manifest
+source_file_sha256,Hash of original authorized file,yes,conditional,Publish only if site permits
+source_duration_seconds,Duration of source recording,yes,no,Restricted source metadata
+frame_rate_fps,Native frame rate,yes,no,Retain original metadata
+resolution,Native resolution,yes,no,Retain original metadata
+orientation_transform,Orientation and transform history,yes,no,No silent resizing or rotation
+recording_session_id,Pseudonymous camera/session group,yes,no,Used for acquisition component construction
+work_episode_id,Pseudonymous continuous work episode,yes,no,Transitive grouping key
+cross_camera_event_link,Link to overlapping event across cameras,yes,no,Restricted linkage key
+recurring_worker_link,Pseudonymous repeated-worker link,yes,no,Restricted; no identity fields
+scene_family_link,Related-scene family ID,yes,no,Uncertain links quarantined
+component_id,Final connected acquisition component,yes,no,One component is one independent sampling unit candidate
+component_independence_status,Independent/merged/quarantined/unresolved,yes,no,Requires documentary and blind visual review
+policy_source_id,Authoritative site/task helmet-rule source,yes,conditional,Public only if site authorizes disclosure
+policy_version,Policy effective version/date,yes,no,Runtime policy provenance
+training_overlap_status,Clear/overlap/quarantined/unresolved,yes,no,Requires source inventory and hash/scene audit
+eligible_component,Whether component enters the frozen frame,yes,no,Exclusion reason must be retained
+exclusion_reason,Reason for frame exclusion,conditional,no,Use controlled vocabulary
+index_frame_id,Pseudonymous selected frame,conditional,no,Assigned before mandate/wearing labels
+index_worker_id,Pseudonymous selected worker,conditional,no,Assigned by registered blind randomization
+partition,F/C/T/reserve,conditional,no,Assigned by registered rank and CCCCTTT block
+index_state,Violation/compliant/not_required/indeterminate,conditional,no,Adjudicated offline only
+adjudication_status,Pending/complete/disagreement/indeterminate,conditional,no,No model output shown to readers
+runtime_policy_record_id,Reference to prospective policy record,conditional,no,Separate from offline ground truth
+data_manifest_sha256,Hash of frozen manifest,yes,conditional,Public only after disclosure approval
+custodian_approval_ref,Restricted custodian sign-off,conditional,no,No names/signatures in public file
