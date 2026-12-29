@@ -111,3 +111,7 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - Stage 04 remains blocked. No verified permissioned site, institutional ethics determination, complete capture frame, training-source overlap clearance or feasibility report is available.
 - No new inference, worker-level annotation, score fitting, calibration, final-test evaluation or empirical SRAC-PPE result was produced.
 - Next dependency: researcher/site custodian must establish a candidate authorized site and controlled access to original source/session metadata and task/zone helmet rules. Do not place raw worker footage or restricted documents in public GitHub.
+
+## 2026-12-30 — model provenance cross-check
+
+A live metadata read of the connected Roboflow project confirmed the registered version-2 RF-DETR Small model remains available and its training status is finished. Current project versions 3 and 4 exist but were not substituted into the registered protocol. The 17 class names include the three operational names required by the protocol; numeric class IDs and exact prediction-response mapping remain unverified. Platform metrics are historical model metadata, not new SRAC-PPE results. No training, inference, weight download or project mutation occurred. Details: [ROBOFLOW_LIVE_PROVENANCE_CROSSCHECK.md](stage01/2026-12-30/ROBOFLOW_LIVE_PROVENANCE_CROSSCHECK.md).
