@@ -122,3 +122,16 @@ A live metadata read of the connected Roboflow project confirmed the registered 
 A cross-repository audit confirmed that this public GitHub folder contains a manuscript outline/status record, not the full unpublished SRAC-PPE manuscript. The connected Drive search did not identify a canonical SRAC-PPE manuscript. It did identify SEER-PPE manuscript/protocol files; those belong to a separate study focused on XAI fidelity and measured energy and are explicitly excluded from SRAC-PPE. No Drive file was edited. A canonical SRAC-PPE source document must be identified before the manuscript can be reconciled or frozen.
 
 The current working title's phrase “Under Domain Shift” is broader than the registered single-site v1.0 protocol. Stage 10 must narrow title/claims to the one-site population or use a prospective, separately registered multi-site design. Results, abstract and conclusion remain open pending real worker-level calibration/test results.
+
+
+## 2026-12-30 — Expanded Google Drive cross-track match
+
+A second search across both connected Google Drive accounts, including document-content and folder searches, found **no canonical SRAC-PPE/Trustworthy manuscript or folder**. The SRAC GitHub directory contains this progress outline but no full `MANUSCRIPT_MASTER`, DOCX or PDF.
+
+Do not conflate the following separate tracks:
+1. **SRAC-PPE (current project):** one-site risk-calibration protocol v1.0, FC/UC estimands and the CP-05 gated roadmap; no synchronized full manuscript in Drive.
+2. **SEER-PPE:** Drive `SEER_PPE_Manuscript_Master_CURRENT.docx` is v0.6 (10 November); GitHub `research/seer-ppe/MANUSCRIPT_MASTER.md` is v0.27 (22 November), while the latest listed Word export is v0.26. This is a separate explainability/routing/energy study with unresolved worker-safety and energy endpoints, not SRAC.
+3. **G06 / RINENG-D-26-23702:** YOLO11m bidirectional cross-domain manuscript across two nine-class datasets; its Stage 14 Drive QA assessment explicitly says HOLD and not approved for Editorial Manager upload. It is not SRAC.
+4. **SAFE-RC:** separate perspective/architecture manuscript, not the SRAC empirical protocol.
+
+No Drive file was edited, renamed or moved. The full file inventory and evidence are recorded in [CP-05 Section 9](AUDIT_CP-05_2026-12-30.md#9-expanded-google-drive-inventory-and-cross-track-version-matching--30-december-2026). The canonical SRAC manuscript must be explicitly identified or created in a later controlled synchronization step; never copy SEER, G06 or SAFE-RC content into it by filename similarity.
