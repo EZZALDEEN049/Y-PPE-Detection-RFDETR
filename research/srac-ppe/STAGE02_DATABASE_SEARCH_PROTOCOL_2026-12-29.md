@@ -44,7 +44,7 @@ TITLE-ABS-KEY(
   AND
   (detect* OR monitor* OR recogn* OR classif* OR compliance OR noncompliance OR "wearing state")
 )
-AND PUBYEAR > 2017 AND PUBYEAR < 2027
+AND PUBYEAR > 2017
 ```
 
 ### S2 — worker-level association, uncertainty and review
@@ -57,7 +57,7 @@ TITLE-ABS-KEY(
    OR uncertainty OR visibility OR occlusion OR "manual review" OR abstention
    OR "selective prediction" OR "selective classification")
 )
-AND PUBYEAR > 2017 AND PUBYEAR < 2027
+AND PUBYEAR > 2017
 ```
 
 ### S3 — PPE calibration and operational risk
@@ -69,7 +69,7 @@ TITLE-ABS-KEY(
    OR "false compliance" OR "false clearance" OR "unsafe approval"
    OR "risk-coverage" OR "risk control" OR "selective risk")
 )
-AND PUBYEAR > 2017 AND PUBYEAR < 2027
+AND PUBYEAR > 2017
 ```
 
 ### S4 — PPE domain shift and external validity
@@ -81,7 +81,7 @@ TITLE-ABS-KEY(
    OR "cross dataset" OR "external validation" OR generalizability OR generalisation
    OR robustness OR transfer learning)
 )
-AND PUBYEAR > 2017 AND PUBYEAR < 2027
+AND PUBYEAR > 2017
 ```
 
 ### S5 — transferable finite-sample selective-risk methods (not PPE restricted)
@@ -94,7 +94,7 @@ TITLE-ABS-KEY(
   AND
   (selective OR calibration OR "risk control" OR "finite sample" OR "finite-sample")
 )
-AND PUBYEAR > 2017 AND PUBYEAR < 2027
+AND PUBYEAR > 2017
 ```
 
 ### S6 — author-publication census (identity resolution required)
@@ -105,7 +105,7 @@ Run a separate author search for Al-Tayyar and any verified indexed name variant
 
 ## 4. Web of Science Core Collection search strings
 
-Use **Advanced Search** in Web of Science Core Collection. Save the exact database indexes selected (e.g., SCI-EXPANDED, ESCI, CPCI-S), timespan and search date.
+Use **Advanced Search** in Web of Science Core Collection. Save the exact database indexes selected (e.g., SCI-EXPANDED, ESCI, CPCI-S), timespan (2018–2027, then screen by actual online-first/publication date through 29 December 2026) and search date.
 
 ### W1 — PPE computer vision and compliance
 ```
