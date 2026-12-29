@@ -164,3 +164,8 @@ The main scientific consequence is material: task-specific PPE rules, ontology r
 ## 2026-12-29 — latest full branch CI
 
 GitHub Actions run 52528049768 completed SUCCESS on branch head 38959fa8d03a61f5d9d3a2c07de04ef086e352f7. The eight workflow stages passed: pinned dependencies, Stage 03 SHA256SUMS, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group regressions. This verifies the software/test suite and registered file digests on that branch head only. It does not establish model accuracy, real worker labels, risk calibration, site independence or field performance.
+
+
+## 2026-12-29 — integrated Related Work synthesis
+
+Added three manuscript-style synthesis paragraphs to the Related Work draft, integrating the new 2026 competitors into (i) context-aware and relation-aware PPE compliance, (ii) domain adaptation/detection robustness/edge deployment, and (iii) selective risk and the remaining dual conditional FC/UC question. The text explicitly avoids novelty claims for scene graphs, task-aware PPE rules, domain adaptation, multi-site sensing, multi-category detection, edge deployment and fixed-sequence risk control. It preserves the distinction between the candidate PPE-specific estimand and a new statistical theorem.
