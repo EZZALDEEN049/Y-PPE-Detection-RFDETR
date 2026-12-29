@@ -73,3 +73,9 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - [CP-04](CHECKPOINT_CP-04_2026-12-29.md) — [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The exact historical train–test overlap precludes an independence claim for that export. All target partitions remain separate from historical data.
 
 **Current position.** Stage 03 is complete for the time-stamped repository plan. Stage 01–02 checks remain open. Stage 04 awaits a viable permissioned site. Lifecycle remains **NOT SUBMISSION-READY**.
+
+
+## Stage 04 — site access and feasibility gate (30 December 2026)
+- [Site authorization, acquisition provenance and sample-feasibility checklist](stage04/README.md).
+- [Blank intake schema](stage04/INTAKE_SCHEMA.csv) for controlled, pseudonymous inventory metadata.
+- Stage 03 protocol v1.0 is already registered (CP-03). Stage 04 remains BLOCKED; no site permission, ethics determination, independent acquisition frame or quota-feasibility evidence is recorded. Do not upload worker imagery or restricted documents to this public repository.
