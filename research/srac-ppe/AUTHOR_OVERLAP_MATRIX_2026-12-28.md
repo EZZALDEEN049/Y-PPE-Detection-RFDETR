@@ -7,7 +7,7 @@
 | X-RF-DETR (2025) | Very high | XAI/trustworthy decision support | Detector + XAI integration as a new concept |
 | PPE Detection: YOLOv11m vs RF-DETRs (2026) | Very high | Prior model comparison and baselines | First/new comparison on same Y-PPE corpus |
 | BIM-Integrated Explainable Vision (2026) | High | Contextualized BIM/XAI PPE design | BIM-XAI integration for PPE |
-| Cross-domain reliability of YOLO11m (ScienceDirect page screenshot; issue Mar 2027) | Very high | Bidirectional domain-transfer and multi-seed evaluation precedent | First PPE domain-shift study or first multi-seed PPE study |
+| Cross-domain reliability of YOLO11m (publisher proof; accepted 23 Dec 2026; issue Mar 2027; exact online-first date pending) | Very high | Bidirectional domain-transfer and multi-seed evaluation precedent | First PPE domain-shift study or first multi-seed PPE study |
 | BIM Digital Twins and Generative AI for Risk/Carbon (2026) | Low–moderate | BIM and probabilistic project-risk context | PPE detection or worker-level compliance |
 | BIM-Enabled Safety Digital Twin (2026) | Moderate contextual | Safety governance and risk/digital-twin integration | PPE perception and risk-calibrated worker decisions |
 | Optimizing Post-Conflict Recovery (2025) | Low | Resource allocation in fragile settings | PPE/CV methods or results |
