@@ -39,7 +39,7 @@ A numerical result must state: source dataset/version, training split provenance
  
 ## Master roadmap and numbered checkpoints
 - Canonical execution sequence: [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md).
-- Current frozen state is [CP-03](CHECKPOINT_CP-03_2026-12-28.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) has its own versioned directory. Preserve CP-02 and the original v1.0 files.
+- Current snapshot is [CP-04](CHECKPOINT_CP-04_2026-12-29.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) has its own versioned directory. Preserve CP-02, CP-03 and the original v1.0 files.
 - Master stage tracker: [GitHub issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20).
-- Use sequential checkpoint identifiers CP-04, CP-05, etc. only after a material, verified change in research state. A checkpoint is a snapshot, not proof that a research stage has passed.
+- Use sequential checkpoint identifiers CP-05, CP-06, etc. only after a material, verified change in research state. A checkpoint is a snapshot, not proof that a research stage has passed.
 - Stage status changes require evidence for the roadmap exit criteria. Update the roadmap, PROJECT.md, MANUSCRIPT_PROGRESS.md and append RESEARCH_LOG.md; reread the committed files and record the resulting commit SHA.

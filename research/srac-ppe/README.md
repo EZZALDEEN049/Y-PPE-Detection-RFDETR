@@ -1,6 +1,6 @@
 # SRAC-PPE | Research progress hub
 
-**Updated:** 2026-12-28  
+**Updated:** 2026-12-29  
 **Status:** exploratory cross-dataset image-level inference completed / independent worker-level risk evaluation pending  
 **Repository visibility:** PUBLIC — publishable research status only
 
@@ -63,11 +63,13 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - [Literature screening log](LITERATURE_SCREENING_LOG_2026-12-28.md) — dated queries, source ledger, evidence-access limitations, and reproducibility requirements for a future systematic/structured search.
 
  
-## Master execution control — CP-03
+## Master execution control — CP-04
 - [Master roadmap, Stages 00–13](ROADMAP_MASTER_2026-12-28.md) — sequential gated plan from current state to final submission readiness.
 - [Saved checkpoint CP-02](CHECKPOINT_CP-02_2026-12-28.md) — dated snapshot of completed work, current blockers and next action.
 - [Master GitHub tracking issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20) — stage tracker and blocker list.
 - [CP-03](CHECKPOINT_CP-03_2026-12-28.md) — single-site research design frozen.
 - [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) and [record and checks](stage03/v1.0/).
+
+- [CP-04](CHECKPOINT_CP-04_2026-12-29.md) — [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The exact historical train–test overlap precludes an independence claim for that export. All target partitions remain separate from historical data.
 
 **Current position.** Stage 03 is complete for the time-stamped repository plan. Stage 01–02 checks remain open. Stage 04 awaits a viable permissioned site. Lifecycle remains **NOT SUBMISSION-READY**.

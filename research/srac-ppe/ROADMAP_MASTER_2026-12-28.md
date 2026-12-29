@@ -1,7 +1,7 @@
 # SRAC-PPE Master Execution Roadmap — from current checkpoint to submission readiness
 
 **Roadmap ID:** SRAC-PPE-RM-01  
-**Current checkpoint:** [CP-03](CHECKPOINT_CP-03_2026-12-28.md) — single-site design and analysis plan registered  
+**Current checkpoint:** [CP-04](CHECKPOINT_CP-04_2026-12-29.md) — historical provenance checked and decision software tested  
 **Roadmap date:** 28 December 2026  
 **Repository:** `EZZALDEEN049/Y-PPE-Detection-RFDETR`  
 **Canonical project status:** [PROJECT.md](PROJECT.md)  
@@ -15,7 +15,11 @@ Bring the manuscript *Trustworthy and Risk-Aware Vision Transformers for PPE Com
 
 “Submission-ready” means the complete manuscript and submission package have passed every gate in Stage 13. It does not mean acceptance by a journal, nor does it permit unsupported claims of Q1 status or scientific novelty.
 
-## 2. Current checkpoint — CP-03
+## 2. Current checkpoint — CP-04
+
+The [provenance audit](stage01/2026-12-29/README.md) records one exact historical train–test overlap. Historical sources are excluded. The [publication and competitor checks](stage01/2026-12-29/sources.md) and [decision module](stage01/2026-12-29/policy_bridge.py) advance Stages 01 and 02 without closing them. Stage 03 remains registered. Stages 04–05 remain blocked. The target test remains sealed.
+
+### Historical checkpoint — CP-03
 
 The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) and [record and checks](stage03/v1.0/) are frozen in commit [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d). Stage 03 is VERIFIED for the timestamped design. Assess one-site feasibility before acquisition. Stages 01 and 02 remain open. Stage 04 is blocked on permission, provenance, independence and sample support. The historical status labels below refer to CP-02.
 
@@ -82,7 +86,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every subsequent stage has a traceable evidence record and no sensitive material is exposed.
 
 ### Stage 01 — Author prior-work, dataset, model and software provenance audit
-**Status at CP-02: PARTIAL**
+**Status at CP-04: PARTIAL.** See the [provenance audit](stage01/2026-12-29/README.md). Prior-work metadata, hosted map, source overlap for the target and full software integration remain open.
 
 **Tasks**
 1. Verify the complete author publication record against ORCID, IEEE Xplore, Scopus/Web of Science profiles and publisher records where accessible.
@@ -97,7 +101,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** prior-work citations are accurate; all data/model reuse is disclosed; source overlap and unresolved provenance are either resolved or explicitly excluded; canonical code passes reproducible tests.
 
 ### Stage 02 — Related Work, competitor analysis and Research Gap
-**Status at CP-02: DRAFT COMPLETE; final verification pending**
+**Status at CP-04: DRAFT.** See the [publication and competitor checks](stage01/2026-12-29/sources.md). Verify the correction and execute the outstanding database searches.
 
 **Tasks**
 1. Use [RELATED_WORK_AND_RESEARCH_GAP_v1.0](RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md) as the working manuscript section.
@@ -165,7 +169,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every evaluation unit has traceable worker-level truth, mandate evidence, uncertainty handling and independent adjudication; missed workers are represented.
 
 ### Stage 06 — Canonical inference, worker association and decision pipeline
-**Status at CP-02: PARTIAL / end-to-end validation pending**
+**Status at CP-04: PARTIAL.** Synthetic tests pass on the [decision module](stage01/2026-12-29/policy_bridge.py). End-to-end validation remains open.
 
 **Tasks**
 1. Freeze the detector and inference configuration; no unreported retraining or test-driven model changes.
@@ -293,7 +297,13 @@ The paper may be labelled **READY FOR SUBMISSION** only when every item below is
 
 ---
 
-## 5. Immediate actions after CP-03
+## 5. Immediate actions after CP-04
+
+1. Retain the registered design and historical exclusions. Obtain the documented site, acquisition and independence evidence specified in [CP-04](CHECKPOINT_CP-04_2026-12-29.md).
+2. Verify the outstanding class map and provenance, implement and test the missing detector and score interfaces, and complete primary-source and indexed searches.
+3. Keep inference and test release gated. A change to the design requires prospective versioning.
+
+### Historical actions after CP-03
 
 1. Complete Stage 01 provenance and software migration and Stage 02 publisher and database checks.
 2. Establish a permissioned single-site frame and assess independent group capacity. If it cannot support the fixed plan, record infeasibility or prospectively register a revised scope before testing.

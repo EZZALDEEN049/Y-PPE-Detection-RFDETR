@@ -1,8 +1,8 @@
 # Manuscript development and evidence checklist
 
-**Current [CP-03](CHECKPOINT_CP-03_2026-12-28.md).** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) limits inference to one authorized site. The broader working title and earlier cross-site questions below are historical. Use the RQ1–RQ4 in the registration for the next draft. Title and prose reconciliation belongs to Stage 10.
+**Current [CP-04](CHECKPOINT_CP-04_2026-12-29.md).** See the [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) limits inference to one authorized site. The broader working title and earlier cross-site questions below are historical. Use the RQ1–RQ4 in the registration for the next draft. Title and prose reconciliation belongs to Stage 10.
 
-**As-of:** 2026-12-28. This document is a public **outline/status**, not the full unpublished manuscript.
+**As-of:** 2026-12-29. This document is a public **outline/status**, not the full unpublished manuscript.
 
 ## Proposed title
 *Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data*
@@ -96,3 +96,9 @@ The public manuscript state is: **methods substantially drafted; exploratory ima
 ## 2026-12-28 — Stage 03 design freeze
 
 Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/9bb8a2e70eb6eb30fe4b0cc4659cece25971807d). Report FC and UC among confirmed index violations. Estimate AC only from representative, fully resolved cleared index workers. Separate the 400-positive calibration analysis from the locked 300-positive test. The primary matched comparator is selective review. The registration contains no new field measurements. Keep Results, Abstract and Conclusion open. Do not infer cross-site robustness, deployment safety or comparative superiority from this checkpoint.
+
+## 2026-12-29 — CP-04 scope for the next manuscript revision
+
+- **Methods and data.** Describe the original 17-label detector separately from the harmonized archive. Disclose one exact historical train–test overlap and exclude the old evaluation from the independent study. Treat unreviewed near matches as candidates. Report no estimate of performance inflation.
+- **Prior work.** Use the [publication and competitor checks](stage01/2026-12-29/sources.md). Eight title–DOI matches support identity, with remaining checks on full metadata. The original Sentry–Judge notice needs a correction comparison. Avoid priority claims for selective verification and worker-level uncertainty.
+- **Software and Results.** The [decision module](stage01/2026-12-29/policy_bridge.py) was exercised on synthetic input. Keep its test counts in the reproducibility record. Historical panel values and fixture outputs cannot populate outcome tables. There is no field result for either risk, matched review, superiority or deployment.
