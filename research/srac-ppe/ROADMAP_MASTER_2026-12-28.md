@@ -75,7 +75,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 ## 4. Numbered execution stages
 
 ### Stage 00 — Project governance, versioning and research integrity
-**Status at CP-04: VERIFIED / ongoing maintenance**
+**Status at CP-05: VERIFIED / ongoing maintenance**
 
 **Tasks**
 1. Maintain this roadmap as the single execution sequence.
@@ -88,7 +88,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every subsequent stage has a traceable evidence record and no sensitive material is exposed.
 
 ### Stage 01 — Author prior-work, dataset, model and software provenance audit
-**Status at CP-04: PARTIAL.** See the [provenance audit](stage01/2026-12-29/README.md). Prior-work metadata, hosted map, source overlap for the target and full software integration remain open.
+**Status at CP-05: PARTIAL.** See the [provenance audit](stage01/2026-12-29/README.md). Prior-work metadata, hosted map, source overlap for the target and full software integration remain open.
 
 **Tasks**
 1. Verify the complete author publication record against ORCID, IEEE Xplore, Scopus/Web of Science profiles and publisher records where accessible.
@@ -103,7 +103,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** prior-work citations are accurate; all data/model reuse is disclosed; source overlap and unresolved provenance are either resolved or explicitly excluded; canonical code passes reproducible tests.
 
 ### Stage 02 — Related Work, competitor analysis and Research Gap
-**Status at CP-04: DRAFT.** See the [publication and competitor checks](stage01/2026-12-29/sources.md). Verify the correction and execute the outstanding database searches.
+**Status at CP-05: DRAFT / PARTIAL.** See the [publication and competitor checks](stage01/2026-12-29/sources.md). Verify the correction and execute the outstanding database searches.
 
 **Tasks**
 1. Use [RELATED_WORK_AND_RESEARCH_GAP_v1.0](RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md) as the working manuscript section.
@@ -118,7 +118,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** no priority claim is broader than the search supports; every citation is verified; closest work is directly compared; novelty is narrow, falsifiable and distinct from prior author publications.
 
 ### Stage 03 — Research question, estimands, hypotheses and preregistered protocol
-**Status at CP-03: VERIFIED / COMPLETE for design registration via GitHub.** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) is prospective. Its statistical checks do not count as field testing. The earlier CP-02 status was DRAFT.
+**Status at CP-05: VERIFIED / COMPLETE for prospective design registration only.** The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) is prospective. Its statistical checks do not count as field testing. The earlier CP-02 status was DRAFT.
 
 **Tasks**
 1. Freeze the primary research question and contribution statement based on Stage 02.
@@ -141,7 +141,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Planning caution:** the current two-risk/nine-threshold/family-wise (delta=0.05) calculator requires 115 independent violation units for zero observed FC errors or 159 for one observed FC error at an FC target of 0.05. These are conditional planning counts, not a universal sample-size guarantee, not image counts, and not empirical results.
 
 ### Stage 04 — Target-domain data acquisition and provenance
-**Status at CP-04: BLOCKED — no verified authorized site, ethics determination, complete acquisition frame or source-overlap clearance.** See [Stage 04 access and feasibility gate](stage04/README.md) and [intake schema](stage04/INTAKE_SCHEMA.csv).
+**Status at CP-05: BLOCKED — no verified authorized site, ethics determination, complete acquisition frame or source-overlap clearance.** See [Stage 04 access and feasibility gate](stage04/README.md) and [intake schema](stage04/INTAKE_SCHEMA.csv).
 
 **Tasks**
 1. Obtain a permissioned, safety-relevant target-domain dataset with site, camera, session, video and acquisition-group metadata.
@@ -156,6 +156,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** target population, permissions, provenance, independence and sample feasibility are documented and accepted. If no suitable data can be obtained, stop claims of external/site-level risk validation and re-scope transparently.
 
 ### Stage 05 — Worker-level ground truth and independent adjudication
+**Status at CP-05: BLOCKED — no independent dual-reviewed worker-level ground truth or adjudication exists.**
 **Status at CP-02: BLOCKED**
 
 **Tasks**
@@ -171,7 +172,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every evaluation unit has traceable worker-level truth, mandate evidence, uncertainty handling and independent adjudication; missed workers are represented.
 
 ### Stage 06 — Canonical inference, worker association and decision pipeline
-**Status at CP-04: PARTIAL.** Synthetic tests pass on the [decision module](stage01/2026-12-29/policy_bridge.py). End-to-end validation remains open.
+**Status at CP-05: PARTIAL.** Synthetic tests pass on the [decision module](stage01/2026-12-29/policy_bridge.py). End-to-end validation remains open.
 
 **Tasks**
 1. Freeze the detector and inference configuration; no unreported retraining or test-driven model changes.
@@ -186,7 +187,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** reproducible end-to-end predictions and worker-level decisions are generated without policy/GT leakage; all failure routes are logged.
 
 ### Stage 07 — Calibration, selective policies and competitive baselines
-**Status at CP-04: PLANNED**
+**Status at CP-05: PLANNED**
 
 **Tasks**
 1. Implement fixed detector-confidence and fixed-threshold baselines.
@@ -201,6 +202,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** all baselines are reproducible, fairly tuned, use identical test inputs and are frozen before final test.
 
 ### Stage 08 — Confirmatory independent evaluation
+**Status at CP-05: BLOCKED / NOT STARTED — requires Stages 04–07 and a sealed independent test.**
 **Status at CP-02: BLOCKED**
 
 **Tasks**
@@ -216,6 +218,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** confirmatory results are independent of model/policy tuning and support every stated inference under the preregistered assumptions.
 
 ### Stage 09 — Statistical analysis, robustness, ablations and failure analysis
+**Status at CP-05: PLANNED — registered analysis exists; no target empirical results exist.**
 **Status at CP-02: PLANNED**
 
 **Tasks**
@@ -232,7 +235,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** results are statistically coherent, robust claims are bounded by sample support, and negative/null findings are reported.
 
 ### Stage 10 — Full manuscript integration
-**Status at CP-04: PARTIAL — sections and working drafts exist**
+**Status at CP-05: PARTIAL — sections and working drafts exist; canonical full SRAC-PPE manuscript source not identified in Drive**
 
 **Tasks**
 1. Integrate final Introduction, Related Work, Research Gap, Contributions, Methodology, Experimental Setup, Results, Discussion, Limitations and Conclusion.
@@ -247,6 +250,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** no empty results placeholders, no unexplained numerical values, no unresolved citation or cross-section inconsistency, and all statements trace to evidence.
 
 ### Stage 11 — Independent internal peer review and reproducibility audit
+**Status at CP-05: PLANNED — no final independent review evidence.**
 **Status at CP-02: PLANNED**
 
 **Tasks**
@@ -262,6 +266,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** no unresolved Critical/Major scientific, statistical, ethical or reproducibility issue remains.
 
 ### Stage 12 — Journal selection and submission compliance
+**Status at CP-05: PLANNED — no target journal compliance audit completed.**
 **Status at CP-02: PLANNED**
 
 **Tasks**
@@ -276,7 +281,7 @@ Do not silently rewrite historical checkpoints. Create a new dated checkpoint wh
 **Exit criteria:** every current author guideline and submission requirement is met; quartile/indexing claims are documented and accurately dated.
 
 ### Stage 13 — Final submission-readiness gate
-**Status at CP-04: NOT STARTED**
+**Status at CP-05: NOT STARTED**
 
 The paper may be labelled **READY FOR SUBMISSION** only when every item below is checked and evidenced:
 
