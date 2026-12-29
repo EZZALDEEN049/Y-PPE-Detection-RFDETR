@@ -102,3 +102,12 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - **Methods and data.** Describe the original 17-label detector separately from the harmonized archive. Disclose one exact historical train–test overlap and exclude the old evaluation from the independent study. Treat unreviewed near matches as candidates. Report no estimate of performance inflation.
 - **Prior work.** Use the [publication and competitor checks](stage01/2026-12-29/sources.md). Eight title–DOI matches support identity, with remaining checks on full metadata. The original Sentry–Judge notice needs a correction comparison. Avoid priority claims for selective verification and worker-level uncertainty.
 - **Software and Results.** The [decision module](stage01/2026-12-29/policy_bridge.py) was exercised on synthetic input. Keep its test counts in the reproducibility record. Historical panel values and fixture outputs cannot populate outcome tables. There is no field result for either risk, matched review, superiority or deployment.
+
+
+## 2026-12-30 — Stage 04 preparation
+
+- Confirmed the repository already contains the registered Stage 03 protocol v1.0 (CP-03); its design is not being repeated or silently modified.
+- Added the Stage 04 site access/ethics/provenance/feasibility checklist and a blank privacy-aware intake schema.
+- Stage 04 remains blocked. No verified permissioned site, institutional ethics determination, complete capture frame, training-source overlap clearance or feasibility report is available.
+- No new inference, worker-level annotation, score fitting, calibration, final-test evaluation or empirical SRAC-PPE result was produced.
+- Next dependency: researcher/site custodian must establish a candidate authorized site and controlled access to original source/session metadata and task/zone helmet rules. Do not place raw worker footage or restricted documents in public GitHub.
