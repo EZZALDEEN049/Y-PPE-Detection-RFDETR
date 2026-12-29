@@ -117,3 +117,12 @@ Record the next independently verified milestone, its reproducible command or pr
 - Checked the 17 active names against RF v2, rechecked three archived report ZIPs and reproduced one train–test overlap by two digests. Retain 75 possible near matches as unadjudicated. Historical derivatives remain excluded. New-site overlap is unknown.
 - Matched eight known paper titles and DOIs through OpenAlex. The P08 DOI redirected to the corresponding Elsevier PII. The final online date, publisher metadata, correction contents and structured Scopus and Web of Science runs remain open.
 - Ran 18 current tests and reran all 23 registered tests without target data. No full migration, real inference, individual labels, enrollment, calibration, comparative result, ethics approval or cross-site claim. [CP-04](CHECKPOINT_CP-04_2026-12-29.md) keeps Stage 01 partial, Stage 02 in draft, Stage 04 blocked and the study **NOT submission-ready**.
+
+
+## 2026-12-30 — Stage 04 readiness package
+
+- Verified current project state at CP-04: Stage 03 is registered/frozen; Stage 04 remains blocked by absence of verified site access and independent acquisition evidence.
+- Added stage04/README.md and stage04/INTAKE_SCHEMA.csv as preparation documents, not evidence of data acquisition.
+- Reaffirmed registered sampling burden: 500 score-fit groups, 400 C violations, 300 T violations; hypothetical 10% index-violation yield gives 8,095 eligible components for 90% joint quota attainment under the registered yield model.
+- No target images or worker identities were collected or uploaded. No inference, score fit, calibration or confirmatory test was run.
+- Outstanding user/site dependency: identify a candidate site, confirm permission/ethics pathway and provide non-identifying metadata about available independent recording components.
