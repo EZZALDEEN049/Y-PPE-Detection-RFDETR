@@ -106,3 +106,19 @@ The main-article methods comparison is now recorded; Supplementary S1–S4 remai
 ## 10. Supplementary-material retrieval re-attempt — 29 December 2026
 
 The live publisher article page was re-inspected. It confirms a listed ZIP-Document of 10,679 KB and the version-notes page records upload on 15 November 2026. The visible supplementary anchor does not expose a direct download URL in the accessible page representation; the /s1 route and a candidate static MDPI-res endpoint could not be opened. No ZIP was downloaded, and S1–S4 remain uninspected. The updated screening log records this exact limitation. Closure requires the actual publisher download through a browser or a user-provided ZIP; S4 paired image-cluster intervals are the priority.
+
+
+## 11. Statistical assumption audit of registered sampling design
+
+A read-through of Stage 03 v1.0 Sections 2–7 confirms the intended independent unit is the transitive acquisition component, not the frame or individual PPE box. The protocol selects one frame and then one worker per component, allocates components to F/C/T in seven-component blocks, and samples qualifying index violations in rank order. This is materially stronger than treating multiple workers or frames from one scene as independent.
+
+**Assumption requiring explicit confirmation before data collection and before any CP interpretation:** the one-sided Clopper–Pearson limits are exact for independent Bernoulli violation-level outcomes under the stated target-population/superpopulation interpretation. Because the actual operational frame is a finite list of acquisition components ranked and partitioned without replacement, the paper must not silently describe the intervals as design-exact finite-population bounds. The analysis needs to state whether inference is to a superpopulation of independently generated acquisition components (with exchangeability/stationarity across the frozen period), or to the finite enumerated site frame. If the latter is the intended estimand, a finite-population sampling argument or appropriate hypergeometric/design-based interval is needed. This is an interpretation and assumptions gate, not a protocol amendment.
+
+Additional checks before opening T:
+- Confirm that component construction captures all repeated workers, continuous episodes, cross-camera overlaps and shared scene families; otherwise independence is not credible.
+- Confirm the F/C/T rank and block allocation is generated from identifiers assigned without outcome/model information and preserved in a signed manifest.
+- Confirm the violation-conditioned C and T samples remain independent under the component allocation and that no component, worker, source clip or derivative crosses partitions.
+- State the group-weighted index-worker estimand prominently; do not relabel it as uniform worker-level, worker-hour or site-wide prevalence.
+- Keep representative accepted-CLEAR risk (AC) separate; only the representative utility prefix supports its denominator.
+
+The protocol itself remains immutable. These items are interpretation/implementation verification gates; no field data, confirmatory analysis or CP-05 is authorized by this audit.
