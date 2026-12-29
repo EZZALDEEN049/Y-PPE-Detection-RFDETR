@@ -139,3 +139,10 @@ Expanded `.github/workflows/srac-ppe-static-checks.yml` to run:
 GitHub Actions push run `52525081783` on commit `e77dfe795e435548cc9d3a8afc5f4c042d8b9fd8` completed with conclusion **success**. All listed steps (pinned dependencies, Stage 03 digests, Stage 03 tests, Stage 01 tests and source-group tests) passed. This is reproducible synthetic/statistical/software evidence only; it does not validate model inference, pixel-level person–PPE matching, field data, worker labels or confirmatory risk performance.
 
 The PR-triggered run was queued at last inspection; do not infer its conclusion from the push run. Record exact status separately if needed.
+
+
+## 13. Statistical-method competitor update — Dong et al. (2026)
+
+Added Dong, Hao & Shinnou (2026), *Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control*, Stats 9(5), 109, DOI 10.3390/stats9050109, to the screening log and claim-evidence matrix. The full publisher statistical methodology was inspected. CIC uses a pre-specified ordered threshold sequence, one-sided Hoeffding or exact Clopper–Pearson bounds, and stops at the first uncertified candidate; under iid calibration/deployment samples it claims finite-sample high-probability selective-risk control without monotonic risk. Its application is LLM QA, but the statistical concept is directly relevant.
+
+Consequently, SRAC must not claim novelty for generic finite-sample selective-risk control, CP threshold certification, or no-threshold abstention. Its candidate contribution is restricted to the PPE-specific dual conditional FC/UC estimands, their joint two-risk decision rule, and empirically validated acquisition/worker sampling and runtime-policy separation. The statistical method itself is established. CIC's iid assumptions reinforce the unresolved need to justify SRAC's superpopulation/exchangeability interpretation rather than treating finite-frame sampling without replacement as automatically iid.
