@@ -188,3 +188,10 @@ Added a second public metadata pass to AUTHOR_PUBLICATION_AUDIT_2026-12-28.md an
 ## 18. Latest PR-head CI confirmation — 29 December 2026
 
 GitHub Actions PR run 52527249471 on current branch head 2cf55bd9407b77965d3fdc41cd6f2d2c94359396 completed **SUCCESS**. All eight workflow stages completed successfully, including dependency installation, Stage 03 SHA256SUMS verification, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group independence regressions. The run validates the code/test suite on the current PR head; it does not validate the updated manuscript prose, bibliographic completeness, inaccessible supplements, detector integration or any field/worker-level performance.
+
+
+## 19. Expanded 2026 competitor screening — 29 December 2026
+
+The literature log, claim-evidence matrix and Related Work draft were expanded with seven additional 2026 primary-publisher records: Wang (domain-adaptive Faster R-CNN), Liang et al. (gaze-guided task-specific PPE/ontology), Yi et al. (rule-aligned scene graphs), Bouguessa et al. (CA4PPE), Yao et al. (17-site harness-use compliance), Wang et al. (YOLOv10 multi-category non-compliance), and Liao et al. (HWD2024 helmet/edge benchmark).
+
+The literature now establishes prior art for task-specific PPE requirements, ontology/scene-graph reasoning, domain adaptation, worker–equipment relations, multi-site compliance sensing and multi-category non-compliance detection. The only remaining SRAC candidate is the narrow dual conditional FC/UC risk-estimand and sampling/inference question, which is not yet proven novel or empirically validated. Copy-ready references [19]–[25] were added to the Related Work draft. This targeted search remains distinct from the unexecuted authenticated Scopus/WoS search protocol.
