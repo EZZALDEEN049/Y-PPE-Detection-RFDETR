@@ -65,3 +65,10 @@ The current publisher article page visibly lists a ZIP supplementary document of
 - Compare the exact denominators, selection procedure, inferential unit, multiplicity treatment and post-selection validity before asserting a distinct risk-control contribution.
 - Remove any broad claim that existing PPE work lacks safety-constrained selective decisions or risk bounds.
 - If no defensible contribution remains after full supplement review and source-database search, reposition SRAC-PPE as a prespecified target-site evaluation/replication study or stop the novelty claim.
+
+
+## 29 December 2026 — supplementary access re-attempt and exact status
+
+A fresh inspection of the live MDPI article page confirms that the publisher currently exposes a “ZIP-Document (ZIP, 10679 KB)” under Supplementary Material (article page lines 202–205 in the web inspection record). The article version-notes page records the supplementary upload on 15 November 2026. The page's visible supplementary reference and in-text S4 reference resolve back to the article anchor rather than exposing a downloadable URL in the accessible page representation. The publisher's conventional /s1 route was inaccessible, and a candidate mdpi-res.com/d_attachment/.../applsci-16-11324-s001.zip endpoint could not be opened. No archive was downloaded; no S1–S4 content has been inspected. The candidate URL is not treated as verified.
+
+This re-attempt does not change the competitor analysis or the novelty decision. The full main article remains reviewed; the paired image-cluster intervals and any supplementary details remain an open evidence item. To close it, obtain the ZIP through the publisher's actual download control in a browser or provide the downloaded ZIP directly; then inspect the archive manifest and every S-file, with priority to S4.
