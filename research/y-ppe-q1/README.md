@@ -2,12 +2,13 @@
 
 **Canonical proposal:** Version 3.5.0 (22 November 2026), maintained in the research project workspace.  
 **GitHub role:** public-safe progress, decision, and evidence checkpoint; not a mirror of the unpublished full manuscript or raw data.  
-**Current estimated progress toward a defensible Q1 empirical submission:** **49%** (weighted milestone estimate; see checkpoint for calculation and limitations).  
-**Current status:** protocol development substantially advanced; Q15 model/data retrieval and current-version metadata parity are partially advanced; E1/E2/E3 and publication gates remain unmet.
+**Latest status checkpoint:** [30 December 2026](STATUS_CHECKPOINT_2026-12-30.md). The earlier 49% estimate dated 22 November is stale; no new weighted percentage is asserted.  
+**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review; E2 is partially prepared but not passed; E3 has not started; publication remains NO-GO.
 
 ## Start here
 
-- [Progress checkpoint — 22 November 2026](PROGRESS_CHECKPOINT_2026-11-22.md)
+- [Latest status checkpoint — 30 December 2026](STATUS_CHECKPOINT_2026-12-30.md)
+- [Historical progress checkpoint — 22 November 2026](PROGRESS_CHECKPOINT_2026-11-22.md)
 - [Decision register Q1–Q15](DECISION_REGISTER_Q1_Q15.md)
 - [Roboflow and SEER-PPE evidence audit](ROBOFLOW_SEER_EVIDENCE_AUDIT_2026-11-22.md)
 - [Machine-readable project state](PROJECT_STATE_2026-11-22.json)
@@ -29,7 +30,10 @@
 
 ## Latest saved session
 
-The latest session consolidated the complete repository inventory into `RESEARCH_RESULTS_INVENTORY_2026-11-22.md` and `SESSION_HANDOFF_2026-11-22_v0.5.md`. The canonical proposal v3.5.0 text, manuscript scaffold v0.1, and all ten extracted tabs of tracker v2.6.0 are archived under `source_documents/`. The original DOCX/XLSX binaries remain in the connected Library; the full 5,081-word manuscript DOCX previously mentioned in conversation was not found in the accessible Library/Project search and has not been recreated. Both exact historical COCO exports (YOLO v1 and RF-DETR v2) are ready on Roboflow, but the archive download was blocked by the active environment's DNS/network restriction. No ZIP hashes or archive inspection have been completed. E1 and E2 remain NOT PASSED; E3 remains NOT STARTED; publication remains NO-GO.
+The 30 December 2026 checkpoint records the latest Y-PPE state. V4.4 has 2,193 images and 15,375 annotations and remains conditional on independent human E1-L1 review. The E2 synthetic data/matching contract passed 25/25 tests; the shared COCO bbox AP evaluator passed 14/14 synthetic checks in GitHub Actions run 52633947357. These are software-fixture results only. Actual V4.4 native-loader integration, model-head compatibility, GPU qualification, training, paired predictions, and new empirical results remain incomplete. E2 and E3 are on hold; publication remains NO-GO.
+
+The manuscript v0.2 revision log records an approximately 6,355-word DOCX delivered as a conversation attachment, but the binary is not committed to this repository and was not located in the current Google Drive search. The methods-only scaffold is not a substitute for the full manuscript. See the dated checkpoint for the complete remaining-work sequence and author metadata.
+
 
 ## Scope separation
 
