@@ -41,3 +41,27 @@ Included when a work directly addresses one or more of: PPE detection/non-compli
 
 ## Reproducibility and next search gate
 For a journal submission, repeat the search in Scopus and Web of Science with documented databases, exact query strings, date range, filters, duplicate removal, screening decisions, and DOI verification. Expand the search through citation chaining from TCSS-Net, Sentry–Judge, CA4PPE, Akhazhanov et al., and the risk-control papers. Do not call the current screening a systematic review.
+
+
+## 29 December 2026 — new direct competitor and publisher supplement audit
+
+| Work | Primary source | Evidence inspected | Relevance and limitation |
+|---|---|---|---|
+| Feng, Wang & Chen (2026), worker-centered PPE compliance and safety-constrained selective review | https://www.mdpi.com/2076-3417/16/22/11324 ; DOI https://doi.org/10.3390/app162211324 | Full publisher HTML, abstract, introduction, related work, methods, risk-selection description, results, discussion, tables and version notes. Publisher notes show an updated HTML/PDF/XML uploaded 23 November 2026 and supplementary file uploaded 15 November 2026. | Direct competitor: independent worker/ownership annotations, one-owner association, missed-person coverage, correctness ranking, fixed 20% review quota, safety-constrained selective relation review, and external Construction-PPE evaluation. Its reported SC-SRR target is false-compliance fraction among automatic decisions; its image-cluster-robust SE bound is described as an internal selection criterion rather than a post-selection 95% or cross-site guarantee. It is not numerically comparable with SRAC FC/UC. |
+ 
+### Estimand and inferential comparison (main article only)
+
+Feng et al. describe false compliance among automatic decisions and a cluster-robust standard-error upper-bound criterion used during joint search over risk-priority weights and thresholds. The article explicitly limits the interpretation: the bound is not a post-selection 95% guarantee and not a distribution-free or cross-site guarantee. The publisher article separately reports missed people and worker-detection coverage, so missed-person accounting itself is not novel.
+
+SRAC v1.0 defines conditional risks among true required-helmet violations: FC=P(CLEAR|V), UC=P(CLEAR or UNDETECTED or NOT_REQUIRED|V), with erroneous NOT_REQUIRED included as an uncontained outcome. The denominators differ from a false-compliance fraction among all automatic decisions. SRAC's proposed fixed finite threshold family, independent acquisition-component violation sampling and exact one-sided Clopper–Pearson/Bonferroni bounds are also a different inferential construction. This distinction is potentially meaningful only if SRAC's independence, exchangeability, policy provenance, complete worker inventory and independent mandate adjudication are actually satisfied. It does not establish superiority or broad novelty.
+
+### Supplementary file access status
+
+The current publisher article page visibly lists a ZIP supplementary document of 10,679 KB, and the article's figure caption directs paired image-cluster intervals to Supplementary S4. The article's supplementary section and version notes confirm the file exists. However, the accessible page extraction does not expose a direct download anchor/URL and attempts to open/download the apparent publisher endpoints were unsuccessful. The ZIP contents and S4 intervals were therefore **not inspected**. Keep this item OPEN; do not describe the supplement as reviewed.
+
+### Required manuscript changes
+
+- Update the claim-evidence matrix: worker-level decisions, ownership, missed-worker accounting and selective review are established prior contributions.
+- Compare the exact denominators, selection procedure, inferential unit, multiplicity treatment and post-selection validity before asserting a distinct risk-control contribution.
+- Remove any broad claim that existing PPE work lacks safety-constrained selective decisions or risk bounds.
+- If no defensible contribution remains after full supplement review and source-database search, reposition SRAC-PPE as a prespecified target-site evaluation/replication study or stop the novelty claim.
