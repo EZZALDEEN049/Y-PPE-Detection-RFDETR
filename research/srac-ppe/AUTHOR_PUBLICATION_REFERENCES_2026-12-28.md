@@ -37,6 +37,6 @@ Al-Azazi, S. A., Ali, A., Al-Tayar, E., Ghaleb, A. A. A., Qasem, F., & Saif, A. 
 
 Ali, A., Al-Azazi, S. A., Ghaleb, A. A. A., Saif, A., Qasem, F., & Al-Tayar, E. (2026). Building information modeling-enabled safety digital twin for proactive construction safety and schedule reliability. In *2026 ASU International Conference in Emerging Technologies for Sustainability and Intelligent Systems (ICETSIS)* (pp. 1258–1262). IEEE. https://doi.org/10.1109/ICETSIS68266.2026.11549326
 
-Al-Tayar, E. N. G. O. (2027). Cross-domain reliability of YOLO11m for safety-critical PPE monitoring: A multi-seed bidirectional evaluation. *Results in Engineering, 33*, Article 114954. https://doi.org/10.1016/j.rineng.2026.114954 **Provisional: confirm issue/online-first year and complete byline.**
+Al-Tayar, E. N. G. O. (in press). Cross-domain reliability of YOLO11m for safety-critical PPE monitoring: A multi-seed bidirectional evaluation. *Results in Engineering*. https://doi.org/10.1016/j.rineng.2026.114954 **Provisional:** publisher proof names the sole author and records acceptance on 23 December 2026; volume 33 is assigned to March 2027. Confirm the exact online-first date and final version-of-record metadata before replacing “in press” with a publication year.
 
 Al-Tayar, E. N. G. O. (2026). *Enhancing occupational safety monitoring in unstructured construction environments through AI-based PPE detection using RF-DETR: A case study in Yemeni development projects* [Master's thesis, Taiz University]. **Complete official repository details required.**
