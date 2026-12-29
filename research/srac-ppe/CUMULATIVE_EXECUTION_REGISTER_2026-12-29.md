@@ -202,3 +202,8 @@ The literature now establishes prior art for task-specific PPE requirements, ont
 The novelty audit now includes seven additional direct 2026 competitors. The permissible SRAC distinction is restricted to the registered joint conditional FC/UC estimand, missed-worker/false-exemption accounting, acquisition-component sampling and its finite-sample inference—only if the assumptions and experiment are valid. Domain adaptation, task-specific PPE rules, ontology reasoning, scene graphs, multi-site compliance, multi-class non-compliance and helmet benchmarks are established prior art. No novelty priority is claimed without authenticated Scopus/WoS searches.
 
 P08 was reconciled with the CP-04 evidence: the publisher proof names Ezzaldeen Nabil Ghaleb Obadi Al-Tayar as sole author, records acceptance on 23 December 2026, and its DOI redirects to an Elsevier PII; OpenAlex matches title/DOI at year 2026. The exact online-first date and final ScienceDirect/Crossref metadata remain unresolved. The citation draft was corrected to preserve the distinction between acceptance, online-first year and March 2027 issue assignment.
+
+
+## 21. Latest full CI on branch head 38959fa — 29 December 2026
+
+GitHub Actions run 52528049768 completed **SUCCESS** on commit 38959fa8d03a61f5d9d3a2c07de04ef086e352f7. All workflow steps passed: pinned dependency installation, Stage 03 SHA256SUMS verification, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group independence regressions. This is a code and reproducibility check only; it does not validate any real images, field labels, site independence, model performance or confirmatory risk guarantee.
