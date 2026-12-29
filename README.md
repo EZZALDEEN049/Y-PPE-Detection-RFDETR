@@ -1,18 +1,21 @@
 # Y-PPE Detection Research Repository
 
 
-## Y-PPE thesis-to-Q1 reassessment — 22 November 2026
+## Y-PPE thesis-to-Q1 reassessment — 30 December 2026
 
-**Current progress estimate: 47%** toward a defensible Q1 empirical submission (weighted milestone estimate, not a publication probability). The master proposal is at v3.5.0 in the research project workspace. Q14 Option D is conditionally approved; Q15 Option C is approved and partially executed. Roboflow metadata confirms both the YOLOv11m and RF-DETR Small model tracks and ready dataset exports, but exact split identity, checkpoint access/exposure, and paired predictions are not yet verified. **E1/E2 are not passed; the empirical Q1 publication gate remains NO-GO.**
+**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 has passed only synthetic contract checks (25/25) and synthetic COCO AP checks (14/14); native model/data integration and GPU qualification are not complete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
 
-- [Y-PPE Q1 progress hub](research/y-ppe-q1/README.md)
-- [Progress checkpoint and weighted 47% estimate](research/y-ppe-q1/PROGRESS_CHECKPOINT_2026-11-22.md)
+- [Latest Y-PPE status checkpoint — 30 December 2026](research/y-ppe-q1/STATUS_CHECKPOINT_2026-12-30.md)
+- [Full GitHub evidence audit — 30 December 2026](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
+- [Y-PPE Q1 research hub](research/y-ppe-q1/README.md)
+- [Historical progress checkpoint — 22 November 2026](research/y-ppe-q1/PROGRESS_CHECKPOINT_2026-11-22.md)
 - [Q1–Q15 decision register](research/y-ppe-q1/DECISION_REGISTER_Q1_Q15.md)
 - [Roboflow and SEER-PPE evidence audit](research/y-ppe-q1/ROBOFLOW_SEER_EVIDENCE_AUDIT_2026-11-22.md)
 - [Updated YOLOv11m vs RF-DETR comparison protocol](docs/comparison_protocol.md)
 
-This Q1 reassessment track is separate from the SRAC-PPE and SEER-PPE research tracks below. Reused evidence is scope-limited; no result is transferred between tracks without exact source/version identity.
+The earlier 47% estimate belongs to the 22 November 2026 checkpoint and is historical, not the current project status. The Y-PPE Q1 reassessment is separate from the SRAC-PPE and SEER-PPE tracks below; evidence is not transferred across tracks without exact source/version identity.
 
+**Metric caution:** the Roboflow overview metrics and model-linked export counts below are historical/platform records. They are not results from the new controlled V4.4 comparison and must not be presented as such.
 
 > **Latest research — V27–V29; working manuscript v0.27 (22 November 2026):** [read the complete working paper](research/seer-ppe/MANUSCRIPT_MASTER.md) · [V27–V29 actual perturbation/timing report](research/seer-ppe/V27_V29_ACTUAL_XAI_AND_PERFORMANCE_REPORT_2026-11-22.md) · [latest checkpoint](research/seer-ppe/DUAL_TRACK_CHECKPOINT_2026-11-22_V29.md) · [editable Word v0.27](research/seer-ppe/exports/SEER_PPE_Research_Manuscript_v0.27_2026-11-22.docx) (export requested; verify CI before use).
 
@@ -30,11 +33,11 @@ This Q1 reassessment track is separate from the SRAC-PPE and SEER-PPE research t
 
 This repository supports comparative research on AI-assisted Personal Protective Equipment (PPE) compliance monitoring for construction and occupational-safety applications. Two Roboflow projects are intentionally retained because they represent separate trained-model tracks over the Y-PPE data: a YOLOv11 Medium track and an RF-DETR Small track.
 
-## Y-PPE Data
+## Y-PPE Data — historical Roboflow platform snapshot
 
-Both public Roboflow projects expose 17 object-detection classes and currently report 5,577 images for the model-linked dataset version. The Universe overview shows 2,327 source images. Generated/versioned image counts must therefore be distinguished from original source-image counts in academic reporting.
+The repository's recorded Roboflow platform snapshot reports 17 object-detection classes and 5,577 generated images for each model-linked dataset version, while the Universe overview reports 2,327 source images. These are historical platform/export counts, not the V4.4 common research derivative. Generated/versioned image counts must be distinguished from original source-image counts in academic reporting.
 
-## Experimental Track A — YOLOv11 Medium
+## Historical Model Track A — YOLOv11 Medium
 
 Public project:
 
@@ -46,9 +49,9 @@ https://universe.roboflow.com/master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh
 - Dataset version: `1`
 - Architecture: YOLOv11 Object Detection (Medium)
 - Classes: 17
-- Roboflow overview metrics: mAP@50 92.2%, Precision 95.3%, Recall 87.2%
+- Historical Roboflow overview metrics: mAP@50 92.2%, Precision 95.3%, Recall 87.2% (platform-reported; not a new controlled result)
 
-## Experimental Track B — RF-DETR Small
+## Historical Model Track B — RF-DETR Small
 
 Public project:
 
@@ -60,11 +63,11 @@ https://universe.roboflow.com/softyyemen/altayyar-0oflt-lafos-qqauz
 - Dataset version: `2`
 - Architecture: RF-DETR (Small)
 - Classes: 17
-- Roboflow overview metrics: mAP@50 94.0%, Precision 94.4%, Recall 88.0%
+- Historical Roboflow overview metrics: mAP@50 94.0%, Precision 94.4%, Recall 88.0% (platform-reported; not a new controlled result)
 
-## Publicly Verified Dataset Configuration
+## Historical Model-Linked Export Configuration (not V4.4)
 
-The public Roboflow dataset pages report the same configuration for both model-linked dataset versions:
+The repository's historical Roboflow dataset-page snapshot records the following configuration for both model-linked dataset versions:
 
 - Total generated images: 5,577
 - Train: 4,875 images (88%)
@@ -80,6 +83,13 @@ The public Roboflow dataset pages report the same configuration for both model-l
 The two links are deliberately preserved as separate trained-model experiments. Do not overwrite one with the other or report them as a single model. Matching split counts and preprocessing settings strongly improve comparability, but they do not by themselves prove that the exact same image files belong to each train/validation/test partition.
 
 For a defensible head-to-head comparison, verify split membership directly and use a common evaluation protocol. The detailed protocol is documented in `docs/comparison_protocol.md`.
+
+
+## Current Q1 Common Dataset Candidate — V4.4
+
+The V4.4 common research derivative is rebuilt from the unaugmented reference export `master-fylfq/altayyar-0oflt-lafos-qqauz-ty5nh/2`, then subjected to the documented exclusions and audits. It contains 2,193 images and 15,375 annotations across 17 used classes: Train 1,514 / 10,958; Validation 445 / 3,286; Test 234 / 1,131. It is a single common source-of-truth candidate intended for both newly trained models; the V4.4 build does not independently download and byte-compare the separate RF-DETR project version 3 export.
+
+The V4.4 CI workflow retains JSON audit metadata, not the raw dataset ZIP. The archive is rebuilt in temporary runner storage and its SHA-256 is recorded in the report. A controlled long-term copy or deterministic materialization bundle is required before E2. The formal E1-L1 independent review remains pending, E2 remains on hold, and no new model training or inference is authorized. See the [full verification audit](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md).
 
 ## Run Inference
 
