@@ -207,3 +207,8 @@ P08 was reconciled with the CP-04 evidence: the publisher proof names Ezzaldeen 
 ## 21. Latest full CI on branch head 38959fa — 29 December 2026
 
 GitHub Actions run 52528049768 completed **SUCCESS** on commit 38959fa8d03a61f5d9d3a2c07de04ef086e352f7. All workflow steps passed: pinned dependency installation, Stage 03 SHA256SUMS verification, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group independence regressions. This is a code and reproducibility check only; it does not validate any real images, field labels, site independence, model performance or confirmatory risk guarantee.
+
+
+## 22. Integrated Related Work prose — 29 December 2026
+
+Added a manuscript-style synthesis to the Related Work draft with three thematic paragraphs: context-aware/relational PPE compliance, domain adaptation/detection robustness/edge deployment, and selective risk. New references [19]–[25] are integrated into the prose. The draft explicitly excludes established components from novelty claims and narrows the candidate contribution to the PPE-specific dual conditional FC/UC estimands plus acquisition-component sampling/inference. It remains a working draft until Scopus/WoS screening, full-text checks and experimental evidence are complete.
