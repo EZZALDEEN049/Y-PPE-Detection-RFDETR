@@ -1,0 +1,72 @@
+# SRAC-PPE cumulative execution register — 29 December 2026
+
+**Purpose:** operational control record for completing the manuscript without repeating previously accepted work.  
+**Baseline:** CP-04; registered Stage 03 protocol v1.0 remains immutable.  
+**Current state:** IN PROGRESS — NOT SUBMISSION READY.
+
+## 1. Mandatory no-repeat execution rule
+
+Treat a prior task as closed for reuse only when its artifact, scope, date/version, and exit evidence are recorded. Do not repeat it merely to create a new activity record. Reopen only the specific subtask if:
+- the underlying artifact/version changes;
+- an inconsistency or failed check is found;
+- the original evidence did not meet the stated exit criterion;
+- a new journal or reviewer requirement requires additional evidence.
+
+A task with partial evidence is continued from its first unmet criterion. A planned or blocked task is not described as completed. Synthetic tests, exploratory probes, metadata reads and draft prose cannot substitute for empirical target-site evidence.
+
+## 2. Accepted evidence to reuse without repeating
+
+| Work item | Accepted evidence | Scope boundary |
+|---|---|---|
+| Governance and repository tracking | CP-02/03/04, roadmap Stages 00–13, Issue #20 | Ongoing version maintenance; do not recreate roadmap. |
+| Protocol design | Stage 03 v1.0 and registration commit `9bb8a2e70eb6eb30fe4b0cc4659cece25971807d` | Verified for design registration only; not site permission or field results. |
+| Historical RF v2 split audit | CP-04 and `stage01/2026-12-29/result.json` | One exact train–test pair identified; historical corpus and derivatives excluded. No new-site overlap inference. |
+| Prior exploratory inference | 48-image probe record, 22/24 positive-stratum image hits and 1/24 comparison-stratum discordance | Image-level, exploratory, non-adjudicated; never present as worker-level accuracy or risk. |
+| Research decision bridge | `stage01/2026-12-29/policy_bridge.py` and its synthetic tests | Normalized proposal/policy decision logic only; no end-to-end detector/worker association validation. |
+| Roboflow v2 model identity | Model/version `altayyar-0oflt-lafos-qqauz/2`; completed RF-DETR Small training `CznUs9fXTpbyRFbcRZDR/2/training/0` | Model ID corroborated; weights digest, numeric class map and exact inference response still open. |
+| Literature screening | `LITERATURE_SCREENING_LOG_2026-12-28.md`, `RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md`, competitor addendum | Targeted screening, not systematic Scopus/WoS review. |
+| Sentry–Judge correction | Publisher correction DOI `10.3389/fbuil.2026.2099389` exists and is linked to original DOI `10.3389/fbuil.2026.1976288` | The correction page states final formatted version will be published soon; substantive change text not yet verified. |
+
+## 3. Live stage ledger and next unmet criteria
+
+| Stage | State | Continue from |
+|---|---|---|
+| 00 Governance | VERIFIED / ongoing | Maintain immutable evidence, privacy and checkpoint rules. |
+| 01 Provenance | PARTIAL | Numeric class mapping; model/inference artifact provenance; complete author census and P08 metadata; future site source overlap; canonical software package integration. |
+| 02 Related Work | DRAFT / PARTIAL | Obtain final Sentry–Judge correction text; verify publisher metadata; authenticated Scopus and Web of Science exports, search strings and screening log; then freeze narrow novelty statement. |
+| 03 Protocol | VERIFIED for registered design | Keep v1.0 unchanged; prospective amendment only if justified before confirmatory test access. |
+| 04 Independent target data | BLOCKED | Permissioned site, ethics determination/exemption, target frame, source inventory, overlap screen, independent component map and quota feasibility. |
+| 05 Worker ground truth | BLOCKED | Complete worker inventory; blinded independent annotation; task/zone PPE mandate evidence; wearing/visibility/association labels; adjudication and missed-worker accounting. |
+| 06 Integrated pipeline | PARTIAL | Migrate reviewed patches into a versioned copy of the actual intended package; validate detector parsing, numeric classes, image transforms, pixel geometry, person–PPE matching, policy/GT separation and failure routes. |
+| 07 Calibration and baselines | NOT STARTED / BLOCKED | Implement/freeze baselines and matched-review policies on permitted development data; fit score only after F partition exists. |
+| 08 Confirmatory evaluation | BLOCKED | Run once on sealed T after gates 01, 02, 04, 05, 06 and 07. |
+| 09 Statistical analysis | NOT STARTED | Execute preregistered analysis, assumptions, confidence bounds, robustness, ablations and failure taxonomy. |
+| 10 Manuscript integration | PARTIAL / DRAFT | Reconcile working manuscript version; write methods/results only from frozen evidence; remove unsupported claims and empty placeholders. |
+| 11 Independent review | NOT STARTED | Independent scientific/statistical review and table/figure reproduction. |
+| 12 Journal compliance | NOT STARTED | Select journal; verify current aims, article type, formatting, ethics, declarations and quartile/year/category evidence. |
+| 13 Submission gate | NOT READY | Final source-to-claim audit, complete files, similarity/integrity checks, cover letter and submission checklist. |
+
+## 4. Ordered execution policy
+
+1. Continue Stage 01/06 from the existing records; do not rerun the historical split audit or the 48-image probe.
+2. Authenticate model response mapping and inference settings; preserve unavailable provider fields as limitations rather than infer them.
+3. Complete Stage 02 with authenticated bibliographic database exports. If Scopus/WoS access is unavailable, label the review targeted and do not claim systematic coverage.
+4. Obtain the site/ethics permission and feasibility evidence before acquisition. No model predictions may select target workers or sampling units.
+5. Complete independent worker-level reference labels and adjudication.
+6. Freeze the integrated software, model, baselines and partitions before score fitting/calibration; keep T sealed.
+7. Execute confirmatory test once, then statistical analysis and robustness.
+8. Complete manuscript, independent review, journal selection and submission package.
+
+## 5. Scientific stop rules
+
+- No field risk estimate without independent, adjudicated worker-level truth and valid independent sampling units.
+- No safety claim from detector mAP, image-level class presence, synthetic tests or a small exploratory probe.
+- No automatic CLEAR if protocol constraints cannot be certified; record NO FEASIBLE THRESHOLD.
+- No population accepted-CLEAR violation proportion unless representative all-worker test sampling supports it.
+- No arbitrary unseen-site or domain-shift guarantee from a one-site design.
+- No novelty priority claim based solely on the absence of a result in a targeted search.
+- No CP-05 or SUBMISSION-READY status until corresponding exit criteria are met.
+
+## 6. Checkpoint policy
+
+Append a dated record after each material verified milestone. Record exact branch/commit, source artifact/version, tests or provider operation actually executed, outputs, limitations, and next unmet criterion. Keep the original CP checkpoints immutable. PR #21 remains a draft evidence-audit proposal until reviewed and merged; its presence is not equivalent to main-branch acceptance.
