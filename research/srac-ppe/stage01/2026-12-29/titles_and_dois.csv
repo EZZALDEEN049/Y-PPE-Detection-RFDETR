@@ -1,0 +1,9 @@
+register_id,query_title,register_doi,openalex_year,title_normalized,doi_casefold,checked_on
+P01,"AI-Driven RF-DETR Decision System for Real-Time PPE Monitoring in Yemen's Development Projects",10.1109/DASA68193.2025.11499131,2025,MATCH,MATCH,2026-12-29
+P02,"X-RF-DETR: A Framework for Explainable and Trustworthy PPE Decision Support",10.1109/DASA68193.2025.11498849,2025,MATCH,MATCH,2026-12-29
+P03,"Optimizing Post-Conflict Recovery: An AI-Driven Multi-Criteria Decision Framework for Prioritizing Structural Interventions",10.1109/DASA68193.2025.11498763,2025,MATCH,MATCH,2026-12-29
+P04,"PPE Detection in Yemeni Construction Sites: YOLOv11m vs. RF-DETRs",10.1109/ESMARTA70636.2026.11652190,2026,MATCH,MATCH,2026-12-29
+P05,"BIM-Integrated Explainable Vision for Real-Time PPE Safety in Yemen's Construction Sector",10.1109/ESMARTA70636.2026.11652079,2026,MATCH,MATCH,2026-12-29
+P06,"BIM Digital Twins and Generative Artificial Intelligence for Risk and Carbon-Aware Construction Management",10.1109/ICETSIS68266.2026.11548894,2026,MATCH,MATCH,2026-12-29
+P07,"Building Information Modeling-Enabled Safety Digital Twin for Proactive Construction Safety and Schedule Reliability",10.1109/ICETSIS68266.2026.11549326,2026,MATCH,MATCH,2026-12-29
+P08,"Cross-domain reliability of YOLO11m for safety-critical PPE monitoring: A multi-seed bidirectional evaluation",10.1016/j.rineng.2026.114954,2026,MATCH,MATCH,2026-12-29

@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-29",
+  "source": "Roboflow project, health, version, training and model metadata",
+  "project": "softyyemen/altayyar-0oflt-lafos-qqauz",
+  "source_splits": {
+    "train": 1625,
+    "valid": 468,
+    "test": 234,
+    "export": 0
+  },
+  "source_counts": {
+    "Animal": 395,
+    "Child": 312,
+    "Face Masks": 303,
+    "Gloves": 1325,
+    "Goggles": 834,
+    "Hard Hat": 1996,
+    "No Face Mask": 1227,
+    "No Gloves": 1381,
+    "No Hard Hat": 259,
+    "No Safety Attire": 449,
+    "No Safety Boots": 552,
+    "No Safety Vest": 849,
+    "Pants": 994,
+    "Persons": 2374,
+    "Safety Boots": 1633,
+    "Safety Vests": 1410,
+    "Soft Hat": 227
+  },
+  "source_images": 2327,
+  "source_annotations": 16520,
+  "version": "softyyemen/altayyar-0oflt-lafos-qqauz/2",
+  "version_splits": {
+    "valid": 468,
+    "test": 234,
+    "train": 4875
+  },
+  "version_images": 5577,
+  "preprocessing": {
+    "auto-orient": true,
+    "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+    }
+  },
+  "augmentation": {
+    "image": {
+      "versions": 3
+    },
+    "mosaic": true
+  },
+  "model_id": "altayyar-0oflt-lafos-qqauz/2",
+  "model_type": "rfdetr-small",
+  "job": "fine-tune",
+  "created": "2025-09-11T15:35:30.953000Z",
+  "training_status": "finished",
+  "hosted_class_ids_verified": false,
+  "training_bytes_verified": false,
+  "production_authorized": false,
+  "reference": "stage03/v1.0/design.json",
+  "evidence": [
+    {
+      "run": 47711266087,
+      "artifact": 16013471046,
+      "commit": "8d7cb599791f78ccdb1c89590ae4885176f0cf92",
+      "zip_sha256": "13b21fd3296611e555f05da708543e4fb07f40d6cfa2ed315d6ffa1c77403f4f",
+      "size_bytes": 2086,
+      "report_sha256": "718dc504ab14f1020cae6945e73d3887bdbb5ee0a9d3edd3cb16a27ea86e269a"
+    },
+    {
+      "run": 47712237430,
+      "artifact": 16013902127,
+      "commit": "1fd5673407b38050a7102db17c133d9377702cf4",
+      "zip_sha256": "2aafd46646114a235a373817486cf861b7069eaac49b6f776b12f476291467dc",
+      "size_bytes": 38266,
+      "report_sha256": "8e91c86e9a942d172ef6649c847ce4aabf7b9de9fb49dc4949a85a7ba7008059"
+    },
+    {
+      "run": 47712713544,
+      "artifact": 16014385562,
+      "commit": "1f5def0caaeffe72443de3388b476324a8627369",
+      "zip_sha256": "063ab8d8ade702c24144f7b7313066819e761cdec711d7d069059e77c8560d72",
+      "size_bytes": 1592,
+      "report_sha256": "6b8c9729a3f62646de770824c55c73fe1e8b7109b126d715d34f26148fef1e9c"
+    }
+  ]
+}

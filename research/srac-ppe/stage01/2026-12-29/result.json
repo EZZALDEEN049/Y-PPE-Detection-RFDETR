@@ -1,0 +1,44 @@
+{
+  "exact_split_disjointness": "FAILED",
+  "historical_eligible_for_F_C_T": false,
+  "near_candidates": 75,
+  "pairs": {
+    "train_test": {
+      "exact_byte_groups": 1,
+      "exact_rgb_groups": 1,
+      "near_candidates": 24
+    },
+    "train_valid": {
+      "exact_byte_groups": 0,
+      "exact_rgb_groups": 0,
+      "near_candidates": 45
+    },
+    "valid_test": {
+      "exact_byte_groups": 0,
+      "exact_rgb_groups": 0,
+      "near_candidates": 6
+    }
+  },
+  "scope": "Historical report reconciliation only",
+  "splits": {
+    "test": {
+      "annotations": 1131,
+      "images": 234,
+      "matched_multiplicity": 234,
+      "without_exact_reference": 0
+    },
+    "train": {
+      "annotations": 62353,
+      "images": 4875,
+      "matched_multiplicity": 1625,
+      "without_exact_reference": 3250
+    },
+    "valid": {
+      "annotations": 3492,
+      "images": 468,
+      "matched_multiplicity": 468,
+      "without_exact_reference": 0
+    }
+  },
+  "target_overlap": "UNASSESSED"
+}
