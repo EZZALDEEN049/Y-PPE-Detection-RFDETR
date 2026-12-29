@@ -130,3 +130,10 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - Verified the PR-triggered GitHub Actions run 52525578740 on branch head 6828fa3a67c21a0361be2ef94d4b5236f13c55c8: pinned dependency installation, Stage 03 SHA256SUMS, Stage 03 tests, Stage 01 bridge tests and source-group regression tests all completed SUCCESS.
 - This closes the CI execution check for the current PR head only. It does not close detector integration, numeric class-ID mapping, worker association, target-site provenance/permissions, independent worker labels, calibration, locked test, matched baselines or field performance.
 - Current research lifecycle remains CP-04 / PARTIAL; PR #21 remains draft and unmerged; no CP-05 and no submission-ready status.
+
+
+## 2026-12-29 — Stage 02 database-search protocol prepared
+
+- Added [STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md](STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md) with six Scopus query families and six Web of Science query families covering PPE vision/compliance, worker-level association, uncertainty/review, calibration/risk, domain shift, transferable selective-risk methods and author-publication identity.
+- Specified inclusion/exclusion, two-reviewer screening/adjudication, extraction of risk denominators and sampling units, duplicate/correction handling, export hashes and PRISMA-style counts.
+- The search plan includes 2027-assigned records only where the actual online-first date is on or before 29 December 2026. No authenticated database query has yet been executed; there are no record counts or PRISMA flow results. Stage 02 remains PARTIAL until Scopus/WoS exports and the remaining correction/supplement evidence are available.
