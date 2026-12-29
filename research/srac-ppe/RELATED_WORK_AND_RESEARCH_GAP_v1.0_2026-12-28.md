@@ -212,3 +212,179 @@ If target calibration and test are exchangeable within a defined target site/pop
 
 
 [18] B. Vaghani, “Correction: Construction safety AI that knows what it doesn’t see: a Sentry–Judge hybrid for PPE absence detection,” *Frontiers in Built Environment*, correction notice, doi: 10.3389/fbuil.2026.2099389. The publisher record shows acceptance on 18 December 2026; the accessible correction page did not expose the corrected text at this audit cut-off.
+
+
+## 2026-12-29 — Critical competitor update: Feng et al. (2026)
+
+A new primary-publisher result was identified and the full article page was inspected:
+
+Feng, M., Wang, G., & Chen, Y. (2026). *Auditable Worker-Centered PPE Compliance for Industrial Vision: Ownership-Margin Calibration and Safety-Constrained Selective Decision-Making*. Applied Sciences, 16(22), 11324. https://doi.org/10.3390/app162211324. Published 15 November 2026.
+
+### Direct overlap (material novelty collision)
+
+This paper already demonstrates:
+- end-to-end worker-level PPE compliance decisions, rather than object mAP alone;
+- explicit one-owner PPE-to-worker association and ownership ambiguity/margins;
+- independently annotated worker state and ownership, two annotators plus adjudicator;
+- missed-worker accounting and detection coverage;
+- selective manual review at a fixed 20% detected-worker quota;
+- a frozen correctness ranker and calibration of worker decision reliability;
+- safety-constrained selective decision thresholds and held-out risk/coverage;
+- external Construction-PPE evaluation and explicit limits on cross-site transfer.
+
+The study reports source-primary end-to-end compliant F1 and worker-detection coverage across YOLO11n/YOLO26n seeds, relation-assignment audits, matched-review comparisons, and a substantial source-to-external detection gap. These claims are attributed to the publisher article and are not independently reproduced here.
+
+### Consequence for SRAC-PPE positioning
+
+The former broad contribution wording—worker-level PPE decisions, ownership-aware evidence, missed-worker accounting, calibration, selective review, or safety-constrained approval—is no longer a defensible novelty claim by itself. The Related Work section must explicitly compare Feng et al. alongside Sentry–Judge and TCSS-Net.
+
+A potentially distinguishable question remains: whether the registered *conditional* false-clearance risk and *uncontained-violation* risk can be simultaneously certified with prespecified finite-sample upper bounds for a single authorized site, using independent acquisition-component sampling and an explicit offline/runtime policy separation, while including erroneous NOT_REQUIRED routing and missed index workers. However, this is only a narrower candidate contribution. Feng et al. already use a safety-constrained selective decision and a held-out image-cluster-robust upper bound, so SRAC-PPE must compare the exact risk estimands, sampling unit, multiplicity control, threshold-selection rule, assumptions and failure conditions. Do not claim that prior work lacks risk bounds or safety constraints.
+
+### Mandatory Stage 02 actions
+
+1. Add Feng et al. to the claim–evidence matrix and competitor comparison table.
+2. Inspect its full methods, supplementary material, risk-bound construction and definitions of unsafe approval/automatic error. Identify any mathematical or empirical overlap with SRAC-PPE's FC/UC definitions.
+3. Compare its group-level sampling and upper-bound procedure with the registered independent violation-level Clopper–Pearson/Bonferroni procedure. Do not presume one is stronger; compare assumptions and estimands.
+4. Re-evaluate whether SRAC-PPE offers a substantive methodological contribution beyond a different detector/site/label frame. If not, narrow it to a replication/transportability/feasibility study or stop a novelty claim.
+5. Update title and abstract only after this comparison and before journal selection.
+
+**Status impact:** Stage 02 remains DRAFT/PARTIAL; novelty boundary is reopened for this specific collision. No manuscript claim of priority or superiority is authorized.
+
+
+### Estimand-level distinction established from the full methods
+
+The Feng et al. SC-SRR method explicitly defines its calibration target as the false-compliance fraction among **all automatic decisions**, using an image-cluster-robust standard-error upper bound. The article explicitly cautions that the bound is an internal selection criterion after searching multiple risk-priority weights and thresholds, not a post-selection 95% guarantee and not a distribution-free/conformal or cross-site guarantee. Its separate manual-test outcomes include false compliance among automatic decisions and matched review comparisons.
+
+SRAC-PPE v1.0 instead defines:
+- (R_{FC}=P(D=mathrm{CLEAR}mid V)): false-clearance probability conditional on a true required-helmet violation;
+- (R_{UC}=P(Din{mathrm{CLEAR},mathrm{UNDETECTED},mathrm{NOT_REQUIRED}}mid V)): probability a true violation is not automatically contained;
+- (R_{AC}=P(Vmid D=mathrm{CLEAR})): violation proportion among cleared workers, only for a representative all-worker sample.
+
+These are not interchangeable denominators. In particular, a bound on false compliance among all automatic decisions does not by itself bound conditional false clearance among true violations, and neither implies accepted-CLEAR violation proportion without prevalence/representative sampling. This is a defensible estimand-level distinction only if the SRAC sampling design, exchangeability, complete worker inventory, independent task-mandate adjudication and missed-worker accounting are actually implemented.
+
+The registered SRAC calibration/test design uses fixed violation quotas, independent acquisition components, a prespecified finite threshold family, separate score-fit/calibration/test partitions and exact one-sided Clopper–Pearson limits with Bonferroni multiplicity. This is a different statistical construction from the image-cluster-robust standard-error criterion in Feng et al. It is not automatically superior: SRAC's exact binomial coverage depends on independent violation-level sampling and calibration-to-test exchangeability within the target population; its one-site design cannot certify arbitrary domain shift or unseen-site risk. Feng et al. evaluate a different worker/compliance task and multiple source/external datasets, so numerical metrics are not head-to-head comparable.
+
+### Supplementary-material limitation
+
+The publisher page links a 10.679 MB supplementary ZIP, but the supplementary archive's internal files and detailed S4 paired intervals were not retrieved in this audit. The full main-article methods/results were inspected. The supplementary comparison remains a required Stage 02 task; do not describe it as reviewed.
+
+
+### Exact SC-SRR procedure and observed boundary (publisher Methods §§3.7–3.9; Results §4.3)
+
+The publisher's current article text specifies a cross-fitted worker correctness probability (q_i), a cross-fitted false-compliance probability (r_i^{FC}), and priority (u_i(\lambda)=1-q_i+\lambda r_i^{FC}), with (lambda\in\{1,2,3,5,10,20,50\}). Five filename-sequence-grouped inner-validation folds generate out-of-fold estimates; candidate review fractions are searched from 0% to 60% in one-percentage-point increments.
+
+For calibration image (g), (A_g) is the number of automatic decisions and (F_g) the false-compliance count. The pooled target is (hat r=\sum_gF_g/\sum_gA_g), and the stated one-sided cluster-robust upper bound is
+[
+U_{0.95}=\hat r+1.645\frac{\sqrt{\frac{G}{G-1}\sum_g(F_g-\hat r A_g)^2}}{\sum_g A_g}.
+]
+The chosen policy is the smallest review fraction satisfying (U_{0.95}\le\alpha), with calibration error breaking ties among feasible (lambda). Because the same calibration data search multiple (lambda) and thresholds, the authors explicitly treat this as an internal selection criterion, **not** a post-selection 95% guarantee. It is also not distribution-free or cross-site.
+
+The denominator is all automatic decisions (automatic approvals plus alarms), not only automatic approvals and not all truly violating workers. The paper explicitly states this distinction and reports that the illustrative 4% calibration target is not a bound on the fraction of non-compliant workers incorrectly approved. On the manual primary samples, the 4% target yielded 3–4 false approvals among 155–179 automatic decisions with definite labels, plus one missed non-compliant worker per run; most paired false-compliance intervals include zero. This empirically reinforces that its calibration target cannot be reinterpreted as (P(\mathrm{CLEAR}\mid V)).
+
+### Direct comparison with registered SRAC-PPE v1.0
+
+| Dimension | Feng et al. SC-SRR | SRAC-PPE v1.0 |
+|---|---|---|
+| Target denominator | False-compliance fraction among all automatic decisions | FC and UC conditional on true required-helmet violations |
+| Missed people | Reported separately; not in the detected-worker review score | UNDETECTED included in UC numerator through complete worker inventory |
+| Erroneous exemption | Not the registered SRAC policy/GT mismatch estimand | Erroneous NOT_REQUIRED explicitly included in UC |
+| Threshold/priority selection | Joint search over 7 λ values and 61 review fractions | Fixed finite clearance-threshold family; select only if both FC and UC simultaneous bounds pass |
+| Calibration uncertainty | Image-cluster-robust SE upper bound | One-sided exact Clopper–Pearson limits with Bonferroni across 2M risk-threshold combinations |
+| Post-selection statement | Explicitly internal criterion; no post-selection 95% guarantee | Simultaneous finite-family guarantee only if registered sampling and model assumptions hold |
+| Inference scope | Source-domain calibration/locked test plus external transfer evaluation; no cross-site guarantee | One authorized site and its prespecified target population; no arbitrary unseen-site guarantee |
+
+This table describes different designs, not a superiority ranking. SRAC's proposed inference is not automatically stronger: its exact binomial coverage requires genuinely independent violation-level sampling and calibration-to-test exchangeability; any within-cluster dependence or outcome-dependent selection invalidates the simple binomial interpretation. SRAC also cannot claim population (R_{AC}) without a representative all-worker test sample.
+
+### Consequence for novelty decision
+
+A possible contribution is limited to the *joint conditional FC/UC risk estimands and their prespecified finite-family exact-bound decision rule*, with explicit offline/runtime policy separation and failure accounting. These are not established as novel until the supplementary archive, Sentry–Judge correction, TCSS-Net definitions and structured database searches are completed. If the required assumptions or field design are infeasible, the paper must be positioned as a prespecified one-site feasibility/replication study, not a new trustworthy-AI risk-control method.
+
+
+## Additional 2025–2026 competitor update — 29 December 2026
+
+### Calibration and operational robustness are already addressed in PPE classification
+
+Akhazhanov et al. (2026), *Multi-Label PPE Classification from Construction-Site Person Crops*, Buildings 16(17), 3536, DOI 10.3390/buildings16173536, reports a one-site YOLO26s–MobileNetV3 pipeline evaluated on 1,807 images and 7,580 worker crops. Source recordings/camera locations are partitioned before crop extraction, three independent seeds are run, temperature scaling is fitted on validation data, and test ECE is reported. The study stratifies results by camera distance, worker density and exposure. It shows that calibration is attribute-dependent: helmet ECE is nearly unchanged (0.1112 to 0.1110), while some other attributes worsen. The quantitative classifier evaluation uses ground-truth person crops, so the paper also explicitly distinguishes classifier results from potential upstream person-detector misses. Consequently, generic calibration, repeat-seed reproducibility, recording-level leakage control and operational-condition stratification cannot be claimed as SRAC novelties.
+
+### Worker-level uncertainty-aware safety decisions are already addressed
+
+Zhang (2026), *Visual detection of workers’ personal protective equipment for underground construction safety management*, Frontiers in Earth Science 14, 1878141, DOI 10.3389/feart.2026.1878141, introduces TCSS-Net with anatomical topology, worker-equipment association, visibility and degradation uncertainty, Monte Carlo epistemic uncertainty, worker-level risk decisions, an uncertainty-calibration loss and manual review. Its reported evaluation includes ECE, Brier score, NLL and review rate. This directly overlaps broad SRAC claims around uncertainty-aware worker-level decisions, abstention and human review. Its risk metrics and underground multi-PPE task are not the same as SRAC's conditional required-helmet FC/UC estimands; no direct numerical superiority comparison is justified.
+
+### Cross-dataset helmet transfer and pose-guided matching are already addressed
+
+Akhtamov et al. (2026), *A lightweight pose-guided fusion approach for accurate safety helmet compliance monitoring on edge devices*, Scientific Reports 16, 30945, DOI 10.1038/s41598-026-66580-4, combines a shared YOLO11 backbone with head-related pose and helmet detection, evaluates on SHWD and SHEL5K without fine-tuning, and reports Jetson edge performance. Its code is archived at DOI 10.5281/zenodo.21504747. Zhang et al. (2025), *Detection of helmet use among construction workers via helmet-head region matching and state tracking*, Automation in Construction 171, 105987, DOI 10.1016/j.autcon.2025.105987, combines YOLOv9, YoloPose and StrongSORT for helmet-head matching and temporal worker-state tracking. Thus generic cross-dataset helmet evaluation, pose-guided association and temporal state tracking are not new SRAC claims.
+
+### Revised contribution boundary
+
+The candidate SRAC contribution is now restricted to testing a prespecified joint decision criterion for two *conditional* risks among independently sampled true required-helmet violations:
+[
+R_{FC}=P(D=\mathrm{CLEAR}\mid V),\qquad
+R_{UC}=P(D\in\{\mathrm{CLEAR},\mathrm{UNDETECTED},\mathrm{NOT\_REQUIRED}\}\mid V),
+]
+with a fixed finite threshold family, simultaneous one-sided exact bounds, a review-budget constraint and explicit offline/runtime policy separation. The distinct denominators must be contrasted with Feng et al.'s false-compliance fraction among all automatic decisions and with TCSS-Net's reported alarm/calibration metrics. This remains a candidate contribution, not a verified novelty or superiority claim. It is conditional on valid independent-component sampling, a defensible superpopulation/exchangeability interpretation, complete worker inventory, independent task-mandate adjudication and a one-site target population. If those assumptions are not met, report an empirical feasibility/replication study rather than risk certification.
+
+**Literature search status:** targeted publisher review updated; authenticated Scopus and Web of Science searches remain unperformed. Do not call this a systematic review.
+
+
+### Generic finite-sample selective-risk certification is established
+
+Dong, Hao and Shinnou (2026), *Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control*, Stats 9(5), 109, DOI 10.3390/stats9050109, formulates selective prediction as controlling error conditional on acceptance. It uses pre-specified ordered thresholds and one-sided Hoeffding or exact Clopper–Pearson upper bounds, stopping at the first uncertified threshold. Under iid calibration and deployment samples, the authors state a finite-sample high-probability guarantee for the returned threshold without requiring monotonicity of population risk across thresholds. Their experiments are in LLM question answering, but the statistical framework is directly relevant.
+
+This work precludes claiming novelty for the general concept of finite-sample selective risk control, Clopper–Pearson-based threshold certification, or abstention when no threshold is certified. SRAC v1.0 instead applies a fixed nine-threshold family with Bonferroni control across two PPE-specific conditional endpoints (FC and UC), plus a separate locked test. The statistical construction differs from CIC's fixed-sequence stopping rule and single acceptance-conditioned error target. Neither is presumed superior. SRAC's potential contribution is limited to the PPE-specific dual-risk outcome construction and the empirical validation of its acquisition-component/worker sampling and runtime-policy separation. It is not a new confidence-bound theorem.
+
+CIC's iid calibration/deployment assumption also sharpens the SRAC inferential gate: the one-site acquisition-component design must justify a superpopulation/exchangeability interpretation for the binomial limits. A fixed finite site frame sampled without replacement does not automatically inherit the iid guarantee. If that assumption is not defensible, the manuscript must qualify or revise its inferential target before data collection; do not imply distribution-free protection against arbitrary site/time shift.
+
+
+### Relationship to the registered B5 fixed-sequence comparator
+
+The immutable Stage 03 v1.0 protocol already includes B5, a fixed-sequence comparator. At each prespecified threshold in ascending order, B5 evaluates the maximum of the exact lower-tail binomial probabilities for FC and UC at their respective null boundaries; it continues only while both endpoints jointly pass and stops at the first failure. This is a two-endpoint union-null test over a fixed ordered threshold family. It is therefore directly related to, and must be discussed alongside, Dong, Hao and Shinnou's 2026 confidence-interval calibration (CIC), which uses one-sided Hoeffding or exact Clopper–Pearson bounds and fixed-sequence certification for a single acceptance-conditioned risk under iid calibration/deployment samples.
+
+The protocol distinction is precise: B4 uses Bonferroni-adjusted simultaneous upper limits for both FC and UC across the complete nine-threshold family; B5 uses a prespecified fixed-sequence testing rule on the joint two-risk null; B6 is the registered FC-only expected-loss comparator. The existence of CIC means the fixed-sequence principle itself is not novel. B5 is a protocol-defined comparator, not an SRAC contribution. Any empirical comparison must retain the frozen protocol, report each method's native operating point and assumptions, and avoid claiming that one procedure is uniformly stronger. Do not modify the registered protocol post hoc to imitate CIC.
+
+
+## Additional 2026 competitor screening — 29 December 2026
+
+The targeted publisher review was expanded to include several direct overlaps that further narrow the contribution boundary.
+
+- **Domain adaptation:** Wang (2026), *Domain-adaptive Faster R-CNN for non-PPE identification on construction sites from body-worn and general images*, Scientific Reports 16, 4793, DOI 10.1038/s41598-026-35148-7. The study uses image- and instance-level adversarial domain classifiers, a general-context source and a fully labelled construction-site target, and reports 86.84% mAP at approximately 33 FPS. The target data are labelled and used in training; do not describe this as unsupervised adaptation.
+- **Task-specific context and ontology:** Liang et al. (2026), *Gaze-guided activity recognition for task-specific personal protective equipment compliance monitoring in hot work*, Advanced Engineering Informatics 70, 104211, DOI 10.1016/j.aei.2025.104211. Gaze-based task recognition selects PPE requirements dynamically, and ontology reasoning links wearing-state assessment to alerts, rectification tracking and reports.
+- **Rule-aligned scene graphs:** Yi et al. (2026), *Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning*, Advanced Engineering Informatics 74, Part A, 104612, DOI 10.1016/j.aei.2026.104612. The method combines YOLOv11, visual relations and rule graphs to identify missing required PPE links with structured evidence.
+- **Context-aware fusion:** Bouguessa et al. (2026), CA4PPE, Engineering Applications of Artificial Intelligence 181, Part 7, 115725, DOI 10.1016/j.engappai.2026.115725. It combines YOLO and RT-DETR fusion, scene recognition and symbolic PPE rules.
+- **Multi-site harness-use compliance:** Yao et al. (2026), *A Vision-Based Sensing Framework for PPE Detection and Safety Harness Compliance Recognition in High-Formwork Construction Environments Using YOLO-ILB*, Sensors 26(13), 4147, DOI 10.3390/s26134147. The publisher reports data from 17 construction sites and a field harness-anchoring compliance evaluation.
+- **Multi-category violations:** Wang et al. (2026), YOLOv10-based multi-scale PPE non-compliance detection, Scientific Reports 16, 24591, DOI 10.1038/s41598-026-53052-y. It evaluates five violation classes on 4,060 images and reports sensitivity to data partitioning, far-field views and worker overlap.
+- **Helmet benchmark and edge inference:** Liao et al. (2026), HWD2024, *Concurrency and Computation: Practice and Experience* 38(7), e70692, DOI 10.1002/cpe.70692; 5,416 samples, nine classes and an edge-oriented YOLO-RPA detector.
+
+These studies mean that task-specific PPE rules, ontology/scene-graph reasoning, cross-domain adaptation, multi-site field sensing, worker–equipment relation reasoning and multi-class non-compliance detection are all established directions. They do not, based on the reviewed material, report the registered SRAC dual conditional FC/UC risk certification. That absence is not proof of novelty; the remaining distinction is a candidate estimand/inference comparison only.
+
+**Evidence status:** primary publisher pages/metadata were inspected for the records above where accessible; this is still a targeted review, not an authenticated Scopus/WoS systematic search.
+
+
+
+### Integrated synthesis for the main manuscript — working text
+
+**Context-aware and relation-aware PPE compliance.** Recent studies increasingly formulate PPE compliance as a contextual and relational decision rather than simple object presence. Liang et al. [20] combine gaze-guided activity recognition with task-specific PPE rules and ontology-based reasoning, linking visual assessment to alerts and rectification tracking in hot-work scenarios. Yi et al. [21] construct visual relationship representations and scene graphs and compare them with regulation-derived rule graphs to identify missing or incorrect PPE-use relations in work-at-height settings. CA4PPE similarly combines YOLO/RT-DETR perception, scene recognition and symbolic context-dependent rules [22]. Beyond helmets, Yao et al. [23] evaluate safety-harness anchoring states and multi-worker hook association using data collected across multiple construction sites. These studies establish prior art for task-aware requirements, worker–equipment relations, rule-based compliance reasoning and field-oriented PPE-use assessment. Accordingly, SRAC-PPE should not claim novelty in context-aware PPE reasoning or worker-level compliance decisions. Its potential distinction is the explicit statistical target used to assess the downstream decision policy, not the existence of a context or reasoning layer.
+
+**Domain adaptation, detection robustness and edge deployment.** Domain shift and limited target-domain PPE data have also been addressed directly. Wang [19] applies image-level and instance-level adversarial domain adaptation to non-PPE detection using a general-context source and a fully labelled construction-site target; the target labels contribute to training, so the study should not be described as unsupervised target adaptation. Multi-category non-compliance detection has been studied on five violation classes with condition-based analysis of far-field views and worker overlap [24], while HWD2024 provides a multi-class helmet-wearing benchmark and an edge-oriented detector [25]. Together with earlier cross-dataset helmet studies, these works preclude claims that PPE detection under domain shift, multi-category violation detection or edge deployment is itself new. A single-site SRAC evaluation must define its source-to-target shift empirically and must not imply broad unseen-site generalization from one target site.
+
+**Selective risk and the remaining statistical question.** Worker-level uncertainty-aware PPE decisions and referral mechanisms are already represented by TCSS-Net and Sentry–Judge, while fixed-sequence finite-sample selective-risk certification is established in general machine learning through CIC. The registered SRAC protocol therefore treats B4 (Bonferroni simultaneous FC/UC limits) and B5 (fixed-sequence joint FC/UC test) as established statistical procedures applied to a PPE-specific outcome construction, not as new theory. The remaining research question is whether the joint conditional endpoints
+(\mathrm{FC}=P(\mathrm{CLEAR}\mid V)\) and
+(\mathrm{UC}=P(\mathrm{CLEAR}\cup\mathrm{UNDETECTED}\cup\mathrm{NOT\_REQUIRED}\mid V)\)
+provide a meaningful and empirically useful safety estimand when violations are sampled at the acquisition-component level, missed workers and erroneous exemptions are retained, and the selected threshold is evaluated on a separate locked sample. The exact denominator, sampling unit, nested-loss definition, multiplicity procedure and iid/exchangeability assumptions must be stated beside every comparison. No superiority or priority claim is justified before the direct baseline evaluation and authenticated database search.
+
+### Bibliographic additions for the 29 December 2026 screening update
+
+[19] S. Wang, “Domain-adaptive Faster R-CNN for non-PPE identification on construction sites from body-worn and general images,” *Scientific Reports*, vol. 16, Art. no. 4793, 2026, doi: 10.1038/s41598-026-35148-7.
+
+[20] Y. Liang, R. Cai, J. Li, W. Yi, H. Xue, and Y. Tan, “Gaze-guided activity recognition for task-specific personal protective equipment compliance monitoring in hot work: An ontology-computer vision approach,” *Advanced Engineering Informatics*, vol. 70, Art. no. 104211, 2026, doi: 10.1016/j.aei.2025.104211.
+
+[21] W. Yi, W. Xu, and Y. Tan, “Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning,” *Advanced Engineering Informatics*, vol. 74, Part A, Art. no. 104612, 2026, doi: 10.1016/j.aei.2026.104612.
+
+[22] A. Bouguessa, I. Bekki, M. A. Daoud, and S. A. M. Mostefaoui, “A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment,” *Engineering Applications of Artificial Intelligence*, vol. 181, Part 7, Art. no. 115725, 2026, doi: 10.1016/j.engappai.2026.115725.
+
+[23] G. Yao, L. Liu, Y. Yang, and X. Cai, “A vision-based sensing framework for PPE detection and safety harness compliance recognition in high-formwork construction environments using YOLO-ILB,” *Sensors*, vol. 26, no. 13, Art. no. 4147, 2026, doi: 10.3390/s26134147.
+
+[24] S. Wang, H. Kim, J. Yeo, and J. Kim, “YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites,” *Scientific Reports*, vol. 16, Art. no. 24591, 2026, doi: 10.1038/s41598-026-53052-y.
+
+[25] L. Liao, L. Chen, B. Zhang, X. Liu, W. Yan, and Y. Yu, “Dataset and approach for helmet-wearing detection with edge devices at construction sites,” *Concurrency and Computation: Practice and Experience*, vol. 38, no. 7, Art. no. e70692, 2026, doi: 10.1002/cpe.70692.
+
+**Editorial instruction:** add these entries to the manuscript reference list only after checking that each corresponding citation is integrated into the main Related Work narrative. Do not cite search snippets as a substitute for the publisher full text.

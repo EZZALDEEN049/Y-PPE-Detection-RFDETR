@@ -177,3 +177,32 @@ Ali, A., Al-Azazi, S. A., Ghaleb, A. A. A., Saif, A., Qasem, F., & Al-Tayar, E. 
 Al-Tayar, E. N. G. O. (2027). Cross-domain reliability of YOLO11m for safety-critical PPE monitoring: A multi-seed bidirectional evaluation. *Results in Engineering, 33*, Article 114954. https://doi.org/10.1016/j.rineng.2026.114954 **Provisional: confirm issue/online-first year and complete byline.**
 
 Al-Tayar, E. N. G. O. (2026). *Enhancing occupational safety monitoring in unstructured construction environments through AI-based PPE detection using RF-DETR: A case study in Yemeni development projects* [Master's thesis, Taiz University]. **Complete official repository details required.**
+
+
+## 8. Independent public metadata re-check — 29 December 2026
+
+A further public-web metadata pass was performed against IEEE Xplore search records, institutional/library catalogues and bibliographic indexes. It improves cross-checking but does not replace a complete authenticated IEEE/Scopus/ORCID census.
+
+| Record | New corroboration | Remaining limitation |
+|---|---|---|
+| P01 — AI-Driven RF-DETR Decision System | Search-indexed proceedings record corroborates title, 2025 DASA, pp. 204–208 and DOI 10.1109/DASA68193.2025.11499131. | Direct IEEE Xplore page was inaccessible in this pass; treat as bibliographically corroborated, not independently resolver-verified here. |
+| P02 — X-RF-DETR | IEEE Xplore search record confirms title, abstract, 2025 DASA, conference dates 1–2 December 2025, DOI 10.1109/DASA68193.2025.11498849; J-GLOBAL corroborates three-author order and pp. 1048–1052. | Full PDF was not retrieved in this pass; conceptual status in the abstract must not be described as a completed empirical validation. |
+| P03 — Post-conflict recovery | KFUPM institutional research record confirms all six authors in order, 2025 DASA, pp. 264–268, DOI 10.1109/DASA68193.2025.11498763 and published status. | Adjacent MCDM work, not a PPE/CV paper. |
+| P04 — YOLOv11m vs RF-DETRs | EurekaMag and a university-library catalogue independently corroborate title, five-author order, eSmarTA 2026, pp. 1–8 and DOI 10.1109/ESMARTA70636.2026.11652190. | Direct IEEE Xplore record/PDF was inaccessible; final publisher PDF remains required for primary-source byline and pagination verification. |
+| P05 — BIM-integrated explainable PPE | EurekaMag and a university-library catalogue corroborate title, four-author order, eSmarTA 2026, pp. 1–9 and DOI 10.1109/ESMARTA70636.2026.11652079. | Direct IEEE Xplore record/PDF was inaccessible; final publisher PDF remains required. |
+| P06 — BIM digital twins and GenAI risk/carbon | IEEE Xplore search record confirms title, abstract, ICETSIS 2026, conference dates 6–7 May 2026, DOI 10.1109/ICETSIS68266.2026.11548894; J-GLOBAL corroborates six authors and order. | Adjacent construction management/risk work, not PPE perception. |
+| P07 — BIM-enabled safety digital twin | IEEE Xplore search record confirms title, abstract, ICETSIS 2026, conference dates 6–7 May 2026, DOI 10.1109/ICETSIS68266.2026.11549326; J-GLOBAL corroborates six authors and order. | Contextual safety/digital-twin work, not PPE worker-level visual risk calibration. |
+| P08 — YOLO11m bidirectional domain reliability | The Stage 01 CP-04 source record documents a publisher proof naming Ezzaldeen Nabil Ghaleb Obadi Al-Tayar as sole author, acceptance on 23 December 2026, DOI 10.1016/j.rineng.2026.114954, a DOI redirect to Elsevier PII S2590123026059566, and an OpenAlex title/DOI match with year 2026. | The final ScienceDirect landing page and Crossref record were not readable in this pass; the precise online-first date and version-of-record metadata remain unresolved. Preserve 2026 OpenAlex year and March 2027 issue assignment as separate fields; do not infer an exact online date. Cite as accepted/in press only if the publisher proof and target-journal reference rules support it. |
+
+### Source records checked
+- IEEE Xplore P02: https://ieeexplore.ieee.org/abstract/document/11498849
+- KFUPM P03: https://pure.kfupm.edu.sa/en/publications/optimizing-post-conflict-recovery-an-ai-driven-multi-criteria-dec/
+- EurekaMag P01: https://eurekamag.com/research/107/417/107417460.php
+- EurekaMag P04: https://eurekamag.com/research/110/329/110329220.php
+- EurekaMag P05: https://eurekamag.com/research/110/329/110329262.php
+- IEEE Xplore P06: https://ieeexplore.ieee.org/abstract/document/11548894
+- IEEE Xplore P07: https://ieeexplore.ieee.org/abstract/document/11549326
+- J-GLOBAL P06: https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602282439599474
+- J-GLOBAL P07: https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602222601369264
+
+**Audit conclusion:** P02, P03, P06 and P07 have stronger independently corroborated bibliographic records; P01, P04 and P05 remain dependent on secondary catalogue/index corroboration pending direct IEEE PDF inspection; P08 remains provisional. This does not establish that the register is exhaustive. ORCID, IEEE Author Profile and authenticated Scopus/WoS author records are still required before describing it as a complete author census.

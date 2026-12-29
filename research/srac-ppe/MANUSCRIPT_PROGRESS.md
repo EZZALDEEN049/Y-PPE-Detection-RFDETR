@@ -102,3 +102,75 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - **Methods and data.** Describe the original 17-label detector separately from the harmonized archive. Disclose one exact historical train–test overlap and exclude the old evaluation from the independent study. Treat unreviewed near matches as candidates. Report no estimate of performance inflation.
 - **Prior work.** Use the [publication and competitor checks](stage01/2026-12-29/sources.md). Eight title–DOI matches support identity, with remaining checks on full metadata. The original Sentry–Judge notice needs a correction comparison. Avoid priority claims for selective verification and worker-level uncertainty.
 - **Software and Results.** The [decision module](stage01/2026-12-29/policy_bridge.py) was exercised on synthetic input. Keep its test counts in the reproducibility record. Historical panel values and fixture outputs cannot populate outcome tables. There is no field result for either risk, matched review, superiority or deployment.
+
+
+## 2026-12-29 — expanded competitor audit and reproducibility gate
+
+- The targeted Related Work update now includes Akhazhanov et al. (2026, Buildings 16(17), 3536; DOI 10.3390/buildings16173536), Zhang (2026, TCSS-Net, Frontiers in Earth Science 14, 1878141; DOI 10.3389/feart.2026.1878141), Akhtamov et al. (2026, Scientific Reports 16, 30945; DOI 10.1038/s41598-026-66580-4), and Zhang et al. (2025, Automation in Construction 171, 105987; DOI 10.1016/j.autcon.2025.105987).
+- These studies establish prior work on PPE probability calibration/ECE, multi-seed reproducibility, video-level splits, operational-condition stratification, anatomical worker-level risk decisions, visibility/degradation/epistemic uncertainty, manual review, pose-guided helmet matching, cross-dataset evaluation and temporal tracking. The manuscript must not claim these elements as novel in isolation.
+- The candidate contribution remains restricted to the registered conditional FC/UC estimands and simultaneous finite-family exact-bound decision rule for required-helmet violations, with missed index workers and erroneous NOT_REQUIRED included in UC. This is a narrow, conditional hypothesis, not yet verified novelty or superiority.
+- Expanded GitHub Actions quality gate now verifies Stage 03 v1.0 SHA256SUMS and executes Stage 03 statistical/protocol tests, Stage 01 provenance bridge tests and source-group independence regressions. Push run 52525081783 passed all steps on commit e77dfe795e435548cc9d3a8afc5f4c042d8b9fd8. The later PR-triggered run on the current branch was queued/in progress at last inspection.
+- These tests validate registered mathematical/software fixtures only. They do not validate the detector's actual pixel-level output, numeric hosted class-ID mapping, person–PPE geometry, independent site data, worker ground truth or confirmatory FC/UC performance.
+- The registered sampling design still needs an explicit inferential interpretation: Clopper–Pearson coverage is not automatically design-exact for a fixed finite site frame sampled without replacement. The superpopulation/exchangeability assumptions and acquisition-component independence must be justified before claiming risk certification.
+- The manuscript's prior local DOCX v5/v4 title-page mismatch remains unresolved. Do not treat this public progress file as the full manuscript; do not freeze the title, abstract, results or conclusion before the actual working DOCX is reconciled and empirical gates are met.
+
+
+### 2026-12-29 — finite-sample selective-risk methods boundary
+
+- Added Dong, Hao & Shinnou (2026), *Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control*, Stats 9(5), 109, DOI 10.3390/stats9050109. It establishes that fixed-sequence selective threshold certification with one-sided Hoeffding/Clopper–Pearson bounds is already a general statistical method under iid calibration/deployment assumptions.
+- The manuscript must not claim novelty for generic finite-sample selective-risk control, exact CP threshold screening, or no-feasible-threshold abstention. SRAC's remaining candidate distinction is its PPE-specific dual conditional FC/UC estimands, explicit missed/erroneous-exemption outcomes, and validated component/worker sampling and runtime-policy separation. This is not a new theorem and remains conditional on empirical validity.
+- Added the inferential limitation: a finite one-site component frame sampled without replacement is not automatically an iid superpopulation sample. The calibration/test exchangeability and binomial assumptions must be justified, or claims must be qualified.
+- Stage 02 remains a targeted publisher review, not a systematic Scopus/WoS search. Supplementary S1–S4 for Feng et al. and the final Sentry–Judge correction text remain open.
+
+
+## 2026-12-29 — CIC comparator mapping and latest CI verification
+
+- Verified Dong, Hao & Shinnou (2026) directly against the publisher record: Stats 9(5), 109, DOI 10.3390/stats9050109, published 2 October 2026. The publisher describes fixed-sequence certification of acceptance-conditioned risk using one-sided Hoeffding or exact Clopper–Pearson bounds under iid calibration and deployment samples.
+- Mapped this method to the already registered Stage 03 B5 comparator. B5 is a prespecified fixed-sequence test of the joint FC/UC union null across the threshold grid; B4 remains the Bonferroni simultaneous two-risk procedure and B6 the FC-only expected-loss comparator. The fixed-sequence principle is established and is not an SRAC novelty claim. Stage 03 v1.0 remains unchanged.
+- Verified the PR-triggered GitHub Actions run 52525578740 on branch head 6828fa3a67c21a0361be2ef94d4b5236f13c55c8: pinned dependency installation, Stage 03 SHA256SUMS, Stage 03 tests, Stage 01 bridge tests and source-group regression tests all completed SUCCESS.
+- This closes the CI execution check for the current PR head only. It does not close detector integration, numeric class-ID mapping, worker association, target-site provenance/permissions, independent worker labels, calibration, locked test, matched baselines or field performance.
+- Current research lifecycle remains CP-04 / PARTIAL; PR #21 remains draft and unmerged; no CP-05 and no submission-ready status.
+
+
+## 2026-12-29 — Stage 02 database-search protocol prepared
+
+- Added [STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md](STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md) with six Scopus query families and six Web of Science query families covering PPE vision/compliance, worker-level association, uncertainty/review, calibration/risk, domain shift, transferable selective-risk methods and author-publication identity.
+- Specified inclusion/exclusion, two-reviewer screening/adjudication, extraction of risk denominators and sampling units, duplicate/correction handling, export hashes and PRISMA-style counts.
+- The search plan includes 2027-assigned records only where the actual online-first date is on or before 29 December 2026. No authenticated database query has yet been executed; there are no record counts or PRISMA flow results. Stage 02 remains PARTIAL until Scopus/WoS exports and the remaining correction/supplement evidence are available.
+
+
+## 2026-12-29 — author-publication metadata re-check
+
+- Rechecked the eight listed 2025–2027 publication records against accessible IEEE Xplore, KFUPM, university-library, J-GLOBAL and proceedings-index records.
+- P02 has an IEEE Xplore record and independent J-GLOBAL byline/page corroboration; P03 has full author order and publication metadata in the KFUPM institutional record; P06/P07 have IEEE Xplore records and J-GLOBAL byline corroboration.
+- P01 remains dependent on a secondary proceedings index in this pass. P04/P05 have independent secondary library/index corroboration but still need the final IEEE PDFs for primary-source byline/pagination confirmation. P08 remains provisional: its publisher screenshot is not a substitute for independently retrieved DOI/Crossref/ScienceDirect metadata, online-first date and full author panel.
+- The audit remains non-exhaustive until reconciled with ORCID, IEEE Author Profile and authenticated Scopus/WoS author records. Conference proceedings are not journal articles and receive no journal quartile designation.
+
+
+## 2026-12-29 — second expanded competitor-screening pass
+
+Added seven directly relevant 2026 studies to the literature screening log, claim-evidence matrix and Related Work draft: Wang (domain-adaptive Faster R-CNN for non-PPE identification); Liang et al. (gaze-guided task-specific PPE and ontology); Yi et al. (regulation-aligned scene graphs); Bouguessa et al. (CA4PPE context-aware fusion/reasoning); Yao et al. (multi-site safety-harness compliance); Wang et al. (YOLOv10 multi-category non-compliance); and Liao et al. (HWD2024 helmet dataset/edge inference).
+
+The main scientific consequence is material: task-specific PPE rules, ontology reasoning, rule-aligned scene graphs, domain adaptation, worker–equipment relation analysis, multi-site PPE sensing and multi-category non-compliance detection are all established directions. The remaining candidate SRAC distinction is limited to the registered dual conditional FC/UC risk estimands and the validity of the acquisition-component sampling/inference. It is not a proven novelty claim. The new reference entries [19]–[25] are copy-ready bibliographic drafts; the manuscript must integrate and cite them in the main narrative before use.
+
+
+## 2026-12-29 — novelty audit and P08 evidence reconciliation
+
+- Added the seven-paper competitor review to NOVELTY_AUDIT.md and mapped the consequences for the claim boundary.
+- The remaining candidate is only the dual conditional FC/UC estimand and acquisition-component sampling/inference; it is not a new statistical theorem or proven literature gap. Domain adaptation, task-aware rules, ontology reasoning, scene graphs, multi-site PPE field sensing, multi-category violations and helmet-wearing benchmarks are established prior art.
+- Reconciled P08 against CP-04: the publisher proof names Ezzaldeen Nabil Ghaleb Obadi Al-Tayar as sole author, records acceptance on 23 December 2026, and the DOI redirects to the Elsevier PII; OpenAlex matches title/DOI at 2026. The exact online-first date and final Crossref/ScienceDirect metadata remain unresolved. The author reference draft now reflects this evidence without inferring an exact online date.
+
+
+## 2026-12-29 — latest full branch CI
+
+GitHub Actions run 52528049768 completed SUCCESS on branch head 38959fa8d03a61f5d9d3a2c07de04ef086e352f7. The eight workflow stages passed: pinned dependencies, Stage 03 SHA256SUMS, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group regressions. This verifies the software/test suite and registered file digests on that branch head only. It does not establish model accuracy, real worker labels, risk calibration, site independence or field performance.
+
+
+## 2026-12-29 — integrated Related Work synthesis
+
+Added three manuscript-style synthesis paragraphs to the Related Work draft, integrating the new 2026 competitors into (i) context-aware and relation-aware PPE compliance, (ii) domain adaptation/detection robustness/edge deployment, and (iii) selective risk and the remaining dual conditional FC/UC question. The text explicitly avoids novelty claims for scene graphs, task-aware PPE rules, domain adaptation, multi-site sensing, multi-category detection, edge deployment and fixed-sequence risk control. It preserves the distinction between the candidate PPE-specific estimand and a new statistical theorem.
+
+
+## 2026-12-29 — CI after Related Work integration
+
+GitHub Actions run 52528523701 completed SUCCESS on commit 68936f80d8c312e15c030d8c15326dafbd1900bf. All eight workflow stages passed, including the Stage 03 digest check and Stage 03, Stage 01 and source-group tests. This run verifies the software suite and repository integrity checks, not the scientific validity or performance of the new literature synthesis.
