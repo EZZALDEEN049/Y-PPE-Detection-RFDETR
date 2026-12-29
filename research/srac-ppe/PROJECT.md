@@ -134,3 +134,8 @@ Protocol, data dictionary, split plan, change history, reference code and reprod
 The [provenance audit](stage01/2026-12-29/README.md) separates source images, generated variants, object counts and index-worker violations. Three historical reports were rechecked against their archived digests. One exact overlap pair is sufficient to reject a claim of exact split separation for that export. The target site remains unassessed. See the [publication and competitor checks](stage01/2026-12-29/sources.md) for the P08 year distinction and unresolved publisher checks.
 
 The [decision module](stage01/2026-12-29/policy_bridge.py) is a tested research component for preprocessed proposals. Its 18 software tests and the 23 registered tests passed separately. No independent data, field run, fitted threshold, benchmark or human adjudication was obtained. The public evidence commit is [826c48c8778f28d00c0af429f92c8006043c106f](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/commit/826c48c8778f28d00c0af429f92c8006043c106f).
+
+
+## 2026-12-30 — Stage 04 readiness preparation
+
+Stage 03 is already registered and frozen at v1.0; no duplicate protocol work was performed. Added the [Stage 04 site access and feasibility gate](stage04/README.md) and [intake schema](stage04/INTAKE_SCHEMA.csv). These documents prepare the evidence needed but do not close Stage 04. No authorized site, ethics determination, source inventory, independence map or sample-yield evidence has been supplied. The registered F/C/T quotas remain fixed unless a prospective amendment is approved before confirmatory access. Automatic CLEAR remains disabled; the project is NOT submission-ready.
