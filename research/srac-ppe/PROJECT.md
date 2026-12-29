@@ -3,7 +3,7 @@
 **Current audit:** [CP-05 cross-repository closure audit, 30 December 2026](AUDIT_CP-05_2026-12-30.md). Stage 00 and Stage 03 are closed for their defined deliverables; Stages 01, 02, 06 and 10 remain partial; Stages 04–05 are blocked; 07–09 and 11–12 are planned; Stage 13 is not started. No canonical SRAC-PPE manuscript was identified in the connected Drive search; a separate SEER-PPE manuscript was found and excluded. Project remains **NOT SUBMISSION-READY**.
 
 
-**Current [CP-04](CHECKPOINT_CP-04_2026-12-29.md), 29 December 2026.** The [provenance audit](stage01/2026-12-29/README.md) confirms a shared train–test record in the historical RF v2 export. Exclude historical data from every target split. The one-site [protocol v1.0](stage03/v1.0/PROTOCOL.md) remains frozen at CP-03. Stages 01 and 06 are partial. Stage 02 awaits full verification. Stage 04 needs a permissioned site and a feasible independent sample. Historical entries below retain their original scope.
+**Historical checkpoint [CP-04](CHECKPOINT_CP-04_2026-12-29.md), 29 December 2026. Current controlling audit: [CP-05](AUDIT_CP-05_2026-12-30.md).** The [provenance audit](stage01/2026-12-29/README.md) confirms a shared train–test record in the historical RF v2 export. Exclude historical data from every target split. The one-site [protocol v1.0](stage03/v1.0/PROTOCOL.md) remains frozen at CP-03. Stages 01 and 06 are partial. Stage 02 awaits full verification. Stage 04 needs a permissioned site and a feasible independent sample. Historical entries below retain their original scope.
 
 **Last checked:** 2026-12-29 (Asia/Aden)  
 **Lifecycle:** experimental validation preparation; **NOT submission-ready**  
