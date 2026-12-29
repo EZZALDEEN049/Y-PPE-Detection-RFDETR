@@ -267,3 +267,34 @@ The registered SRAC calibration/test design uses fixed violation quotas, indepen
 ### Supplementary-material limitation
 
 The publisher page links a 10.679 MB supplementary ZIP, but the supplementary archive's internal files and detailed S4 paired intervals were not retrieved in this audit. The full main-article methods/results were inspected. The supplementary comparison remains a required Stage 02 task; do not describe it as reviewed.
+
+
+### Exact SC-SRR procedure and observed boundary (publisher Methods §§3.7–3.9; Results §4.3)
+
+The publisher's current article text specifies a cross-fitted worker correctness probability (q_i), a cross-fitted false-compliance probability (r_i^{FC}), and priority (u_i(\lambda)=1-q_i+\lambda r_i^{FC}), with (lambda\in\{1,2,3,5,10,20,50\}). Five filename-sequence-grouped inner-validation folds generate out-of-fold estimates; candidate review fractions are searched from 0% to 60% in one-percentage-point increments.
+
+For calibration image (g), (A_g) is the number of automatic decisions and (F_g) the false-compliance count. The pooled target is (hat r=\sum_gF_g/\sum_gA_g), and the stated one-sided cluster-robust upper bound is
+[
+U_{0.95}=\hat r+1.645\frac{\sqrt{\frac{G}{G-1}\sum_g(F_g-\hat r A_g)^2}}{\sum_g A_g}.
+]
+The chosen policy is the smallest review fraction satisfying (U_{0.95}\le\alpha), with calibration error breaking ties among feasible (lambda). Because the same calibration data search multiple (lambda) and thresholds, the authors explicitly treat this as an internal selection criterion, **not** a post-selection 95% guarantee. It is also not distribution-free or cross-site.
+
+The denominator is all automatic decisions (automatic approvals plus alarms), not only automatic approvals and not all truly violating workers. The paper explicitly states this distinction and reports that the illustrative 4% calibration target is not a bound on the fraction of non-compliant workers incorrectly approved. On the manual primary samples, the 4% target yielded 3–4 false approvals among 155–179 automatic decisions with definite labels, plus one missed non-compliant worker per run; most paired false-compliance intervals include zero. This empirically reinforces that its calibration target cannot be reinterpreted as (P(\mathrm{CLEAR}\mid V)).
+
+### Direct comparison with registered SRAC-PPE v1.0
+
+| Dimension | Feng et al. SC-SRR | SRAC-PPE v1.0 |
+|---|---|---|
+| Target denominator | False-compliance fraction among all automatic decisions | FC and UC conditional on true required-helmet violations |
+| Missed people | Reported separately; not in the detected-worker review score | UNDETECTED included in UC numerator through complete worker inventory |
+| Erroneous exemption | Not the registered SRAC policy/GT mismatch estimand | Erroneous NOT_REQUIRED explicitly included in UC |
+| Threshold/priority selection | Joint search over 7 λ values and 61 review fractions | Fixed finite clearance-threshold family; select only if both FC and UC simultaneous bounds pass |
+| Calibration uncertainty | Image-cluster-robust SE upper bound | One-sided exact Clopper–Pearson limits with Bonferroni across 2M risk-threshold combinations |
+| Post-selection statement | Explicitly internal criterion; no post-selection 95% guarantee | Simultaneous finite-family guarantee only if registered sampling and model assumptions hold |
+| Inference scope | Source-domain calibration/locked test plus external transfer evaluation; no cross-site guarantee | One authorized site and its prespecified target population; no arbitrary unseen-site guarantee |
+
+This table describes different designs, not a superiority ranking. SRAC's proposed inference is not automatically stronger: its exact binomial coverage requires genuinely independent violation-level sampling and calibration-to-test exchangeability; any within-cluster dependence or outcome-dependent selection invalidates the simple binomial interpretation. SRAC also cannot claim population (R_{AC}) without a representative all-worker test sample.
+
+### Consequence for novelty decision
+
+A possible contribution is limited to the *joint conditional FC/UC risk estimands and their prespecified finite-family exact-bound decision rule*, with explicit offline/runtime policy separation and failure accounting. These are not established as novel until the supplementary archive, Sentry–Judge correction, TCSS-Net definitions and structured database searches are completed. If the required assumptions or field design are infeasible, the paper must be positioned as a prespecified one-site feasibility/replication study, not a new trustworthy-AI risk-control method.
