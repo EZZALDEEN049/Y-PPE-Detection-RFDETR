@@ -159,3 +159,8 @@ The main scientific consequence is material: task-specific PPE rules, ontology r
 - Added the seven-paper competitor review to NOVELTY_AUDIT.md and mapped the consequences for the claim boundary.
 - The remaining candidate is only the dual conditional FC/UC estimand and acquisition-component sampling/inference; it is not a new statistical theorem or proven literature gap. Domain adaptation, task-aware rules, ontology reasoning, scene graphs, multi-site PPE field sensing, multi-category violations and helmet-wearing benchmarks are established prior art.
 - Reconciled P08 against CP-04: the publisher proof names Ezzaldeen Nabil Ghaleb Obadi Al-Tayar as sole author, records acceptance on 23 December 2026, and the DOI redirects to the Elsevier PII; OpenAlex matches title/DOI at 2026. The exact online-first date and final Crossref/ScienceDirect metadata remain unresolved. The author reference draft now reflects this evidence without inferring an exact online date.
+
+
+## 2026-12-29 — latest full branch CI
+
+GitHub Actions run 52528049768 completed SUCCESS on branch head 38959fa8d03a61f5d9d3a2c07de04ef086e352f7. The eight workflow stages passed: pinned dependencies, Stage 03 SHA256SUMS, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group regressions. This verifies the software/test suite and registered file digests on that branch head only. It does not establish model accuracy, real worker labels, risk calibration, site independence or field performance.
