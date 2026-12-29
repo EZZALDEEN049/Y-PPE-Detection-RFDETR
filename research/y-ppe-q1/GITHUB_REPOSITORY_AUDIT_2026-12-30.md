@@ -33,7 +33,7 @@ The prior V4.3 artifact 16016611027 was also downloaded and CRC-tested. Direct c
 - Every retained manifest row is identical between V4.3 and V4.4.
 - Test membership is unchanged.
 
-The V4.4 counts reconcile to 15,375 annotations: Train 10,958; Validation 3,286; Test 1,131. The 2,193 retained records have 2,193 unique scoped image IDs, byte hashes and decoded-RGB hashes.
+The V4.4 counts reconcile to 15,375 annotations: Train 10,958; Validation 3,286; Test 1,131. The 2,193 retained records have 2,193 unique `(split, COCO image ID)` keys, byte hashes and decoded-RGB hashes. Image IDs are unique within each split (1,514 Train, 445 Validation, 234 Test) but are reused across separate split JSONs; there are 1,538 distinct bare COCO IDs across the combined manifest. The AP evaluator rejects duplicate IDs in one GT object, so E2 must evaluate one split at a time or namespace IDs before combining split files.
 
 The executed V4.4 report records 1,132,136 cross-split image comparisons, zero exact byte/RGB cross-split matches, zero dHash64 candidates at the specified distance threshold, zero within-split exact duplicate excess, zero same-class near-box pairs at IoU >= 0.995, zero invalid/out-of-bounds boxes, zero dimension mismatches and zero unreferenced images. All 17 used classes are represented in each split. These are technical checks on the defined image/annotation representation; they do not prove independent acquisition sessions, sites, or semantic annotation validity.
 
@@ -88,7 +88,7 @@ The available internal review of v0.1 is **MAJOR REVISION — NOT READY FOR SUBM
 5. The full editable Y-PPE manuscript binary is not archived in this repository. The v0.1 scaffold and v0.2 revision log are not substitutes.
 6. Author display name and corresponding-author email need final confirmation from the author before submission; no current Y-PPE manuscript binary was available to verify the title-page metadata.
 
-The root README and decision register are being synchronized with this audit. Historical checkpoint files dated 22 November are intentionally retained as historical records rather than overwritten.
+Following this audit, the top-level README, Y-PPE research README, 30 December status checkpoint and Q1–Q15 decision register were synchronized with the verified state. Historical checkpoint files dated 22 November are intentionally retained as historical records rather than overwritten. The 30 December status checkpoint now also records the split-scoped COCO ID constraint.
 
 ## 6. Required next actions
 
