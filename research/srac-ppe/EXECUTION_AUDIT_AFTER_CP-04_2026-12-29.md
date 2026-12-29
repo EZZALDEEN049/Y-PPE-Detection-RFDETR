@@ -101,3 +101,10 @@ The model-list record returned mAP50 96.22, precision 95.2, recall 93.4 and F1 9
 The calls did not return a model-weights SHA-256 digest, a verified numeric inference class map, the complete resolved training configuration, or a sample inference response for the exact v2 endpoint. These remain explicit provenance gaps. The 17 class names are known, but numeric IDs must not be inferred from their order.
 
 **Decision:** the exact v2 model and its completed RF-DETR Small fine-tuning run are now corroborated by provider metadata. Model identity is better established; full artifact provenance and inference-interface authentication remain PARTIAL.
+
+
+## 11. Publisher correction notice check — Sentry–Judge
+
+The original publisher article (DOI `10.3389/fbuil.2026.1976288`) links a formal Correction article (DOI `10.3389/fbuil.2026.2099389`). The correction landing page was directly opened on 29 December 2026. It identifies itself as a correction to the original article, records receipt on 16 December 2026 and acceptance on 18 December 2026, and states that the final formatted version will be published soon. The accessible correction page did not expose the substantive change list or corrected text.
+
+**Disposition:** the existence and publisher linkage of the correction are verified; the nature and impact of the correction are not. Do not state that a particular method, metric, result or conclusion was corrected until the final correction text is accessible and compared with the original. Stage 02 remains open. Publisher records: [original article](https://doi.org/10.3389/fbuil.2026.1976288) and [correction](https://doi.org/10.3389/fbuil.2026.2099389).
