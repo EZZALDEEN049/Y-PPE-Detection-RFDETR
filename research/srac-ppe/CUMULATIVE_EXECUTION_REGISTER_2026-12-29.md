@@ -70,3 +70,10 @@ A task with partial evidence is continued from its first unmet criterion. A plan
 ## 6. Checkpoint policy
 
 Append a dated record after each material verified milestone. Record exact branch/commit, source artifact/version, tests or provider operation actually executed, outputs, limitations, and next unmet criterion. Keep the original CP checkpoints immutable. PR #21 remains a draft evidence-audit proposal until reviewed and merged; its presence is not equivalent to main-branch acceptance.
+
+
+## 7. New literature collision requiring explicit resolution
+
+On 29 December 2026, full publisher text for Feng, Wang and Chen (2026), *Auditable Worker-Centered PPE Compliance for Industrial Vision: Ownership-Margin Calibration and Safety-Constrained Selective Decision-Making*, Applied Sciences 16(22), 11324, DOI 10.3390/app162211324, was inspected. It already covers worker-level PPE decisions, one-owner PPE association, ownership margins, independent annotators/adjudicator, missed-worker accounting, selective review at a 20% detected-worker quota, calibrated correctness ranking, safety-constrained decisions and an external evaluation. The previous novelty boundary is therefore narrowed and reopened for direct comparison.
+
+The working Related Work file was updated on this branch with this collision and mandatory follow-up analysis. Stage 02 remains PARTIAL until the supplementary material, exact risk estimands, cluster-level upper-bound construction and overlap with SRAC-PPE's registered FC/UC procedure are compared. Do not claim that prior PPE work lacks worker-level risk control, ownership-aware association or safety-constrained review.
