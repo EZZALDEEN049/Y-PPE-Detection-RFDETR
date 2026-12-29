@@ -339,3 +339,10 @@ This roadmap is a controlled execution sequence. A stage is not advanced because
 - The registered design requires 500 score-fit groups, 400 calibration violations and 300 independent test violations under its fixed CCCCTTT allocation. At a hypothetical 10% independent index-violation yield, the registered calculation gives 8,095 components for a 90% joint quota probability; this is not an observed yield or a guaranteed sample requirement.
 - Next action requiring researcher/site cooperation: identify whether an authorized candidate site and controlled access to original recording/session metadata and task/zone helmet rules can be obtained. Do not upload identifiable footage or permission/ethics documents to public GitHub.
 - No new worker labels, inference, score fitting, calibration, confirmatory results or manuscript performance claims were produced. Project remains NOT SUBMISSION-READY.
+
+
+## 2026-12-30 — Stage 04 and live model provenance updates
+
+- Stage 04 checklist and intake schema are now recorded; Stage 04 remains blocked pending site permission, institutional ethics determination, a complete acquisition frame, independence/source-overlap audit and registered-quota feasibility evidence.
+- A live Roboflow metadata cross-check confirms the exact registered RF-DETR Small v2 model remains finished. Newer dataset versions 3/4 exist but are not substituted. Numeric class IDs and raw prediction response mapping remain unverified.
+- No new inference, training, annotation, calibration or confirmatory evaluation occurred. No empirical claim is advanced. Current status remains NOT SUBMISSION-READY.
