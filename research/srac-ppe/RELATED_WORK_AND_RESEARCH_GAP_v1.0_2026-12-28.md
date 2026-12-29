@@ -357,3 +357,22 @@ The targeted publisher review was expanded to include several direct overlaps th
 These studies mean that task-specific PPE rules, ontology/scene-graph reasoning, cross-domain adaptation, multi-site field sensing, worker–equipment relation reasoning and multi-class non-compliance detection are all established directions. They do not, based on the reviewed material, report the registered SRAC dual conditional FC/UC risk certification. That absence is not proof of novelty; the remaining distinction is a candidate estimand/inference comparison only.
 
 **Evidence status:** primary publisher pages/metadata were inspected for the records above where accessible; this is still a targeted review, not an authenticated Scopus/WoS systematic search.
+
+
+### Bibliographic additions for the 29 December 2026 screening update
+
+[19] S. Wang, “Domain-adaptive Faster R-CNN for non-PPE identification on construction sites from body-worn and general images,” *Scientific Reports*, vol. 16, Art. no. 4793, 2026, doi: 10.1038/s41598-026-35148-7.
+
+[20] Y. Liang, R. Cai, J. Li, W. Yi, H. Xue, and Y. Tan, “Gaze-guided activity recognition for task-specific personal protective equipment compliance monitoring in hot work: An ontology-computer vision approach,” *Advanced Engineering Informatics*, vol. 70, Art. no. 104211, 2026, doi: 10.1016/j.aei.2025.104211.
+
+[21] W. Yi, W. Xu, and Y. Tan, “Regulation-aligned PPE compliance assessment for work-at-height using visual relationships and scene graph reasoning,” *Advanced Engineering Informatics*, vol. 74, Part A, Art. no. 104612, 2026, doi: 10.1016/j.aei.2026.104612.
+
+[22] A. Bouguessa, I. Bekki, M. A. Daoud, and S. A. M. Mostefaoui, “A hybrid perception–reasoning architecture for context-aware personal protective equipment compliance assessment,” *Engineering Applications of Artificial Intelligence*, vol. 181, Part 7, Art. no. 115725, 2026, doi: 10.1016/j.engappai.2026.115725.
+
+[23] G. Yao, L. Liu, Y. Yang, and X. Cai, “A vision-based sensing framework for PPE detection and safety harness compliance recognition in high-formwork construction environments using YOLO-ILB,” *Sensors*, vol. 26, no. 13, Art. no. 4147, 2026, doi: 10.3390/s26134147.
+
+[24] S. Wang, H. Kim, J. Yeo, and J. Kim, “YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites,” *Scientific Reports*, vol. 16, Art. no. 24591, 2026, doi: 10.1038/s41598-026-53052-y.
+
+[25] L. Liao, L. Chen, B. Zhang, X. Liu, W. Yan, and Y. Yu, “Dataset and approach for helmet-wearing detection with edge devices at construction sites,” *Concurrency and Computation: Practice and Experience*, vol. 38, no. 7, Art. no. e70692, 2026, doi: 10.1002/cpe.70692.
+
+**Editorial instruction:** add these entries to the manuscript reference list only after checking that each corresponding citation is integrated into the main Related Work narrative. Do not cite search snippets as a substitute for the publisher full text.
