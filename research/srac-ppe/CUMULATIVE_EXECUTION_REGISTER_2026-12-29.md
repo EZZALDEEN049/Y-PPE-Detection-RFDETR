@@ -90,3 +90,14 @@ The following project artifacts were updated on this branch:
 **Interpretation:** the SRAC conditional FC/UC estimands and exact finite-family binomial bounds remain a candidate distinction, not a demonstrated novel method or superiority claim. The article's false-compliance fraction among automatic decisions is not the same denominator as SRAC's conditional risk among true violations. A valid SRAC contribution still depends on actual independent violation-level sampling, calibration/test exchangeability, policy-source provenance and complete worker inventory. If those conditions cannot be implemented, reposition the work as a target-site evaluation/replication study or withdraw the novelty claim.
 
 **Next Stage 02 gate:** retrieve and inspect Supplementary S1–S4; compare the actual cluster-robust bound formula and paired intervals with the registered SRAC procedure; then complete the authenticated database search. No protocol change or CP-05 is authorized.
+
+
+## 9. Exact SC-SRR inferential comparison recorded
+
+The Related Work draft now records the exact publisher equation for Feng et al.'s SC-SRR image-cluster-robust bound and the selection procedure: seven λ values, review fractions searched from 0% to 60% in one-point increments, five sequence-grouped inner-validation folds, and selection of the smallest review fraction whose internal bound passes. The bound uses (\hat r=\sum F_g/\sum A_g), where (A_g) is all automatic decisions and (F_g) false-compliance decisions. The authors explicitly disclaim post-selection 95% coverage and distribution-free/cross-site guarantees.
+
+The article's own primary manual results report 3–4 false approvals among 155–179 automatic decisions with definite labels at its illustrative 4% calibration target, plus one missed non-compliant worker per run; most paired false-compliance intervals include zero. The article explicitly says the 4% target is not a bound on the fraction of non-compliant workers incorrectly approved.
+
+The revised Related Work file includes a dimension-by-dimension comparison with SRAC's conditional FC/UC denominators, missed-worker and erroneous-exemption treatment, fixed threshold family, exact binomial/Bonferroni procedure and distinct assumptions. The conclusion is deliberately non-hierarchical: this is a difference in estimand and inferential construction, not proof that SRAC is superior or novel. SRAC's binomial coverage depends on independent violation-level units and calibration/test exchangeability.
+
+The main-article methods comparison is now recorded; Supplementary S1–S4 remains uninspected because the publisher download endpoint could not be retrieved. Stage 02 remains PARTIAL.
