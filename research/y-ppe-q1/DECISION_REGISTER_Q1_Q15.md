@@ -1,6 +1,6 @@
 # Y-PPE Q1 research decision register — Q1 to Q15
 
-**Last synchronized:** 22 November 2026  
+**Last synchronized:** 30 December 2026 (the original researcher choices are preserved; a dated evidence/status overlay is appended below)  
 **Canonical proposal:** v3.5.0  
 **Scope:** decisions made in the researcher–assistant dialogue and recorded in the project workspace. Approval of a protocol is not evidence that its experiment has been executed.
 
@@ -11,16 +11,31 @@
 | Q3 | C | Combine historical assessment with a newly audited partition where admissible. Historical results remain historical; a new split is conditional on provenance evidence. | Approved |
 | Q4 | C | Dual evaluation of reliability/errors: class-wise FNR and pooled missing-PPE FPPI as separate primary descriptive domains; conventional mAP/precision/recall/F1 as supporting metrics. | Approved |
 | Q5 | D | A base operating rule selected from Validation, plus a separate sensitivity analysis. Thresholds must not be selected from Test. | Approved; no new admissible threshold values selected |
-| Q6 | D | Require the strongest level of independence that can actually be demonstrated: image/file, scene/session, site, or external. Do not overstate the level. | Approved; highest source-family level remains unverified for the Q1 archive |
+| Q6 | D | Require the strongest level of independence that can actually be demonstrated: image/file, scene/session, site, or external. Do not overstate the level. | L1 finite-cohort image-nonidentity scope subsequently ratified on 7 December; acquisition/session/site independence remains unverified; formal E1 release pending |
 | Q7 | C | Statistical plan conditional on proven independence; paired/group bootstrap, 2,000 draws, seed 20261106, 95% pointwise intervals, explicit rare-class and valid-draw reporting. | Approved; real paired inference not completed |
-| Q8 | D | Staged experimental design E0–E6, with acceptance gates before advancing. | Approved; experimental stages remain mostly unexecuted |
-| Q9 | C | Staged repeated training with a documented resource budget; planned three independent full runs per model (seeds 11, 29, 47) where resources and data eligibility permit. | Approved prospectively; no new training runs |
+| Q8 | D | Staged experimental design E0–E6, with acceptance gates before advancing. | E1 V4.4 technical candidate built; independent release pending. E2 not passed; E3 not started |
+| Q9 | C | Staged repeated training with a documented resource budget; planned three independent full runs per model (seeds 11, 29, 47) where resources and data eligibility permit. | Prospective plan retained; GPU allocation/resource ceiling not approved; no new training runs |
 | Q10 | C | Evidence-integrated originality criteria and Go/No-Go publication gates; a new model comparison alone is insufficient unless it produces defensible new inference. | Approved; Q1 publication gate not met |
 | Q11 | D | Structured literature review with two novelty matrices: prior author publications and external literature. | Approved; exploratory corpus, not comprehensive systematic/PRISMA review |
 | Q12 | A | Use existing labels without additional human annotation review at this stage. No new human visual tags or inter-rater agreement claims. | Approved; label validity remains a limitation |
 | Q13 | E (delegation) | Assistant selected conservative C: keep unweighted class-wise FNR and pooled FPPI separate; do not assign unsupported safety weights. | Approved; no empirical safety weights |
 | Q14 | D | Conditional within-Y-PPE subgroup robustness only when existing verified metadata or mechanically derived fields support a predeclared analysis. Primary candidate: apparent GT-box scale. | Conditional design approval; only retrospective RF-only exploratory diagnostic exists |
-| Q15 | C | Retrieve both model tracks and verify checkpoint, training exposure, dataset identity, split membership and evaluation eligibility before deciding reuse versus retraining. | Researcher-approved; execution partially completed |
+| Q15 | C | Retrieve both model tracks and verify checkpoint, training exposure, dataset identity, split membership and evaluation eligibility before deciding reuse versus retraining. | Historical archives audited; generic initialization fingerprints recorded; V4.4 candidate built. Native compatibility and E2 remain unresolved; no training |
+
+
+## Evidence/status overlay — 30 December 2026
+
+This overlay updates execution status without changing the researcher's recorded choices Q1–Q15.
+
+- **L1 amendment:** `E1_L1_RATIFICATION_2026-12-07.md` ratified a bounded finite-cohort L1 scope. L1 means audited image nonidentity under the specified signatures and bounded perceptual screen; it does not establish acquisition/session/site independence or external generalization.
+- **V4.4 technical evidence:** workflow run [47729039417](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/47729039417) completed successfully in two runner jobs. Artifact readback confirmed identical metadata members across replicas and an exact 42-image / 741-annotation V4.3-to-V4.4 exclusion reconciliation, with unchanged retained rows and Test membership.
+- **E1 release:** still HOLD because the ratified independent human review record remains blank. Replicated CI jobs and internal review are not an independent scientific attestation.
+- **E2:** 25/25 synthetic data/matching contract checks passed in run 47731998220. The shared COCO bbox AP evaluator passed 14/14 synthetic checks in run [52633947357](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52633947357). Neither run tested actual V4.4 native model loaders or real model predictions. GPU/runtime/resource qualification is incomplete.
+- **E3:** no new training, inference, paired predictions, validation thresholds or Test results. Seeds 11, 29, 47 remain planned.
+- **Publication:** NO-GO pending E1 release, E2 pass, E3 results, statistical review, manuscript revision and fresh internal review.
+
+For artifact hashes, data-source lineage, manuscript availability and remaining actions, see `GITHUB_REPOSITORY_AUDIT_2026-12-30.md` and `STATUS_CHECKPOINT_2026-12-30.md`.
+
 
 ## Binding cross-question constraints
 
