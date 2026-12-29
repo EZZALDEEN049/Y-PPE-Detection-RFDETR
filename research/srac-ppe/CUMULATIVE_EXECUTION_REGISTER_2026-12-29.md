@@ -212,3 +212,8 @@ GitHub Actions run 52528049768 completed **SUCCESS** on commit 38959fa8d03a61f5d
 ## 22. Integrated Related Work prose — 29 December 2026
 
 Added a manuscript-style synthesis to the Related Work draft with three thematic paragraphs: context-aware/relational PPE compliance, domain adaptation/detection robustness/edge deployment, and selective risk. New references [19]–[25] are integrated into the prose. The draft explicitly excludes established components from novelty claims and narrows the candidate contribution to the PPE-specific dual conditional FC/UC estimands plus acquisition-component sampling/inference. It remains a working draft until Scopus/WoS screening, full-text checks and experimental evidence are complete.
+
+
+## 23. CI after integrated Related Work update — 29 December 2026
+
+GitHub Actions run 52528523701 completed **SUCCESS** on commit 68936f80d8c312e15c030d8c15326dafbd1900bf. All workflow stages passed: pinned dependencies, Stage 03 SHA256SUMS, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group independence regressions. The run validates the software/test suite and file digests only; it does not validate bibliographic completeness, manuscript novelty, field data or performance.
