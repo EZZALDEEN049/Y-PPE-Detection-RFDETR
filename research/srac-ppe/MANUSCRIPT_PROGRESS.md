@@ -113,3 +113,11 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - These tests validate registered mathematical/software fixtures only. They do not validate the detector's actual pixel-level output, numeric hosted class-ID mapping, person–PPE geometry, independent site data, worker ground truth or confirmatory FC/UC performance.
 - The registered sampling design still needs an explicit inferential interpretation: Clopper–Pearson coverage is not automatically design-exact for a fixed finite site frame sampled without replacement. The superpopulation/exchangeability assumptions and acquisition-component independence must be justified before claiming risk certification.
 - The manuscript's prior local DOCX v5/v4 title-page mismatch remains unresolved. Do not treat this public progress file as the full manuscript; do not freeze the title, abstract, results or conclusion before the actual working DOCX is reconciled and empirical gates are met.
+
+
+### 2026-12-29 — finite-sample selective-risk methods boundary
+
+- Added Dong, Hao & Shinnou (2026), *Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control*, Stats 9(5), 109, DOI 10.3390/stats9050109. It establishes that fixed-sequence selective threshold certification with one-sided Hoeffding/Clopper–Pearson bounds is already a general statistical method under iid calibration/deployment assumptions.
+- The manuscript must not claim novelty for generic finite-sample selective-risk control, exact CP threshold screening, or no-feasible-threshold abstention. SRAC's remaining candidate distinction is its PPE-specific dual conditional FC/UC estimands, explicit missed/erroneous-exemption outcomes, and validated component/worker sampling and runtime-policy separation. This is not a new theorem and remains conditional on empirical validity.
+- Added the inferential limitation: a finite one-site component frame sampled without replacement is not automatically an iid superpopulation sample. The calibration/test exchangeability and binomial assumptions must be justified, or claims must be qualified.
+- Stage 02 remains a targeted publisher review, not a systematic Scopus/WoS search. Supplementary S1–S4 for Feng et al. and the final Sentry–Judge correction text remain open.
