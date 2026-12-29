@@ -75,3 +75,29 @@ Even if CP-05 is eventually issued, it will not imply confirmatory field results
 ## 9. Integrity statement
 
 No new RF-DETR training, target-site inference, worker annotation, calibration, confirmatory test, Scopus search, Web of Science search, ethics approval, or site permission is claimed by this record. Synthetic software tests, metadata reads and literature screening are not field-performance evidence.
+
+
+## 10. Additional direct v2 model and training-record verification
+
+A version-specific Roboflow read was performed for version 2, followed by a model read and a training-run read.
+
+Verified metadata:
+
+- Dataset version ID: `softyyemen/altayyar-0oflt-lafos-qqauz/2`.
+- Version creation label: `2025-09-11 6:33pm`.
+- Generated records: 5,577; train 4,875, valid 468, test 234.
+- Preprocessing: auto-orient and stretch resize to 640 × 640.
+- Augmentation metadata: three training image variants and Mosaic enabled.
+- Training ID: `CznUs9fXTpbyRFbcRZDR/2/training/0`.
+- Training status: finished; job type: fine-tune; model type: `rfdetr-small`; one model produced.
+- Model ID: `altayyar-0oflt-lafos-qqauz/2`; model record status: finished.
+
+### Metric reconciliation remains open
+
+The model-list record returned mAP50 96.22, precision 95.2, recall 93.4 and F1 94.2. The training-run model record returned mAP50 93.97, precision 94.36 and recall 88. These are different provider records and must not be merged or presented as one result. The evaluation context, split, metric implementation and threshold provenance have not yet been reconciled. Neither set is an SRAC-PPE worker-level safety result, and neither enters the registered risk claims.
+
+### Still unavailable from these reads
+
+The calls did not return a model-weights SHA-256 digest, a verified numeric inference class map, the complete resolved training configuration, or a sample inference response for the exact v2 endpoint. These remain explicit provenance gaps. The 17 class names are known, but numeric IDs must not be inferred from their order.
+
+**Decision:** the exact v2 model and its completed RF-DETR Small fine-tuning run are now corroborated by provider metadata. Model identity is better established; full artifact provenance and inference-interface authentication remain PARTIAL.
