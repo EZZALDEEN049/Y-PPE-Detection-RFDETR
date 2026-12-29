@@ -49,16 +49,16 @@ This public folder intentionally contains a status snapshot **rather than the fu
 - [Publication register CSV](AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv) — machine-readable bibliographic inventory.
 - [Author overlap matrix](AUTHOR_OVERLAP_MATRIX_2026-12-28.md) — prior contributions that must be acknowledged and excluded from SRAC-PPE novelty claims.
 
-The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. The ScienceDirect Results in Engineering record is evidenced by the author's supplied screenshot; DOI resolver/Crossref and publication-year checks remain pending. No quartile or Q1 claim is made.
+The audit is targeted, not a guaranteed exhaustive ORCID/Scopus/WoS census. P08 is supported by the CP-04 publisher proof, DOI redirect and OpenAlex title/DOI match; the exact online-first date and final ScienceDirect/Crossref metadata remain pending. No quartile or Q1 claim is made.
 
 - [Copy-ready IEEE and APA references](AUTHOR_PUBLICATION_REFERENCES_2026-12-28.md) — formatted citation drafts with explicit provisional metadata flags.
 
 
-## Related Work and Research Gap — 28 December 2026
+## Related Work and Research Gap — updated 29 December 2026
 - [Related Work and Research Gap v1.0](RELATED_WORK_AND_RESEARCH_GAP_v1.0_2026-12-28.md) — critical 2024–2026 literature synthesis, manuscript-ready English section, narrowed gap, risk estimands, shift assumptions, and empirical requirements.
 - [Claim-to-evidence matrix](CLAIM_EVIDENCE_MATRIX_v1.0_2026-12-28.csv) — claim-by-claim overlap, prohibited novelty claims, required evidence, and status.
 
-The review is targeted, not systematic. It identifies close direct competitors in worker-level uncertainty-aware PPE decisions and selective verification. No new SRAC-PPE empirical risk results were produced by this review.
+The review is targeted, not systematic. The 29 December update adds domain-adaptive non-PPE detection, task-specific/ontology PPE monitoring, rule-aligned scene graphs, context-aware fusion, multi-site harness compliance, multi-category violations and helmet edge benchmarks. The candidate gap is narrowed to the registered dual conditional FC/UC risk estimands and valid acquisition-component inference; novelty remains provisional. No new SRAC-PPE empirical risk results were produced by this review.
 
 - [Literature screening log](LITERATURE_SCREENING_LOG_2026-12-28.md) — dated queries, source ledger, evidence-access limitations, and reproducibility requirements for a future systematic/structured search.
 
@@ -73,3 +73,14 @@ The review is targeted, not systematic. It identifies close direct competitors i
 - [CP-04](CHECKPOINT_CP-04_2026-12-29.md) — [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The exact historical train–test overlap precludes an independence claim for that export. All target partitions remain separate from historical data.
 
 **Current position.** Stage 03 is complete for the time-stamped repository plan. Stage 01–02 checks remain open. Stage 04 awaits a viable permissioned site. Lifecycle remains **NOT SUBMISSION-READY**.
+
+
+## Latest execution update — 29 December 2026
+
+- [Cumulative execution register](CUMULATIVE_EXECUTION_REGISTER_2026-12-29.md) — append-only stage ledger and evidence-backed execution history.
+- [CP-04 execution audit](EXECUTION_AUDIT_AFTER_CP-04_2026-12-29.md) — detailed technical audit, unresolved model/data/field gates and publisher correction status.
+- [Stage 02 Scopus/WoS search protocol](STAGE02_DATABASE_SEARCH_PROTOCOL_2026-12-29.md) — reproducible database queries and screening rules. Prepared but NOT RUN; authenticated database exports are still required.
+- [Stage 01 sources](stage01/2026-12-29/sources.md) and [title/DOI check table](stage01/2026-12-29/titles_and_dois.csv) — author-publication evidence and explicit limits.
+- [Stage 03 registered protocol v1.0](stage03/v1.0/PROTOCOL.md) — frozen statistical design; do not amend after seeing test outcomes.
+
+**Current checkpoint:** CP-04 / PARTIAL. The expanded GitHub Actions workflow has passed on the latest tested code/evidence branch head; this verifies the registered software tests and file digests only. Site permission, independent target frame, data overlap clearance, full detector/worker integration, annotation, calibration and confirmatory evaluation remain OPEN or BLOCKED. The PR is draft/unmerged. **NOT SUBMISSION-READY.**
