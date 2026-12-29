@@ -145,3 +145,10 @@ Methods are specified in [9bb8a2e70eb6eb30fe4b0cc4659cece25971807d](https://gith
 - P02 has an IEEE Xplore record and independent J-GLOBAL byline/page corroboration; P03 has full author order and publication metadata in the KFUPM institutional record; P06/P07 have IEEE Xplore records and J-GLOBAL byline corroboration.
 - P01 remains dependent on a secondary proceedings index in this pass. P04/P05 have independent secondary library/index corroboration but still need the final IEEE PDFs for primary-source byline/pagination confirmation. P08 remains provisional: its publisher screenshot is not a substitute for independently retrieved DOI/Crossref/ScienceDirect metadata, online-first date and full author panel.
 - The audit remains non-exhaustive until reconciled with ORCID, IEEE Author Profile and authenticated Scopus/WoS author records. Conference proceedings are not journal articles and receive no journal quartile designation.
+
+
+## 2026-12-29 — second expanded competitor-screening pass
+
+Added seven directly relevant 2026 studies to the literature screening log, claim-evidence matrix and Related Work draft: Wang (domain-adaptive Faster R-CNN for non-PPE identification); Liang et al. (gaze-guided task-specific PPE and ontology); Yi et al. (regulation-aligned scene graphs); Bouguessa et al. (CA4PPE context-aware fusion/reasoning); Yao et al. (multi-site safety-harness compliance); Wang et al. (YOLOv10 multi-category non-compliance); and Liao et al. (HWD2024 helmet dataset/edge inference).
+
+The main scientific consequence is material: task-specific PPE rules, ontology reasoning, rule-aligned scene graphs, domain adaptation, worker–equipment relation analysis, multi-site PPE sensing and multi-category non-compliance detection are all established directions. The remaining candidate SRAC distinction is limited to the registered dual conditional FC/UC risk estimands and the validity of the acquisition-component sampling/inference. It is not a proven novelty claim. The new reference entries [19]–[25] are copy-ready bibliographic drafts; the manuscript must integrate and cite them in the main narrative before use.
