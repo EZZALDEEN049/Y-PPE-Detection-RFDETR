@@ -72,3 +72,42 @@ The current publisher article page visibly lists a ZIP supplementary document of
 A fresh inspection of the live MDPI article page confirms that the publisher currently exposes a “ZIP-Document (ZIP, 10679 KB)” under Supplementary Material (article page lines 202–205 in the web inspection record). The article version-notes page records the supplementary upload on 15 November 2026. The page's visible supplementary reference and in-text S4 reference resolve back to the article anchor rather than exposing a downloadable URL in the accessible page representation. The publisher's conventional /s1 route was inaccessible, and a candidate mdpi-res.com/d_attachment/.../applsci-16-11324-s001.zip endpoint could not be opened. No archive was downloaded; no S1–S4 content has been inspected. The candidate URL is not treated as verified.
 
 This re-attempt does not change the competitor analysis or the novelty decision. The full main article remains reviewed; the paired image-cluster intervals and any supplementary details remain an open evidence item. To close it, obtain the ZIP through the publisher's actual download control in a browser or provide the downloaded ZIP directly; then inspect the archive manifest and every S-file, with priority to S4.
+
+
+## 29 December 2026 — additional 2026 primary-publisher literature review
+
+### Akhazhanov et al. (2026), Buildings 16(17), 3536
+
+Akhazhanov, S., Sarsembayeva, A., Bibalayev, O., Omarov, A., Bekov, M., Mikhailov, D., & Zhamaladinova, Z. (2026). *Multi-Label PPE Classification from Construction-Site Person Crops: Calibration, Reproducibility, and Operational Robustness*. Buildings, 16(17), 3536. https://doi.org/10.3390/buildings16173536.
+
+The full publisher HTML, Methods, Results and Discussion were inspected. The study uses a YOLO26s person detector followed by a MobileNetV3 multi-label classifier, 1,807 images and 7,580 worker crops from one construction site. Its train/validation/test partitions use distinct video recordings acquired at different camera locations; crops are generated after source-level partitioning. Three independently trained seeds are evaluated. Per-attribute thresholds are chosen on validation data and temperature scaling is fitted using validation binary cross-entropy; ECE is evaluated on test data. It stratifies performance by 5/10/30 m camera distance, worker density and camera exposure.
+
+Important findings for SRAC: probability calibration, reproducibility, video-level leakage prevention and acquisition-condition robustness are already represented in current PPE literature. For helmets, mean ECE changed only from 0.1112 to 0.1110 after temperature scaling; calibration worsened for gloves and masks. The authors report limited negative support for boots (33) and limited positive support for masks (30), explicitly warning against treating those attribute results as validated capabilities. The pipeline's quantitative classifier experiments use manually cropped ground-truth worker boxes, even though the full detector-classifier sequence was implemented; automatic detection may still miss worker crops. It does not establish the SRAC conditional FC/UC simultaneous finite-sample certification, but it substantially narrows generic claims about calibrated PPE monitoring and operational robustness.
+
+### Zhang (2026), TCSS-Net, Frontiers in Earth Science
+
+Zhang, Z. (2026). *Visual detection of workers’ personal protective equipment for underground construction safety management*. Frontiers in Earth Science, 14, 1878141. https://doi.org/10.3389/feart.2026.1878141.
+
+The full publisher article was inspected, including Methods §§3.3–3.4 and reported experiments. TCSS-Net already integrates person-centric anatomical topology, worker-equipment association, visibility and degradation uncertainty, Monte Carlo epistemic uncertainty, worker-level risk decisions, explicit manual review, and an uncertainty-calibration loss. Its ablations compare manual review and uncertainty components; its reported comparison includes ECE, Brier score, NLL and review rate. Therefore uncertainty-aware worker-level risk decisions, visibility/degradation-aware abstention and human review are not standalone SRAC novelties.
+
+The main article reports a TCSS-Net false alarm rate of 7.6%, ECE 0.034, Brier score 0.109, NLL 0.392 and manual-review rate 8.9%. These are source-reported results, not independently reproduced and not directly comparable with SRAC's conditional helmet-violation FC/UC estimands. The paper addresses underground multi-PPE perception, not the registered one-site helmet-specific risk certification question. Its broader methodological overlap nevertheless makes a broad "first uncertainty-aware PPE decision system" claim untenable.
+
+### Akhtamov et al. (2026), Scientific Reports 16, 30945
+
+Akhtamov, A., Ryu, J. H., Park, Y.-H., Uddin, M. A., & Nasridinov, A. (2026). *A lightweight pose-guided fusion approach for accurate safety helmet compliance monitoring on edge devices*. Scientific Reports, 16, 30945. https://doi.org/10.1038/s41598-026-66580-4.
+
+The accessible publisher-indexed full text and official Zenodo code record were inspected. The method uses a shared YOLO11 backbone for helmet detection and head-related pose, and reports cross-dataset evaluation on SHWD and SHEL5K without fine-tuning, plus edge-device evaluation on Jetson platforms. It therefore directly addresses pose-guided helmet localization, cross-dataset transfer and deployment efficiency. It does not provide the SRAC conditional FC/UC simultaneous finite-sample decision certification. The official implementation is archived at https://doi.org/10.5281/zenodo.21504747.
+
+### Zhang et al. (2025), Automation in Construction 171, 105987
+
+Zhang, Y., Huang, S., Qin, J., Li, X., Zhang, Z., Fan, Q., & Tan, Q. (2025). *Detection of helmet use among construction workers via helmet-head region matching and state tracking*. Automation in Construction, 171, 105987. https://doi.org/10.1016/j.autcon.2025.105987.
+
+Publisher abstract and highlights inspected. The system combines YOLOv9, YoloPose and StrongSORT; matches helmet boxes to head regions and uses temporal information to update worker helmet state. The reported self-built dataset accuracy is 98.89%. This establishes prior work on worker-level helmet matching and temporal state tracking; it does not establish calibrated conditional FC/UC risk bounds.
+
+### Literature positioning consequence
+
+The combined 2025–2026 evidence now rules out generic novelty claims for: PPE detection, person-centric worker decisions, helmet-head association, temporal tracking, uncertainty estimation, temperature scaling/ECE, human review, camera-distance robustness, cross-dataset helmet evaluation and edge deployment.
+
+The only remaining candidate contribution is narrow and conditional: a prespecified *joint conditional FC/UC risk certification* for required-helmet violations, with missed index workers and erroneous NOT_REQUIRED included in UC, using a fixed threshold family and simultaneous exact upper limits under a defensible sampling model. This is not yet demonstrated as novel or superior. It must be compared directly with TCSS-Net's worker-level safety decisions and Feng et al.'s SC-SRR risk-selection procedure, and validated under the registered independence/exchangeability assumptions. If the target-site design cannot satisfy these conditions, reposition as a one-site empirical evaluation/replication study.
+
+**Scope of this search:** targeted primary-publisher review, not a systematic review and not a substitute for authenticated Scopus/Web of Science searches.
