@@ -298,3 +298,29 @@ This table describes different designs, not a superiority ranking. SRAC's propos
 ### Consequence for novelty decision
 
 A possible contribution is limited to the *joint conditional FC/UC risk estimands and their prespecified finite-family exact-bound decision rule*, with explicit offline/runtime policy separation and failure accounting. These are not established as novel until the supplementary archive, Sentry–Judge correction, TCSS-Net definitions and structured database searches are completed. If the required assumptions or field design are infeasible, the paper must be positioned as a prespecified one-site feasibility/replication study, not a new trustworthy-AI risk-control method.
+
+
+## Additional 2025–2026 competitor update — 29 December 2026
+
+### Calibration and operational robustness are already addressed in PPE classification
+
+Akhazhanov et al. (2026), *Multi-Label PPE Classification from Construction-Site Person Crops*, Buildings 16(17), 3536, DOI 10.3390/buildings16173536, reports a one-site YOLO26s–MobileNetV3 pipeline evaluated on 1,807 images and 7,580 worker crops. Source recordings/camera locations are partitioned before crop extraction, three independent seeds are run, temperature scaling is fitted on validation data, and test ECE is reported. The study stratifies results by camera distance, worker density and exposure. It shows that calibration is attribute-dependent: helmet ECE is nearly unchanged (0.1112 to 0.1110), while some other attributes worsen. The quantitative classifier evaluation uses ground-truth person crops, so the paper also explicitly distinguishes classifier results from potential upstream person-detector misses. Consequently, generic calibration, repeat-seed reproducibility, recording-level leakage control and operational-condition stratification cannot be claimed as SRAC novelties.
+
+### Worker-level uncertainty-aware safety decisions are already addressed
+
+Zhang (2026), *Visual detection of workers’ personal protective equipment for underground construction safety management*, Frontiers in Earth Science 14, 1878141, DOI 10.3389/feart.2026.1878141, introduces TCSS-Net with anatomical topology, worker-equipment association, visibility and degradation uncertainty, Monte Carlo epistemic uncertainty, worker-level risk decisions, an uncertainty-calibration loss and manual review. Its reported evaluation includes ECE, Brier score, NLL and review rate. This directly overlaps broad SRAC claims around uncertainty-aware worker-level decisions, abstention and human review. Its risk metrics and underground multi-PPE task are not the same as SRAC's conditional required-helmet FC/UC estimands; no direct numerical superiority comparison is justified.
+
+### Cross-dataset helmet transfer and pose-guided matching are already addressed
+
+Akhtamov et al. (2026), *A lightweight pose-guided fusion approach for accurate safety helmet compliance monitoring on edge devices*, Scientific Reports 16, 30945, DOI 10.1038/s41598-026-66580-4, combines a shared YOLO11 backbone with head-related pose and helmet detection, evaluates on SHWD and SHEL5K without fine-tuning, and reports Jetson edge performance. Its code is archived at DOI 10.5281/zenodo.21504747. Zhang et al. (2025), *Detection of helmet use among construction workers via helmet-head region matching and state tracking*, Automation in Construction 171, 105987, DOI 10.1016/j.autcon.2025.105987, combines YOLOv9, YoloPose and StrongSORT for helmet-head matching and temporal worker-state tracking. Thus generic cross-dataset helmet evaluation, pose-guided association and temporal state tracking are not new SRAC claims.
+
+### Revised contribution boundary
+
+The candidate SRAC contribution is now restricted to testing a prespecified joint decision criterion for two *conditional* risks among independently sampled true required-helmet violations:
+[
+R_{FC}=P(D=\mathrm{CLEAR}\mid V),\qquad
+R_{UC}=P(D\in\{\mathrm{CLEAR},\mathrm{UNDETECTED},\mathrm{NOT\_REQUIRED}\}\mid V),
+]
+with a fixed finite threshold family, simultaneous one-sided exact bounds, a review-budget constraint and explicit offline/runtime policy separation. The distinct denominators must be contrasted with Feng et al.'s false-compliance fraction among all automatic decisions and with TCSS-Net's reported alarm/calibration metrics. This remains a candidate contribution, not a verified novelty or superiority claim. It is conditional on valid independent-component sampling, a defensible superpopulation/exchangeability interpretation, complete worker inventory, independent task-mandate adjudication and a one-site target population. If those assumptions are not met, report an empirical feasibility/replication study rather than risk certification.
+
+**Literature search status:** targeted publisher review updated; authenticated Scopus and Web of Science searches remain unperformed. Do not call this a systematic review.
