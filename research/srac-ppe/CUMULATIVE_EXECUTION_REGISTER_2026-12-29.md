@@ -183,3 +183,8 @@ This is a reproducible search plan only. No authenticated Scopus/WoS query has b
 ## 17. Author-publication audit update — 29 December 2026
 
 Added a second public metadata pass to AUTHOR_PUBLICATION_AUDIT_2026-12-28.md and refined verification labels in AUTHOR_PUBLICATION_REGISTER_2026-12-28.csv. P02 is corroborated by IEEE Xplore plus J-GLOBAL; P03 by the KFUPM institutional record; P06/P07 by IEEE Xplore plus J-GLOBAL; P04/P05 by secondary library/proceedings indexes pending direct IEEE PDF verification; P01 by a secondary proceedings index pending direct IEEE verification; P08 remains publisher-screenshot-only pending DOI resolver/Crossref/ScienceDirect online-first date and complete byline. This is not an exhaustive author census. ORCID, IEEE Author Profile and authenticated Scopus/WoS exports remain outstanding.
+
+
+## 18. Latest PR-head CI confirmation — 29 December 2026
+
+GitHub Actions PR run 52527249471 on current branch head 2cf55bd9407b77965d3fdc41cd6f2d2c94359396 completed **SUCCESS**. All eight workflow stages completed successfully, including dependency installation, Stage 03 SHA256SUMS verification, Stage 03 statistical/protocol tests, Stage 01 bridge tests and source-group independence regressions. The run validates the code/test suite on the current PR head; it does not validate the updated manuscript prose, bibliographic completeness, inaccessible supplements, detector integration or any field/worker-level performance.
