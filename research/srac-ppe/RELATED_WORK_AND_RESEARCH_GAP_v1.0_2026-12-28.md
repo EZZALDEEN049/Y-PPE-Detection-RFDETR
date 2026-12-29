@@ -249,3 +249,21 @@ A potentially distinguishable question remains: whether the registered *conditio
 5. Update title and abstract only after this comparison and before journal selection.
 
 **Status impact:** Stage 02 remains DRAFT/PARTIAL; novelty boundary is reopened for this specific collision. No manuscript claim of priority or superiority is authorized.
+
+
+### Estimand-level distinction established from the full methods
+
+The Feng et al. SC-SRR method explicitly defines its calibration target as the false-compliance fraction among **all automatic decisions**, using an image-cluster-robust standard-error upper bound. The article explicitly cautions that the bound is an internal selection criterion after searching multiple risk-priority weights and thresholds, not a post-selection 95% guarantee and not a distribution-free/conformal or cross-site guarantee. Its separate manual-test outcomes include false compliance among automatic decisions and matched review comparisons.
+
+SRAC-PPE v1.0 instead defines:
+- (R_{FC}=P(D=mathrm{CLEAR}mid V)): false-clearance probability conditional on a true required-helmet violation;
+- (R_{UC}=P(Din{mathrm{CLEAR},mathrm{UNDETECTED},mathrm{NOT_REQUIRED}}mid V)): probability a true violation is not automatically contained;
+- (R_{AC}=P(Vmid D=mathrm{CLEAR})): violation proportion among cleared workers, only for a representative all-worker sample.
+
+These are not interchangeable denominators. In particular, a bound on false compliance among all automatic decisions does not by itself bound conditional false clearance among true violations, and neither implies accepted-CLEAR violation proportion without prevalence/representative sampling. This is a defensible estimand-level distinction only if the SRAC sampling design, exchangeability, complete worker inventory, independent task-mandate adjudication and missed-worker accounting are actually implemented.
+
+The registered SRAC calibration/test design uses fixed violation quotas, independent acquisition components, a prespecified finite threshold family, separate score-fit/calibration/test partitions and exact one-sided Clopper–Pearson limits with Bonferroni multiplicity. This is a different statistical construction from the image-cluster-robust standard-error criterion in Feng et al. It is not automatically superior: SRAC's exact binomial coverage depends on independent violation-level sampling and calibration-to-test exchangeability within the target population; its one-site design cannot certify arbitrary domain shift or unseen-site risk. Feng et al. evaluate a different worker/compliance task and multiple source/external datasets, so numerical metrics are not head-to-head comparable.
+
+### Supplementary-material limitation
+
+The publisher page links a 10.679 MB supplementary ZIP, but the supplementary archive's internal files and detailed S4 paired intervals were not retrieved in this audit. The full main-article methods/results were inspected. The supplementary comparison remains a required Stage 02 task; do not describe it as reviewed.
