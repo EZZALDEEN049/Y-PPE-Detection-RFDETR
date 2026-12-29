@@ -1,11 +1,13 @@
 # Manuscript development and evidence checklist
 
-**Current [CP-04](CHECKPOINT_CP-04_2026-12-29.md).** See the [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) limits inference to one authorized site. The broader working title and earlier cross-site questions below are historical. Use the RQ1–RQ4 in the registration for the next draft. Title and prose reconciliation belongs to Stage 10.
+**Current controlling audit [CP-05](AUDIT_CP-05_2026-12-30.md), with the subsequent private Drive synchronization recorded in [DRIVE_SYNC_ADDENDUM_2026-12-30.md](DRIVE_SYNC_ADDENDUM_2026-12-30.md).** See the [provenance audit](stage01/2026-12-29/README.md) and [publication and competitor checks](stage01/2026-12-29/sources.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) limits inference to one authorized site. The earlier broad title and cross-site questions are historical; use the registered RQ1–RQ4. Stage 10 remains partial.
 
 **As-of:** 2026-12-29. This document is a public **outline/status**, not the full unpublished manuscript.
 
-## Proposed title
-*Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data*
+## Current working title (provisional; registered single-site scope)
+*Worker-Level Risk Calibration for Selective Safety-Helmet Decisions with a Frozen RF-DETR Small Detector: A Single-Site Evaluation Protocol*
+
+**Historical title:** *Trustworthy and Risk-Aware Vision Transformers for PPE Compliance Monitoring Under Domain Shift and Limited Data*. This wording is not the active manuscript title because the registered design uses one frozen RF-DETR Small detector and one authorized site.
 
 ## Structured manuscript progress
 
@@ -135,3 +137,10 @@ Do not conflate the following separate tracks:
 4. **SAFE-RC:** separate perspective/architecture manuscript, not the SRAC empirical protocol.
 
 No Drive file was edited, renamed or moved. The full file inventory and evidence are recorded in [CP-05 Section 9](AUDIT_CP-05_2026-12-30.md#9-expanded-google-drive-inventory-and-cross-track-version-matching--30-december-2026). The canonical SRAC manuscript must be explicitly identified or created in a later controlled synchronization step; never copy SEER, G06 or SAFE-RC content into it by filename similarity.
+
+
+## 2026-12-30 — Private Drive master created and synchronized
+
+Following the CP-05 Drive audit, a private Google Drive workspace was created in the authorized university account. A new editable manuscript master, **SRAC-PPE_Main_Manuscript_v0.1_2026-12-30**, was integrated from the current protocol, related-work/research-gap draft, project status and provenance records. A private Drive–GitHub synchronization register records the exact source blob SHAs and the private destination metadata. The private Drive URL and file IDs are deliberately not published in this public repository.
+
+This is a new integrated protocol-stage derivative, not a recovered or byte-identical copy of the historical local v3 DOCX. The Results section is intentionally unpopulated; no worker-level FC/UC, AC, independent-test or matched-baseline result is claimed. The new working title narrows the study to one frozen RF-DETR Small detector and one site. This file-creation and synchronization event does not close Stage 10 or any empirical gate. See [the public-safe synchronization addendum](DRIVE_SYNC_ADDENDUM_2026-12-30.md). Project remains **NOT SUBMISSION-READY**.
