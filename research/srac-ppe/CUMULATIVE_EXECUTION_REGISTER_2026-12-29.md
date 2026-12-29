@@ -122,3 +122,20 @@ Additional checks before opening T:
 - Keep representative accepted-CLEAR risk (AC) separate; only the representative utility prefix supports its denominator.
 
 The protocol itself remains immutable. These items are interpretation/implementation verification gates; no field data, confirmatory analysis or CP-05 is authorized by this audit.
+
+
+## 12. Additional competitor review and automated quality gate — 29 December 2026
+
+The targeted publisher review now includes Akhazhanov et al. (2026), Buildings 16(17), 3536 (temperature scaling/ECE, three seeds, video-level splits, camera distance/density/exposure); Zhang (2026), Frontiers in Earth Science 14, 1878141 / TCSS-Net (worker-level topology, visibility/degradation/epistemic uncertainty, calibration and manual review); Akhtamov et al. (2026), Scientific Reports 16, 30945 (pose-guided helmet matching, SHWD/SHEL5K cross-dataset evaluation and Jetson deployment); and Zhang et al. (2025), Automation in Construction 171, 105987 (helmet-head association and temporal tracking). The screening log and claim-evidence matrix have been updated; the Related Work draft now explicitly narrows the contribution to conditional FC/UC estimands and the registered joint finite-family decision criterion, conditional on sampling assumptions. These are targeted publisher checks, not Scopus/WoS systematic searches.
+
+### GitHub Actions reproducibility test
+
+Expanded `.github/workflows/srac-ppe-static-checks.yml` to run:
+1. Stage 03 v1.0 SHA256SUMS verification;
+2. Stage 03 statistical/protocol unit tests;
+3. Stage 01 provenance/policy-bridge unit tests;
+4. source-group independence-gate regression tests.
+
+GitHub Actions push run `52525081783` on commit `e77dfe795e435548cc9d3a8afc5f4c042d8b9fd8` completed with conclusion **success**. All listed steps (pinned dependencies, Stage 03 digests, Stage 03 tests, Stage 01 tests and source-group tests) passed. This is reproducible synthetic/statistical/software evidence only; it does not validate model inference, pixel-level person–PPE matching, field data, worker labels or confirmatory risk performance.
+
+The PR-triggered run was queued at last inspection; do not infer its conclusion from the push run. Record exact status separately if needed.
