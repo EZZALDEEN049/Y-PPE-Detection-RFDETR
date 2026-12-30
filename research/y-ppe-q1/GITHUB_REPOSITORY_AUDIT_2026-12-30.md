@@ -167,3 +167,5 @@ Successful run [52652696857](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFD
 This closes the actual-data bbox AP and FNR/FPPI metric-contract sub-gate only. Native model post-processing/prediction serialization, safe initialization/checkpoint compatibility, GPU/runtime/resource qualification, and independent E2 review remain open. E2 remains NOT PASSED / HOLD; E3 remains HOLD.
 
 Machine-readable report: `E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json`.
+
+A second corrected replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093), artifact 18200356145, also passed and produced identical Train/Validation metric outputs. Both artifacts are preserved in the private Drive archive register.
