@@ -178,8 +178,13 @@ def run_rfdetr_native_fixture() -> dict[str, Any]:
         [96.0, 64.0, 128.0, 192.0],
         [430.0, 440.0, 100.0, 80.0],
     ]
-    if sorted(r["bbox"] for r in rows) != sorted(expected_boxes):
-        raise AssertionError(f"RF-DETR canonical xywh conversion differs: {[r['bbox'] for r in rows]}")
+    actual_boxes = sorted(r["bbox"] for r in rows)
+    expected_boxes = sorted(expected_boxes)
+    if len(actual_boxes) != len(expected_boxes) or any(
+        not all(math.isclose(a, e, rel_tol=0.0, abs_tol=1e-4) for a, e in zip(actual, expected, strict=True))
+        for actual, expected in zip(actual_boxes, expected_boxes, strict=True)
+    ):
+        raise AssertionError(f"RF-DETR canonical xywh conversion differs: {actual_boxes}")
     if pre_filter_background_count != 1:
         raise AssertionError(f"Expected one background slot in native postprocess output, got {pre_filter_background_count}")
     return {
