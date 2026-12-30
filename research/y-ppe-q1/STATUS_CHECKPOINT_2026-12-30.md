@@ -92,3 +92,16 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 - This CPU-only dependency pin is limited to data-loader qualification. It does not select the final Colab/GPU training stack; GPU/runtime compatibility must be separately tested and frozen.
 - E1 remains HOLD pending independent human review. E2 remains NOT PASSED / HOLD pending RF-DETR adapter completion, real-prediction evaluator validation, and runtime/resource checks. E3 remains HOLD; no training or inference has been authorized.
 
+
+## Native Train/Validation adapters — successful two-replica result (30 December 2026)
+
+- Corrected the CPU CI framework mismatch by pinning PyTorch 2.14.1+cpu and TorchVision 0.29.1+cpu for the loader-only qualification environment. The exact package smoke test passed and confirmed `torch.jit.script` plus successful RF-DETR imports. Ultralytics 8.4.156 and RF-DETR 1.10.1 remain pinned.
+- Two independent workflows passed all steps: [52649767755](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649767755) and [52649791765](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649791765).
+- YOLO and RF-DETR both loaded Train 1,514/1,514 images and 10,958/10,958 annotations; Validation 445/445 images and 3,286/3,286 annotations.
+- Both native data paths matched all 17 class names and class counts. COCO IDs 1–17 were mapped to contiguous labels 0–16 in RF-DETR. Per-image class/box round-trip checks passed for all 1,959 Train/Validation images per model; native image tensors were 3×640×640. The two replicas reconciled to identical data-loader outputs.
+- No Test split was accessed; no weights were loaded; no model was instantiated; no forward pass, training, inference, or GPU test occurred. The native data-loader sub-gate is PASS, but E2 is still NOT PASSED / HOLD.
+- Both successful metadata-only workflow ZIPs were CRC-checked and uploaded to the private owner-only Drive evidence archive. Their Drive SHA-256 values match the source ZIPs. The archive register now contains nine CI evidence ZIPs and records both new replicas.
+- Machine-readable summary: `E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json`.
+- Remaining E2 gates: instantiate detector architectures without loading training weights to verify native head class order; validate the shared AP/FNR/FPPI evaluator against real native predictions on Train/Validation; verify checkpoint/initialization compatibility; qualify GPU/runtime and resource controls; obtain independent technical review.
+- E1 remains HOLD pending independent scientific reviewer sign-off and controlled preservation of the raw V4.4 dataset ZIP. E3 remains HOLD; no training or inference is authorized.
+
