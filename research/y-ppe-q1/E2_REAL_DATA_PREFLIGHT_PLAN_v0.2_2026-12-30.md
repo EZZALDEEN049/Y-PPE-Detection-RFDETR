@@ -133,3 +133,42 @@ The correction is not considered successful until a new workflow run passes the 
 References:
 - PyTorch 2.16 release notes: https://github.com/pytorch/pytorch/releases/tag/v2.16.0
 - Official PyTorch previous-version CPU installation commands: https://pytorch.org/get-started/previous-versions/
+
+## 11. Actual native Train/Validation adapter result — PASS, 30 December 2026
+
+The controlled CPU framework correction was successful in two independent GitHub Actions replicas:
+- [Run 52649767755](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649767755), artifact 18199825102.
+- [Run 52649791765](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649791765), artifact 18199362198.
+
+Both runs completed every workflow step successfully, including the framework smoke test, V4.4 reconstruction, native loaders, package freeze capture, and metadata evidence upload.
+
+### Actual loader findings
+
+| Split | Expected images | YOLO images loaded | RF-DETR images loaded | Expected annotations | YOLO annotations | RF-DETR annotations |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 1,514 | 1,514 | 1,514 | 10,958 | 10,958 | 10,958 |
+| Validation | 445 | 445 | 445 | 3,286 | 3,286 | 3,286 |
+
+- All 17 frozen class names matched exactly in both native data paths.
+- COCO category IDs 1–17 were remapped by the RF-DETR Roboflow dataset path to contiguous model labels 0–16; all per-class annotation counts matched the canonical V4.4 counts.
+- Exact per-image class/box round-trip checks passed for all 1,514 Train and 445 Validation images in each model adapter (1,959 checks per model).
+- Both adapters produced 3×640×640 image tensors.
+- Augmentation was disabled (`aug_config={}`); RF-DETR scale jitter and multi-scale were disabled for deterministic qualification.
+- The two replicas produced identical YOLO results and identical RF-DETR class-name, split-count, and per-image box results.
+- The smoke test confirmed PyTorch 2.14.1+cpu, TorchVision 0.29.1+cpu, Ultralytics 8.4.156, RF-DETR 1.10.1, and availability of `torch.jit.script`.
+
+No Test annotations or image bytes were accessed. No model weights were loaded; no detector model was instantiated, no forward pass was run, and no training or inference occurred.
+
+Machine-readable result: `E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json`. Both ZIP artifacts and SHA-256 values are retained in the private Drive evidence archive register.
+
+### Gate interpretation
+
+The actual native Train/Validation data-loader and class/box adapter sub-gate is **PASS**. This does **not** make E2 PASS. The following remain open:
+1. Instantiate each native detector architecture without loading training weights and verify the actual prediction-head class index order against the frozen 17-class mapping.
+2. Validate the common evaluator against real native-format predictions on Train/Validation only, including category-ID remapping, box-coordinate conversion, confidence handling, AP/IoU matching, FNR and FPPI denominators.
+3. Verify checkpoint architecture compatibility and initialization provenance.
+4. Qualify the actual GPU/runtime, memory, deterministic settings, and resource ceiling.
+5. Obtain independent technical review of the complete E2 evidence.
+6. Close E1 through independent scientific review and controlled archival of the raw V4.4 ZIP.
+
+Therefore `E2 = NOT PASSED / HOLD` and `E3 = HOLD`. Training and inference remain unauthorized.
