@@ -211,3 +211,52 @@ Still open:
 - Independent technical review of the full E2 evidence.
 
 No model inference, training, or Test access is authorized. E2 remains NOT PASSED / HOLD; E3 remains HOLD.
+
+## 13. Actual V4.4 bbox AP and FNR/FPPI metric-contract qualification — PASS, 30 December 2026
+
+Successful workflow: [52652696857](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652696857), artifact 18199514722. The run passed synthetic contract tests, V4.4 reconstruction, and the actual Train/Validation metric-contract fixtures.
+
+### Test design and interpretation
+
+The test uses actual V4.4 Train/Validation COCO annotations, but the detections are deterministic fixtures copied or perturbed from ground truth. **They are not predictions from YOLO or RF-DETR and are not model-performance results.** No images were read; no model or weights were loaded; no inference, training, threshold selection, or Test access occurred.
+
+### Actual-data results
+
+| Metric contract | Train | Validation |
+|---|---:|---:|
+| Images in complete evaluation roster | 1,514 | 445 |
+| Ground-truth annotations | 10,958 | 3,286 |
+| Segmentation records ignored in bbox-only derived view | 240 | 77 |
+| Exact GT-derived detections: AP / AP50 / AP75 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| Empty detections: AP | 0.000 | 0.000 |
+| One missed annotation: AP | 0.999418 | 0.999418 |
+| One high-confidence unmatched FP: AP | 0.999928 | 0.999784 |
+| Exact-match FNR for target classes 6–11 | 0 for all six | 0 for all six |
+| Exact-match FPPI | 0 | 0 |
+
+The controlled one-miss fixture produced the exact expected class-wise FNR:
+- Train: expected and observed (1/886 = 0.0011286682) for the selected target class.
+- Validation: expected and observed (1/271 = 0.0036900369) for the selected target class.
+
+The controlled one-false-positive fixture produced the exact expected pooled FPPI:
+- Train: (1/1514 = 0.0006605020).
+- Validation: (1/445 = 0.0022471910).
+
+The high-confidence false positive reduced COCO AP as expected. The complete image roster is used in FPPI denominators, including images without the selected target class. The evaluator uses IoU thresholds 0.50–0.95 in 0.05 increments and max detections [1, 10, 100].
+
+An initial run [52652077758](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652077758) failed after metric calculation because NumPy IoU-threshold arrays were not JSON serializable. This was corrected by converting arrays to JSON-native lists and adding a safe NumPy scalar/array serializer. The successful run above verifies the corrected report path. The FNR/FPPI matcher was also indexed by image/class to make full-split checks computationally efficient.
+
+Machine-readable report: `E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json`. The full metadata artifact and checksum are retained in the private Drive archive register.
+
+### Gate interpretation
+
+The actual-data metric-contract sub-gate is **PASS** for bbox AP and the specified FNR/FPPI matching/denominators. This does not validate native model predictions, post-processing, confidence calibration, model performance, or model comparison.
+
+Still open before E2 can pass:
+1. Verify the native prediction output and post-processing contracts for both detectors, including class-index remapping and canonical 640×640 xywh conversion, without accessing Test.
+2. Review initialization/checkpoint compatibility and provenance using safe, non-executing inspection.
+3. Qualify the actual target GPU/runtime, memory headroom, deterministic configuration, and resource ceiling.
+4. Complete independent technical review of E2 evidence.
+5. Close E1 through independent scientific review and controlled raw V4.4 ZIP archival.
+
+Therefore `E2 = NOT PASSED / HOLD`; `E3 = HOLD`. Training and inference remain unauthorized.
