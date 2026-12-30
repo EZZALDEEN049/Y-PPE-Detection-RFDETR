@@ -152,3 +152,18 @@ The CPU loader-only environment was pinned to PyTorch 2.14.1+cpu and TorchVision
 **Interpretation:** the actual Train/Validation native data-loader sub-gate passes. E2 remains NOT PASSED / HOLD because native prediction-head class order, real-prediction evaluator qualification, checkpoint compatibility, GPU/runtime/resource qualification, and independent E2 review remain open. E1 remains HOLD pending independent scientific review and raw V4.4 ZIP archival. E3 remains HOLD.
 
 Machine-readable report: `E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json`.
+
+### Actual V4.4 bbox AP and FNR/FPPI metric-contract qualification — completed
+
+Successful run [52652696857](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652696857), artifact 18199514722:
+- Actual Train/Validation COCO annotation metadata were passed through the shared bbox AP evaluator.
+- Exact ground-truth-derived fixtures returned AP/AP50/AP75=1.0; empty detections returned AP=0.0; a controlled miss and a high-confidence unmatched FP reduced AP as expected.
+- The one-miss class-wise FNR equalled exactly 1/886 on Train and 1/271 on Validation.
+- One FP yielded exact pooled FPPI 1/1514 on Train and 1/445 on Validation. Perfect matching yielded FNR=0 and FPPI=0 for all six target classes.
+- These are GT-derived evaluator contract fixtures only, not model predictions or model-performance results. No image bytes, Test data, model weights, forward pass, training, inference, or threshold selection were used.
+- The original segmentation records were ignored only in the bbox-only derived target view; the source COCO annotations remain unchanged. No segmentation AP is claimed.
+- The NumPy-to-JSON serialization defect from the first attempt was corrected; this successful run verifies the corrected reporting path.
+
+This closes the actual-data bbox AP and FNR/FPPI metric-contract sub-gate only. Native model post-processing/prediction serialization, safe initialization/checkpoint compatibility, GPU/runtime/resource qualification, and independent E2 review remain open. E2 remains NOT PASSED / HOLD; E3 remains HOLD.
+
+Machine-readable report: `E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json`.
