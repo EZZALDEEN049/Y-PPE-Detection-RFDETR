@@ -20,6 +20,14 @@ from e2_coco_ap_evaluator import evaluate
 from e2_contract_preflight import TARGETS, convert, match, summary
 
 
+def json_default(value: Any) -> Any:
+    if hasattr(value, "tolist"):
+        return value.tolist()
+    if hasattr(value, "item"):
+        return value.item()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def load_split(archive: Path, split: str) -> dict[str, Any]:
     with zipfile.ZipFile(archive, "r") as zf:
         return json.loads(zf.read(f"{split}/_annotations.coco.json"))
@@ -170,7 +178,7 @@ def main() -> int:
             "No threshold selection, training, inference, or GPU runtime test was performed.",
         ]
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        args.out.write_text(json.dumps(report, indent=2, allow_nan=False, default=json_default) + "\n", encoding="utf-8")
         print(json.dumps({"status": report["status"], "train_AP": report["splits"]["train"]["perfect_gt_derived_bbox_ap"]["AP"], "valid_AP": report["splits"]["valid"]["perfect_gt_derived_bbox_ap"]["AP"]}))
         return 0
     except Exception as exc:
