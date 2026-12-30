@@ -260,3 +260,8 @@ Still open before E2 can pass:
 5. Close E1 through independent scientific review and controlled raw V4.4 ZIP archival.
 
 Therefore `E2 = NOT PASSED / HOLD`; `E3 = HOLD`. Training and inference remain unauthorized.
+
+### Replica reconciliation
+
+A second corrected replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093), artifact 18200356145, also completed successfully. Its full Train/Validation metric report is identical to run 52652696857. Both artifacts were CRC-checked, backed up to the private owner-only Drive folder, and their SHA-256 values were verified against Drive metadata. The machine-readable summary lists both runs and checksums.
+
