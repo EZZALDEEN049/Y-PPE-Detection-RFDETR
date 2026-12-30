@@ -17,6 +17,8 @@
 - [Native YOLO11m/RF-DETR Small head preflight summary (JSON)](E2_NATIVE_HEAD_PREFLIGHT_SUMMARY_2026-12-30.json)
 - [Actual V4.4 AP/FNR/FPPI metric-contract workflow](../../.github/workflows/y-ppe-e2-real-metric-contract.yml)
 - [Actual V4.4 AP/FNR/FPPI metric-contract summary (JSON)](E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json)
+- [Native YOLO/RF-DETR post-processing/output contract workflow](../../.github/workflows/y-ppe-e2-prediction-output-contract.yml)
+- [Native prediction output contract script](tools/e2_prediction_output_contract.py)
 - [Actual V4.4 metric-contract script](tools/e2_real_data_metric_contract.py)
 - [E2 native YOLO/RF-DETR adapter preflight workflow](../../.github/workflows/y-ppe-e2-native-adapter-preflight.yml)
 - [E2 independent technical review package (draft)](E2_INDEPENDENT_TECHNICAL_REVIEW_PACKAGE_DRAFT_2026-12-30.md)
