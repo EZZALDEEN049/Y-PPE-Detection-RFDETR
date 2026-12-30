@@ -6,12 +6,12 @@ A private, owner-only Google Drive folder was created under the project Google D
 
 - Folder: `Y-PPE_Q1_E1_E2_Evidence_Archive_2026-12-30`
 - Access state verified: not shared; owner-only permission metadata.
-- The folder contains six downloaded GitHub Actions artifact ZIPs.
+- The folder contains seven downloaded GitHub Actions artifact ZIPs.
 - The folder URL is retained in the project handoff, not embedded here, to avoid publishing a private Drive reference in this public repository.
 
 ## Files archived and verified
 
-All six ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
+All seven ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
 
 | Archive file | GitHub artifact ID | Source workflow run | Bytes | SHA-256 | ZIP CRC |
 |---|---:|---:|---:|---|---|
@@ -35,7 +35,7 @@ The two V4.4 artifacts have different outer ZIP hashes because the archive membe
 
 ## Critical distinction: evidence metadata is not the V4.4 dataset archive
 
-The six archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
+The seven archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
 
 The V4.4 builder report records dataset ZIP SHA-256:
 
