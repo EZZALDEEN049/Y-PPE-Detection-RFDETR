@@ -71,7 +71,19 @@ The V4.4 workflow uploads only JSON metadata. The actual V4.4 dataset ZIP is cre
 - Three preceding attempts (52633269203, 52633404070, 52633492105) failed at the synthetic AP test step before the successful fourth attempt. The development history is retained; the successful run is the final verified state.
 - The evaluator explicitly rejects crowd/ignore ground-truth annotations pending an approved policy. The real V4.4 data have not yet been audited and reported for those fields in the retained E1 summary. No real V4.4 predictions were evaluated.
 
-Thus, **E2 remains NOT PASSED / HOLD**. Synthetic acceptance tests do not verify native YOLO/RF-DETR loaders, real V4.4 conversion, native detector-head class indices, model/runtime compatibility, post-processing parity, real prediction geometry, or the complete FNR/FPPI/AP scoring pipeline.
+### Actual V4.4 COCO structural preflight — completed 30 December 2026
+
+- Workflow: `.github/workflows/y-ppe-e2-real-data-preflight.yml`.
+- Successful run: [52644267325](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52644267325); artifact 18196322167, retained for 90 days and backed up to the private Drive evidence archive.
+- The workflow rebuilt V4.4. The builder report reproduced the recorded archive digest `626afb5754576a2f7f31e606fa25d05f7f0dc788dfa9b32288fa7b4cb6993272`; the actual raw ZIP remained temporary and was not uploaded.
+- Structural report: `STRUCTURAL_PREFLIGHT_PASS_NOT_E2_PASS`, zero blockers. The parser self-test passed 6/6 checks.
+- Train: 1,514 images / 10,958 annotations; all 1,514 images decoded. Validation: 445 / 3,286; all 445 images decoded. Test: 234 / 1,131; only COCO metadata and archive member presence were inspected; zero Test image bytes were opened.
+- All three COCO JSON SHA-256 values matched the frozen V4.4 references. All 17 used classes were present in every split. No empty images, missing/unreferenced files, decode errors, invalid dimensions, within-split duplicate IDs, orphan annotations, unknown categories, invalid/out-of-bounds boxes, missing/invalid area, or >1% bbox-area discrepancies were found.
+- `iscrowd` and `ignore` were zero/valid in all splits. Segmentation was empty for most annotations and polygonal for a minority (Train 10,718/240; Validation 3,209/77; Test 1,099/32). The current evaluator is bbox-only; no segmentation AP is claimed, and bbox-only scoring must be explicitly frozen.
+- Image IDs are reused 655 times and annotation IDs 4,239 times across separate split JSONs. They are unique within each split. All COCO evaluation must remain split-wise unless IDs are namespaced before combining.
+- This structural audit does not test native YOLO/RF-DETR loaders, native head class order, transform parity, model outputs, GPU/runtime, or resource controls.
+
+Thus, **E2 remains NOT PASSED / HOLD**. Synthetic acceptance tests and the actual-data structural preflight do not verify native YOLO/RF-DETR loaders, native detector-head class indices, model/runtime compatibility, post-processing parity, real prediction geometry, or the complete FNR/FPPI/AP scoring pipeline.
 
 ## 4. Manuscript and document inventory
 
