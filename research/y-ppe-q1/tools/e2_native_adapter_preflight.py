@@ -233,6 +233,12 @@ def run_ultralytics_loader(yolo_root: Path, expected: dict[str, Any]) -> dict[st
 
 
 def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: Path) -> dict[str, Any]:
+    import torchvision
+    if not callable(getattr(torch.jit, "script", None)):
+        raise RuntimeError(
+            f"RF-DETR 1.10.1 requires torch.jit.script, unavailable in torch {torch.__version__}; "
+            "use the validated CPU preflight pin or qualify a newer RF-DETR release."
+        )
     from rfdetr.config import RFDETRSmallConfig, TrainConfig
     from rfdetr.training import RFDETRDataModule
 
@@ -350,6 +356,9 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
         }
     return {
         "package_version": __import__("importlib.metadata", fromlist=["version"]).version("rfdetr"),
+        "torch_version": torch.__version__,
+        "torchvision_version": torchvision.__version__,
+        "torch_jit_script_available": callable(getattr(torch.jit, "script", None)),
         "class_names": class_names,
         "model_config_num_classes": int(model_config.num_classes),
         "train_config_dataset_file": train_config.dataset_file,
