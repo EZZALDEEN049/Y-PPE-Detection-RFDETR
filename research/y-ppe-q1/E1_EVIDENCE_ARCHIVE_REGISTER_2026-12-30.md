@@ -6,12 +6,12 @@ A private, owner-only Google Drive folder was created under the project Google D
 
 - Folder: `Y-PPE_Q1_E1_E2_Evidence_Archive_2026-12-30`
 - Access state verified: not shared; owner-only permission metadata.
-- The folder contains thirteen downloaded GitHub Actions artifact ZIPs.
+- The folder contains fourteen downloaded GitHub Actions artifact ZIPs.
 - The folder URL is retained in the project handoff, not embedded here, to avoid publishing a private Drive reference in this public repository.
 
 ## Files archived and verified
 
-All thirteen ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
+All fourteen ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
 
 | Archive file | GitHub artifact ID | Source workflow run | Bytes | SHA-256 | ZIP CRC |
 |---|---:|---:|---:|---|---|
@@ -28,6 +28,7 @@ All thirteen ZIPs were downloaded from their original GitHub Actions artifact ID
 | E2_CPU_Contract_Update_2026-12-30.zip | 18198878420 | 52651883569 | 1,443 | `5f2fc973df6852e13763a7bcd1ffe6ecba4a0d0c9755fe21f9715f686d7a220a` | PASS |
 | E2_Real_V44_Metric_Contract_2026-12-30.zip | 18199514722 | 52652696857 | 277,595 | `22be2f19cd68c960d6e45f39e4b2eb52a257d8bdfa7e17ab5034c76fdf29c37e` | PASS |
 | E2_Real_V44_Metric_Contract_Run2_2026-12-30.zip | 18200356145 | 52652740093 | 277,595 | `2509a4fa659f009e3ef6f2249b97fc35c83533e4759dd7e70595468cafefb56a` | PASS |
+| E2_Prediction_Output_Contract_2026-12-30.zip | 18201022008 | 52654956644 | 277,008 | `e02c15040551adda6979f4c6d38e207ffaceb800ccf117f7fbab6ca6890fe7c0` | PASS |
 
 ### Artifact contents
 
@@ -45,7 +46,7 @@ The two V4.4 artifacts have different outer ZIP hashes because the archive membe
 
 ## Critical distinction: evidence metadata is not the V4.4 dataset archive
 
-The thirteen archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
+The fourteen archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
 
 The V4.4 builder report records dataset ZIP SHA-256:
 
