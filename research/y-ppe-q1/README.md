@@ -3,7 +3,7 @@
 **Canonical proposal:** Version 3.5.0 (22 November 2026), maintained in the research project workspace.  
 **GitHub role:** public-safe progress, decision, and evidence checkpoint; not a mirror of the unpublished full manuscript or raw data.  
 **Latest status checkpoint:** [30 December 2026](STATUS_CHECKPOINT_2026-12-30.md). The earlier 49% estimate dated 22 November is stale; no new weighted percentage is asserted.  
-**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review; E2 is partially prepared but not passed; E3 has not started; publication remains NO-GO.
+**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review. E2 synthetic tests and actual V4.4 COCO structural preflight have passed, but native model adapters, head mappings, real-prediction evaluator validation, and GPU/resource qualification remain open; E2 is not passed. E3 has not started; publication remains NO-GO.
 
 ## Start here
 
