@@ -1,9 +1,9 @@
 # SRAC-PPE Master Execution Roadmap — from current checkpoint to submission readiness
 
-**Latest audit:** [CP-05 cross-repository closure audit, 30 December 2026](AUDIT_CP-05_2026-12-30.md). Use CP-05 for current stage states; CP-04 remains an immutable historical checkpoint.
+**Latest audit:** [CP-06 cross-repository closure audit, 31 December 2026](AUDIT_CP-06_2026-12-31.md). Use CP-06 for current stage states; CP-05 and CP-04 remain immutable historical checkpoints.
 
 **Roadmap ID:** SRAC-PPE-RM-01  
-**Current checkpoint:** [CP-05 audit](AUDIT_CP-05_2026-12-30.md), following immutable CP-04 — cross-repository closure audit and remaining execution queue  
+**Current checkpoint:** [CP-06 audit](AUDIT_CP-06_2026-12-31.md), following immutable CP-05 and CP-04 — workspace capacity and duplicate-candidate audit  
 **Roadmap date:** 28 December 2026  
 **Repository:** `EZZALDEEN049/Y-PPE-Detection-RFDETR`  
 **Canonical project status:** [PROJECT.md](PROJECT.md)  
@@ -358,3 +358,12 @@ This roadmap is a controlled execution sequence. A stage is not advanced because
 ## 2026-12-30 — CP-05 cross-repository closure audit
 
 See [AUDIT_CP-05_2026-12-30.md](AUDIT_CP-05_2026-12-30.md) for the evidence-backed closure matrix. Stage 00 and Stage 03 are closed for their defined deliverables only. Stage 01/02/06/10 remain partial; Stage 04/05 are blocked; Stage 07–09 and 11–12 are planned; Stage 13 is not started. Drive search identified a separate SEER-PPE manuscript, not the SRAC-PPE full manuscript; no Drive file was modified. The registered protocol remains frozen. Title/scope reconciliation is required because the working title implies domain shift more broadly than the one-site registered design can establish. Project remains NOT SUBMISSION-READY.
+
+
+## 2026-12-31 — CP-06 and Alternative C acquisition blocker
+
+The original worker-level Stage 04 remains BLOCKED on permissioned site access, ethics determination, capture-frame provenance and quota feasibility. The registered Stage 03 v1.0 remains frozen and unchanged.
+
+Alternative C is a separate image/object-level calibration and selective-prediction study. Its Stage 04-R candidate-source metadata and export readiness are verified, but import into the connected Roboflow workspace is BLOCKED by the 10,000-image hard limit. The [workspace capacity audit](stage04/WORKSPACE_CAPACITY_AUDIT_2026-12-31.md) found 11,461 searchable Source records and metadata-level duplicate candidates among ALTAYYAR copies. The copies have distinct Source IDs; exact pixel/byte identity is not established. No deletion is authorized or performed.
+
+**Preferred next action for Alternative C:** connect a separate Roboflow workspace with adequate quota, then import the two pinned versions and complete archive-level integrity, annotation and source-overlap checks. Do not begin confirmatory inference or calibration until a prospective Alternative C protocol is frozen. Alternative C does not close or amend the original worker-level Stage 04.
