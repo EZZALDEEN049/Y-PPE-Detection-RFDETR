@@ -24,15 +24,23 @@ def convert(doc):
     check(len({a["id"] for a in doc["annotations"]})==len(doc["annotations"]),"duplicate annotation ID")
     yolo={i:[] for i in ims}
     rf=[]
+    segmentation_ignored_count=0
     for a in doc["annotations"]:
         check(a["image_id"] in ims and type(a["category_id"]) is int and 1<=a["category_id"]<=17,"reference/category")
-        check(a.get("iscrowd",0)==0 and not a.get("segmentation"),"unsupported crowd/segmentation; explicit policy required")
+        check(a.get("iscrowd",0)==0,"crowd annotations require a separately approved policy")
+        # The ratified scoring/model-input scope is bbox-only. The source COCO
+        # JSON is retained unchanged; segmentation is not passed to the derived
+        # bbox-only YOLO/RF-DETR target views.
+        if a.get("segmentation"):
+            segmentation_ignored_count += 1
         im=ims[a["image_id"]];w,h=im["width"],im["height"]
         x,y,bw,bh=box(a["bbox"],w,h)
         c=a["category_id"]-1
         yolo[im["id"]].append((c,(x+bw/2)/w,(y+bh/2)/h,bw/w,bh/h))
         rf.append(dict(id=a["id"],image_id=im["id"],category_id=c,bbox=[x,y,bw,bh],area=bw*bh,iscrowd=0))
-    return yolo,dict(images=list(ims.values()),categories=[dict(id=i,name=n) for i,n in enumerate(NAMES)],annotations=rf)
+    return yolo,dict(images=list(ims.values()),categories=[dict(id=i,name=n) for i,n in enumerate(NAMES)],annotations=rf,
+                     info={"evaluation_scope":"bbox-only","segmentation_ignored_count":segmentation_ignored_count,
+                           "segmentation_source_policy":"original COCO source preserved; segmentation not used in derived detection targets"})
 
 def reverse_yolo(r,w,h):
     c,x,y,bw,bh=r
@@ -96,8 +104,11 @@ def selftest():
     ok("empty image retained",y[2]==[])
     ok("17 bbox round trips",all(reverse_yolo(row,640,640)[0]==a["category_id"] and all(abs(x-z)<1e-10 for x,z in zip(reverse_yolo(row,640,640)[1],a["bbox"])) for row,a in zip(y[1],d["annotations"])))
     ok("RF xywh unchanged",all(a["bbox"]==b["bbox"] for a,b in zip(d["annotations"],r["annotations"])))
-    for name,field,val in [("unused class","category_id",0),("unknown class","category_id",18),("negative width","bbox",[0,0,-1,5]),("outside","bbox",[639,0,2,2]),("nan","bbox",[0,0,float("nan"),2]),("crowd","iscrowd",1),("polygon","segmentation",[[1,2,3,4,5,6]]),("orphan","image_id",99)]:
+    for name,field,val in [("unused class","category_id",0),("unknown class","category_id",18),("negative width","bbox",[0,0,-1,5]),("outside","bbox",[639,0,2,2]),("nan","bbox",[0,0,float("nan"),2]),("crowd","iscrowd",1),("orphan","image_id",99)]:
         e=deepcopy(d);e["annotations"][0][field]=val;fails(name,lambda:convert(e))
+    e=deepcopy(d);e["annotations"][0]["segmentation"]=[[1,2,3,4,5,6]]
+    _,bbox_only=convert(e)
+    ok("valid segmentation ignored under bbox-only policy",bbox_only["info"]["segmentation_ignored_count"]==1 and "segmentation" not in bbox_only["annotations"][0])
     e=deepcopy(d);e["annotations"][1]["id"]=1;fails("duplicate annotation",lambda:convert(e))
     e=deepcopy(d);e["categories"][1]["name"]="wrong";fails("class name drift",lambda:convert(e))
     g=[(1,6,1,[0,0,10,10]),(1,7,2,[20,20,10,10])]
@@ -114,6 +125,6 @@ def selftest():
     fails("test selection rejected",lambda:select([1,2],g,p,"test"))
     fails("unknown prediction class",lambda:match([1,2],g,p+[(1,17,14,[0,0,10,10],.9)],.5))
     fails("unknown prediction image",lambda:match([1,2],g,p+[(3,6,14,[0,0,10,10],.9)],.5))
-    return dict(status="SYNTHETIC_CONTRACT_ONLY",passed=len(tests),tests=tests,limitations=["In-memory adapters only, not native detector loaders or real V4.4 conversion.","No COCO AP evaluator yet, no crowd/segmentation policy, no model predictions or training."])
+    return dict(status="SYNTHETIC_CONTRACT_ONLY",passed=len(tests),tests=tests,limitations=["In-memory adapters only, not native detector loaders or real V4.4 conversion.","No COCO AP evaluator yet; crowd annotations remain unsupported pending policy.","BBox-only derived targets ignore segmentation while the original COCO source remains unchanged; no segmentation AP is evaluated.","No model predictions or training."])
 if __name__=="__main__":
     print(json.dumps(selftest(),indent=2))
