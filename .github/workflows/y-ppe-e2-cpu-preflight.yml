@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/y-ppe-e2-cpu-preflight.yml'
+      - 'research/y-ppe-q1/tools/e2_contract_preflight.py'
 permissions:
   contents: read
 jobs:
