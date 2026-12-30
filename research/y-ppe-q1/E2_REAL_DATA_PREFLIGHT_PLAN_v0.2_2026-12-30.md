@@ -265,3 +265,13 @@ Therefore `E2 = NOT PASSED / HOLD`; `E3 = HOLD`. Training and inference remain u
 
 A second corrected replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093), artifact 18200356145, also completed successfully. Its full Train/Validation metric report is identical to run 52652696857. Both artifacts were CRC-checked, backed up to the private owner-only Drive folder, and their SHA-256 values were verified against Drive metadata. The machine-readable summary lists both runs and checksums.
 
+
+## 14. Actual target GPU/runtime qualification — pending manual Colab execution
+
+The GitHub Actions qualification environment is CPU-only and cannot establish the user's intended Colab GPU model, VRAM, CUDA driver/runtime, or CUDA NMS kernel availability. Added:
+- `tools/e2_gpu_runtime_preflight.py`
+- `E2_GPU_RUNTIME_PREFLIGHT_INSTRUCTIONS_2026-12-30.md`
+
+The script records the actual Python/PyTorch/TorchVision/Ultralytics/RF-DETR versions, CUDA/cuDNN/driver, GPU model and compute capability, total/free VRAM, deterministic/cuDNN/TF32 flags, native postprocessor imports, a small CUDA matrix operation, and a TorchVision CUDA NMS smoke. It does not load model weights, instantiate a detector, access images, train, or run inference. It does not install or upgrade packages.
+
+**No target GPU report has been received.** E2 cannot pass hardware/runtime qualification until the script is run in the exact intended Colab runtime and its unmodified JSON report is archived. A CUDA smoke pass alone is not a full-model VRAM or throughput feasibility result; a separately authorized feasibility pilot and resource ceiling are still required after E1/E2 release.
