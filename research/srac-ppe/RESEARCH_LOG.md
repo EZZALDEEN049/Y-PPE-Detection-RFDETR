@@ -130,3 +130,15 @@ Record the next independently verified milestone, its reproducible command or pr
 ## 2026-12-30 — live model provenance read
 
 Read the connected Roboflow project, version 2 and exact frozen model record. Confirmed RF-DETR Small v2 remains finished; project versions 3 and 4 are newer and were not adopted. Source inventory (2,327) and augmentation-expanded v2 export (5,577) are distinct counts. The tool returned 17 class names but not numeric IDs. No inference, training, weight download or project mutation was performed. Added a provenance note; Stage 01 remains partial.
+
+
+## 2026-12-31 — CP-06 Roboflow workspace capacity and duplicate-candidate audit
+
+- Created [CP-06](AUDIT_CP-06_2026-12-31.md) and [workspace capacity audit](stage04/WORKSPACE_CAPACITY_AUDIT_2026-12-31.md).
+- Read all six current Roboflow projects, their version and model metadata, the workspace Trash, and all 11,461 records returned by workspace-wide image search.
+- The Source search returned one project membership per Source. The sum of project image counts is 11,462 because the Y-PPE research project has one additional project image outside the searchable Dataset/version count.
+- Compared all 2,327 image records in the model-bearing ALTAYYAR project against both 2,327-image copies and the 2,390-image older variant using filename–dimension signatures. Both copies match the original's 2,303 unique signatures; split assignments differ for five and three signatures, respectively. The older variant contains all original signatures plus 63 additional signatures. Source IDs are distinct. These comparisons do not prove byte-identical image content.
+- Confirmed the model-bearing original retains four dataset versions and three model records, including the frozen RF-DETR Small version 2. The two 2,327-image copies and the older variant currently return no dataset versions or trained models. The workspace Trash was empty.
+- No project, image, annotation, version or model was deleted or modified. No exact-byte/perceptual hash audit was claimed because image bytes were not transferred.
+- Both public candidate exports remain ready (717 + 670 = 1,387 images), but import into the connected workspace is blocked by Roboflow's 10,000-image limit. No archive bytes, SHA-256, archive-level label audit, model inference or calibration were produced.
+- Preferred next dependency: create/connect a separate Roboflow workspace with sufficient quota. Keep the original Stage 03 v1.0 unchanged and treat Alternative C as a separate image/object-level track. Project remains NOT SUBMISSION-READY.
