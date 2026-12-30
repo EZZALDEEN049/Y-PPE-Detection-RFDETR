@@ -53,6 +53,24 @@ def run_split(split: str, gt: dict[str, Any]) -> dict[str, Any]:
         }
         for a in rf_view["annotations"]
     ]
+    fp_pair = next(
+        (
+            (class_id, image_id)
+            for class_id in sorted(TARGETS)
+            for image_id in image_ids
+            if not any(int(a["image_id"]) == image_id and int(a["category_id"]) == class_id for a in rf_view["annotations"])
+        ),
+        None,
+    )
+    if fp_pair is None:
+        raise AssertionError(f"{split}: no target-class-negative image is available for an FPPI fixture")
+    fp_class, image_without_target = fp_pair
+    false_positive_detection = {
+        "image_id": int(image_without_target),
+        "category_id": int(fp_class) + 1,
+        "bbox": [600.0, 600.0, 20.0, 20.0],
+        "score": 1.0,
+    }
 
     perfect_ap = evaluate(gt, detections)
     if not math.isclose(perfect_ap["AP"], 1.0, rel_tol=0, abs_tol=1e-12):
@@ -68,13 +86,11 @@ def run_split(split: str, gt: dict[str, Any]) -> dict[str, Any]:
     if not missed_ap["AP"] < perfect_ap["AP"]:
         raise AssertionError(f"{split}: a missed annotation did not reduce AP")
 
-    duplicate_detections = copy.deepcopy(detections)
-    duplicate = copy.deepcopy(detections[0])
-    duplicate["score"] = 1.0
-    duplicate_detections.append(duplicate)
-    duplicate_ap = evaluate(gt, duplicate_detections)
-    if not duplicate_ap["AP"] < perfect_ap["AP"]:
-        raise AssertionError(f"{split}: a high-confidence duplicate false positive did not reduce AP")
+    false_positive_detections = copy.deepcopy(detections)
+    false_positive_detections.append(false_positive_detection)
+    false_positive_ap = evaluate(gt, false_positive_detections)
+    if not false_positive_ap["AP"] < perfect_ap["AP"]:
+        raise AssertionError(f"{split}: a high-confidence false positive did not reduce AP")
 
     perfect_counts = match(image_ids, gt_rows, perfect_rows, 0.5)
     perfect_metrics = summary(image_ids, perfect_counts)
@@ -92,16 +108,6 @@ def run_split(split: str, gt: dict[str, Any]) -> dict[str, Any]:
     if not math.isclose(missed_metrics["fnr"][target_class], expected_fnr, rel_tol=0, abs_tol=1e-12):
         raise AssertionError(f"{split}: one missed target annotation produced incorrect FNR")
 
-    fp_class = min(TARGETS)
-    image_without_target = next(
-        (
-            image_id for image_id in image_ids
-            if not any(int(a["image_id"]) == image_id and int(a["category_id"]) == fp_class for a in rf_view["annotations"])
-        ),
-        None,
-    )
-    if image_without_target is None:
-        raise AssertionError(f"{split}: no image without target class {fp_class} exists for FPPI fixture")
     fp_row = (int(image_without_target), int(fp_class), 2_000_000_000, [600.0, 600.0, 20.0, 20.0], 0.99)
     with_fp_counts = match(image_ids, gt_rows, perfect_rows + [fp_row], 0.5)
     with_fp_metrics = summary(image_ids, with_fp_counts)
@@ -118,7 +124,7 @@ def run_split(split: str, gt: dict[str, Any]) -> dict[str, Any]:
         "perfect_gt_derived_bbox_ap": perfect_ap,
         "empty_prediction_bbox_ap": empty_ap,
         "one_miss_bbox_ap": missed_ap,
-        "duplicate_false_positive_bbox_ap": duplicate_ap,
+        "high_confidence_false_positive_bbox_ap": false_positive_ap,
         "perfect_fnr_by_target_class": perfect_metrics["fnr"],
         "perfect_fppi": perfect_metrics["fppi"],
         "one_missed_target_class_index": target_class,
