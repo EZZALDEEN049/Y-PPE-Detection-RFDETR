@@ -6,12 +6,12 @@ A private, owner-only Google Drive folder was created under the project Google D
 
 - Folder: `Y-PPE_Q1_E1_E2_Evidence_Archive_2026-12-30`
 - Access state verified: not shared; owner-only permission metadata.
-- The folder contains eleven downloaded GitHub Actions artifact ZIPs.
+- The folder contains twelve downloaded GitHub Actions artifact ZIPs.
 - The folder URL is retained in the project handoff, not embedded here, to avoid publishing a private Drive reference in this public repository.
 
 ## Files archived and verified
 
-All eleven ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
+All twelve ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
 
 | Archive file | GitHub artifact ID | Source workflow run | Bytes | SHA-256 | ZIP CRC |
 |---|---:|---:|---:|---|---|
@@ -26,6 +26,7 @@ All eleven ZIPs were downloaded from their original GitHub Actions artifact IDs,
 | E2_Native_Adapter_Preflight_PyTorch214_Run2_2026-12-30.zip | 18199362198 | 52649791765 | 276,813 | `af9c9824b075732924a7f34054f5496ba0dcd5d4571ee63e8b5345e556e90b5a` | PASS |
 | E2_Native_Head_Preflight_2026-12-30.zip | 18198902839 | 52651540427 | 276,657 | `653ecf10f4df15ce6f7c19c75e8267ab4f8424e12941176cadf2c5bf07efbacb` | PASS |
 | E2_CPU_Contract_Update_2026-12-30.zip | 18198878420 | 52651883569 | 1,443 | `5f2fc973df6852e13763a7bcd1ffe6ecba4a0d0c9755fe21f9715f686d7a220a` | PASS |
+| E2_Real_V44_Metric_Contract_2026-12-30.zip | 18199514722 | 52652696857 | 277,595 | `22be2f19cd68c960d6e45f39e4b2eb52a257d8bdfa7e17ab5034c76fdf29c37e` | PASS |
 
 ### Artifact contents
 
@@ -37,12 +38,13 @@ All eleven ZIPs were downloaded from their original GitHub Actions artifact IDs,
 - Native adapter preflight (two replicas): `native_adapter_report.json`, `pip-freeze.txt`, plus the four E1 V4.4 JSON metadata members. Both replicas report `NATIVE_ADAPTERS_PASS_NOT_E2_PASS`; YOLO and RF-DETR Train/Validation loaders agree with the canonical image/annotation/class/box counts. The second replica additionally records PyTorch 2.14.1+cpu and TorchVision 0.29.1+cpu in the machine-readable report.
 - Native head preflight: `native_head_report.json`, `pip-freeze.txt`, plus the four E1 V4.4 JSON metadata members. It verifies YOLO11m `Detect.nc=17` and RF-DETR Small `class_embed.out_features=18` (17 foreground + no-object), without weights or forward passes.
 - Updated CPU contract: `contracts.json` (25/25 checks, including bbox-only segmentation-ignore policy) and `weights_and_runtime.json` (public initialization SHA-256/MD5 fingerprints only; no model load or GPU test).
+- Actual V4.4 metric contract: `real_data_metric_contract.json`, synthetic contract reports, package freeze, plus the four E1 V4.4 JSON metadata members. It reports `REAL_DATA_METRIC_CONTRACT_PASS_NOT_E2_PASS`; all predictions are GT-derived contract fixtures, not model predictions.
 
 The two V4.4 artifacts have different outer ZIP hashes because the archive member ordering differs. The four contained JSON evidence members were independently checked earlier and are byte-identical across replicas.
 
 ## Critical distinction: evidence metadata is not the V4.4 dataset archive
 
-The eleven archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
+The twelve archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
 
 The V4.4 builder report records dataset ZIP SHA-256:
 
