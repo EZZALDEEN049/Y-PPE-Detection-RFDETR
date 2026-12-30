@@ -3,7 +3,7 @@
 **Canonical proposal:** Version 3.5.0 (22 November 2026), maintained in the research project workspace.  
 **GitHub role:** public-safe progress, decision, and evidence checkpoint; not a mirror of the unpublished full manuscript or raw data.  
 **Latest status checkpoint:** [30 December 2026](STATUS_CHECKPOINT_2026-12-30.md). The earlier 49% estimate dated 22 November is stale; no new weighted percentage is asserted.  
-**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review. E2 synthetic tests and actual V4.4 COCO structural preflight have passed, but native model adapters, head mappings, real-prediction evaluator validation, and GPU/resource qualification remain open; E2 is not passed. E3 has not started; publication remains NO-GO.
+**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review. E2 synthetic tests, actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR data-loader checks have passed. Native detector-head mapping, real-prediction evaluator validation, and GPU/resource qualification remain open; E2 is not passed. E3 has not started; publication remains NO-GO.
 
 ## Start here
 
@@ -13,6 +13,7 @@
 - [E1 independent reviewer package — 30 December 2026](E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md)
 - [E2 real-data preflight plan v0.2](E2_REAL_DATA_PREFLIGHT_PLAN_v0.2_2026-12-30.md)
 - [Actual V4.4 structural preflight summary (JSON)](E2_REAL_V44_STRUCTURAL_PREFLIGHT_SUMMARY_2026-12-30.json)
+- [Actual YOLO/RF-DETR native adapter preflight summary (JSON)](E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json)
 - [E2 native YOLO/RF-DETR adapter preflight workflow](../../.github/workflows/y-ppe-e2-native-adapter-preflight.yml)
 - [E2 independent technical review package (draft)](E2_INDEPENDENT_TECHNICAL_REVIEW_PACKAGE_DRAFT_2026-12-30.md)
 - [E2 native adapter preflight script](tools/e2_native_adapter_preflight.py)
