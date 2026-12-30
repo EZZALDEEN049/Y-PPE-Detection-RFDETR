@@ -63,11 +63,24 @@ def match(images,gt,pred,threshold):
             box(r[3],640,640)
     for r in pred: check(type(r[4]) in (int,float) and math.isfinite(r[4]) and 0<=r[4]<=1,"score")
     check(0<=threshold<=1,"threshold")
+    # Index once by image/class. The previous repeated full-list scans were
+    # quadratic in the number of images and annotations and made full-split
+    # Train/Validation metric qualification unnecessarily expensive.
+    gt_by_key={}
+    pred_by_key={}
+    for r in gt:
+        gt_by_key.setdefault((r[0],r[1]),[]).append(r)
+    for r in pred:
+        if r[4]>=threshold:
+            pred_by_key.setdefault((r[0],r[1]),[]).append(r)
+    for rows in pred_by_key.values():
+        rows.sort(key=lambda r:(-r[4],r[2]))
+
     counts={}
     for im in images:
         for c in range(17):
-            g=[r for r in gt if r[:2]==(im,c)]
-            p=sorted((r for r in pred if r[:2]==(im,c) and r[4]>=threshold),key=lambda r:(-r[4],r[2]))
+            g=gt_by_key.get((im,c),[])
+            p=pred_by_key.get((im,c),[])
             used=set()
             for r in p:
                 cand=sorted(((iou(r[3],q[3]),q[2]) for q in g if q[2] not in used),key=lambda t:(-t[0],t[1]))
