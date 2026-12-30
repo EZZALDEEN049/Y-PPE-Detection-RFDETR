@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-30",
+  "status": "REAL_DATA_METRIC_CONTRACT_PASS_NOT_E2_PASS",
+  "workflow_run_id": 52652696857,
+  "artifact_id": 18199514722,
+  "artifact_sha256": "22be2f19cd68c960d6e45f39e4b2eb52a257d8bdfa7e17ab5034c76fdf29c37e",
+  "prediction_provenance": "Deterministic ground-truth-derived fixtures copied/perturbed from actual V4.4 annotations; NOT model predictions and NOT model performance results.",
+  "scope": {
+    "train_validation_annotation_metadata_only": true,
+    "dataset_image_bytes_read": false,
+    "test_split_accessed": false,
+    "model_weights_loaded": false,
+    "model_inference_invoked": false,
+    "training_invoked": false,
+    "threshold_selection_invoked": false
+  },
+  "evaluator_contract": {
+    "iou_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "max_detections": [
+      1,
+      10,
+      100
+    ],
+    "category_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "scoring_scope": "COCO bbox AP only; segmentation ignored in derived bbox-only targets; original COCO source unchanged",
+    "fnr_matching": "one-to-one, class-wise IoU >= 0.5",
+    "fppi_denominator": "all images in the evaluated split, including images without a given target class"
+  },
+  "splits": {
+    "train": {
+      "images": 1514,
+      "annotations": 10958,
+      "segmentation_ignored_in_bbox_target_view": 240,
+      "exact_gt_derived_ap": 1,
+      "exact_gt_derived_ap50": 1,
+      "exact_gt_derived_ap75": 1,
+      "empty_predictions_ap": 0,
+      "one_missed_annotation_ap": 0.9994175888177053,
+      "one_high_confidence_false_positive_ap": 0.9999277352218527,
+      "perfect_fnr_by_target_class": {
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0
+      },
+      "perfect_fppi": 0,
+      "one_missed_target_class_index": 7,
+      "one_missed_target_expected_fnr": 0.001128668171557562,
+      "one_missed_target_observed_fnr": 0.001128668171557562,
+      "one_false_positive_class_index": 6,
+      "one_false_positive_expected_fppi": 0.0006605019815059445,
+      "one_false_positive_observed_fppi": 0.0006605019815059445
+    },
+    "valid": {
+      "images": 445,
+      "annotations": 3286,
+      "segmentation_ignored_in_bbox_target_view": 77,
+      "exact_gt_derived_ap": 1,
+      "exact_gt_derived_ap50": 1,
+      "exact_gt_derived_ap75": 1,
+      "empty_predictions_ap": 0,
+      "one_missed_annotation_ap": 0.9994175888177053,
+      "one_high_confidence_false_positive_ap": 0.9997837370242214,
+      "perfect_fnr_by_target_class": {
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0
+      },
+      "perfect_fppi": 0,
+      "one_missed_target_class_index": 6,
+      "one_missed_target_expected_fnr": 0.0036900369003690036,
+      "one_missed_target_observed_fnr": 0.0036900369003690036,
+      "one_false_positive_class_index": 6,
+      "one_false_positive_expected_fppi": 0.0022471910112359553,
+      "one_false_positive_observed_fppi": 0.0022471910112359553
+    }
+  },
+  "limitations": [
+    "GT-derived detections are test fixtures only; no detector predictions or comparative model performance were measured.",
+    "This validates bbox AP and FNR/FPPI metric contracts on actual Train/Validation annotations only.",
+    "Native model post-processing and real prediction serialization remain open.",
+    "No Test data, model weights, inference, training, or GPU runtime was used."
+  ],
+  "gate_disposition": {
+    "E1": "HOLD pending independent human review and controlled raw V4.4 ZIP archival",
+    "E2": "NOT PASSED / HOLD; actual data structure, native loaders, native head mapping, and GT-derived metric contracts passed; native prediction post-processing, checkpoint/runtime/resource and independent review gates remain open",
+    "E3": "HOLD; training and inference not authorized"
+  }
+}
