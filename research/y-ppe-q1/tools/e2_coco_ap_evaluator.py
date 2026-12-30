@@ -63,7 +63,7 @@ def evaluate(gt, detections, image_ids=None):
             "AP_small":float(ev.stats[3]),"AP_medium":float(ev.stats[4]),"AP_large":float(ev.stats[5]),
             "AR1":float(ev.stats[6]),"AR10":float(ev.stats[7]),"AR100":float(ev.stats[8]),
             "image_count":len(ids),"annotation_count":len(g["annotations"]),"detection_count":len(detections),
-            "category_ids":list(COCO_IDS),"iou_thresholds":ev.params.iouThrs,"max_dets":ev.params.maxDets}
+            "category_ids":list(COCO_IDS),"iou_thresholds":[float(x) for x in ev.params.iouThrs.tolist()],"max_dets":[int(x) for x in ev.params.maxDets]}
 
 def fixture():
     images=[{"id":1,"width":640,"height":640},{"id":2,"width":640,"height":640}]
