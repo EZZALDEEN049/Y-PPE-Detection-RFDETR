@@ -117,12 +117,25 @@ def main() -> int:
         except Exception as exc:
             report["torchvision"] = {"import_error": f"{type(exc).__name__}: {exc}"}
 
+        try:
+            from rfdetr.models.postprocess import PostProcess
+            report["native_imports"] = {"rfdetr_postprocess": "PASS"}
+        except Exception as exc:
+            report["native_imports"] = {"rfdetr_postprocess": f"FAIL: {type(exc).__name__}: {exc}"}
+        try:
+            from ultralytics.utils.nms import non_max_suppression
+            report.setdefault("native_imports", {})["ultralytics_nms"] = "PASS"
+        except Exception as exc:
+            report.setdefault("native_imports", {})["ultralytics_nms"] = f"FAIL: {type(exc).__name__}: {exc}"
+
         package_versions = report["environment"]["packages"]
         framework_compatibility = {
             "ultralytics_pin_match": package_versions["ultralytics"] == "8.4.156",
             "rfdetr_pin_match": package_versions["rfdetr"] == "1.10.1",
             "torch_jit_script_available": report["torch"]["torch_jit_script_available"],
             "torchvision_import_success": "import_error" not in report.get("torchvision", {}),
+            "rfdetr_postprocess_import_success": report.get("native_imports", {}).get("rfdetr_postprocess") == "PASS",
+            "ultralytics_nms_import_success": report.get("native_imports", {}).get("ultralytics_nms") == "PASS",
         }
         framework_compatibility["all_required_checks_pass"] = all(framework_compatibility.values())
         report["framework_compatibility"] = framework_compatibility
