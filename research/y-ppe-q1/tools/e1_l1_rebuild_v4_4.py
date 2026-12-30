@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build exact V4.3 then bounded V4.4; no training."""
-import argparse,json,os,re,tempfile,zipfile
+import argparse,json,os,re,shutil,tempfile,zipfile
 from pathlib import Path
 from collections import Counter
 from audit_historical_coco import fetch,audit,canonical,digest,file_hash,require,CLASSES
