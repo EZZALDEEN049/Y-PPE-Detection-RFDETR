@@ -52,6 +52,11 @@ jobs:
           python research/y-ppe-q1/tools/e2_native_adapter_preflight.py \
             --zip "${RUNNER_TEMP}/e1-v44/v44.zip" \
             --out "${RUNNER_TEMP}/e2-native/native_adapter_report.json"
+      - name: Capture installed package versions
+        if: always()
+        run: |
+          mkdir -p "${RUNNER_TEMP}/e2-native"
+          pip freeze > "${RUNNER_TEMP}/e2-native/pip-freeze.txt"
       - name: Preserve metadata-only evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -63,8 +68,3 @@ jobs:
             ${{ runner.temp }}/e2-native/pip-freeze.txt
           if-no-files-found: warn
           retention-days: 90
-      - name: Capture installed package versions
-        if: always()
-        run: |
-          mkdir -p "${RUNNER_TEMP}/e2-native"
-          pip freeze > "${RUNNER_TEMP}/e2-native/pip-freeze.txt"
