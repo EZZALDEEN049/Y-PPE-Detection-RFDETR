@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import tempfile
+import traceback
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -60,6 +61,8 @@ def extract_and_build_yolo_view(archive: Path, root: Path) -> tuple[Path, Path, 
     rfdetr_root = root / "rfdetr_coco"
     yolo_root = root / "ultralytics_yolo"
     expected: dict[str, dict[str, list[tuple[float, ...]]]] = {}
+    expected_by_id: dict[str, dict[int, list[tuple[float, ...]]]] = {}
+    image_id_to_name: dict[str, dict[int, str]] = {}
     class_counts: dict[str, Counter[int]] = {}
     names: list[str] | None = None
 
@@ -93,6 +96,8 @@ def extract_and_build_yolo_view(archive: Path, root: Path) -> tuple[Path, Path, 
                 class_counts[split][int(ann["category_id"]) - 1] += 1
 
             expected[split] = {}
+            expected_by_id[split] = {}
+            image_id_to_name[split] = {}
             seen_stems: set[str] = set()
             for image in doc["images"]:
                 filename = str(image["file_name"])
@@ -111,6 +116,9 @@ def extract_and_build_yolo_view(archive: Path, root: Path) -> tuple[Path, Path, 
                     for a in by_image.get(int(image["id"]), [])
                 ]
                 expected[split][filename] = rows
+                image_id = int(image["id"])
+                expected_by_id[split][image_id] = rows
+                image_id_to_name[split][image_id] = filename
                 lines = [
                     f"{int(row[0])} {row[1]:.10f} {row[2]:.10f} {row[3]:.10f} {row[4]:.10f}"
                     for row in rows
@@ -129,6 +137,8 @@ def extract_and_build_yolo_view(archive: Path, root: Path) -> tuple[Path, Path, 
     return rfdetr_root, yolo_root, {
         "names": names,
         "expected_yolo_rows": expected,
+        "expected_rfdetr_rows_by_image_id": expected_by_id,
+        "image_id_to_name": image_id_to_name,
         "source_class_counts": {
             split: {str(k): int(v) for k, v in sorted(counter.items())}
             for split, counter in class_counts.items()
@@ -229,7 +239,7 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
     model_fields = set(RFDETRSmallConfig.model_fields)
     train_fields = set(TrainConfig.model_fields)
     required_model = {"num_classes", "resolution", "pretrain_weights"}
-    required_train = {"dataset_dir", "dataset_file", "output_dir", "epochs", "batch_size", "num_workers", "run_test", "multi_scale", "expanded_scales", "aug_config", "scale_jitter"}
+    required_train = {"dataset_dir", "dataset_file", "output_dir", "epochs", "batch_size", "num_workers", "run_test", "multi_scale", "aug_config", "scale_jitter", "pack_targets", "use_ema"}
     if not required_model.issubset(model_fields) or not required_train.issubset(train_fields):
         raise ValueError("Pinned RF-DETR API does not expose the required configuration fields")
 
@@ -243,9 +253,9 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
         num_workers=0,
         run_test=False,
         multi_scale=False,
-        expanded_scales=False,
         aug_config={},
         scale_jitter=False,
+        pack_targets=False,
         use_ema=False,
     )
     dm = RFDETRDataModule(model_config, train_config)
@@ -261,6 +271,9 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
         loaded_annotations = 0
         class_counts: Counter[int] = Counter()
         seen_ids: set[int] = set()
+        geometry_checks = 0
+        expected_by_id = expected["expected_rfdetr_rows_by_image_id"][split]
+        image_id_to_name = expected["image_id_to_name"][split]
 
         for batch in loader:
             if not isinstance(batch, (tuple, list)) or len(batch) < 2:
@@ -287,10 +300,27 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
                 ):
                     raise ValueError(f"RF-DETR {split}: invalid class index or normalized box")
                 image_id = target.get("image_id")
-                if image_id is not None:
-                    ids = to_numpy(image_id).reshape(-1)
-                    if len(ids):
-                        seen_ids.add(int(ids[0]))
+                if image_id is None:
+                    raise ValueError(f"RF-DETR {split}: target is missing the source image_id")
+                ids = to_numpy(image_id).reshape(-1)
+                if len(ids) != 1:
+                    raise ValueError(f"RF-DETR {split}: target image_id is not scalar")
+                iid = int(ids[0])
+                seen_ids.add(iid)
+                if iid not in expected_by_id:
+                    raise ValueError(f"RF-DETR {split}: loader returned unknown image_id {iid}")
+                actual_rows = [
+                    (float(int(round(float(label)))), *map(float, box))
+                    for label, box in zip(labels, boxes)
+                ]
+                expected_rows = expected_by_id[iid]
+                if len(actual_rows) != len(expected_rows):
+                    raise ValueError(f"RF-DETR {split}: annotation count changed for image {image_id_to_name[iid]}")
+                actual_sorted = np.asarray(sorted_rows(actual_rows), dtype=np.float64).reshape(-1, 5)
+                expected_sorted = np.asarray(sorted_rows(expected_rows), dtype=np.float64).reshape(-1, 5)
+                if actual_sorted.shape != expected_sorted.shape or (actual_sorted.size and not np.allclose(actual_sorted, expected_sorted, atol=2e-5, rtol=0)):
+                    raise ValueError(f"RF-DETR {split}: class/box coordinates changed for image {image_id_to_name[iid]}")
+                geometry_checks += 1
                 for label in labels:
                     class_counts[int(round(float(label)))] += 1
                 loaded_images += 1
@@ -310,7 +340,8 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
             "images_loaded": loaded_images,
             "annotations_loaded": loaded_annotations,
             "class_counts_zero_based": {str(k): int(v) for k, v in sorted(class_counts.items())},
-            "image_ids_unique_within_split": len(seen_ids) == loaded_images if seen_ids else None,
+            "image_ids_unique_within_split": len(seen_ids) == loaded_images,
+            "exact_class_box_roundtrip_checks": geometry_checks,
             "native_image_shape": [3, 640, 640],
             "dataset_file": "roboflow",
             "category_id_remapping_expected": "COCO category IDs 1..17 -> contiguous model labels 0..16",
@@ -369,6 +400,7 @@ def main() -> int:
         report["status"] = "NATIVE_ADAPTER_PREFLIGHT_FAILED"
         report["error_type"] = type(exc).__name__
         report["error"] = str(exc)[:1500]
+        report["traceback"] = traceback.format_exc()[-6000:]
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(json.dumps({"status": report["status"], "error_type": report["error_type"]}))
