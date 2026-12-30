@@ -7,6 +7,10 @@
 
 - [Latest Y-PPE status checkpoint — 30 December 2026](research/y-ppe-q1/STATUS_CHECKPOINT_2026-12-30.md)
 - [Full GitHub evidence audit — 30 December 2026](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
+- [E1/E2 evidence archive register](research/y-ppe-q1/E1_EVIDENCE_ARCHIVE_REGISTER_2026-12-30.md)
+- [E1 independent reviewer package](research/y-ppe-q1/E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md)
+- [E2 real-data preflight plan](research/y-ppe-q1/E2_REAL_DATA_PREFLIGHT_PLAN_v0.2_2026-12-30.md)
+- [E2 actual V4.4 COCO preflight workflow](.github/workflows/y-ppe-e2-real-data-preflight.yml)
 - [Y-PPE Q1 research hub](research/y-ppe-q1/README.md)
 - [Historical progress checkpoint — 22 November 2026](research/y-ppe-q1/PROGRESS_CHECKPOINT_2026-11-22.md)
 - [Q1–Q15 decision register](research/y-ppe-q1/DECISION_REGISTER_Q1_Q15.md)
