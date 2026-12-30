@@ -1,0 +1,70 @@
+name: Y-PPE E2 native YOLO and RF-DETR adapter preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e2-native-adapter-preflight.yml'
+      - 'research/y-ppe-q1/tools/e2_native_adapter_preflight.py'
+      - 'research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py'
+      - 'research/y-ppe-q1/tools/e1_deterministic_rebuild_v4.py'
+      - 'research/y-ppe-q1/tools/e1_candidate_review_pilot_v3.py'
+      - 'research/y-ppe-q1/tools/audit_historical_source_bridge_v2_1.py'
+      - 'research/y-ppe-q1/tools/audit_historical_coco.py'
+      - 'research/y-ppe-q1/tools/audit_historical_coco_v2.py'
+permissions:
+  contents: read
+jobs:
+  native-adapter-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned native data-loader stack
+        run: |
+          python -m pip install --disable-pip-version-check --upgrade pip
+          python -m pip install --disable-pip-version-check \
+            'ultralytics==8.4.156' \
+            'rfdetr[train]==1.10.1' \
+            'PyYAML==6.0.3' \
+            'Pillow==12.3.0' \
+            'pycocotools==2.0.10' \
+            'requests==2.32.5' \
+            'cryptography==46.0.3'
+      - name: Compile native adapter preflight
+        run: |
+          python -m py_compile \
+            research/y-ppe-q1/tools/e2_native_adapter_preflight.py \
+            research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py
+      - name: Reconstruct frozen V4.4 candidate
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py --out "${RUNNER_TEMP}/e1-v44"
+      - name: Run actual Train/Validation native loader checks
+        run: |
+          mkdir -p "${RUNNER_TEMP}/e2-native"
+          python research/y-ppe-q1/tools/e2_native_adapter_preflight.py \
+            --zip "${RUNNER_TEMP}/e1-v44/v44.zip" \
+            --out "${RUNNER_TEMP}/e2-native/native_adapter_report.json"
+      - name: Preserve metadata-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e2-native-adapter-preflight
+          path: |
+            ${{ runner.temp }}/e2-native/*.json
+            ${{ runner.temp }}/e1-v44/*.json
+            ${{ runner.temp }}/e2-native/pip-freeze.txt
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Capture installed package versions
+        if: always()
+        run: |
+          mkdir -p "${RUNNER_TEMP}/e2-native"
+          pip freeze > "${RUNNER_TEMP}/e2-native/pip-freeze.txt"
