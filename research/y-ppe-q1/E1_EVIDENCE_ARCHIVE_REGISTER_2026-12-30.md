@@ -21,6 +21,7 @@ All six ZIPs were downloaded from their original GitHub Actions artifact IDs, CR
 | E1_V43_B_2026-12-06.zip | 16016513039 | 47718754124 | 275,099 | `8fbd87662d594d7f41211a376eb95f996f5064c7689ff743198ec87ea2d67598` | PASS |
 | E2_CPU_Preflight_2026-12-07.zip | 16022381229 | 47731998220 | 1,356 | `75cd51c12b45d15fb60b6a50141f2a9ff765c9dcbd2d9e6692d09e537e87de62` | PASS |
 | E2_COCO_AP_Synthetic_Tests_2026-12-29.zip | 18190968598 | 52633947357 | 604 | `efda09753cdf16d0e3f852c4efe141a407274b84c9c63b624944dd865b346cf0` | PASS |
+| E2_Real_V44_Preflight_2026-12-30.zip | 18196322167 | 52644267325 | 276,221 | `8fa872421c11b9b0e12262e069445580861e0823cc205cdf9f14acbeb5a37ec0` | PASS |
 
 ### Artifact contents
 
@@ -28,12 +29,13 @@ All six ZIPs were downloaded from their original GitHub Actions artifact IDs, CR
 - V4.3 A/B: `membership_manifest.json`, `report.json`, `source_reconciliation.json`.
 - E2 CPU: `contracts.json`, `weights_and_runtime.json`.
 - COCO AP: `coco_ap_tests.json`.
+- Real V4.4 structural preflight: `real_data_preflight.json`, `self_test.json`, plus the four E1 V4.4 JSON metadata members. This report is a structural preflight only, not an E2 pass.
 
 The two V4.4 artifacts have different outer ZIP hashes because the archive member ordering differs. The four contained JSON evidence members were independently checked earlier and are byte-identical across replicas.
 
 ## Critical distinction: evidence metadata is not the V4.4 dataset archive
 
-The six archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The V4.4 dataset archive is built in temporary runner storage and is not preserved in the current CI artifact set.
+The six archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
 
 The V4.4 builder report records dataset ZIP SHA-256:
 
