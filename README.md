@@ -16,6 +16,8 @@
 - [Actual V4.4 AP/FNR/FPPI metric-contract workflow](.github/workflows/y-ppe-e2-real-metric-contract.yml)
 - [Actual V4.4 AP/FNR/FPPI metric-contract summary (JSON)](research/y-ppe-q1/E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json)
 - [Native YOLO/RF-DETR post-processing/output contract workflow](.github/workflows/y-ppe-e2-prediction-output-contract.yml)
+- [Colab GPU runtime preflight script](research/y-ppe-q1/tools/e2_gpu_runtime_preflight.py)
+- [Colab GPU runtime preflight instructions](research/y-ppe-q1/E2_GPU_RUNTIME_PREFLIGHT_INSTRUCTIONS_2026-12-30.md)
 - [E2 native YOLO/RF-DETR adapter preflight](.github/workflows/y-ppe-e2-native-adapter-preflight.yml)
 - [E2 independent technical review package (draft)](research/y-ppe-q1/E2_INDEPENDENT_TECHNICAL_REVIEW_PACKAGE_DRAFT_2026-12-30.md)
 - [E2 actual V4.4 COCO preflight workflow](.github/workflows/y-ppe-e2-real-data-preflight.yml)
