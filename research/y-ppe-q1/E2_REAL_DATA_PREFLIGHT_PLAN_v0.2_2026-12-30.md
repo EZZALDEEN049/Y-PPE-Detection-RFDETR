@@ -106,3 +106,30 @@ Observed actual-data findings:
 Warnings are limited to cross-split identifier reuse and empty segmentation under a bbox-only evaluation scope. The actual-data structural audit is successful, but it does not test native YOLO/RF-DETR loaders, native class-head order, coordinate transforms, predictions, runtime/GPU, or resource controls. Therefore E2 remains NOT PASSED / HOLD and E3 remains HOLD.
 
 The report is retained in the private evidence archive under `E2_Real_V44_Preflight_2026-12-30.zip`; its artifact ID is 18196322167 and its SHA-256 is recorded in `E1_EVIDENCE_ARCHIVE_REGISTER_2026-12-30.md`. The raw V4.4 ZIP itself is still not included in that archive.
+
+## 10. Native adapter failure analysis and compatibility correction — 30 December 2026
+
+Two initial native-adapter attempts using the first implementation failed at the YOLO dataset constructor because the script passed an empty dictionary as the Ultralytics hyperparameter object. The implementation was corrected to pass Ultralytics `DEFAULT_CFG`; subsequent runs passed all Train and Validation YOLO image, annotation, class-index, normalized-box, and per-image coordinate round-trip checks:
+- Train: 1,514/1,514 images and 10,958/10,958 annotations.
+- Validation: 445/445 images and 3,286/3,286 annotations.
+- Exact per-image class/box checks: 1,514 Train and 445 Validation.
+
+The next failure occurred only when importing RF-DETR 1.10.1. The retained report traceback identifies `AttributeError: module 'torch.jit' has no attribute 'script'` in `rfdetr.utilities.box_ops`. The workflow's unconstrained resolver had installed PyTorch 2.16.0. PyTorch 2.16 removed the public `torch.jit.script` API; this is a confirmed dependency/API incompatibility, not evidence of malformed V4.4 data. PyTorch 2.15 still exposed the API, while PyTorch 2.16 removed it.
+
+### Controlled correction
+
+The CPU-only native-loader workflow now pins:
+- `torch==2.14.1`
+- `torchvision==0.29.1`
+- `ultralytics==8.4.156`
+- `rfdetr[train]==1.10.1`
+
+The PyTorch/TorchVision pair follows the official PyTorch CPU-wheel installation matrix. A framework smoke-test now verifies exact versions, presence of `torch.jit.script`, and imports `RFDETRSmallConfig`, `TrainConfig`, and `RFDETRDataModule` before dataset-loader tests. The Python adapter also records framework versions and fails with an explicit compatibility diagnostic if the required API is absent.
+
+This is a **CPU-only CI compatibility pin for the data-loader audit**, not the final GPU training environment. Do not propagate it automatically into the Colab/GPU training environment. GPU framework versions must be separately qualified against the actual accelerator/driver and frozen before E3.
+
+The correction is not considered successful until a new workflow run passes the framework smoke test and the full RF-DETR Train/Validation data-loader and class/box round-trip checks. E2 remains NOT PASSED / HOLD pending that evidence and the remaining evaluator/runtime/resource checks.
+
+References:
+- PyTorch 2.16 release notes: https://github.com/pytorch/pytorch/releases/tag/v2.16.0
+- Official PyTorch previous-version CPU installation commands: https://pytorch.org/get-started/previous-versions/
