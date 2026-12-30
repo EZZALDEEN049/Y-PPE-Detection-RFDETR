@@ -96,3 +96,11 @@ The review is targeted, not systematic. It identifies close direct competitors i
 ## Private manuscript synchronization — 30 December 2026
 
 A private Drive working master v0.1 and a private synchronization register were created after CP-05. The full manuscript remains restricted and is not committed to this public repository. This storage and integration event does not alter experimental readiness: Stages 04–05 remain blocked, Stages 01, 02, 06 and 10 remain partial, and the project is **NOT SUBMISSION-READY**. See [the synchronization addendum](DRIVE_SYNC_ADDENDUM_2026-12-30.md).
+
+
+## CP-06 — Roboflow capacity and duplicate-candidate audit (31 December 2026)
+
+- [CP-06 audit](AUDIT_CP-06_2026-12-31.md) — current evidence-backed stage state and remaining gates.
+- [Roboflow workspace capacity audit](stage04/WORKSPACE_CAPACITY_AUDIT_2026-12-31.md) — 11,461 Source records, six-project inventory, metadata-level ALTAYYAR copy analysis, and non-destructive capacity options.
+- The external candidate exports are ready, but the connected workspace refuses import at its 10,000-image limit. No existing project was deleted or changed. Exact image-content identity remains unverified.
+- The original worker-level protocol v1.0 remains frozen. Alternative C is a separate image/object-level track; no confirmatory inference or calibration is authorized. Project remains **NOT SUBMISSION-READY**.
