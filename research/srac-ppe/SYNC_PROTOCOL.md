@@ -39,7 +39,11 @@ A numerical result must state: source dataset/version, training split provenance
  
 ## Master roadmap and numbered checkpoints
 - Canonical execution sequence: [ROADMAP_MASTER_2026-12-28.md](ROADMAP_MASTER_2026-12-28.md).
-- Current snapshot is [CP-04](CHECKPOINT_CP-04_2026-12-29.md). The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) has its own versioned directory. Preserve CP-02, CP-03 and the original v1.0 files.
+- Current snapshot is [CP-06](AUDIT_CP-06_2026-12-31.md); CP-05 and earlier checkpoints remain historical. The [registered protocol v1.0](stage03/v1.0/PROTOCOL.md) has its own versioned directory. Preserve CP-02, CP-03, CP-04, CP-05 and the original v1.0 files.
 - Master stage tracker: [GitHub issue #20](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/issues/20).
 - Use sequential checkpoint identifiers CP-05, CP-06, etc. only after a material, verified change in research state. A checkpoint is a snapshot, not proof that a research stage has passed.
 - Stage status changes require evidence for the roadmap exit criteria. Update the roadmap, PROJECT.md, MANUSCRIPT_PROGRESS.md and append RESEARCH_LOG.md; reread the committed files and record the resulting commit SHA.
+
+
+## CP-06 — 31 December 2026
+The current snapshot is [AUDIT_CP-06_2026-12-31.md](AUDIT_CP-06_2026-12-31.md). The [workspace capacity audit](stage04/WORKSPACE_CAPACITY_AUDIT_2026-12-31.md) records the 11,461-Source inventory and metadata-level ALTAYYAR duplicate candidates. No deletion, import, model inference or calibration occurred. The original Stage 03 v1.0 remains unchanged; Alternative C remains a separate blocked image/object-level track.
