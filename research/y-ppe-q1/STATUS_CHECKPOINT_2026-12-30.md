@@ -115,3 +115,15 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 - Corrected actual-data metric-contract runs [52652696857](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652696857) and [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093) are in progress at this checkpoint. No real-data AP/FNR/FPPI result is asserted until the reports are retrieved and reconciled.
 - E1 remains HOLD pending independent human review and controlled raw V4.4 ZIP archival. E2 remains NOT PASSED / HOLD; native loaders and head dimensions/index mapping have passed, but metric-contract, prediction serialization/post-processing, GPU/runtime/resource, and independent technical review remain open. E3 remains HOLD.
 
+
+## Actual-data metric-contract result — PASS (30 December 2026)
+
+- Successful workflow [52652696857](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652696857), artifact 18199514722, status `REAL_DATA_METRIC_CONTRACT_PASS_NOT_E2_PASS`.
+- On actual V4.4 Train (1,514 images / 10,958 annotations) and Validation (445 / 3,286), the shared COCO bbox evaluator returned AP/AP50/AP75=1.0 for exact ground-truth-derived detections and AP=0.0 for empty detections. A controlled missed annotation and a high-confidence unmatched false positive reduced AP as expected.
+- The one-miss FNR matched its exact class-wise denominator: Train 1/886 and Validation 1/271. One false positive produced exact pooled FPPI 1/1514 on Train and 1/445 on Validation. Exact-match FNR/FPPI were zero across all six target classes.
+- These are deterministic GT-derived contract fixtures, **not YOLO/RF-DETR predictions and not model-performance results**. No image bytes, Test data, model weights, forward pass, training, inference, or threshold selection were used.
+- The first metric run [52652077758](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652077758) exposed a NumPy-to-JSON serialization defect after metric calculation. The evaluator/report serialization was corrected; successful run 52652696857 verifies the corrected path.
+- Full machine-readable summary: `E2_REAL_DATA_METRIC_CONTRACT_SUMMARY_2026-12-30.json`. Artifact was CRC-checked, uploaded to private owner-only Drive, and SHA-256 reconciled.
+- A second corrected replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093) remains in progress at this checkpoint.
+- E2 still remains NOT PASSED / HOLD. Remaining gates: native prediction serialization/post-processing contract; safe initialization/checkpoint compatibility review; actual GPU/runtime/resource qualification; independent E2 technical review. E1 remains HOLD pending independent human review and raw V4.4 ZIP archival. E3 remains HOLD.
+
