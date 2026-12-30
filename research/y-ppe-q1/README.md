@@ -9,6 +9,11 @@
 
 - [Latest status checkpoint — 30 December 2026](STATUS_CHECKPOINT_2026-12-30.md)
 - [Full GitHub evidence audit — 30 December 2026](GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
+- [E1/E2 evidence archive register — 30 December 2026](E1_EVIDENCE_ARCHIVE_REGISTER_2026-12-30.md)
+- [E1 independent reviewer package — 30 December 2026](E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md)
+- [E2 real-data preflight plan v0.2](E2_REAL_DATA_PREFLIGHT_PLAN_v0.2_2026-12-30.md)
+- [E2 actual V4.4 COCO structural preflight tool](tools/e2_real_data_preflight.py)
+- [E2 actual V4.4 COCO structural preflight workflow](../../.github/workflows/y-ppe-e2-real-data-preflight.yml)
 - [Historical progress checkpoint — 22 November 2026](PROGRESS_CHECKPOINT_2026-11-22.md)
 - [Decision register Q1–Q15](DECISION_REGISTER_Q1_Q15.md)
 - [Roboflow and SEER-PPE evidence audit](ROBOFLOW_SEER_EVIDENCE_AUDIT_2026-11-22.md)
