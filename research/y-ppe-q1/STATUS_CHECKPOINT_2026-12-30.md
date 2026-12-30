@@ -66,3 +66,14 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 **Model eligibility/control:** partially prepared; E2 not passed.  
 **New experiments/results:** none.  
 **Submission readiness:** NO-GO.
+
+## Execution update — evidence preservation and E2 real-data audit (30 December 2026)
+
+- Six original CI evidence ZIPs (V4.3 A/B, V4.4 A/B, E2 CPU preflight, and COCO AP synthetic tests) were downloaded, ZIP-CRC checked, SHA-256 hashed, uploaded to a private owner-only Google Drive archive, and read back through Drive metadata. The six-file inventory and checksums are in `E1_EVIDENCE_ARCHIVE_REGISTER_2026-12-30.md`. This archive contains metadata evidence only, not the raw V4.4 dataset ZIP.
+- The independent reviewer package and blank sign-off form are now available in `E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md`. No reviewer identity, conflict declaration, inspection record, decision, or signature has been supplied; E1 remains HOLD.
+- Added `tools/e2_real_data_preflight.py` and workflow `.github/workflows/y-ppe-e2-real-data-preflight.yml`. Its parser self-test passed 6 checks. It is designed to inspect actual V4.4 COCO metadata and decode Train/Validation images without opening Test image bytes or loading a detector.
+- First preflight attempt 52643592726 reached the data-audit step but found that the V4.4 builder deleted its archive at temporary-directory cleanup. The builder was amended to copy the validated archive into the caller's temporary output directory; no archive bytes are uploaded by the workflow.
+- Second attempt 52643992159 exposed a missing `shutil` import in that handoff. The import was corrected. These two failed attempts are retained in GitHub Actions history and are not represented as data-audit results.
+- Third attempt [52644267325](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52644267325) is running at the time of this checkpoint. No actual COCO structural findings are asserted until its report is read and verified.
+- The raw V4.4 dataset archive is still not preserved in a controlled long-term location. The recorded ZIP digest remains a builder-reported value until the actual ZIP bytes are archived and independently rehashed.
+
