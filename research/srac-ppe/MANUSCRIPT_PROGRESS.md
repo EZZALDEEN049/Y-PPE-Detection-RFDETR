@@ -144,3 +144,12 @@ No Drive file was edited, renamed or moved. The full file inventory and evidence
 Following the CP-05 Drive audit, a private Google Drive workspace was created in the authorized university account. A new editable manuscript master, **SRAC-PPE_Main_Manuscript_v0.1_2026-12-30**, was integrated from the current protocol, related-work/research-gap draft, project status and provenance records. A private Drive–GitHub synchronization register records the exact source blob SHAs and the private destination metadata. The private Drive URL and file IDs are deliberately not published in this public repository.
 
 This is a new integrated protocol-stage derivative, not a recovered or byte-identical copy of the historical local v3 DOCX. The Results section is intentionally unpopulated; no worker-level FC/UC, AC, independent-test or matched-baseline result is claimed. The new working title narrows the study to one frozen RF-DETR Small detector and one site. This file-creation and synchronization event does not close Stage 10 or any empirical gate. See [the public-safe synchronization addendum](DRIVE_SYNC_ADDENDUM_2026-12-30.md). Project remains **NOT SUBMISSION-READY**.
+
+
+## 2026-12-31 — CP-06 data-acquisition and workspace audit
+
+The Alternative C image/object-level track remains separate from the frozen worker-level Stage 03 v1.0 protocol. A non-destructive Roboflow workspace audit found 11,461 searchable Sources across six projects and metadata-level duplicate candidates among ALTAYYAR copies. The full inventory and limits are recorded in [the workspace capacity audit](stage04/WORKSPACE_CAPACITY_AUDIT_2026-12-31.md).
+
+No candidate external archive has been imported or downloaded. Construction Site Safety v30 and APD v2 exports are ready, but the connected workspace refuses the import because of its 10,000-image hard limit. The two ALTAYYAR copies have matching filename–dimension signature sets but distinct Source IDs; exact image-byte/perceptual equivalence remains unverified, so no cleanup is authorized or performed.
+
+No new model inference, calibration, selective-prediction experiment or empirical result was generated. Results, Abstract and Conclusion remain unpopulated. The manuscript remains **NOT SUBMISSION-READY**.
