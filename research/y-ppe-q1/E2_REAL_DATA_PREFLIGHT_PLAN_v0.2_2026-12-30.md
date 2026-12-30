@@ -88,3 +88,21 @@ After E2 PASS, a separately authorized feasibility pilot may be considered. The 
 `E1 = HOLD` pending independent scientific review.  
 `E2 = NOT PASSED / HOLD` pending real-data and native integration checks.  
 `E3 = HOLD`; no training or inference.
+## 9. Actual V4.4 structural preflight result — run 52644267325
+
+The third execution of the new preflight workflow completed successfully on 30 December 2026. The parser self-test passed 6/6 checks. The workflow rebuilt V4.4, the builder reported the same dataset ZIP digest as the frozen record (`626afb5754576a2f7f31e606fa25d05f7f0dc788dfa9b32288fa7b4cb6993272`), and the structural audit returned `STRUCTURAL_PREFLIGHT_PASS_NOT_E2_PASS` with **zero blockers**.
+
+Observed actual-data findings:
+- Counts and COCO JSON hashes matched the frozen V4.4 reference in all three splits.
+- Train: 1,514 images / 10,958 annotations; all 1,514 Train images decoded.
+- Validation: 445 images / 3,286 annotations; all 445 Validation images decoded.
+- Test: 234 images / 1,131 annotations; Test annotation metadata and archive member presence were inspected, but **zero Test image bytes were opened**.
+- All 17 used classes were represented in every split; no empty images.
+- No missing/unreferenced image members, decode errors, invalid dimensions, duplicate IDs within a split, orphan annotations, unknown categories, invalid/out-of-bounds boxes, missing/invalid `area`, or >1% bbox-area discrepancies.
+- `iscrowd` and `ignore` were zero/valid throughout all three COCO files.
+- Segmentation records were empty for most annotations and polygonal for a minority: Train 10,718 empty / 240 polygon; Validation 3,209 / 77; Test 1,099 / 32. The current scorer is bbox AP only; do not claim segmentation AP. Preserve the original segmentation fields and explicitly freeze bbox-only scoring.
+- COCO IDs are split-scoped: 655 image-ID reuses and 4,239 annotation-ID reuses occur across separate split JSONs. This is not a within-split duplicate; **all COCO evaluation must remain split-wise unless IDs are namespaced before combining files**.
+
+Warnings are limited to cross-split identifier reuse and empty segmentation under a bbox-only evaluation scope. The actual-data structural audit is successful, but it does not test native YOLO/RF-DETR loaders, native class-head order, coordinate transforms, predictions, runtime/GPU, or resource controls. Therefore E2 remains NOT PASSED / HOLD and E3 remains HOLD.
+
+The report is retained in the private evidence archive under `E2_Real_V44_Preflight_2026-12-30.zip`; its artifact ID is 18196322167 and its SHA-256 is recorded in `E1_EVIDENCE_ARCHIVE_REGISTER_2026-12-30.md`. The raw V4.4 ZIP itself is still not included in that archive.
