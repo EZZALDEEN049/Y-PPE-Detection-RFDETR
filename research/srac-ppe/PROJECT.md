@@ -153,3 +153,16 @@ The connected Roboflow project metadata was read without changing the project. I
 A private Drive workspace was created in the authorized university account. A new editable protocol-stage main manuscript, v0.1, and a private synchronization register were created and read back. The full manuscript and private Drive identifiers remain restricted; no private URL or unpublished manuscript text is committed here. The v0.1 document is a newly integrated derivative of the verified SRAC-PPE protocol, research-gap, provenance and progress records; it is not a recovered or byte-identical copy of the historical local v3 DOCX. See the public-safe [Drive synchronization addendum](DRIVE_SYNC_ADDENDUM_2026-12-30.md).
 
 The working title is narrowed to *Worker-Level Risk Calibration for Selective Safety-Helmet Decisions with a Frozen RF-DETR Small Detector: A Single-Site Evaluation Protocol*. This reflects the registered one-site design and one frozen detector. The manuscript Results remain intentionally unpopulated. The storage/synchronization task does not close Stage 10 or any experimental gate. CP-05 readiness states remain unchanged; the project is **NOT SUBMISSION-READY**.
+
+
+## 2026-12-30 — Alternative C selected: public image-level calibration feasibility
+
+The researcher selected the public-dataset alternative after confirming that no authorized construction site is available. A separate feasibility audit is now recorded in [Alternative C feasibility and data audit](stage04/ALTERNATIVE_C_FEASIBILITY_2026-12-30.md).
+
+**Scope boundary:** the alternative is an image/object-level study of confidence calibration and detection-level selective prediction under cross-dataset shift. It is not the registered worker-level, site-policy, false-clearance study. Stage 03 v1.0 and the original site-access gate remain preserved and unchanged; no F/C/T data are created under that protocol.
+
+**Evidence added:** the complete Y-PPE-h9-v2 Drive archive was inspected and its SHA-256 matched the Drive metadata; 1,778 image/label pairs and 9,471 retained instances were verified. The audit also reconciled the existing Construction-PPE-h9-v2 derivative, prior G06 YOLO11m cross-domain study, Stage 11A sensitivity subsets, and the 48-image RF-DETR exploratory probe.
+
+**Data decision:** Y-PPE-h9-v2 is not an independent target test set for the frozen Y-PPE-trained RF-DETR model. Construction-PPE-h9-v2 is prior-work/development-exposed and is not a clean new confirmatory benchmark. Two new Roboflow public candidates were identified (Construction Site Safety v30 and APD v2); their export metadata is ready, but their raw archives have not yet been downloaded and audited. SH17 remains optional secondary data pending archive and license verification.
+
+**Current state:** conditional GO for external data acquisition and protocol design; NO-GO for confirmatory inference. No new inference, calibration, selective-prediction experiment, or empirical performance claim was produced. The next gate is **Stage 04-R — Public Dataset Acquisition, Provenance, and Annotation Feasibility**.
