@@ -3,7 +3,7 @@
 
 ## Y-PPE thesis-to-Q1 reassessment — 30 December 2026
 
-**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 has passed only synthetic contract checks (25/25) and synthetic COCO AP checks (14/14); native model/data integration and GPU qualification are not complete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
+**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 synthetic contract checks (25/25), synthetic COCO AP checks (14/14), and the actual V4.4 COCO structural preflight have passed; native YOLO/RF-DETR adapters, native head mappings, real-prediction evaluator validation, and GPU/resource qualification remain incomplete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
 
 - [Latest Y-PPE status checkpoint — 30 December 2026](research/y-ppe-q1/STATUS_CHECKPOINT_2026-12-30.md)
 - [Full GitHub evidence audit — 30 December 2026](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
