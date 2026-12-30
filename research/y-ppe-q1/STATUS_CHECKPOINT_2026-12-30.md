@@ -81,3 +81,14 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 
 - Added `tools/e2_native_adapter_preflight.py` and `.github/workflows/y-ppe-e2-native-adapter-preflight.yml` to test the actual Train/Validation data paths with Ultralytics 8.4.156 and RF-DETR 1.10.1. The workflow is CPU-only, uses no model weights, and does not train, infer, or access Test. Runs [52646113948](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52646113948) and [52646141522](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52646141522) are in progress at this checkpoint; no native-adapter result is claimed yet.
 - The machine-readable, public-safe structural result is `E2_REAL_V44_STRUCTURAL_PREFLIGHT_SUMMARY_2026-12-30.json`.
+
+## Native adapter diagnostic update — 30 December 2026
+
+- The first two native adapter runs (52646113948 and 52646141522) exposed a test-harness defect: an empty dictionary was passed as Ultralytics `hyp`. The adapter was corrected to use the pinned Ultralytics `DEFAULT_CFG`.
+- The subsequent actual-data runs (52647760196 and 52648170432) passed the complete Ultralytics Train/Validation loader checks: 1,514/1,514 Train images and 10,958/10,958 annotations; 445/445 Validation images and 3,286/3,286 annotations; exact per-image class/box round-trip checks passed for all 1,959 images. The overall workflow then failed at RF-DETR import, not in the YOLO adapter.
+- The retained RF-DETR traceback identifies a dependency/API incompatibility: the resolver selected PyTorch 2.16.0, which removed `torch.jit.script`, while pinned RF-DETR 1.10.1 imports it. This is confirmed by the official PyTorch 2.16 release notes. It is not a V4.4 data-integrity failure.
+- The CPU-only CI workflow now explicitly pins PyTorch 2.14.1 and TorchVision 0.29.1 from the official CPU wheel index, while retaining Ultralytics 8.4.156 and RF-DETR 1.10.1. A pre-loader smoke test verifies the exact framework versions, the required TorchScript API, and RF-DETR imports. The script now records framework versions and gives an explicit compatibility error if the API is absent.
+- Revalidation runs [52649767755](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649767755) and [52649791765](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649791765) were started after the correction and are in progress at this checkpoint. No RF-DETR native-loader pass is claimed yet.
+- This CPU-only dependency pin is limited to data-loader qualification. It does not select the final Colab/GPU training stack; GPU/runtime compatibility must be separately tested and frozen.
+- E1 remains HOLD pending independent human review. E2 remains NOT PASSED / HOLD pending RF-DETR adapter completion, real-prediction evaluator validation, and runtime/resource checks. E3 remains HOLD; no training or inference has been authorized.
+
