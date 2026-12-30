@@ -13,6 +13,8 @@
 - [E1 independent reviewer package — 30 December 2026](E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md)
 - [E2 real-data preflight plan v0.2](E2_REAL_DATA_PREFLIGHT_PLAN_v0.2_2026-12-30.md)
 - [Actual V4.4 structural preflight summary (JSON)](E2_REAL_V44_STRUCTURAL_PREFLIGHT_SUMMARY_2026-12-30.json)
+- [E2 native YOLO/RF-DETR adapter preflight workflow](../../.github/workflows/y-ppe-e2-native-adapter-preflight.yml)
+- [E2 native adapter preflight script](tools/e2_native_adapter_preflight.py)
 - [E2 actual V4.4 COCO structural preflight tool](tools/e2_real_data_preflight.py)
 - [E2 actual V4.4 COCO structural preflight workflow](../../.github/workflows/y-ppe-e2-real-data-preflight.yml)
 - [Historical progress checkpoint — 22 November 2026](PROGRESS_CHECKPOINT_2026-11-22.md)
