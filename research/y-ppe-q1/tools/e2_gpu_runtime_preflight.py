@@ -117,6 +117,16 @@ def main() -> int:
         except Exception as exc:
             report["torchvision"] = {"import_error": f"{type(exc).__name__}: {exc}"}
 
+        package_versions = report["environment"]["packages"]
+        framework_compatibility = {
+            "ultralytics_pin_match": package_versions["ultralytics"] == "8.4.156",
+            "rfdetr_pin_match": package_versions["rfdetr"] == "1.10.1",
+            "torch_jit_script_available": report["torch"]["torch_jit_script_available"],
+            "torchvision_import_success": "import_error" not in report.get("torchvision", {}),
+        }
+        framework_compatibility["all_required_checks_pass"] = all(framework_compatibility.values())
+        report["framework_compatibility"] = framework_compatibility
+
         if not torch.cuda.is_available():
             report["status"] = "GPU_NOT_AVAILABLE_IN_THIS_RUNTIME"
             report["limitations"] = [
@@ -181,7 +191,10 @@ def main() -> int:
                 report["cuda_nms_smoke"] = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
                 raise
 
-            report["status"] = "GPU_RUNTIME_SMOKE_PASS_NOT_E2_PASS"
+            if not framework_compatibility["all_required_checks_pass"]:
+                report["status"] = "GPU_RUNTIME_FRAMEWORK_INCOMPATIBLE"
+            else:
+                report["status"] = "GPU_RUNTIME_SMOKE_PASS_NOT_E2_PASS"
             report["limitations"] = [
                 "A small CUDA kernel smoke is not a detector feasibility run and does not establish full-model VRAM or throughput.",
                 "No detector model, checkpoint, dataset image, training, or inference was used.",
@@ -190,8 +203,8 @@ def main() -> int:
 
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        print(json.dumps({"status": report["status"], "cuda_available": report["torch"]["cuda_available"]}))
-        return 0 if report["status"] != "INCOMPLETE" else 2
+        print(json.dumps({"status": report["status"], "cuda_available": report["torch"]["cuda_available"], "framework_compatibility": report.get("framework_compatibility")}))
+        return 0 if report["status"] in ("GPU_NOT_AVAILABLE_IN_THIS_RUNTIME", "GPU_RUNTIME_SMOKE_PASS_NOT_E2_PASS") else 2
 
     except Exception as exc:
         report["status"] = "GPU_RUNTIME_PREFLIGHT_FAILED"
