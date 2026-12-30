@@ -129,6 +129,9 @@ def main():
             (out/'source_reconciliation.json').write_bytes(canonical(after))
             (out/'exclusion_ledger.json').write_bytes(canonical(ledger))
             report=dict(status='TECHNICAL_V44_BUILT_NOT_SCIENTIFIC_GATE_DECISION',zip_sha256=file_hash(final),manifest_sha256=digest(canonical(manifest44)),parent_v43_sha256=file_hash(f),source_before=parent_source,source_after=after['summary'],integrity=post['splits'],cross=cross['summary'],video_counts=cross['lineage']['video_counts'],near_boxes=scan(docs),class_support=sup,parent_class_support=parent_support,taxonomy=taxonomy,timephoto=timephoto,test_unchanged=True,exclusions=len(ledger),excluded_annotations=sum(r['annotation_count'] for r in ledger),limitations=['Targeted risks conservatively contained, not independently authenticated source groups.','Legacy No Safety Attire label identity verified; semantics not inferred.','No new human adjudication, model training, inference, or original mutation.'])
+            # Preserve the exact validated archive in the caller's temporary output directory for downstream read-only E2 checks.
+            # Existing E1 workflows still upload JSON metadata only; this does not publish raw dataset bytes.
+            shutil.copyfile(final,out/'v44.zip')
     except Exception as e:
         report['failure_type']=type(e).__name__
         raise SystemExit('V4.4 audit incomplete: '+type(e).__name__) from None
