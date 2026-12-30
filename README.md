@@ -3,7 +3,7 @@
 
 ## Y-PPE thesis-to-Q1 reassessment — 30 December 2026
 
-**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 synthetic contract checks (25/25), synthetic COCO AP checks (14/14), and the actual V4.4 COCO structural preflight have passed; native YOLO/RF-DETR adapters, native head mappings, real-prediction evaluator validation, and GPU/resource qualification remain incomplete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
+**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 synthetic contract checks (25/25), synthetic COCO AP checks (14/14), actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR native data-loader checks have passed; native detector-head mapping, real-prediction evaluator validation, and GPU/resource qualification remain incomplete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
 
 - [Latest Y-PPE status checkpoint — 30 December 2026](research/y-ppe-q1/STATUS_CHECKPOINT_2026-12-30.md)
 - [Full GitHub evidence audit — 30 December 2026](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
@@ -11,6 +11,7 @@
 - [E1 independent reviewer package](research/y-ppe-q1/E1_INDEPENDENT_REVIEW_PACKAGE_2026-12-30.md)
 - [E2 real-data preflight plan](research/y-ppe-q1/E2_REAL_DATA_PREFLIGHT_PLAN_v0.2_2026-12-30.md)
 - [Actual V4.4 structural preflight summary (JSON)](research/y-ppe-q1/E2_REAL_V44_STRUCTURAL_PREFLIGHT_SUMMARY_2026-12-30.json)
+- [Actual YOLO/RF-DETR native adapter preflight summary (JSON)](research/y-ppe-q1/E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json)
 - [E2 native YOLO/RF-DETR adapter preflight](.github/workflows/y-ppe-e2-native-adapter-preflight.yml)
 - [E2 independent technical review package (draft)](research/y-ppe-q1/E2_INDEPENDENT_TECHNICAL_REVIEW_PACKAGE_DRAFT_2026-12-30.md)
 - [E2 actual V4.4 COCO preflight workflow](.github/workflows/y-ppe-e2-real-data-preflight.yml)
