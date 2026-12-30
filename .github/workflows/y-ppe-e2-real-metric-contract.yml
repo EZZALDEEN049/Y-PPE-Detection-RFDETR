@@ -1,0 +1,66 @@
+name: Y-PPE E2 actual V4.4 bbox AP and FNR/FPPI metric contract
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/y-ppe-e2-real-metric-contract.yml'
+      - 'research/y-ppe-q1/tools/e2_real_data_metric_contract.py'
+      - 'research/y-ppe-q1/tools/e2_contract_preflight.py'
+      - 'research/y-ppe-q1/tools/e2_coco_ap_evaluator.py'
+      - 'research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py'
+      - 'research/y-ppe-q1/tools/e1_deterministic_rebuild_v4.py'
+      - 'research/y-ppe-q1/tools/e1_candidate_review_pilot_v3.py'
+      - 'research/y-ppe-q1/tools/audit_historical_source_bridge_v2_1.py'
+      - 'research/y-ppe-q1/tools/audit_historical_coco.py'
+      - 'research/y-ppe-q1/tools/audit_historical_coco_v2.py'
+permissions:
+  contents: read
+jobs:
+  real-metric-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned COCO evaluator dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --upgrade pip
+          python -m pip install --disable-pip-version-check \
+            'numpy==2.4.6' 'pycocotools==2.0.10' \
+            'Pillow==12.3.0' 'requests==2.32.5' 'cryptography==46.0.3'
+      - name: Run synthetic metric and bbox-only conversion contracts
+        run: |
+          mkdir -p "${RUNNER_TEMP}/e2-metrics"
+          python research/y-ppe-q1/tools/e2_contract_preflight.py > "${RUNNER_TEMP}/e2-metrics/synthetic_fnr_fppi_contract.json"
+          python research/y-ppe-q1/tools/e2_coco_ap_evaluator.py > "${RUNNER_TEMP}/e2-metrics/synthetic_coco_ap_contract.json"
+      - name: Reconstruct frozen V4.4 candidate
+        env:
+          ROBOFLOW_API_KEY: ${{ secrets.ROBOFLOW_API_KEY }}
+        run: |
+          python research/y-ppe-q1/tools/e1_l1_rebuild_v4_4.py --out "${RUNNER_TEMP}/e1-v44"
+      - name: Run actual Train/Validation GT-derived metric contract fixtures
+        run: |
+          python -m py_compile research/y-ppe-q1/tools/e2_real_data_metric_contract.py
+          python research/y-ppe-q1/tools/e2_real_data_metric_contract.py \
+            --zip "${RUNNER_TEMP}/e1-v44/v44.zip" \
+            --out "${RUNNER_TEMP}/e2-metrics/real_data_metric_contract.json"
+      - name: Capture installed package versions
+        if: always()
+        run: |
+          pip freeze > "${RUNNER_TEMP}/e2-metrics/pip-freeze.txt"
+      - name: Preserve metadata-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-ppe-e2-real-v44-metric-contract
+          path: |
+            ${{ runner.temp }}/e2-metrics/*.json
+            ${{ runner.temp }}/e2-metrics/pip-freeze.txt
+            ${{ runner.temp }}/e1-v44/*.json
+          if-no-files-found: warn
+          retention-days: 90
