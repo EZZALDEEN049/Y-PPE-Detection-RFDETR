@@ -227,7 +227,7 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
 
     model_fields = set(RFDETRSmallConfig.model_fields)
     train_fields = set(TrainConfig.model_fields)
-    required_model = {"num_classes", "resolution"}
+    required_model = {"num_classes", "resolution", "pretrain_weights"}
     required_train = {"dataset_dir", "dataset_file", "output_dir", "epochs", "batch_size", "num_workers", "run_test", "multi_scale", "expanded_scales", "aug_config", "scale_jitter"}
     if not required_model.issubset(model_fields) or not required_train.issubset(train_fields):
         raise ValueError("Pinned RF-DETR API does not expose the required configuration fields")
@@ -246,10 +246,6 @@ def run_rfdetr_loader(rfdetr_root: Path, expected: dict[str, Any], output_dir: P
         aug_config={},
         scale_jitter=False,
         use_ema=False,
-        tensorboard=False,
-        wandb=False,
-        mlflow=False,
-        clearml=False,
     )
     dm = RFDETRDataModule(model_config, train_config)
     dm.setup("fit")
