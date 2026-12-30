@@ -87,8 +87,10 @@ def audit_archive(
     expected_counts: dict[str, dict[str, int]] | None = None,
     expected_hashes: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    expected_counts = expected_counts or EXPECTED_COUNTS
-    expected_hashes = expected_hashes or EXPECTED_COCO_SHA256
+    if expected_counts is None:
+        expected_counts = EXPECTED_COUNTS
+    if expected_hashes is None:
+        expected_hashes = EXPECTED_COCO_SHA256
     blockers: list[str] = []
     warnings: list[str] = []
     split_reports: dict[str, Any] = {}
