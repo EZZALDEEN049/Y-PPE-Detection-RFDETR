@@ -138,6 +138,7 @@ def extract_and_build_yolo_view(archive: Path, root: Path) -> tuple[Path, Path, 
 
 def run_ultralytics_loader(yolo_root: Path, expected: dict[str, Any]) -> dict[str, Any]:
     from ultralytics.data.dataset import YOLODataset
+    from ultralytics.utils import DEFAULT_CFG
 
     results: dict[str, Any] = {}
     for split in SPLITS:
@@ -148,7 +149,7 @@ def run_ultralytics_loader(yolo_root: Path, expected: dict[str, Any]) -> dict[st
             imgsz=640,
             batch_size=1,
             augment=False,
-            hyp={},
+            hyp=DEFAULT_CFG,
             rect=False,
             cache=False,
             single_cls=False,
