@@ -100,13 +100,13 @@ The following candidates were checked against live Roboflow project/version meta
 |---|---:|
 | Images | 717 |
 | Train / validation / test | 521 / 114 / 82 |
-| Unannotated images | 193 |
+| Unannotated images | Unresolved; project-level metadata returned 0, not verified at version level |
 | Declared classes | 25 |
 | License shown on project page | CC BY 4.0 |
 
 Relevant labels include Person, Hardhat, NO-Hardhat, Safety Vest, NO-Safety Vest, Gloves, Mask, and NO-Mask. Version 30 is the raw-images latest version and is preferable to earlier generated/augmented versions for an initial audit.
 
-**Main limitation:** 193 of 717 project images are recorded as unannotated. They must not be interpreted as true negative images. The number and distribution of fully annotated images in each split, the completeness of PPE labels, image provenance, and cross-project overlap remain unverified.
+**Main limitation and correction:** the earlier provisional figure of 193 unannotated images is withdrawn because it was not reproduced in the live metadata check. The current project metadata returned unannotated=0, but this is not a version-specific annotation-completeness audit. A project-wide Universe image search returned 3,033 source records across versions, and some sampled records had empty annotation arrays; these records cannot be mapped reliably to version 30. Therefore the exact number and split distribution of unannotated images in version 30, label completeness, image provenance, and cross-project overlap remain unresolved until the version-30 archive is inspected. Empty annotations must not be interpreted as true negatives.
 
 Roboflow reports the YOLOv8 export as ready (approximately 82.16 MB); it has not yet been downloaded or inspected.
 
@@ -118,13 +118,13 @@ Source: https://universe.roboflow.com/roboflow-universe-projects/construction-si
 |---|---:|
 | Images | 670 |
 | Train / validation / test | 470 / 135 / 65 |
-| Unannotated images | 0 |
+| Unannotated images | Unresolved; project-level metadata returned 0, not verified at version level |
 | Classes | 4 |
 | License shown on project page | CC BY 4.0 |
 
 The classes are Person, Safety-Boots, Safety-Helmet, and Safety-Vest. This dataset can support positive-object detection calibration for those classes. It does **not** contain explicit no-helmet/no-vest/no-boots classes, so it cannot support a negative-state PPE non-compliance analysis.
 
-Roboflow reports the YOLOv8 export as ready (approximately 161.23 MB); it has not yet been downloaded or inspected.
+Roboflow reports the YOLOv8 export as ready (approximately 161.23 MB); it has not yet been downloaded or inspected. A project-wide Universe image search returned 1,161 source records across versions, and some sampled records had empty annotation arrays. These are not version-2-specific counts; version-2 annotation completeness remains unverified until the archive is inspected.
 
 Source: https://universe.roboflow.com/apd-td356/ppe-detection-for-construction-site-vrrwz
 
