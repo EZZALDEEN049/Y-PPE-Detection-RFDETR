@@ -78,3 +78,6 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 - The actual-data structural audit does not test native YOLO/RF-DETR loaders, native class-head order, transforms, predictions, GPU/runtime, or resource controls. E2 remains NOT PASSED / HOLD; E3 remains HOLD.
 - The raw V4.4 dataset archive is still not preserved in a controlled long-term location. The rebuilt runner report reproduced the recorded ZIP digest `626afb5754576a2f7f31e606fa25d05f7f0dc788dfa9b32288fa7b4cb6993272`, but the raw ZIP was not included in the retained artifact and its bytes have not been independently rehashed after archival. Do not describe the raw V4.4 ZIP as backed up.
 
+
+- Added `tools/e2_native_adapter_preflight.py` and `.github/workflows/y-ppe-e2-native-adapter-preflight.yml` to test the actual Train/Validation data paths with Ultralytics 8.4.156 and RF-DETR 1.10.1. The workflow is CPU-only, uses no model weights, and does not train, infer, or access Test. Runs [52646113948](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52646113948) and [52646141522](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52646141522) are in progress at this checkpoint; no native-adapter result is claimed yet.
+- The machine-readable, public-safe structural result is `E2_REAL_V44_STRUCTURAL_PREFLIGHT_SUMMARY_2026-12-30.json`.
