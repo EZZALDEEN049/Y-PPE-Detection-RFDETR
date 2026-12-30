@@ -131,3 +131,24 @@ Following this audit, the top-level README, Y-PPE research README, 30 December s
 - E3 training and new paired empirical results: **not started**.
 - Full Y-PPE manuscript DOCX in GitHub: **not present**.
 - Q1 submission readiness: **NO-GO**.
+
+### Native YOLO/RF-DETR adapter qualification — completed 30 December 2026
+
+Two successful actual V4.4 Train/Validation native-loader runs:
+- [52649767755](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649767755), artifact 18199825102.
+- [52649791765](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52649791765), artifact 18199362198.
+
+Both native loaders passed:
+- Train: 1,514 images / 10,958 annotations.
+- Validation: 445 images / 3,286 annotations.
+- All 17 class names and per-class counts matched.
+- RF-DETR Roboflow COCO category IDs 1–17 were remapped to contiguous labels 0–16.
+- Per-image class/box round-trip checks passed for 1,959 images per model.
+- Native image tensor shape 3×640×640; deterministic no-augmentation / no-multi-scale qualification.
+- No Test access, model weights, model instantiation, forward pass, training, inference, or GPU test.
+
+The CPU loader-only environment was pinned to PyTorch 2.14.1+cpu and TorchVision 0.29.1+cpu to preserve the `torch.jit.script` API required by RF-DETR 1.10.1. This is not the final GPU training environment. Two metadata-only artifact replicas are CRC-checked and backed up in the private Drive evidence archive; SHA-256 checksums are in the archive register.
+
+**Interpretation:** the actual Train/Validation native data-loader sub-gate passes. E2 remains NOT PASSED / HOLD because native prediction-head class order, real-prediction evaluator qualification, checkpoint compatibility, GPU/runtime/resource qualification, and independent E2 review remain open. E1 remains HOLD pending independent scientific review and raw V4.4 ZIP archival. E3 remains HOLD.
+
+Machine-readable report: `E2_NATIVE_ADAPTER_PREFLIGHT_SUMMARY_2026-12-30.json`.
