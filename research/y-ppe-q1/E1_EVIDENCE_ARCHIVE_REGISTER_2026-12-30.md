@@ -6,12 +6,12 @@ A private, owner-only Google Drive folder was created under the project Google D
 
 - Folder: `Y-PPE_Q1_E1_E2_Evidence_Archive_2026-12-30`
 - Access state verified: not shared; owner-only permission metadata.
-- The folder contains seven downloaded GitHub Actions artifact ZIPs.
+- The folder contains nine downloaded GitHub Actions artifact ZIPs.
 - The folder URL is retained in the project handoff, not embedded here, to avoid publishing a private Drive reference in this public repository.
 
 ## Files archived and verified
 
-All seven ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
+All nine ZIPs were downloaded from their original GitHub Actions artifact IDs, CRC-tested locally, uploaded to the private Drive folder, and checked using Drive metadata. The SHA-256 reported by Drive matches the locally computed SHA-256 of the downloaded source ZIP for every file.
 
 | Archive file | GitHub artifact ID | Source workflow run | Bytes | SHA-256 | ZIP CRC |
 |---|---:|---:|---:|---|---|
@@ -22,6 +22,8 @@ All seven ZIPs were downloaded from their original GitHub Actions artifact IDs, 
 | E2_CPU_Preflight_2026-12-07.zip | 16022381229 | 47731998220 | 1,356 | `75cd51c12b45d15fb60b6a50141f2a9ff765c9dcbd2d9e6692d09e537e87de62` | PASS |
 | E2_COCO_AP_Synthetic_Tests_2026-12-29.zip | 18190968598 | 52633947357 | 604 | `efda09753cdf16d0e3f852c4efe141a407274b84c9c63b624944dd865b346cf0` | PASS |
 | E2_Real_V44_Preflight_2026-12-30.zip | 18196322167 | 52644267325 | 276,221 | `8fa872421c11b9b0e12262e069445580861e0823cc205cdf9f14acbeb5a37ec0` | PASS |
+| E2_Native_Adapter_Preflight_PyTorch214_2026-12-30.zip | 18199825102 | 52649767755 | 276,769 | `d5d0698f016bedc6502739defe7732c9e181682da3f3433cc29dae951d39357e` | PASS |
+| E2_Native_Adapter_Preflight_PyTorch214_Run2_2026-12-30.zip | 18199362198 | 52649791765 | 276,813 | `af9c9824b075732924a7f34054f5496ba0dcd5d4571ee63e8b5345e556e90b5a` | PASS |
 
 ### Artifact contents
 
@@ -30,12 +32,13 @@ All seven ZIPs were downloaded from their original GitHub Actions artifact IDs, 
 - E2 CPU: `contracts.json`, `weights_and_runtime.json`.
 - COCO AP: `coco_ap_tests.json`.
 - Real V4.4 structural preflight: `real_data_preflight.json`, `self_test.json`, plus the four E1 V4.4 JSON metadata members. This report is a structural preflight only, not an E2 pass.
+- Native adapter preflight (two replicas): `native_adapter_report.json`, `pip-freeze.txt`, plus the four E1 V4.4 JSON metadata members. Both replicas report `NATIVE_ADAPTERS_PASS_NOT_E2_PASS`; YOLO and RF-DETR Train/Validation loaders agree with the canonical image/annotation/class/box counts. The second replica additionally records PyTorch 2.14.1+cpu and TorchVision 0.29.1+cpu in the machine-readable report.
 
 The two V4.4 artifacts have different outer ZIP hashes because the archive member ordering differs. The four contained JSON evidence members were independently checked earlier and are byte-identical across replicas.
 
 ## Critical distinction: evidence metadata is not the V4.4 dataset archive
 
-The seven archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
+The nine archived ZIPs are GitHub Actions evidence artifacts. **They do not contain the raw V4.4 dataset ZIP or source images.** The V4.4 workflow uploads JSON metadata only. The real-data E2 preflight workflow also uploads metadata only; the raw V4.4 dataset archive is built in temporary runner storage, used for the audit, and not included in the artifact set.
 
 The V4.4 builder report records dataset ZIP SHA-256:
 
