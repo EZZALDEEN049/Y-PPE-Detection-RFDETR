@@ -172,3 +172,42 @@ The actual native Train/Validation data-loader and class/box adapter sub-gate is
 6. Close E1 through independent scientific review and controlled archival of the raw V4.4 ZIP.
 
 Therefore `E2 = NOT PASSED / HOLD` and `E3 = HOLD`. Training and inference remain unauthorized.
+
+## 12. Native detector-head architecture and class-index audit — PASS, 30 December 2026
+
+Architecture-only run [52651540427](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52651540427), artifact 18198902839, completed successfully.
+
+### YOLO11m (Ultralytics 8.4.156)
+- Packaged YOLO11m scale was explicitly resolved as `m`.
+- The native `Detect` head exposes exactly 17 class outputs.
+- Output indices 0–16 were reconciled to the frozen V4.4 class-name order.
+- The parsed architecture contains 20,066,115 parameters.
+- No checkpoint weights were loaded and no forward pass was executed.
+
+### RF-DETR Small (RF-DETR 1.10.1)
+- `RFDETRSmallConfig.num_classes=17`.
+- The native decoder `class_embed` exposes 18 logits: foreground indices 0–16 plus the final no-object/background index 17.
+- All 13 two-stage encoder classification heads expose the same 18 outputs.
+- The 17 foreground indices were reconciled to the same frozen class-name order already verified by the actual RF-DETR data-loader mapping.
+- Architecture was built with `pretrain_weights=None`, `pretrained_encoder=None`, and `force_no_pretrain=True`; no pretrained checkpoint or encoder weights were loaded.
+- No forward pass was executed.
+
+The workflow read only Train/Validation COCO category metadata. No image bytes or Test data were accessed. The result verifies architecture dimensions and the index-to-name contract, not learned semantic discrimination or actual post-processing.
+
+Machine-readable evidence: `NATIVE_HEADS_PASS_NOT_E2_PASS` in the workflow artifact. A private Drive backup was created and SHA-256 recorded in the evidence archive register.
+
+### Updated E2 disposition
+
+The following sub-gates now pass:
+1. Actual V4.4 COCO structural audit.
+2. Actual Train/Validation YOLO and RF-DETR native data-loader, taxonomy and per-image box round-trip checks.
+3. Native YOLO11m and RF-DETR Small head dimensions and foreground index mapping.
+
+Still open:
+- Real-data evaluator integration for bbox AP and FNR/FPPI using explicitly labelled GT-derived contract fixtures (not model predictions).
+- Native prediction post-processing/output serialization contract.
+- Initialization/checkpoint provenance and compatibility review.
+- Actual GPU/runtime/resource qualification.
+- Independent technical review of the full E2 evidence.
+
+No model inference, training, or Test access is authorized. E2 remains NOT PASSED / HOLD; E3 remains HOLD.
