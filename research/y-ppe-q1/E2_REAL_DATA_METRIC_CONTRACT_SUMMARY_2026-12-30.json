@@ -1,9 +1,6 @@
 {
   "date": "2026-12-30",
   "status": "REAL_DATA_METRIC_CONTRACT_PASS_NOT_E2_PASS",
-  "workflow_run_id": 52652696857,
-  "artifact_id": 18199514722,
-  "artifact_sha256": "22be2f19cd68c960d6e45f39e4b2eb52a257d8bdfa7e17ab5034c76fdf29c37e",
   "prediction_provenance": "Deterministic ground-truth-derived fixtures copied/perturbed from actual V4.4 annotations; NOT model predictions and NOT model performance results.",
   "scope": {
     "train_validation_annotation_metadata_only": true,
@@ -119,5 +116,22 @@
     "E1": "HOLD pending independent human review and controlled raw V4.4 ZIP archival",
     "E2": "NOT PASSED / HOLD; actual data structure, native loaders, native head mapping, and GT-derived metric contracts passed; native prediction post-processing, checkpoint/runtime/resource and independent review gates remain open",
     "E3": "HOLD; training and inference not authorized"
+  },
+  "successful_workflow_runs": [
+    {
+      "run_id": 52652696857,
+      "artifact_id": 18199514722,
+      "artifact_sha256": "22be2f19cd68c960d6e45f39e4b2eb52a257d8bdfa7e17ab5034c76fdf29c37e"
+    },
+    {
+      "run_id": 52652740093,
+      "artifact_id": 18200356145,
+      "artifact_sha256": "2509a4fa659f009e3ef6f2249b97fc35c83533e4759dd7e70595468cafefb56a"
+    }
+  ],
+  "replica_reconciliation": {
+    "two_successful_runs": true,
+    "train_and_validation_metric_outputs_identical": true,
+    "metric_contract": "PASS"
   }
 }
