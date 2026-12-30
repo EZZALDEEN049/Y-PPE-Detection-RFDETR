@@ -153,3 +153,12 @@ The temporary export URLs are not recorded in this public report. The archive by
 - Project remains **NOT SUBMISSION-READY**.
 
 **Next action:** create or connect a separate Roboflow workspace with adequate image quota, preferably without deleting existing projects. Once the new workspace is connected, import only the two pinned versions and complete the archive-level data audit before protocol freeze or confirmatory inference.
+
+
+## 10. Academic Research plan option
+
+Roboflow's official Research Credits page states that students and academic researchers with an academic email address using Roboflow for non-commercial research may request the Research plan. The page lists 50 credits per month, 15 team members and 20 projects. It also explicitly states that **all data in the workspace where the application is made will be made public on Roboflow Universe**.
+
+Source: https://research.roboflow.com/credits
+
+This may be relevant to the project, but it is not evidence that the current workspace's 10,000-image cap will be lifted automatically. If pursued, use an isolated workspace containing only public research datasets and non-sensitive materials, request Research access through Settings → Plan & Billing, and recheck the Usage page after approval. Do not place private datasets, unpublished model artefacts, confidential manuscripts or restricted imagery in a workspace that will become public.
