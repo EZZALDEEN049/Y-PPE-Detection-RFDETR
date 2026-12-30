@@ -167,7 +167,7 @@ def run_rfdetr_native_fixture() -> dict[str, Any]:
     filtered_scores = scores[keep]
     filtered_labels = labels[keep]
     filtered_boxes = xyxy[keep]
-    pre_filter_background_count = int((labels == BACKGROUND_ID).sum().item())
+    pre_filter_background_count = int((filtered_labels == BACKGROUND_ID).sum().item())
     rows = to_coco(filtered_boxes, filtered_scores, filtered_labels, 101, drop_background=True)
     if len(rows) != 3:
         raise AssertionError(f"RF-DETR expected 3 foreground detections after background/threshold filtering; got {len(rows)}")
