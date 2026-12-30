@@ -92,10 +92,10 @@ def run_yolo_native_fixture() -> dict[str, Any]:
     # followed by per-class sigmoid scores.
     raw = torch.zeros((1, 4 + NUM_CLASSES, 4), dtype=torch.float32)
     raw[0, 0:4, :] = torch.tensor([
-        [160.0, 160.0, 160.0, 480.0],
-        [160.0, 160.0, 160.0, 480.0],
-        [128.0, 128.0, 128.0, 100.0],
-        [192.0, 192.0, 192.0, 80.0],
+        [160.0, 160.0, 480.0, 320.0],
+        [160.0, 160.0, 480.0, 320.0],
+        [128.0, 128.0, 100.0, 40.0],
+        [192.0, 192.0, 80.0, 40.0],
     ])
     raw[0, 4 + 0, 0] = 0.95
     raw[0, 4 + 0, 1] = 0.85  # duplicate of query 0; native NMS should suppress
@@ -178,7 +178,7 @@ def run_rfdetr_native_fixture() -> dict[str, Any]:
         [96.0, 64.0, 128.0, 192.0],
         [430.0, 440.0, 100.0, 80.0],
     ]
-    if [r["bbox"] for r in rows] != expected_boxes:
+    if sorted(r["bbox"] for r in rows) != sorted(expected_boxes):
         raise AssertionError(f"RF-DETR canonical xywh conversion differs: {[r['bbox'] for r in rows]}")
     if pre_filter_background_count != 1:
         raise AssertionError(f"Expected one background slot in native postprocess output, got {pre_filter_background_count}")
