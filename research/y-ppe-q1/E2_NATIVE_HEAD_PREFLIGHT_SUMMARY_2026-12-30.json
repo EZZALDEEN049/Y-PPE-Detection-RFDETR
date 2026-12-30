@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-30",
+  "status": "NATIVE_HEADS_PASS_NOT_E2_PASS",
+  "workflow_run_id": 52651540427,
+  "artifact_id": 18198902839,
+  "artifact_sha256": "653ecf10f4df15ce6f7c19c75e8267ab4f8424e12941176cadf2c5bf07efbacb",
+  "taxonomy": {
+    "source": "V4.4 Train/Validation COCO metadata",
+    "unused_category": {
+      "id": 0,
+      "name": "objects"
+    },
+    "foreground_categories": 17,
+    "category_ids": "1..17",
+    "output_indices": "0..16",
+    "class_names": [
+      "Animal",
+      "Child",
+      "Face Masks",
+      "Gloves",
+      "Goggles",
+      "Hard Hat",
+      "No Face Mask",
+      "No Gloves",
+      "No Hard Hat",
+      "No Safety Attire",
+      "No Safety Boots",
+      "No Safety Vest",
+      "Pants",
+      "Persons",
+      "Safety Boots",
+      "Safety Vests",
+      "Soft Hat"
+    ]
+  },
+  "yolo11m": {
+    "ultralytics": "8.4.156",
+    "architecture_scale": "m",
+    "head_type": "Detect",
+    "class_outputs": 17,
+    "parameters_built": 20066115,
+    "output_indices": "0..16",
+    "weights_loaded": false,
+    "forward_pass_invoked": false
+  },
+  "rfdetr_small": {
+    "rfdetr": "1.10.1",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "model_config_foreground_classes": 17,
+    "decoder_class_embed_outputs": 18,
+    "encoder_class_head_outputs": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "no_object_output_index": 17,
+    "foreground_output_indices": "0..16",
+    "pretrain_weights_config": null,
+    "pretrained_encoder": null,
+    "force_no_pretrain": true,
+    "weights_loaded": false,
+    "forward_pass_invoked": false
+  },
+  "scope": {
+    "dataset_image_bytes_read": false,
+    "test_split_accessed": false,
+    "training_invoked": false,
+    "inference_invoked": false,
+    "forward_pass_invoked": false,
+    "model_weights_loaded": false
+  },
+  "limitations": [
+    "This verifies architecture output dimensions and the index-to-name contract, not learned semantic class discrimination.",
+    "No checkpoint or pretrained encoder weights were loaded.",
+    "No model forward pass was executed.",
+    "No dataset image bytes or Test data were accessed.",
+    "Real prediction post-processing, common AP/FNR/FPPI evaluator, GPU runtime, and resource controls remain open."
+  ],
+  "gate_disposition": {
+    "E1": "HOLD pending independent human review and raw V4.4 archive preservation",
+    "E2": "NOT PASSED / HOLD; data loaders and native head dimensions/index mapping passed, evaluator and runtime gates open",
+    "E3": "HOLD; training and inference not authorized"
+  }
+}
