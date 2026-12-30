@@ -127,3 +127,5 @@ The thesis/project records identify Ezzaldeen Nabil Ghaleb Obadi Al-Tayyar and F
 - A second corrected replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093) remains in progress at this checkpoint.
 - E2 still remains NOT PASSED / HOLD. Remaining gates: native prediction serialization/post-processing contract; safe initialization/checkpoint compatibility review; actual GPU/runtime/resource qualification; independent E2 technical review. E1 remains HOLD pending independent human review and raw V4.4 ZIP archival. E3 remains HOLD.
 
+
+- Second corrected metric-contract replica [52652740093](https://github.com/EZZALDEEN049/Y-PPE-Detection-RFDETR/actions/runs/52652740093), artifact 18200356145, also completed successfully. Its full Train/Validation metric report is identical to run 52652696857. Both ZIPs are CRC-checked and backed up to private Drive; the archive register now contains thirteen verified metadata evidence ZIPs.
