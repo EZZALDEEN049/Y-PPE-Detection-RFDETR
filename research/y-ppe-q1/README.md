@@ -1,9 +1,11 @@
 # Y-PPE thesis-to-Q1 research track
 
+[Live execution and review register — opened 1 January 2027](EXECUTION_REGISTER.md) · **E1 HOLD · E2 HOLD · E3 HOLD · Submission NO-GO**
+
 **Canonical proposal:** Version 3.5.0 (22 November 2026), maintained in the research project workspace.  
 **GitHub role:** public-safe progress, decision, and evidence checkpoint; not a mirror of the unpublished full manuscript or raw data.  
 **Latest status checkpoint:** [30 December 2026](STATUS_CHECKPOINT_2026-12-30.md). The earlier 49% estimate dated 22 November is stale; no new weighted percentage is asserted.  
-**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review. E2 synthetic tests, actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR data-loader checks have passed. Native YOLO11m/RF-DETR Small head dimensions and index mapping have passed architecture-only checks. The actual V4.4 bbox AP and FNR/FPPI metric-contract tests using GT-derived fixtures have passed. Native prediction post-processing and GPU/resource qualification remain open; E2 is not passed. E3 has not started; publication remains NO-GO.
+**Current status:** V4.4 has passed the documented technical checks for the bounded L1 scope, subject to independent human review. E2 synthetic tests, actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR data-loader checks have passed. Native YOLO11m/RF-DETR Small head dimensions and index mapping have passed architecture-only checks. The actual V4.4 bbox AP and FNR/FPPI metric-contract tests using GT-derived fixtures have passed. Native post-processing fixtures passed in run 52654956644. Real prediction validation, checkpoint loading and GPU/resource qualification remain open; E2 is not passed. E3 has not started; publication remains NO-GO.
 
 ## Start here
 
@@ -49,7 +51,7 @@
 
 ## Latest saved session
 
-The 30 December 2026 checkpoint and GitHub audit record the latest Y-PPE state. V4.4 has 2,193 images and 15,375 annotations and remains conditional on independent human E1-L1 review. The V4.4 builder uses the unaugmented reference export from the YOLO project version 2 as its single source-of-truth input; the V4.4 workflow retains JSON metadata only, not the raw dataset ZIP. The E2 synthetic data/matching contract passed 25/25 tests; the shared COCO bbox AP evaluator passed 14/14 synthetic checks in GitHub Actions run 52633947357. These are software-fixture results only. Actual V4.4 native-loader integration, model-head compatibility, GPU qualification, training, paired predictions, and new empirical results remain incomplete. E2 and E3 are on hold; publication remains NO-GO.
+The 30 December 2026 checkpoint and GitHub audit provide historical context. V4.4 has 2,193 images and 15,375 annotations and remains conditional on independent human E1-L1 review. The V4.4 builder uses the unaugmented reference export from the YOLO project version 2 as its single source-of-truth input; the V4.4 workflow retains JSON metadata only, not the raw dataset ZIP. The E2 synthetic data/matching contract passed 25/25 tests; the shared COCO bbox AP evaluator passed 14/14 synthetic checks in GitHub Actions run 52633947357. These are software-fixture results only. The loader and architecture checks above do not establish pretrained weight compatibility or GPU readiness. Training and paired predictions remain pending. E2 and E3 are on hold; publication remains NO-GO.
 
 The manuscript v0.2 revision log records an approximately 6,355-word DOCX delivered as a conversation attachment, but the binary is not committed to this repository and was not located in the current Google Drive search. The methods-only scaffold is not a substitute for the full manuscript. The v0.1 scaffold title names RF-DETR only, while the v0.2 revision log says the title/subtitle was revised to name both RF-DETR Small and YOLOv11m; the exact current title must be checked against the actual v0.2 DOCX before submission. See the dated checkpoint and full GitHub audit for the complete remaining-work sequence.
 
