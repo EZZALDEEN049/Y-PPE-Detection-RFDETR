@@ -1,9 +1,11 @@
 # Y-PPE Detection Research Repository
 
+[Live execution and review register — opened 1 January 2027](research/y-ppe-q1/EXECUTION_REGISTER.md) · **E1 HOLD · E2 HOLD · E3 HOLD · Submission NO-GO**
 
-## Y-PPE thesis-to-Q1 reassessment — 30 December 2026
 
-**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 synthetic contract checks (25/25), synthetic COCO AP checks (14/14), actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR native data-loader checks have passed; native YOLO11m/RF-DETR Small head dimensions and index mapping have passed architecture-only checks; the actual V4.4 bbox AP and FNR/FPPI metric-contract tests using GT-derived fixtures have passed; native prediction post-processing and GPU/resource qualification remain incomplete. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
+## Y-PPE thesis-to-Q1 reassessment — 1 January 2027
+
+**Latest verified status:** V4.4 has a technically verified bounded L1 build and manifest/ledger reconciliation, but independent scientific release is still pending. E2 synthetic contract checks (25/25), synthetic COCO AP checks (14/14), actual V4.4 COCO structural preflight, and two-replica actual Train/Validation YOLO/RF-DETR native data-loader checks have passed; native YOLO11m/RF-DETR Small head dimensions and index mapping have passed architecture-only checks; the actual V4.4 bbox AP and FNR/FPPI metric-contract tests using GT-derived fixtures have passed; native post-processing fixtures passed in run 52654956644. Real prediction validation, checkpoint loading and GPU/resource qualification remain open. E3 training has not started, no new paired model results exist, and the Q1 submission gate remains **NO-GO**. No current weighted progress percentage is asserted.
 
 - [Latest Y-PPE status checkpoint — 30 December 2026](research/y-ppe-q1/STATUS_CHECKPOINT_2026-12-30.md)
 - [Full GitHub evidence audit — 30 December 2026](research/y-ppe-q1/GITHUB_REPOSITORY_AUDIT_2026-12-30.md)
